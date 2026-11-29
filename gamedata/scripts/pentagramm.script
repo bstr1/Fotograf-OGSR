@@ -130,7 +130,7 @@ function on_item_drop(item)
                     cnt = cnt - 1
                     -- все реагенты исчерпаны, включим таймер до подсказки 
                     if cnt == 0 then
-                        amk.start_timer("penta_timer", 3)
+                        dsh.start_timer("penta_timer", 3, "pentagramm.penta_timer")
                     end
                 end
             end
@@ -175,7 +175,7 @@ function penta_timer()
                 sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
             end
             amk.save_variable("HelpID", sobj.id) -- сохраняем ИД подсказки
-            amk.start_timer("penta_timer", 17) -- запуск таймера подсказки
+            dsh.start_timer("penta_timer", 17, "pentagramm.penta_timer") -- запуск таймера подсказки
         end
         return
     end

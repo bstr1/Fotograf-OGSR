@@ -75,6 +75,8 @@ blowout_wind                = off
 ;?i?aaiea a?oaoaeoia ai a?aiy n?aaaouaaiey
 spawn_blowout_artefacts     = off
 
+is_anomaly                  = true
+
 
 [zone_zharka_static_weak]:zone_zharka_static
 $spawn                      = "zones\zharka_statik_weak"
@@ -129,34 +131,6 @@ artefact_spawn_rnd          = 90  ;вероятность заспавнить �
 
 -------------------------------------------------------------------------------------------------------
 
-[amk_zone_zharka_static]:zone_zharka_static
-$spawn                      = "zones\amk zharka_statik"
-spawn_blowout_artefacts     = off
-min_artefact_count          = 0
-max_artefact_count          = 0
-artefact_spawn_idle         = 24  ;насколько часто спонить артефакты в офлайне, в часах
-
-[amk_zone_zharka_static_weak]:zone_zharka_static_weak
-$spawn                      = "zones\amk zharka_statik_weak"
-spawn_blowout_artefacts     = off
-min_artefact_count          = 0
-max_artefact_count          = 0
-artefact_spawn_idle         = 24  ;насколько часто спонить артефакты в офлайне, в часах
-
-[amk_zone_zharka_static_average]:zone_zharka_static_average
-$spawn                      = "zones\amk zharka_statik_average"
-spawn_blowout_artefacts     = off
-min_artefact_count          = 0
-max_artefact_count          = 0
-artefact_spawn_idle         = 24  ;насколько часто спонить артефакты в офлайне, в часах
-
-[amk_zone_zharka_static_strong]:zone_zharka_static_strong
-$spawn                      = "zones\amk zharka_statik_strong"
-spawn_blowout_artefacts     = off
-min_artefact_count          = 0
-max_artefact_count          = 0
-artefact_spawn_idle         = 24  ;насколько часто спонить артефакты в офлайне, в часах
-
 [zone_zharka_new]:zone_zharka_static_strong
 $spawn                      = "zones\amk zharka_statik_strong"
 spawn_blowout_artefacts     = off
@@ -181,3 +155,7 @@ idle_light_range       = 5.0
 idle_light_range_delta = 0.2
 idle_light_anim        = zharka_bt
 idle_light_height      = 0.5            ;подъем источника света на высоту
+
+[noartf_zharka_static_strong]:zone_zharka_static
+[noartf_zharka_static_weak]:zone_zharka_static
+[noartf_zharka_static_average]:zone_zharka_static

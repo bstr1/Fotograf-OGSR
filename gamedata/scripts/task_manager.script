@@ -1030,8 +1030,12 @@ function CRandomTask:task_reward(npc, actor, p1, p2)
                 end
 
                 if task_desc.reward_item ~= nil then
+                    local given = {}
                     for kk, vv in pairs(task_desc.reward_item) do
-                        dialogs.relocate_item_section(npc, vv, "in")
+                        given[vv] = (given[vv] or 0) + 1
+                    end
+                    for sect, cnt in pairs(given) do
+                        dialogs.relocate_item_section(npc, sect, "in", cnt)
                     end
                 end
 

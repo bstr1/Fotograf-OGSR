@@ -1,6 +1,6 @@
 
 <header>
- <cs_debug  x="250" y="50" width="600" height="100" complex_mode="1">
+ <cs_debug  x="250" y="500" width="600" height="100" complex_mode="1">
 		<text font="graffiti22"  r="240" g="217" b="182" a="255" align="l"/>
 	</cs_debug> 
   <gul_debug x="740" y="10" width="300" height="300" complex_mode="1">
@@ -213,7 +213,9 @@
   <hud_save_warning x="256" y="200" width="512" height="200" light_anim="ui_slow_blinking_alpha" la_cyclic="1" la_texture="0" la_text="1" la_alpha="1">
     <text x="0" y="0" font="graffiti22" r="155" g="0" b="0" a="255" align="c" complex_mode="1"/>
   </hud_save_warning>
-    
+
+  <ogse_weather x="0" y="0" width="1024" height="768" complex_mode="1"/>
+
   <hud_rad_back x="0" y="0" width="1" height="1" stretch="1" complex_mode="1">
     <texture>ui\ui_hud_shkala_rad</texture>
   </hud_rad_back>

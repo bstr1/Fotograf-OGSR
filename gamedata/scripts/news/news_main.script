@@ -100,8 +100,8 @@ function init()
 	
 		rel_enemy,rel_friend = utils.cfg_get_number(system_ini(), "game_relations", "goodwill_enemy", nil, false, -1000), utils.cfg_get_number(system_ini(), "game_relations", "goodwill_friend", nil, false, 1000)
 
-	    if not amk.has_g_timer("news_check") then
-			amk.g_start_timer("news_check", 0, 0, timer_check_freq)
+	    if not dsh.timer_exists("news_check") then
+			dsh.start_gtimerDHMS("news_check", 0, 0, timer_check_freq, 0, "news_main.check_news")
 	    end
     
 		bInit = true
@@ -926,7 +926,7 @@ function show_news(text, from, timeout, showtime, section)
 	if (isIsolatedLevel(level.name()) == true) then return end
 	if (text == "") then return end
 	if (from == "") then return end
-	if sleep_manager.is_sleep_active() then return end
+	if ogse_sleep_mgr.is_sleep_active() then return end
 	local blow = amk.load_variable("blowout",-1)
 	if blow > -1 and blow < 5 then return end	
 		local now = game_minutes()
@@ -1654,8 +1654,8 @@ function check_news()
 
 	spammers = {}
 	amk.oau_reason="cn start_timer"	
-  if not amk.has_g_timer("news_check") then
-    amk.g_start_timer("news_check", 0, 0, timer_check_freq)
+  if not dsh.timer_exists("news_check") then
+    dsh.start_gtimerDHMS("news_check", 0, 0, timer_check_freq, 0, "news_main.check_news")
   end  
 end
 
@@ -2418,21 +2418,6 @@ function on_news()
 	end	
 
 	amk.oau_reason="cn on_news continue"
-
-	if (timer_next_blow == 0) then
-		local name, delay
-		for a=1,100,1 do
-		local tmp = amk.load_variable("gt"..a,nil)
-			if tmp ~= nil then
-				name 	= amk.load_variable("gt"..a, nil)		
-				delay 	= amk.load_variable("gd"..a, nil)
-				if (name and delay and name == "blow_shift") then
-					timer_next_blow = delay
-					--next_blow(delay)
-				end
-			end
-		end	
-	end
 
     local gtime = game_minutes()
 	

@@ -1,90 +1,13 @@
-----------
--- чтение формы из нет-пакета
-----------
-function r_shape(packet)
-    local s
-    local st = {}
-    st.count = packet:r_u8()
-    st.shapes = {}
-    for i = 1, st.count do
-        s = {}
-        s.type = packet:r_u8()
-        if s.type == 0 then
-            s.center = packet:r_vec3()
-            s.radius = packet:r_float()
-        else
-            s.axis_x = packet:r_vec3()
-            s.axis_y = packet:r_vec3()
-            s.axis_z = packet:r_vec3()
-            s.offset = packet:r_vec3()
-        end
-        st.shapes[i] = s
-    end
-    return st
-end
-
-----------
--- запись формы в нет-пакет
-----------
-function w_shape(packet, st)
-    local s
-    packet:w_u8(st.count)
-    for i = 1, st.count do
-        s = st.shapes[i]
-        packet:w_u8(s.type)
-        if s.type == 0 then
-            packet:w_vec3(s.center)
-            packet:w_float(s.radius)
-        else
-            packet:w_vec3(s.axis_x)
-            packet:w_vec3(s.axis_y)
-            packet:w_vec3(s.axis_z)
-            packet:w_vec3(s.offset)
-        end
-    end
-end
-
-----------
--- перепаковка нет-пакета созданного скриптом рестрикта
-----------
 function rewrite_restrictor(se_obj, custom, radius)
-    local packet = net_packet()
-    se_obj:STATE_Write(packet)
-    local game_vertex_id = packet:r_u16()
-    local distance = packet:r_float()
-    local direct_control = packet:r_s32()
-    local level_vertex_id = packet:r_s32()
-    local object_flags = packet:r_s32()
-    local custom_data = packet:r_stringZ()
-    local story_id = packet:r_s32()
-    local spawn_story_id = packet:r_s32()
-    local shape = r_shape(packet)
-    local restrictor_type = packet:r_u8()
-
-    custom_data = custom
-    shape = {}
-    shape.count = 1
-    shape.shapes = {}
-    shape.shapes[1] = {}
-    shape.shapes[1].type = 0
-    shape.shapes[1].center = vector():set(0, 0, 0)
-    shape.shapes[1].radius = radius
-
-    packet:w_u16(game_vertex_id)
-    packet:w_float(distance)
-    packet:w_s32(direct_control)
-    packet:w_s32(level_vertex_id)
-    packet:w_s32(object_flags)
-    packet:w_stringZ(custom_data)
-    packet:w_s32(story_id)
-    packet:w_s32(spawn_story_id)
-    w_shape(packet, shape)
-    packet:w_u8(restrictor_type)
-    se_obj:STATE_Read(packet, packet:w_tell() - packet:r_tell())
+    local pk = get_netpk(se_obj, 1)
+    ASSERT((pk and pk:isOk()), "can't read netpacket of %s", se_obj:name())
+    local data = pk:get()
+    data.shapes:addSphere(radius, vector():set(0, 0, 0))
+    data.custom_data:setString(custom)
+    pk:set(data)
 end
 
-------------------------------ambient--------------------
-
+-- ambient
 function create_ambroad_restr()
     local se_obj = alife():create("space_restrictor", vector():set(124.851, 0.270, 108.965), 670992, 1632)
     local custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb_restr.ltx"
@@ -525,8 +448,7 @@ function create_actorprom_restr()
     rewrite_restrictor(se_obj, custom, 1.8)
 end
 
--------------------------------amb_prip_restr--------------------------------
-
+-- amb_prip_restr
 function create_ambprip_restr()
     local se_obj = alife():create("space_restrictor", vector():set(-45.973, -2.148, -92.681), 52459, 587)
     local custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb1_restr.ltx"
@@ -845,8 +767,7 @@ function create_ambprip_restr()
     rewrite_restrictor(se_obj, custom, 6.0)
 end
 
--------------------------------amb_peshera_restr--------------------------------
-
+-- amb_peshera_restr
 function create_ambpesh_restr()
     local se_obj = alife():create("space_restrictor", vector():set(-379.691, 87.622, 172.722), 5409, 1430)
     local custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb1_restr.ltx"
@@ -1231,8 +1152,7 @@ function create_bucharik_restr()
     rewrite_restrictor(se_obj, custom, 2.0)
 end
 
--------------------------------amb_prom_restr--------------------------------
-
+-- amb_prom_restr
 function create_ambprom_restr()
     local se_obj = alife():create("space_restrictor", vector():set(198.964, -1.269, 32.394), 504456, 1142)
     local custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb1_restr.ltx"
@@ -1640,8 +1560,7 @@ function actor_killmaroder()
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
--------------------------------amb_agro_restr--------------------------------
-
+-- amb_agro_restr
 function create_ambagro_restr()
     local se_obj = alife():create("space_restrictor", vector():set(-39.220, -3.956, 23.822), 4702, 24)
     local custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb1_restr.ltx"
@@ -1689,8 +1608,7 @@ function actor_killpoet()
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
--------------------------------amb_bar_restr--------------------------------
-
+-- amb_bar_restr
 function create_ambbar_restr()
     local se_obj = alife():create("space_restrictor", vector():set(275.296, 3.841, -127.015), 68452, 280)
     local custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb1_restr.ltx"
@@ -1799,8 +1717,7 @@ function actor_killnaem()
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
--------------------------------amb_predbannik_restr--------------------------------
-
+-- amb_predbannik_restr
 function create_ambpred_restr()
     local se_obj = alife():create("space_restrictor", vector():set(-569.873, 18.842, 413.073), 75987, 619)
     local custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb1_restr.ltx"
@@ -2132,8 +2049,7 @@ function browndialog1()
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
--------------------------------amb_aver_restr--------------------------------
-
+-- amb_aver_restr
 function create_ambaver_restr()
     local se_obj = alife():create("space_restrictor", vector():set(318.253, -15.284, -270.920), 1434910, 791)
     local custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb1_restr.ltx"
@@ -2317,8 +2233,7 @@ function killpovodyrdead()
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
--------------------------------amb_brainlab_restr--------------------------------
-
+-- amb_brainlab_restr
 function create_ambbrain_restr()
     local se_obj = alife():create("space_restrictor", vector():set(133.569, 30.709, -17.322), 7321, 322)
     local custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb1_restr.ltx"
@@ -2433,8 +2348,7 @@ function create_ambbrain_restr()
     rewrite_restrictor(se_obj, custom, 1.4)
 end
 
---------------------------------х10-------------------------------------
-
+-- х10
 function create_ambbunk_restr()
     local se_obj = alife():create("space_restrictor", vector():set(-18.564, -9.551, 1.536), 3741, 442)
     local custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb1_restr.ltx"
@@ -2585,8 +2499,7 @@ function create_ambbunk_restr()
     rewrite_restrictor(se_obj, custom, 2.0)
 end
 
----------------------------------------labx18----------------------------
-
+-- labx18
 function create_amblabx_restr()
     local se_obj = alife():create("space_restrictor", vector():set(-9.299, 4.180, -8.604), 1726, 167)
     local custom = "[logic]\ncfg = scripts\\ambient\\labx18\\amb1_restr.ltx"
@@ -2697,8 +2610,7 @@ function create_amblabx_restr()
     rewrite_restrictor(se_obj, custom, 2.0)
 end
 
----------------------------------------dyshlo--------------------------
-
+-- dyshlo
 function create_ambdysh_restr()
     local se_obj = alife():create("space_restrictor", vector():set(250.657, 29.726, 76.438), 562692, 1)
     local custom = "[logic]\ncfg = scripts\\ambient\\dyshlo\\amb1_restr.ltx"
@@ -3008,9 +2920,7 @@ function actor_killmark()
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
------------------С Новым 2012-м Годом!!!!----------------------
-------------------------deadcity-------------------------------------
-
+-- deadcity
 function create_ambdead_restr()
     local se_obj = alife():create("space_restrictor", vector():set(-102.208, 7.385, 45.891), 208638, 1251)
     local custom = "[logic]\ncfg = scripts\\ambient\\deadcity\\amb1_restr.ltx"
@@ -3323,8 +3233,7 @@ function actor_madam()
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
------------------------------------sarcofag-------------------------------------------
-
+-- sarcofag
 function create_ambsarc_restr()
     local se_obj = alife():create("space_restrictor", vector():set(22.305, -4.769, 2.118), 8988, 1423)
     local custom = "[logic]\ncfg = scripts\\ambient\\sarc\\amb1_restr.ltx"
@@ -3383,8 +3292,7 @@ function create_ambsarc_restr()
     rewrite_restrictor(se_obj, custom, 3.0)
 end
 
-----------------------------point of noise--------------------------------
-
+-- point of noise
 function create_reproad_spawn()
     local se_obj = alife():create("sound_object_fan1", vector():set(210.592, 19.698, -3.993), 805628, 1654)
 
@@ -3456,8 +3364,7 @@ function del_restr(actor, obj, p)
     end
 end
 
---------------------------тайники по историям---------------------
-
+-- тайники по историям
 local tbl_hlam_ruk = {{
     position = {
         x = 23.562958,

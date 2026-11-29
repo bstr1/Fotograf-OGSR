@@ -2,16 +2,9 @@
 none = true
 
 [logic]
-active = walker@baza_uvhoda1
+active = walker@baza_uvhoda2
 on_hit = hit
 on_death = death
-
-[walker@baza_uvhoda1]
-path_walk = baza_uvhoda_walk1
-path_look = baza_uvhoda_look1
-meet = no_meet
-danger = danger_condition@baza_uvhoda
-on_actor_dist_le = 10 | walker@baza_uvhoda2
 
 [walker@baza_uvhoda2]
 path_walk = baza_uvhoda_walk2

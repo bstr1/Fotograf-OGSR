@@ -2,7 +2,7 @@
 none = true
 
 [logic]
-active = walker@1
+active = {-dron_start_dialog_start} walker@1, {+dron_start_dialog_start} walker@2
 on_death = death
 
 [walker@1]
@@ -35,5 +35,4 @@ use_wpn = false
 meet_talk_enabled = true
 
 [death]
-on_info = %+dron_dead%
-
+on_info = {=killed_by_actor} %+dron_dead%

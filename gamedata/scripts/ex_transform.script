@@ -197,14 +197,14 @@ local only_pair = true
 function zone_not_act(actor, zone)
     local zone_id = zone and zone:id()
     local act_zone_id = 'act_zone' .. zone_id
-    local timer_zone_act = zone_id and amk.has_timer(act_zone_id)
+    local timer_zone_act = zone_id and dsh.timer_exists(act_zone_id)
     return not timer_zone_act
 end
 
 function zone_not_off(actor, zone)
     local zone_id = zone and zone:id()
     local off_zone_id = 'off_zone' .. zone_id
-    local timer_zone_off = zone_id and amk.has_timer(off_zone_id)
+    local timer_zone_off = zone_id and dsh.timer_exists(off_zone_id)
     return not timer_zone_off
 end
 
@@ -364,7 +364,7 @@ function zone_act(actor, zone, tab)
         end
         -- Сохраним таблицу компонентов и запустим таймер активации:
         amk.save_table(comp_data_id, comp_data)
-        amk.start_timer(act_zone_id, 60)
+        dsh.start_timer(act_zone_id, 60, "dsh.no_action")
     end
 end
 
@@ -477,7 +477,7 @@ function zone_trans(actor, zone, tab)
         -- Все сделано - отключим зону и очистим таблицы:
         -- Время отключения. Абсолюты - 1/1.5, Талисманы - 2/2.5, Обереги - 3/3.5 часа
         local timer = get_zone_off_time(num) + ((math.random() * 360) - 180)
-        amk.start_timer(off_zone_id, timer)
+        dsh.start_timer(off_zone_id, timer, "dsh.no_action")
         amk.del_variable(comp_data_id)
         amk.del_variable(comp_id)
         amk.del_variable(revers_comp_id)
@@ -508,7 +508,7 @@ end
 
 --[[
 --    get_zone_off_time(num)
---    На сколько гаснет зона после успешной варки (те же единицы, что у amk.start_timer).
+--    На сколько гаснет зона после успешной варки (те же единицы, что у dsh.start_timer).
 --    Абсолюты - меньше, Обереги - больше. Используется и здесь, и в amkii_transmutator.
 --]]
 function get_zone_off_time(num)

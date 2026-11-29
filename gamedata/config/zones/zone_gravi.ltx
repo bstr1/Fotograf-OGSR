@@ -102,6 +102,8 @@ artefact_born_sound            = anomaly\anomaly_gravy_hit1        ;звук, к
 throw_out_power                = 20            ;импульс с которым артефакт будет выброшен из зоны в произвольном направлении
 artefact_spawn_height          = 1        ;(м) высота на центром зоны где будет рожден артефакт
 
+is_anomaly                     = true
+
 
 [zone_gravi_zone_weak]:zone_gravi_zone
 hit_impulse_scale              = 0.1
@@ -198,38 +200,6 @@ accamulate_time                = 1000
 
 [zone_gravi_zone_killing]:zone_gravi_zone_average
 
-[amk_zone_gravi_zone]:zone_gravi_zone
-spawn_blowout_artefacts        = off
-min_artefact_count             = 0
-max_artefact_count             = 0
-artefact_spawn_idle            = 24  ;насколько часто спонить артефакты в офлайне, в часах
-
-[amk_zone_gravi_zone_weak]:zone_gravi_zone_weak
-spawn_blowout_artefacts        = off
-min_artefact_count             = 0
-max_artefact_count             = 0
-artefact_spawn_idle            = 24  ;насколько часто спонить артефакты в офлайне, в часах
-
-[amk_zone_gravi_zone_weak_noart]:zone_gravi_zone_weak_noart
-spawn_blowout_artefacts        = off
-min_artefact_count             = 0
-max_artefact_count             = 0
-artefact_spawn_idle            = 24  ;насколько часто спонить артефакты в офлайне, в часах
-
-[amk_zone_gravi_zone_average]:zone_gravi_zone_average
-spawn_blowout_artefacts        = off
-min_artefact_count             = 0
-max_artefact_count             = 0
-artefact_spawn_idle            = 24  ;насколько часто спонить артефакты в офлайне, в часах
-
-[amk_zone_gravi_zone_strong]:zone_gravi_zone_strong
-spawn_blowout_artefacts        = off
-min_artefact_count             = 0
-max_artefact_count             = 0
-artefact_spawn_idle            = 24  ;насколько часто спонить артефакты в офлайне, в часах
-
-[amk_zone_gravi_zone_killing]:zone_gravi_zone_killing
-spawn_blowout_artefacts        = off
-min_artefact_count             = 0
-max_artefact_count             = 0
-artefact_spawn_idle            = 24  ;насколько часто спонить артефакты в офлайне, в часах
+[noartf_gravi_zone_strong]:zone_gravi_zone
+[noartf_gravi_zone_weak]:zone_gravi_zone
+[noartf_gravi_zone_average]:zone_gravi_zone

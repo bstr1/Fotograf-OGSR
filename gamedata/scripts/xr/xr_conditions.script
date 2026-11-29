@@ -1401,10 +1401,10 @@ end
 function check_psy_detector(actor,npc)
 	return inventory.belt['psy_detector'] and inventory.belt['psy_detector'] > 0
 end
------------------------------boryan67-----------------------------------------------
--- проверка наличия объекта в руках
-function item_active(actor, npc, p)
-	return p[1] ~= nil and actor:active_slot()~=nil and actor:active_item()~= nil and actor:active_item():section() == p[1]
+
+-- проверка наличия автозагрузчика в инвентаре
+function item_active()
+	return new_dialog.count_item("load_detector", 1)
 end
 -- проверка объекта на поясе
 function check_belt(actor, npc, p)

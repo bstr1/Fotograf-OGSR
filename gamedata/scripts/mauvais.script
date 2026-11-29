@@ -5,7 +5,7 @@ function music_mk01()
 end
 
 function timer_music_mk01()
-    amk.g_start_timer("music_mk01", 0, 0, 3, 0)
+    dsh.start_gtimerDHMS("music_mk01", 0, 0, 3, 0, "mauvais.music_mk01")
 end
 
 function music_mk02()
@@ -31,7 +31,7 @@ function music_poligon01()
 end
 
 function timer_music_poligon01()
-    amk.g_start_timer("music_poligon01", 0, 0, 3, 0)
+    dsh.start_gtimerDHMS("music_poligon01", 0, 0, 3, 0, "mauvais.music_poligon01")
 end
 
 function music_poligon02()
@@ -40,7 +40,7 @@ function music_poligon02()
 end
 
 function timer_music_poligon02()
-    amk.g_start_timer("music_poligon02", 0, 0, 4, 0)
+    dsh.start_gtimerDHMS("music_poligon02", 0, 0, 4, 0, "mauvais.music_poligon02")
 end
 
 function music_poligon03()
@@ -49,7 +49,7 @@ function music_poligon03()
 end
 
 function timer_music_poligon03()
-    amk.g_start_timer("music_poligon03", 0, 0, 3, 0)
+    dsh.start_gtimerDHMS("music_poligon03", 0, 0, 3, 0, "mauvais.music_poligon03")
 end
 
 ----------------swamp--------------------
@@ -82,7 +82,7 @@ function music_prom01()
 end
 
 function timer_music_prom01()
-    amk.g_start_timer("music_prom01", 0, 0, 3, 0)
+    dsh.start_gtimerDHMS("music_prom01", 0, 0, 3, 0, "mauvais.music_prom01")
 end
 
 function music_prom02()
@@ -96,7 +96,7 @@ function music_prom03()
 end
 
 function timer_music_prom03()
-    amk.g_start_timer("music_prom03", 0, 0, 2, 0)
+    dsh.start_gtimerDHMS("music_prom03", 0, 0, 2, 0, "mauvais.music_prom03")
 end
 
 function music_prom04()
@@ -105,7 +105,7 @@ function music_prom04()
 end
 
 function timer_music_prom04()
-    amk.g_start_timer("music_prom04", 0, 0, 3, 0)
+    dsh.start_gtimerDHMS("music_prom04", 0, 0, 3, 0, "mauvais.music_prom04")
 end
 
 function music_prom05() -- пока не использовано
@@ -141,7 +141,7 @@ function music_aver05()
 end
 
 function timer_music_aver05()
-    amk.g_start_timer("music_aver05", 0, 0, 1, 0)
+    dsh.start_gtimerDHMS("music_aver05", 0, 0, 1, 0, "mauvais.music_aver05")
 end
 
 function music_aver06()
@@ -150,7 +150,7 @@ function music_aver06()
 end
 
 function timer_music_aver06()
-    amk.g_start_timer("music_aver06", 0, 0, 1, 0)
+    dsh.start_gtimerDHMS("music_aver06", 0, 0, 1, 0, "mauvais.music_aver06")
 end
 
 function music_aver07()
@@ -178,7 +178,7 @@ function music_deadcity02()
 end
 
 function timer_music_deadcity02()
-    amk.g_start_timer("music_deadcity02", 0, 0, 2, 0)
+    dsh.start_gtimerDHMS("music_deadcity02", 0, 0, 2, 0, "mauvais.music_deadcity02")
 end
 
 function music_deadcity03()
@@ -199,7 +199,7 @@ function music_dyshlo01()
 end
 
 function timer_music_dyshlo01()
-    amk.g_start_timer("music_dyshlo01", 0, 0, 3, 0)
+    dsh.start_gtimerDHMS("music_dyshlo01", 0, 0, 3, 0, "mauvais.music_dyshlo01")
 end
 
 function music_dyshlo02()
@@ -225,7 +225,7 @@ function music_prip01()
 end
 
 function timer_music_prip01()
-    amk.g_start_timer("music_prip01", 0, 0, 4, 0)
+    dsh.start_gtimerDHMS("music_prip01", 0, 0, 4, 0, "mauvais.music_prip01")
 end
 
 function music_prip02()
@@ -234,7 +234,7 @@ function music_prip02()
 end
 
 function timer_music_prip02()
-    amk.g_start_timer("music_prip02", 0, 0, 3, 0)
+    dsh.start_gtimerDHMS("music_prip02", 0, 0, 3, 0, "mauvais.music_prip02")
 end
 
 ------------------------u_labs--------------------------
@@ -267,7 +267,7 @@ function music_peschera_contra2()
 end
 
 function timer_music_peschera_contra2()
-    amk.g_start_timer("music_peschera_contra2", 0, 0, 0.5, 0)
+    dsh.start_gtimerDHMS("music_peschera_contra2", 0, 0, 0.5, 0, "mauvais.music_peschera_contra2")
 end
 
 -----------------------sarcofag-------------------------

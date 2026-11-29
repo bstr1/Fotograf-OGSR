@@ -68,8 +68,6 @@ function override_game_type( sect )
       or get_bool( sect, "monster_part", false )
     then
       gtype = "mutant_part"
-    elseif string.find( sect, "arc_art_box_", 1, true ) then
-      gtype = "artefact"
     elseif
       string.find( sect, "bomba" )
       or string.find( sect, "detonator" )
@@ -191,11 +189,7 @@ end
 function get_item_info( obj )
   local sect = obj:section()
   local info
-  if
-    string.find( sect, "arc_art_box_", 1, true )
-    or dsh.is_artefact( sect )
-    or obj:is_outfit()
-  then
+  if dsh.is_artefact( sect ) or obj:is_outfit() then
     local sobj = alife():object( obj:id() )
     info = sobj.custom_data or ""
   elseif obj:is_weapon_magazined() then
@@ -1119,11 +1113,7 @@ function ui_rukzak:create_actor_item( item, our )
     else
       sobj = spawn_item_in_inv( item.section )
     end
-    if
-      string.find( item.section, "arc_art_box_", 1, true )
-      or dsh.is_artefact( item.section )
-      or item.game_type == "outfit"
-    then
+    if dsh.is_artefact( item.section ) or item.game_type == "outfit" then
       sobj.custom_data = item.info or ""
     end
     item.count = item.count - 1
@@ -1559,9 +1549,6 @@ function ui_rukzak:get_item_description( item )
   local text = self:get_additional_description( item ) .. dsh.strip_quotes( translate(
     get_string( sect, "description" )
   ))
-  if string.find( sect, "arc_art_box_" ) then
-    text = get_art_box_content( item ) .. "  \\n" .. text
-  end
   if get_string( sect, "af_actor_properties" ) then
     if item.condition > 0 then
       local af_text = get_art_info_text( sect )
@@ -1575,41 +1562,13 @@ function ui_rukzak:get_item_description( item )
       text = out_text .. "\\n%c[default]" .. text
     end
   end
-  if amk_mod.arts[ sect ] then
-    text = text .. " \\n\\n%c[red]Этот артефакт имеет свойство вырождаться при выбросе!"
-  end
   return text
-end
-
-
-function get_art_box_content( item )
-  local artefacts = arc_ui_8container_menu.decode_custom_data(
-    item.info, item.section
-  )
-  local names = {}
-  for _, t in ipairs( artefacts ) do
-    local sect = t.section
-    if sect then
-      local name = get_string( sect, "inv_name", get_string( sect, "inv_name_short" ) )
-      name = dsh.strip_quotes( translate( name ) )
-      name = string.format( "• %s", name )
-      table.insert( names, name )
-    end
-  end
-  local text
-  if table.getn( names ) > 0 then
-    text = table.concat( names, "\\n" )
-  else
-    text = "• Пустой"
-  end
-  return string.format( "Содержимое [%d/%d]:\\n", table.getn( names ), get_u32( item.section, "container_slots" ) )
-    .. text .. "\\n"
 end
 
 
 function ui_rukzak:get_additional_description( item )
   local sect = item.section
-  local iw = get_float( sect, "inv_weight", 0 ) + get_art_box_weight( item )
+  local iw = get_float( sect, "inv_weight", 0 )
   local ic = get_float( sect, "cost", 0 )
   iw = string.format( "%.2f", iw )
   ic = string.format( "%.0f (%.0f)", ic, ic * ( item.condition / 100 ) )
@@ -1625,24 +1584,6 @@ function ui_rukzak:get_additional_description( item )
     text = string.gsub( text, ", $", "" ) .. "\\n"
   end
   return text .. "%c[default]"
-end
-
-
-function get_art_box_weight( item )
-  local w = 0
-  local sect = item.section
-  if not string.find( sect, "arc_art_box_", 1, true ) then return w end
-  local artefacts = arc_ui_8container_menu.decode_custom_data(
-    item.info, sect
-  )
-  for _, t in ipairs( artefacts ) do
-    local sect = t.section
-    if sect then
-      w = w + get_float( sect, "inv_weight", 0 )
-    end
-  end
-  -- log3( "~~[%s]: get_art_box_weight(): [%s]", script_name(), w )
-  return w
 end
 
 
@@ -1710,7 +1651,7 @@ function add_gps_list( id, ot )
     local sect   = item.section
     local gtype  = item.game_type
     local name   = sect and translate( g_inv_name( sect ) )
-    local weight = sect and get_float( sect, "inv_weight", 0 ) + get_art_box_weight( item )
+    local weight = sect and get_float( sect, "inv_weight", 0 )
     total_items  = total_items + count
     if gtype == "ammo" then
       total_weight = total_weight + ( weight * ( count / get_u32( sect, "box_size", 1 ) ) )
@@ -1734,22 +1675,6 @@ function add_gps_list( id, ot )
   for i, v in pairs( all_tbl ) do
     local name  = v.inv and dsh.strip_quotes( v.inv )  -- убрать кавычки в начале и в конце строки
     name = correct_name( name )
-    if string.find( v.sn, "arc_art_box_", 1, true ) then
-      local arts = arc_ui_8container_menu.decode_custom_data( v.inf, v.sn )
-      local nms = {}
-      for _, t in ipairs( arts ) do
-        local sect = t.section
-        if sect then
-          local t = nms[ sect ]
-          nms[ sect ] = ( t and t + 1 ) or 1
-        end
-      end
-      local cn = ""
-      for k1, v1 in pairs( nms ) do
-        cn = cn .. string.format( "%s(%d), ", dsh.strip_quotes( gt_inv_name( k1 ) ), v1 )
-      end
-      if cn ~= "" then name = string.format( "%s[%s]", name, string.sub( cn, 1, -3 ) ) end
-    end
     if name then text = text .. v.clr .. name .. get_format_count( v.cnt, v.cnd ) .. red_string end
   end
   if total == 0 then
@@ -1906,64 +1831,6 @@ function on_inv_box_found( id, who )
   end
   add_gps_list( id )
   return changed
-end
-
-
--- Manool: добавлено вырождение артов в безлаговых рюкзаках. Затрагиваются все арты, которые передадутся в таблице arts.
--- Кратко: рандомно вырождается артефакт, затем булыжник может: 1. появится, 2. исчезнуть, 3. их количество не изменится.
--- TODO: желательно потестить, может чего напутал.
-function blowout_modif_arts()
-  local arts = amk_mod.arts
-  for k, _ in pairs( ogse_unist.get_all_vars() ) do
-    local id = string.match( k, "^dsh_rukzak%.([^.]+)%.sections$" )
-    if id then
-      local sobj = ai:object( tonumber( id ) )
-      if sobj and isIndoor( sobj.level_name ) then goto SKIP end -- В подземках не трогать
-      local items = load_rukzak( id, true )
-      local index = {}
-      local modif = 0
-      local have_bul
-      for i, item in ipairs( items ) do
-        local sect = item.section
-        if arts[ sect ] then
-          local cnt  = item.count
-          item.count = math.random( 0, cnt )
-          modif = cnt - item.count
-          if sect == "af_buliz" then
-            index[ i ] = item
-            have_bul   = true
-          end
-          -- log3(
-            -- "[%s.blowout_modif_arts]: level: [%s], art: [%s], modif: [%s], have_bul: %s",
-            -- script_name(), sobj.level_name, sect, modif, tostring( have_bul )
-          -- )
-        end
-      end
-      if modif < 1 then goto SKIP end
-      local rnd = math.random( modif )
-      if have_bul then
-        for i, _ in pairs( index ) do
-          while rnd > 0 do
-            items[ i ].count = items[ i ].count + math.random( -1, 1 )
-            rnd = rnd - 1
-          end
-        end
-      else
-        table.insert( items,
-          {
-            [ "section"   ] = "af_buliz",
-            [ "condition" ] = 100,
-            [ "game_type" ] = "artefact",
-            [ "count"     ] = rnd,
-            [ "info"      ] = "",
-            [ "key"       ] = "af_buliz:100.00:"
-          }
-        )
-      end
-      save_rukzak( id, items, true )
-      ::SKIP::
-    end
-  end
 end
 
 

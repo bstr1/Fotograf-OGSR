@@ -720,7 +720,9 @@
 <info_portion id="agent_prom_killactor"></info_portion>
 <info_portion id="agent_aver_killactor"></info_portion>
 
-<info_portion id="voronin_one_dialog_start"></info_portion>
+<info_portion id="voronin_one_dialog_start">
+    <task>voronin_about_haron</task>
+</info_portion>
 <info_portion id="perehod_aver_road_aver"></info_portion>
 <info_portion id="voronin_perehod_talk">
     <task>voronin_perehod</task>
@@ -888,17 +890,13 @@
 <info_portion id="mg_aver1"></info_portion>
 <info_portion id="mg_aver2"></info_portion>
 <!-- swamp -->
-<info_portion id="boloto_start">
-    <action>antreg.spawn_doctor_mutantes</action>
-</info_portion>
-
 <info_portion id="doctor_enemy"></info_portion>
 
 <info_portion id="feldsher_dead"></info_portion>
 <info_portion id="feldsher_mesto"></info_portion>
 
 <info_portion id="enemy_doctor">
-    <action>antreg.enemy_doc</action>
+    <action>fotograf.enemy_doc</action>
 </info_portion>
 
 <!-- usa -->
@@ -964,7 +962,7 @@
 
 <!-- maroder -->
 <info_portion id="maroder_enemy">
-    <action>antreg.enemy_maroder</action>
+    <action>fotograf.enemy_maroder</action>
 </info_portion>
 
 <!-- fotograf -->
@@ -2077,3 +2075,7 @@
 
 <info_portion id="zombik_dead"></info_portion>
 <info_portion id="brown_dead"></info_portion>
+
+<info_portion id="krysolov_dogovoril"></info_portion>
+<info_portion id="kaimanov_dogovoril"></info_portion>
+<info_portion id="lazarev_dogovoril"></info_portion>

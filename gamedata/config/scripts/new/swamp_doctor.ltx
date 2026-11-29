@@ -2,7 +2,7 @@
 none = true
 
 [logic]
-active = camper@swamp_doc
+active = {-doctor_nayden} camper@swamp_doc, {+doctor_nayden} camper@swamp_doc1
 trade = misc\trade\trade_doctor.ltx
 combat_ignore = combat_ignore
 on_hit = hit@swamp_doc
@@ -14,47 +14,21 @@ path_look = swamp_doc_look
 combat_ignore_cond = always
 meet = meet@swamp_doc
 danger = danger_condition@swamp_doc
-on_info = {+enemy_doctor} walker@swamp_doc
-on_actor_dist_le = 4 | remark@swamp_doktor
+on_actor_dist_le = 4 | remark@swamp_doctor
 
-[remark@swamp_doktor]
+[remark@swamp_doctor]
 target = actor
 snd = doktor
 meet = no_meet
 combat_ignore_cond = always
 danger = danger_condition@swamp_doc
-on_signal = sound_end | camper@swamp_dok1
-on_info = {+enemy_doctor} walker@swamp_doc
+on_signal = sound_end | camper@swamp_doc1
 
-[camper@swamp_dok1]
+[camper@swamp_doc1]
 path_walk = swamp_doc_walk
 path_look = swamp_doc_look
 combat_ignore_cond = always
 meet = meet@swamp_doc
-danger = danger_condition@swamp_doc
-on_info = {+enemy_doctor} walker@swamp_doc
-on_actor_dist_ge_nvis = 25 | {-music_swamp02} camper@swamp_dok2 %=mauvais.music_swamp02 +music_swamp02%
-
-[camper@swamp_dok2]
-path_walk = swamp_doc_walk
-path_look = swamp_doc_look
-combat_ignore_cond = always
-meet = meet@swamp_doc
-danger = danger_condition@swamp_doc
-on_info = {+enemy_doctor} walker@swamp_doc
-
-[walker@swamp_doc]
-path_walk = swamp_doc_walk
-path_look = swamp_doc_look
-meet = no_meet
-danger = danger_condition@swamp_doc
-on_timer = 60000 | camper@swamp_doc11
-
-[camper@swamp_doc11]
-path_walk = swamp_doc_walk
-path_look = swamp_doc_look
-meet = no_meet
-combat_ignore_cond = always
 danger = danger_condition@swamp_doc
 
 [hit@swamp_doc]

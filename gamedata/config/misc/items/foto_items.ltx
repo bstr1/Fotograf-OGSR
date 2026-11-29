@@ -958,122 +958,22 @@ fire_wound_immunity                = 1.0
 
 
 [load_detector]:identity_immunities
-class                              = WP_KNIFE
+class                              = II_ATTCH
 cform                              = skeleton
 
-scheduled                          = off
-ef_weapon_type                     = 1
+visual                             = equipments\detector_arts_1.ogf
+radius                             = 1
+quest_item                         = true
 
 description                        = load_detector_description
 
-visual                             = equipments\detector_arts_1.ogf
 inv_name                           = load_detector_inv_name
 inv_name_short                     = load_detector_inv_name
 inv_weight                         = 0.35
+
 inv_grid_width                     = 1
 inv_grid_height                    = 1
 inv_grid_x                         = 37
 inv_grid_y                         = 33
 
-kill_msg_x                         = 197
-kill_msg_y                         = 177
-kill_msg_width                     = 53
-kill_msg_height                    = 16
-
-show_ammo                          = false
-
-slot                               = 1
-animation_slot                     = 1
-single_handed                      = 1
-
-hud                                = helimeter_hud
-
 cost                               = 8500
-
-hand_dependence                    = 1
-belt                               = false
-cam_relax_speed                    = 5.0
-cam_dispersion                     = 0.9
-cam_max_angle                      = 7
-cam_max_angle_horz                 = 5.0
-cam_step_angle_horz                = 0.5
-
-fire_dispersion                    = 0.5
-fire_dispersion_add                = 5.3
-fire_dispersion_relax              = 0.6
-fire_dispersion_base               = 0.5
-disp_vel_factor                    = 0.9
-disp_crouch_factor                 = 0.75
-disp_jump_factor                   = 7
-fire_dispersion_condition_factor   = 0.0
-misfire_probability                = 0.0
-condition_shot_dec                 = 0.0
-
-direction                          = 0, 0, 1
-shell_point                        = 0.0, 0.0, 0.0
-fire_point                         = 0.0, 0.1, 0.4
-
-flame_particles                    = 
-
-rpm_empty_click                    = 200
-
-; ttc    
-hit_power                          = 1.80, 2.00, 2.20, 2.40
-hit_impulse                        = 120
-hit_type                           = wound
-
-hit_power_2                        = 1.80, 2.00, 2.20, 2.40
-hit_impulse_2                      = 120
-hit_type_2                         = wound_2
-
-fire_distance                      = 1.4;1.8
-bullet_speed                       = 1000;500            ;начальная скорость пули
-rpm                                = 1000;600
-; end ttc
-
-normal                             = 0, 1, 0
-position                           = -0.021, -0.078, 0.0
-orientation                        = 0,90,0
-startup_ammo                       = 1000
-wm_size                            = 0.10
-
-light_disabled                     = true
-
-ph_mass                            = 4
-
-ammo_limit                         = 180
-ammo_current                       = 90
-ammo_elapsed                       = 0
-    
-ammo_mag_size                      = 0
-ammo_class                         = ammo_9x39_pab9
-    
-min_radius                         = 50
-max_radius                         = 50
-
-scope_status                       = 0
-silencer_status                    = 0
-grenade_launcher_status            = 0
-zoom_enabled                       = false
-
-snd_shoot                          = weapons\knife\knife_1
-
-weapon_remove_time                 = 5000    ;время уничтожения оружия (с учетом TimeFactor) для мультиплеера
-
-[helimeter_hud]
-shell_point                        = 0.0, 0.0, 0.0
-fire_point                         = 0.05, 0.0, 0.1
-fire_bone                          = bip01_neck
-
-orientation                        = 0,0,0
-position                           = 0,0,0
-visual                             = helimeter.ogf
-
-anim_idle                          = idle
-anim_draw                          = draw
-anim_hide                          = holster
-anim_shoot1_start                  = idle
-anim_shoot2_start                  = idle
-anim_shoot1_end                    = idle
-anim_shoot2_end                    = idle
-anim_idle_sprint                   = idle

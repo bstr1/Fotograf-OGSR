@@ -12,7 +12,7 @@ function attach(sm)
 	sm:subscribe({signal = "on_after_blowout",          fun = this.on_after_blowout})
 	sm:subscribe({signal = "on_anomaly_spawn",          fun = this.on_anomaly_spawn})
 	sm:subscribe({signal = "on_anomaly_net_destroy",    fun = this.on_anomaly_net_destroy})
-	--sm:subscribe({signal = "on_first_update",           fun = this.debug_zone})
+	-- sm:subscribe({signal = "on_first_update",           fun = this.debug_zone})
 end
 
 local DISABLE_ANOMS_RESPAWN = false -- DBG
@@ -948,27 +948,38 @@ function check_hideouts( pos )
 end
 
 function debug_zone()
-	local level_name = level.name()
-
-	-- Отрисовка сфер
-	local bad_pos_tbl = bad_circle_table[level_name]
-	if bad_pos_tbl then
-		for k = 1, #bad_pos_tbl do
-			local pos = bad_pos_tbl[k]
-			local sphere_pos = vector():set(pos[1], pos[2], pos[3])
-			local sphere_radius = pos[4]
-			script_debug_render.draw_sphere(sphere_pos, sphere_radius, fcolor():set(0, 1, 0, 1), "sphere " .. k)
-		end
+	if level.name() ~= "promzone" then
+		return
 	end
 
-	-- Отрисовка коробок
-	local bad_list = bad_sector_table[level_name]
-	if bad_list then
-		for k = 1, #bad_list.x1 do
-			local x1, x2 = bad_list.x1[k], bad_list.x2[k]
-			local y1, y2 = bad_list.y1[k], bad_list.y2[k]
-			local z_min, z_max = 0, 30
-			script_debug_render.draw_box(x1, x2, y1, y2, z_min, z_max, fcolor():set(0, 0, 1, 1), "box " .. k)
+	local sphere_radius = 0.5
+	local file = io.open(getFS():update_path("$game_spawn$", "all\\waypoints\\way_11_promzone.ltx"), "r")
+	if not file then
+		return
+	end
+
+	local sphere_color = fcolor():set(0, 1, 0, 1)
+	local id = 0
+	local section = nil
+	for line in file:lines() do
+		local sec = line:match("^%[(.+)%]%s*$")
+		if sec then
+			section = sec
+		else
+			local x, y, z = line:match("^%s*p%d+:position%s*=%s*([%w%+%.%-]+)%s*,%s*([%w%+%.%-]+)%s*,%s*([%w%+%.%-]+)")
+			x, y, z = tonumber(x), tonumber(y), tonumber(z)
+			if x and y and z and section then
+				id = id + 1
+				local point = line:match("^%s*(p%d+):position%s*=")
+				local sphere = debug_render.add_object(id, DBG_ScriptObject.sphere):cast_dbg_sphere()
+				local sphere_matrix = matrix()
+				sphere_matrix:scale(sphere_radius, sphere_radius, sphere_radius)
+				sphere_matrix:translate_over(x, y, z)
+				sphere.matrix = sphere_matrix
+				sphere.color = sphere_color
+				sphere.text = section .. " " .. point
+			end
 		end
 	end
+	file:close()
 end

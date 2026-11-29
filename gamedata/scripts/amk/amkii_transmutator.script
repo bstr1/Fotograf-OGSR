@@ -214,7 +214,7 @@ function amkEnableDevice(iLevelDevice)
 	end
 	init_crystal_data(aZoneNum)
 	-- если стоим в пси-зоне, заполняем таблицу с рецептами
-	if aAnomaly and aAnomId and amk.has_timer('off_zone'..aAnomId) then
+	if aAnomaly and aAnomId and dsh.timer_exists('off_zone'..aAnomId) then
 		-- пси-зона погашена после варки: рецептов нет, прибор показывает только статус
 		anomaly_name = zone_display_name().." - погашена"
 		aRecipts = nil
@@ -808,7 +808,7 @@ function CAmkDeviceTransmutator:Start()
 	-- с пустыми слотами компонентов и вне пси-зоны не стартуем
 	if not aAnomaly or not aZoneNum or not aRecipts then return end
 	-- зона погашена после варки - не стартуем
-	if aAnomId and amk.has_timer('off_zone'..aAnomId) then return end
+	if aAnomId and dsh.timer_exists('off_zone'..aAnomId) then return end
 	local count = 0
 	for i=1, table.getn(aCmpnSlots) do
 		if aCmpnSlots[i] and aCmpnSlots[i].oSlot~=nil and aCmpnSlots[i].iSectIndex~=nil then
@@ -855,7 +855,7 @@ function zone_off_after_cook()
 	local sec = 1620
 	local t = ex_transform.get_zone_off_time(aZoneNum)
 	if t then sec = t end
-	amk.start_timer('off_zone'..aAnomId, sec + ((math.random()*360)-180))
+	dsh.start_timer('off_zone'..aAnomId, sec + ((math.random()*360)-180), "dsh.no_action")
 
 	-- Гасим уже запущенную схему зоны сразу: логика зоны переключается только по
 	-- on_actor_outside, поэтому без этого урон и эффекты держатся, пока не выйдешь.

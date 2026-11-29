@@ -1,89 +1,5 @@
-----------
--- чтение формы из нет-пакета --------------------------Restrictors------------------
-----------
-function r_shape(packet)
-    local s
-    local st = {}
-    st.count = packet:r_u8()
-    st.shapes = {}
-    for i = 1, st.count do
-        s = {}
-        s.type = packet:r_u8()
-        if s.type == 0 then
-            s.center = packet:r_vec3()
-            s.radius = packet:r_float()
-        else
-            s.axis_x = packet:r_vec3()
-            s.axis_y = packet:r_vec3()
-            s.axis_z = packet:r_vec3()
-            s.offset = packet:r_vec3()
-        end
-        st.shapes[i] = s
-    end
-    return st
-end
 
-----------
--- запись формы в нет-пакет
-----------
-function w_shape(packet, st)
-    local s
-    packet:w_u8(st.count)
-    for i = 1, st.count do
-        s = st.shapes[i]
-        packet:w_u8(s.type)
-        if s.type == 0 then
-            packet:w_vec3(s.center)
-            packet:w_float(s.radius)
-        else
-            packet:w_vec3(s.axis_x)
-            packet:w_vec3(s.axis_y)
-            packet:w_vec3(s.axis_z)
-            packet:w_vec3(s.offset)
-        end
-    end
-end
-
-----------
--- перепаковка нет-пакета созданного скриптом рестрикта
-----------
-function rewrite_restrictor(sobj, custom, radius)
-    local packet = net_packet()
-    sobj:STATE_Write(packet)
-    local game_vertex_id = packet:r_u16()
-    local distance = packet:r_float()
-    local direct_control = packet:r_s32()
-    local level_vertex_id = packet:r_s32()
-    local object_flags = packet:r_s32()
-    local custom_data = packet:r_stringZ()
-    local story_id = packet:r_s32()
-    local spawn_story_id = packet:r_s32()
-    local shape = r_shape(packet)
-    local restrictor_type = packet:r_u8()
-
-    custom_data = custom
-    shape = {}
-    shape.count = 1
-    shape.shapes = {}
-    shape.shapes[1] = {}
-    shape.shapes[1].type = 0
-    shape.shapes[1].center = vector():set(0, 0, 0)
-    shape.shapes[1].radius = radius
-
-    packet:w_u16(game_vertex_id)
-    packet:w_float(distance)
-    packet:w_s32(direct_control)
-    packet:w_s32(level_vertex_id)
-    packet:w_s32(object_flags)
-    packet:w_stringZ(custom_data)
-    packet:w_s32(story_id)
-    packet:w_s32(spawn_story_id)
-    w_shape(packet, shape)
-    packet:w_u8(restrictor_type)
-    sobj:STATE_Read(packet, packet:w_tell() - packet:r_tell())
-end
-
-----------------------------------------------------------------------Anoms---------
+-- Anoms
 function get_story_id_not_replay()
     local ST
     ST = xr_logic.pstor_retrieve(db.actor, "ScriptAnomId", 0)
@@ -261,83 +177,73 @@ function dark_anom_spawn()
 end
 
 function checking_use_item(obj)
-    local actor = db.actor
     local sect = obj:section()
     if sect == "c_doc1" and not has_alife_info("c1_est") then
-        actor:give_info_portion("c1_est")
+        db.actor:give_info_portion("c1_est")
     elseif sect == "c_doc2" and not has_alife_info("c2_est") then
-        actor:give_info_portion("c2_est")
+        db.actor:give_info_portion("c2_est")
     elseif sect == "c_doc3" and not has_alife_info("c3_est") then
-        actor:give_info_portion("c3_est")
+        db.actor:give_info_portion("c3_est")
     elseif sect == "c_doc4" and not has_alife_info("c4_est") then
-        actor:give_info_portion("c4_est")
+        db.actor:give_info_portion("c4_est")
     elseif sect == "c_doc5" and not has_alife_info("c5_est") then
-        actor:give_info_portion("c5_est")
+        db.actor:give_info_portion("c5_est")
     elseif sect == "c_doc6" and not has_alife_info("c6_est") then
-        actor:give_info_portion("c6_est")
+        db.actor:give_info_portion("c6_est")
     elseif sect == "c_doc7" and not has_alife_info("c7_est") then
-        actor:give_info_portion("c7_est")
+        db.actor:give_info_portion("c7_est")
     elseif sect == "c_doc8" and not has_alife_info("c8_est") then
-        actor:give_info_portion("c8_est")
+        db.actor:give_info_portion("c8_est")
     elseif sect == "c_doc9" and not has_alife_info("c9_est") then
-        actor:give_info_portion("c9_est")
+        db.actor:give_info_portion("c9_est")
     elseif sect == "c_doc10" and not has_alife_info("c10_est") then
-        actor:give_info_portion("c10_est")
+        db.actor:give_info_portion("c10_est")
     elseif sect == "c_doc11" and not has_alife_info("c11_est") then
-        actor:give_info_portion("c11_est")
+        db.actor:give_info_portion("c11_est")
     elseif sect == "korona" and not has_alife_info("korona_est") then
-        actor:give_info_portion("korona_est")
+        db.actor:give_info_portion("korona_est")
     elseif sect == "academ_flash" and not has_alife_info("flesh_in") then
-        actor:give_info_portion("flesh_in")
+        db.actor:give_info_portion("flesh_in")
     elseif sect == "exo_outfit_fake" then
-        actor:give_info_portion("prom_popal")
-        amk.drop_item(actor, obj)
+        db.actor:give_info_portion("prom_popal")
+        amk.drop_item(db.actor, obj)
         amk.remove_item(obj)
         pooo_sound()
     end
 end
 
 function pro_info()
-    local actor = db.actor
-    local lname = level.name()
-    if actor then
+    if db.actor then
         if has_alife_info("gretavis_enemy") and not has_alife_info("archiv_oblom") and
             not has_alife_info("kayman_oblom") and not has_alife_info("remont_oblom") then
-            actor:give_info_portion("archiv_oblom")
-            actor:give_info_portion("kayman_oblom")
-            actor:give_info_portion("remont_oblom")
+            db.actor:give_info_portion("archiv_oblom")
+            db.actor:give_info_portion("kayman_oblom")
+            db.actor:give_info_portion("remont_oblom")
         elseif has_alife_info("greta_inv_enemy") and not has_alife_info("archiv_oblom") and
             not has_alife_info("kayman_oblom") and not has_alife_info("remont_oblom") then
-            actor:give_info_portion("archiv_oblom")
-            actor:give_info_portion("kayman_oblom")
-            actor:give_info_portion("remont_oblom")
+            db.actor:give_info_portion("archiv_oblom")
+            db.actor:give_info_portion("kayman_oblom")
+            db.actor:give_info_portion("remont_oblom")
         elseif has_alife_info("soldaty_enemy") and has_alife_info("kayman_radio") and not has_alife_info("archiv_shema") and
             not has_alife_info("archiv_oblom") and not has_alife_info("kayman_oblom") and
             not has_alife_info("remont_oblom") then
-            actor:give_info_portion("archiv_oblom")
-            actor:give_info_portion("kayman_oblom")
-            actor:give_info_portion("remont_oblom")
+            db.actor:give_info_portion("archiv_oblom")
+            db.actor:give_info_portion("kayman_oblom")
+            db.actor:give_info_portion("remont_oblom")
         elseif has_alife_info("uchen_enemy") and has_alife_info("radio_start") and not has_alife_info("kayman_docs_est") and
             not has_alife_info("kayman_oblom") and not has_alife_info("remont_oblom") then
-            actor:give_info_portion("kayman_oblom")
-            actor:give_info_portion("remont_oblom")
-        elseif lname == "promzone" and not has_alife_info("prom_zasada") then
-            actor:give_info_portion("prom_zasada")
-        elseif lname == "deadcity" and not has_alife_info("mg_zasada") then
-            actor:give_info_portion("mg_zasada")
-        elseif lname == "dyshlo" and has_alife_info("lch_aver_dyshlo") and not has_alife_info("start_f_island") then
-            actor:give_info_portion("start_f_island")
+            db.actor:give_info_portion("kayman_oblom")
+            db.actor:give_info_portion("remont_oblom")
+        elseif level.name() == "promzone" and not has_alife_info("prom_zasada") then
+            db.actor:give_info_portion("prom_zasada")
+        elseif level.name() == "deadcity" and not has_alife_info("mg_zasada") then
+            db.actor:give_info_portion("mg_zasada")
+        elseif level.name() == "dyshlo" and has_alife_info("lch_aver_dyshlo") and not has_alife_info("start_f_island") then
+            db.actor:give_info_portion("start_f_island")
         elseif has_alife_info("utug_pomer") and not has_alife_info("skin_ended") then
-            actor:give_info_portion("skin_ended")
+            db.actor:give_info_portion("skin_ended")
             utug_bratan()
         end
-    end
-end
-
-function info_cal(info_id)
-    local actor = db.actor
-    if info_id and actor and string.sub(info_id, 1, 3) ~= "ui_" then
-        get_console():execute(string.format('load ~[ex_test] Получен инфопоршень: %s', info_id))
     end
 end
 
@@ -574,7 +480,7 @@ function create_noise_restr()
     local sobj = alife():create("space_restrictor", vector():set(176.058, -0.002, 104.787), 44519, 188)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\noise_restr.ltx"
-        rewrite_restrictor(sobj, custom, 10)
+        val_test.rewrite_restrictor(sobj, custom, 10)
     end
 end
 
@@ -582,7 +488,7 @@ function restr_zov_spawn()
     local sobj = alife():create("space_restrictor", vector():set(128.372, 1.174, 47.959), 35775, 234)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_zov.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
 end
 
@@ -590,7 +496,7 @@ function create_zov1_restr()
     local sobj = alife():create("space_restrictor", vector():set(129.912, 0.174, 46.809), 36075, 234)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\zov1_restr.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -598,7 +504,7 @@ function create_zov2_restr()
     local sobj = alife():create("space_restrictor", vector():set(124.311, 1.118, 48.753), 35291, 234)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\zov2_restr.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -606,7 +512,7 @@ function create_zov3_restr()
     local sobj = alife():create("space_restrictor", vector():set(124.398, 0.001, 49.467), 35292, 234)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\zov3_restr.ltx"
-        rewrite_restrictor(sobj, custom, 2.7)
+        val_test.rewrite_restrictor(sobj, custom, 2.7)
     end
 end
 
@@ -614,7 +520,7 @@ function hw_restr_spawn()
     local sobj = alife():create("space_restrictor", vector():set(116.946, 0.076, 35.086), 34051, 255)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\hw_restr.ltx"
-        rewrite_restrictor(sobj, custom, 15)
+        val_test.rewrite_restrictor(sobj, custom, 15)
     end
 end
 
@@ -732,7 +638,7 @@ function restr_korona_spawn()
     local sobj = alife():create("space_restrictor", vector():set(216.624, 16.550, -13.721), 815132, 1654)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_kor.ltx"
-        rewrite_restrictor(sobj, custom, 3.5)
+        val_test.rewrite_restrictor(sobj, custom, 3.5)
     end
 end
 
@@ -901,7 +807,7 @@ function restr_tp1_spawn()
     local sobj = alife():create("space_restrictor", vector():set(426.409, 15.029, -430.858), 99283, 290)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp1.ltx"
-        rewrite_restrictor(sobj, custom, 4.5)
+        val_test.rewrite_restrictor(sobj, custom, 4.5)
     end
 end
 
@@ -910,12 +816,12 @@ function tp1_spawn() -- в конце бара
     local sobj = alife():create("space_restrictor", vector():set(421.006, 14.576, -431.737), 98890, 290)
     if sobj then
         custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb25_restr.ltx"
-        rewrite_restrictor(sobj, custom, 4.6)
+        val_test.rewrite_restrictor(sobj, custom, 4.6)
     end
     sobj = alife():create("space_restrictor", vector():set(5.084, 16.037, -376.794), 201328, 946)
     if sobj then
         custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb108_restr.ltx"
-        rewrite_restrictor(sobj, custom, 28)
+        val_test.rewrite_restrictor(sobj, custom, 28)
     end
     alife():create("c_tp1", vector():set(421.098, 14.816, -438.331), 98933, 290)
 end
@@ -951,7 +857,7 @@ function restr_tele1_spawn()
     local sobj = alife():create("space_restrictor", vector():set(408.085, 13.240, -452.417), 95907, 290)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele1.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -959,7 +865,7 @@ function restr_tele1b_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-104.210, 1.051, 508.209), 29640, 835)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele1b.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -972,7 +878,7 @@ function restr_tp2_spawn()
     local sobj = alife():create("space_restrictor", vector():set(5.039, 16.038, -385.236), 201316, 946)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp2.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
     alife():create("m_gigant_e", vector():set(-104.210, 1.051, 508.209), 29640, 835)
     local snd_obj = xr_sound.get_safe_sound_object([[ambient\new\actor_53]])
@@ -1015,7 +921,7 @@ function restr_tele2_spawn()
     local sobj = alife():create("space_restrictor", vector():set(0.299, 16.058, -414.684), 190659, 973)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele2.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1023,7 +929,7 @@ function restr_tele2b_spawn()
     local sobj = alife():create("space_restrictor", vector():set(276.793, 3.611, 287.174), 1749642, 799)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele2b.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1036,12 +942,12 @@ function restr_tp3_spawn()
     local sobj = alife():create("space_restrictor", vector():set(174.896, 1.765, -296.808), 1528786, 798)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp3.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
     sobj = alife():create("space_restrictor", vector():set(278.340, 1.487, 261.110), 1754181, 799)
     if sobj then
         custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb82_restr.ltx"
-        rewrite_restrictor(sobj, custom, 7)
+        val_test.rewrite_restrictor(sobj, custom, 7)
     end
 end
 
@@ -1081,7 +987,7 @@ function restr_tele3_spawn()
     local sobj = alife():create("space_restrictor", vector():set(198.753, 4.032, -295.714), 1580658, 798)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele3.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1089,7 +995,7 @@ function restr_tele3b_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-633.272, 18.516, -170.759), 3905, 616)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele3b.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1102,12 +1008,12 @@ function restr_tp4_spawn()
     local sobj = alife():create("space_restrictor", vector():set(18.719, -5.092, 403.741), 973073, 734)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp4.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
     sobj = alife():create("space_restrictor", vector():set(20.594, -5.108, 406.527), 975246, 734)
     if sobj then
         custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb86_restr.ltx"
-        rewrite_restrictor(sobj, custom, 15)
+        val_test.rewrite_restrictor(sobj, custom, 15)
     end
     local snd_obj = xr_sound.get_safe_sound_object([[ambient\new\actor_56]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
@@ -1149,7 +1055,7 @@ function grav_restr_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-257.545, 19.886, 263.024), 543303, 680)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\grav_restr.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1157,12 +1063,12 @@ function restr_tele4b_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-303.241, 0.109, -366.774), 42075, 1513)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele4b.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
     sobj = alife():create("space_restrictor", vector():set(-300.227, 0.285, -367.026), 43928, 1513)
     if sobj then
         custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb102_restr.ltx"
-        rewrite_restrictor(sobj, custom, 5)
+        val_test.rewrite_restrictor(sobj, custom, 5)
     end
 end
 
@@ -1183,12 +1089,12 @@ function restr_tp5_spawn()
     local sobj = alife():create("space_restrictor", vector():set(464.174, -0.077, 125.207), 1064903, 1701)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp5.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
     sobj = alife():create("space_restrictor", vector():set(388.962, -0.079, 90.821), 1029808, 1698)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\restr_komb.ltx"
-        rewrite_restrictor(sobj, custom, 150)
+        val_test.rewrite_restrictor(sobj, custom, 150)
     end
 end
 
@@ -1228,7 +1134,7 @@ function restr_tele5_spawn()
     local sobj = alife():create("space_restrictor", vector():set(91.019, 0.208, -62.616), 615179, 1619)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele5.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1236,7 +1142,7 @@ function restr_tele5b_spawn()
     local sobj = alife():create("space_restrictor", vector():set(114.979, 24.538, -19.755), 7072, 324)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele5b.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1249,7 +1155,7 @@ function restr_tp6_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-51.380, 19.181, 7.887), 2063, 310)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp6.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
     local snd_obj = xr_sound.get_safe_sound_object([[ambient\new\actor_brain]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
@@ -1291,7 +1197,7 @@ function restr_tele6_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-41.637, 19.183, 9.410), 2704, 310)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele6.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1299,7 +1205,7 @@ function restr_tele6b_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-333.241, -0.247, -168.744), 27780, 1179)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele6b.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1312,13 +1218,13 @@ function restr_tp7_spawn()
     local sobj = alife():create("space_restrictor", vector():set(11.667, -9.688, 211.098), 305794, 1246)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp7.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
     sobj = alife():create("space_restrictor", vector():set(-100.964, 2.789, -11.237), 209906, 1239)
     if sobj then
         custom = "[logic]\ncfg = scripts\\ambient\\deadcity\\amb76_restr.ltx"
         ---мертвый город---
-        rewrite_restrictor(sobj, custom, 279)
+        val_test.rewrite_restrictor(sobj, custom, 279)
     end
 end
 
@@ -1358,7 +1264,7 @@ function restr_tele7_spawn()
     local sobj = alife():create("space_restrictor", vector():set(14.851, -9.853, 233.936), 308208, 1316)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele7.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1366,7 +1272,7 @@ function restr_tele7b_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-244.599, 13.413, -266.352), 27598, 0)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele7b.ltx"
-        rewrite_restrictor(sobj, custom, 2.0)
+        val_test.rewrite_restrictor(sobj, custom, 2.0)
     end
 end
 
@@ -1379,7 +1285,7 @@ function restr_tp8_spawn()
     local sobj = alife():create("space_restrictor", vector():set(191.280, 16.660, 226.035), 499198, 1)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp8.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
 end
 
@@ -1419,7 +1325,7 @@ function restr_tele8_spawn()
     local sobj = alife():create("space_restrictor", vector():set(216.262, 22.459, 259.658), 526802, 1)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele8.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1427,7 +1333,7 @@ function restr_tele8b_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-160.858, -2.397, 33.403), 597, 480)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele8b.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1440,13 +1346,13 @@ function restr_tp9_spawn()
     local sobj = alife():create("space_restrictor", vector():set(124.808, -1.054, -65.782), 232676, 580)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp9.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
     sobj = alife():create("space_restrictor", vector():set(177.227, -2.218, 99.123), 255738, 560)
     if sobj then
         custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb79_restr.ltx"
         ---после взятия подсказки_8---
-        rewrite_restrictor(sobj, custom, 340)
+        val_test.rewrite_restrictor(sobj, custom, 340)
     end
 end
 
@@ -1486,7 +1392,7 @@ function restr_tele9_spawn()
     local sobj = alife():create("space_restrictor", vector():set(154.305, -2.275, -57.626), 246289, 585)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele9.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1494,13 +1400,13 @@ function restr_tele9b_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-22.330, -8.989, 15.783), 3073, 337)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele9b.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
     sobj = alife():create("space_restrictor", vector():set(-22.735, -8.990, 19.207), 3077, 336)
     if sobj then
         custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb38_restr.ltx"
         ---появление в х10---
-        rewrite_restrictor(sobj, custom, 5)
+        val_test.rewrite_restrictor(sobj, custom, 5)
     end
 end
 
@@ -1513,12 +1419,12 @@ function restr_tp10_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-21.150, -23.519, -15.455), 3432, 448)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_code.ltx"
-        rewrite_restrictor(sobj, custom, 5)
+        val_test.rewrite_restrictor(sobj, custom, 5)
     end
     sobj = alife():create("space_restrictor", vector():set(-30.939, -23.517, -20.360), 2185, 371)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp10.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
 end
 
@@ -1558,7 +1464,7 @@ function restr_tele10_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-37.773, -23.520, 1.403), 1665, 332)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele10.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1566,7 +1472,7 @@ function restr_tele10b_spawn()
     local sobj = alife():create("space_restrictor", vector():set(1.729, 9.310, -5.005), 2980, 110)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele10b.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1579,7 +1485,7 @@ function restr_tp11_spawn()
     local sobj = alife():create("space_restrictor", vector():set(4.916, -12.363, 8.296), 4080, 157)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp11.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
 end
 
@@ -1619,7 +1525,7 @@ function restr_tele11_spawn()
     local sobj = alife():create("space_restrictor", vector():set(16.261, -12.430, 18.663), 5258, 156)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele11.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1627,7 +1533,7 @@ function restr_tele11b_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-57.349, 30.951, 408.980), 771184, 784)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele11b.ltx"
-        rewrite_restrictor(sobj, custom, 2)
+        val_test.rewrite_restrictor(sobj, custom, 2)
     end
 end
 
@@ -1639,7 +1545,7 @@ function restr_tp12_spawn() -- excavat
     local sobj = alife():create("space_restrictor", vector():set(316.201, -13.688, -266.341), 1431068, 791)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tp12.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
 end
 
@@ -1649,12 +1555,12 @@ function tp12_spawn()
     if sobj then
         custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb40_restr.ltx"
         ---грета---
-        rewrite_restrictor(sobj, custom, 7.0)
+        val_test.rewrite_restrictor(sobj, custom, 7.0)
     end
     sobj = alife():create("space_restrictor", vector():set(-370.873, 3.945, 59.765), 230680, 777)
     if sobj then
         custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb41_restr.ltx"
-        rewrite_restrictor(sobj, custom, 2.0)
+        val_test.rewrite_restrictor(sobj, custom, 2.0)
     end
     alife():create("c_tp12", vector():set(325.998, -5.852, -251.662), 1448617, 791)
 end
@@ -1674,24 +1580,22 @@ function restr_tele12_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-375.731, 2.247, 67.153), 222480, 777)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_tele12.ltx"
-        rewrite_restrictor(sobj, custom, 15)
+        val_test.rewrite_restrictor(sobj, custom, 15)
     end
 end
 
 function port_to_dark()
-    local actor = db.actor
     level.add_pp_effector("teleport.ppe", 65012, false)
-    actor:set_actor_position(vector():set(322.649, -6.990, -21.656))
-    actor:set_actor_direction(vector():set(-0.016999, 0.000000, 0.999856))
+    db.actor:set_actor_position(vector():set(322.649, -6.990, -21.656))
+    db.actor:set_actor_direction(vector():set(-0.016999, 0.000000, 0.999856))
     local snd_obj = xr_sound.get_safe_sound_object([[anomaly\teleport_work_1]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
 function port_greta()
-    local actor = db.actor
     level.add_pp_effector("teleport.ppe", 65013, false)
-    actor:set_actor_position(vector():set(-394.866, 0.843, 68.251))
-    actor:set_actor_direction(vector():set(-0.998883, 0.000000, -0.047257))
+    db.actor:set_actor_position(vector():set(-394.866, 0.843, 68.251))
+    db.actor:set_actor_direction(vector():set(-0.998883, 0.000000, -0.047257))
     local snd_obj = xr_sound.get_safe_sound_object([[anomaly\teleport_work_1]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
@@ -1700,7 +1604,7 @@ function restr_tp_dark1_spawn()
     local sobj = alife():create("space_restrictor", vector():set(322.649, -6.990, -21.656), 1442732, 790)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_dark1.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
 end
 
@@ -1708,7 +1612,7 @@ function restr_dark_spawn()
     local sobj = alife():create("space_restrictor", vector():set(336.067, -6.106, -33.275), 1467035, 790)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_dark.ltx"
-        rewrite_restrictor(sobj, custom, 65)
+        val_test.rewrite_restrictor(sobj, custom, 65)
     end
 end
 
@@ -1716,7 +1620,7 @@ function restr_zvuk_spawn()
     local sobj = alife():create("space_restrictor", vector():set(312.257, -4.011, -55.475), 1423487, 790)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_zvuk.ltx"
-        rewrite_restrictor(sobj, custom, 5)
+        val_test.rewrite_restrictor(sobj, custom, 5)
     end
 end
 
@@ -1724,7 +1628,7 @@ function restr_zvuk1_spawn()
     local sobj = alife():create("space_restrictor", vector():set(312.534, -6.276, -22.319), 1424838, 790)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_zvuk1.ltx"
-        rewrite_restrictor(sobj, custom, 35)
+        val_test.rewrite_restrictor(sobj, custom, 35)
     end
 end
 
@@ -1732,7 +1636,7 @@ function restr_zvuk2_spawn()
     local sobj = alife():create("space_restrictor", vector():set(355.649, 0.070, -61.935), 1504188, 790)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\restr_zvuk2.ltx"
-        rewrite_restrictor(sobj, custom, 5)
+        val_test.rewrite_restrictor(sobj, custom, 5)
     end
 end
 
@@ -1800,33 +1704,27 @@ function set_mk_zasada()
     local sobj = alife():create("space_restrictor", vector():set(-22.961, 10.252, -235.437), 907014, 728)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\foto\\restr\\mk_zasada_restr.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
     sobj = alife():create("space_restrictor", vector():set(-22.961, 10.252, -235.437), 907014, 728)
     if sobj then
         custom = "[logic]\ncfg = scripts\\foto\\restr\\mk_zasada_restr_1.ltx"
-        rewrite_restrictor(sobj, custom, 5)
+        val_test.rewrite_restrictor(sobj, custom, 5)
     end
     sobj = alife():create("space_restrictor", vector():set(-22.961, 10.252, -235.437), 907014, 728)
     if sobj then
         custom = "[logic]\ncfg = scripts\\foto\\restr\\mk_zasada_restr_2.ltx"
-        rewrite_restrictor(sobj, custom, 7)
+        val_test.rewrite_restrictor(sobj, custom, 7)
     end
     sobj = alife():create("space_restrictor", vector():set(-22.961, 10.252, -235.437), 907014, 728)
     if sobj then
         custom = "[logic]\ncfg = scripts\\foto\\restr\\mk_zasada_restr_3.ltx"
-        rewrite_restrictor(sobj, custom, 30)
+        val_test.rewrite_restrictor(sobj, custom, 30)
     end
     alife():create("mk_zasada", vector():set(-22.961, 8.952, -235.437), 907014, 728)
 end
 
-function mk_essential()
-    db.actor:set_actor_position(vector():set(-23.793, 8.945, -236.054))
-    db.actor:set_actor_direction(vector():set(0.788163, 0.000000, 0.615467))
-end
-
 -- Засада в Промзоне
-
 function prom_zasada_change()
     alife():create("controller_babka", vector():set(68.538, 20.038, -133.196), 328079, 1018)
     alife():create("m_controller_old_fat", vector():set(65.404, 20.039, -130.085), 328079, 1018)
@@ -1836,7 +1734,7 @@ end
 function set_prom_zasada()
     local se_obj = alife():create("space_restrictor", vector():set(71.037, 20.339, -130.546), 328079, 1018)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\prom_zasada_restr_2.ltx"
-    rewrite_restrictor(se_obj, custom, 5.0)
+    val_test.rewrite_restrictor(se_obj, custom, 5.0)
 
     alife():create("exo_outfit_fake", vector():set(71.039, 20.349, -130.546), 328079, 1018)
 end
@@ -1873,22 +1771,22 @@ function set_mg_zasada()
     local sobj = alife():create("space_restrictor", vector():set(4.361, 15.624, 83.131), 299196, 1362)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\foto\\restr\\mg_zasada_restr.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
     sobj = alife():create("space_restrictor", vector():set(4.361, 15.624, 83.131), 299196, 1362)
     if sobj then
         custom = "[logic]\ncfg = scripts\\foto\\restr\\mg_zasada_restr_1.ltx"
-        rewrite_restrictor(sobj, custom, 5)
+        val_test.rewrite_restrictor(sobj, custom, 5)
     end
     sobj = alife():create("space_restrictor", vector():set(4.361, 15.624, 83.131), 299196, 1362)
     if sobj then
         custom = "[logic]\ncfg = scripts\\foto\\restr\\mg_zasada_restr_2.ltx"
-        rewrite_restrictor(sobj, custom, 7)
+        val_test.rewrite_restrictor(sobj, custom, 7)
     end
     sobj = alife():create("space_restrictor", vector():set(4.361, 15.624, 83.131), 299196, 1362)
     if sobj then
         custom = "[logic]\ncfg = scripts\\foto\\restr\\mg_zasada_restr_3.ltx"
-        rewrite_restrictor(sobj, custom, 60)
+        val_test.rewrite_restrictor(sobj, custom, 60)
     end
     alife():create("mg_zasada", vector():set(4.361, 15.624, 83.131), 299196, 1362)
 end
@@ -1920,7 +1818,7 @@ function sms_spawn()
     local sobj = alife():create("space_restrictor", vector():set(415.911, 10.760, 73.325), 1048435, 1698)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\sms_komb.ltx"
-        rewrite_restrictor(sobj, custom, 5)
+        val_test.rewrite_restrictor(sobj, custom, 5)
         news_manager.send_tip(db.actor, "Поднимись справа от входа в туннель до дерева. Там и найдёшь свой костюмчик.", nil, nil, 30000)
     end
 end
@@ -1956,7 +1854,7 @@ function dysh_sms()
     local sobj = alife():create("space_restrictor", vector():set(261.576, 29.756, 48.454), 573279, 0)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\sms_dysh.ltx"
-        rewrite_restrictor(sobj, custom, 60)
+        val_test.rewrite_restrictor(sobj, custom, 60)
     end
 end
 
@@ -1965,17 +1863,17 @@ function spawn_restrov()
     local sobj = alife():create("space_restrictor", vector():set(-152.571, 12.971, 186.588), 126603, 1)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\und_island.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
     sobj = alife():create("space_restrictor", vector():set(-152.571, 12.971, 186.588), 126603, 1)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\und_island_sound.ltx"
-        rewrite_restrictor(sobj, custom, 15)
+        val_test.rewrite_restrictor(sobj, custom, 15)
     end
     sobj = alife():create("space_restrictor", vector():set(-159.810, 14.799, 182.142), 118993, 1)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\act_island.ltx"
-        rewrite_restrictor(sobj, custom, 25)
+        val_test.rewrite_restrictor(sobj, custom, 25)
     end
 end
 
@@ -1998,9 +1896,8 @@ function sms_flesh_back()
 end
 
 function blast()
-    local actor = db.actor
-    if actor then
-        local pos = actor:position()
+    if db.actor then
+        local pos = db.actor:position()
         local particle = particles_object([[amk_anoms\bold_blast]])
         local snd_obj = xr_sound.get_safe_sound_object([[anomaly\gravi_blowout2]])
         particle:play_at_pos(pos)
@@ -2010,26 +1907,24 @@ function blast()
 end
 
 function lift()
-    local actor = db.actor
     level.add_pp_effector("teleport.ppe", 30331, false)
     local snd_obj = xr_sound.get_safe_sound_object([[anomaly\teleport_work_1]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
-    if actor then
+    if db.actor then
         level.add_pp_effector("blink.ppe", 9112, false)
         local pos = vector():set(-152.72406005859, 22.07590675354, 188.43330383301)
-        actor:set_actor_position(pos)
+        db.actor:set_actor_position(pos)
     end
 end
 
 function skala()
-    local actor = db.actor
     level.add_pp_effector("teleport.ppe", 30331, false)
     local snd_obj = xr_sound.get_safe_sound_object([[anomaly\teleport_work_1]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
-    if actor then
+    if db.actor then
         level.add_pp_effector("blink.ppe", 9112, false)
         local pos = vector():set(-25.673098, 29.998055, -122.653603)
-        actor:set_actor_position(pos)
+        db.actor:set_actor_position(pos)
     end
 end
 
@@ -2050,27 +1945,26 @@ function island_skala()
     local sobj = alife():create("space_restrictor", vector():set(-149.25805664063, 22.168643951416, 179.26412963867), 130405, 1)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\port_island.ltx"
-        rewrite_restrictor(sobj, custom, 1)
+        val_test.rewrite_restrictor(sobj, custom, 1)
     end
 end
 
 function scan_monster()
     local dist = 30 -- дистанция в метрах
-    local actor = db.actor
     local obj, sobj
-    if not actor or not actor:alive() then
+    if not db.actor or not db.actor:alive() then
         return
     end
     for a = 1, 65535 do
         obj = level.object_by_id(a) -- ищем на уровне
         sobj = alife():object(a)
-        if sobj and obj and IsMonster(sobj) and obj:alive() and obj:position():distance_to(actor:position()) < dist then
+        if sobj and obj and IsMonster(sobj) and obj:alive() and obj:position():distance_to(db.actor:position()) < dist then
             return -- есть хоть один живой в радиусе
         end
     end
     -- нет живых монстров в радиусе
     if not has_alife_info("enable_voice") then
-        actor:give_info_portion("enable_voice")
+        db.actor:give_info_portion("enable_voice")
     end
 end
 
@@ -2145,8 +2039,14 @@ function marksman_clear()
 end
 
 -- Таймер ожидания появления острова
+function ostrov_wait_action()
+    foto2.iof_spawn()
+    anomalia_spawn.spawn_ostrov_zone()
+    garry_object.ostrov_spawn()
+end
+
 function check_time_ostrov()
-    amk.g_start_timer("ostrov_wait", 0, 0, 0.4, 0)
+    dsh.start_gtimerDHMS("ostrov_wait", 0, 0, 0.4, 0, "foto2.ostrov_wait_action")
 end
 
 function flesh_academ_have(task, objective)
@@ -2166,7 +2066,7 @@ end
 
 -- Таймер ожидания инфо о переходе
 function check_time_ormont()
-    amk.g_start_timer("ormont_wait", 0, 0, 2, 0)
+    dsh.start_gtimerDHMS("ormont_wait", 0, 0, 2, 0, "y_level.lch_dyshlo_aver")
 end
 
 function saharov_island_nagrada(first_speaker, second_speaker)
@@ -2178,7 +2078,7 @@ function bazar()
     local sobj = alife():create("space_restrictor", vector():set(-25.673098, 29.998055, -122.653603), 263638, 0)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\bazar_restr.ltx"
-        rewrite_restrictor(sobj, custom, 3)
+        val_test.rewrite_restrictor(sobj, custom, 3)
     end
     alife():create("mercd1", vector():set(-23.251287, 29.998600, -119.980339), 266729, 0)
     alife():create("mercd2", vector():set(-22.379089, 29.998783, -116.485924), 267497, 0)
@@ -2190,7 +2090,7 @@ function skin_restr_vhod_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-212.666, 17.243, 248.198), 612161, 688)
     if sobj then
         local custom = "[logic]\ncfg = scripts\\new\\restr\\skin_restr_vhod.ltx"
-        rewrite_restrictor(sobj, custom, 10)
+        val_test.rewrite_restrictor(sobj, custom, 10)
     end
 end
 
@@ -2225,32 +2125,32 @@ function prokol_restr_spawn()
     local sobj = alife():create("space_restrictor", vector():set(-227.671, 16.879, 239.396), 590465, 688)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_restr.ltx"
-        rewrite_restrictor(sobj, custom, 10)
+        val_test.rewrite_restrictor(sobj, custom, 10)
     end
     sobj = alife():create("space_restrictor", vector():set(-227.671, 16.879, 239.396), 590465, 688)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_restr1.ltx"
-        rewrite_restrictor(sobj, custom, 9)
+        val_test.rewrite_restrictor(sobj, custom, 9)
     end
     sobj = alife():create("space_restrictor", vector():set(-266.249, 10.406, 240.908), 530000, 682)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_middle_restr.ltx"
-        rewrite_restrictor(sobj, custom, 16)
+        val_test.rewrite_restrictor(sobj, custom, 16)
     end
     sobj = alife():create("space_restrictor", vector():set(-266.249, 10.406, 240.908), 530000, 682)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_middle_restr1.ltx"
-        rewrite_restrictor(sobj, custom, 16)
+        val_test.rewrite_restrictor(sobj, custom, 16)
     end
     sobj = alife():create("space_restrictor", vector():set(-272.273, 10.641, 221.939), 520114, 672)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_prison_restr.ltx"
-        rewrite_restrictor(sobj, custom, 6)
+        val_test.rewrite_restrictor(sobj, custom, 6)
     end
     sobj = alife():create("space_restrictor", vector():set(-272.273, 10.641, 221.939), 520114, 672)
     if sobj then
         custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_prison_restr1.ltx"
-        rewrite_restrictor(sobj, custom, 6)
+        val_test.rewrite_restrictor(sobj, custom, 6)
     end
     -- create_anom('zone_shkura_1', vector():set(-272.408, 10.627, 221.602), 520114, 672, 0.2, 0.0001)
     -- create_anom('zone_shkura', vector():set(-263.923, 16.045, 236.134), 533304, 679, 0.0, 0.0001)

@@ -48,8 +48,8 @@ end
 
 local first_surge_wait_time = 8  --get_float("options", "t_first_surge") -- время от начала игры до первого выброса, час.
 local first_surge_time_disp = 12  -- разброс времени первого выброса, час.
-local base_surge_wait_time  = 8  --36 --get_float("options", "t_surge") -- среднее время между выбросами, час.
-local surge_wait_time_disp  = 12 -- разброс времени ожидания, час.
+local base_surge_wait_time  = 48 --36 --get_float("options", "t_surge") -- среднее время между выбросами, час. (48 = раз в 2 дня)
+local surge_wait_time_disp  = 0  -- разброс времени ожидания, час.
 local surge_postpone_time   = 10 -- [час.], время откладывания выброса в случае невозможности его начать по сюжетным ограничениям
 
 local lname
@@ -61,41 +61,38 @@ function on_actor_spawn()
     this.surge_db_init()
     lname = level.name()
     is_indoor = isIndoor(lname)
-    schedule_first_surge()
 end
 
 function can_start_surge_now()
     return not (lname == "l12u_sarcofag" or lname == "swamp")
 end
 
-local stage_names = {}
-for i = 1, 15 do
-    stage_names[i] = string.format("surge_process_stage_%02d", i)
+-- Запуск и расписание выброса ведёт менеджер погоды dsh_cop_weather:
+-- он вставляет кадры выброса в прогноз и проигрывает fx_blowout_day/night,
+-- инфопорции стадий выдаются из секций этих fx через give_info.
+-- Здесь только выдаём времена ожидания, которые он запрашивает.
+
+function get_first_surge_wait_time()
+    local wait_time_sec = (first_surge_wait_time + (math.random() - 0.5) * first_surge_time_disp) * 3600
+    return seconds2ctime(wait_time_sec)
 end
 
-local stage_offsets = {0, 3, 4, 4, 5, 7, 8, 11, 12, 13, 15, 17, 21, 23, 25}
-
-local surge_running = false
-local next_stage = 1
-
-function game_min()
-    return (level.get_time_days() * 24 + level.get_time_hours()) * 60 + level.get_time_minutes()
+function get_surge_wait_time()
+    local wait_time_sec = (base_surge_wait_time + (math.random() - 0.5) * surge_wait_time_disp) * 3600
+    return seconds2ctime(wait_time_sec)
 end
 
-function schedule_first_surge()
-    if amk.load_variable("surge_ever", 0) == 0 then
-        amk.save_variable("surge_ever", 1)
-        amk.save_variable("surge_next", game_min() + (first_surge_wait_time + (math.random() - 0.5) * first_surge_time_disp) * 60)
+function get_surge_postpone_time()
+    return seconds2ctime(surge_postpone_time * 3600)
+end
+
+function surge_time_left()
+    -- часы до ближайшего выброса, по данным погодного менеджера
+    local surge_hours = dsh_cop_weather.get_surge_time()
+    if not surge_hours or surge_hours < 0 then
+        return 9999
     end
-end
-
-function start_surge()
-    amk.save_variable("weather", level.get_weather())
-    level.set_weather_fx((level.get_time_hours() >= 5 and level.get_time_hours() < 21) and "fx_blowout_day" or "fx_blowout_night")
-    amk.save_variable("surge_t0", game_min())
-    surge_running = true
-    next_stage = 2
-    db.actor:give_info_portion(stage_names[1])
+    return surge_hours
 end
 
 function send_surge_news()
@@ -634,14 +631,10 @@ function surge_final()
     end
     dsh_timeout(10000, autosave_blowout)
     set_pda_params(vector():set(0, 0, 0))
-    if has_alife_info("parallel_mg") then
-        level.set_weather("w_deadcity", true)
-    else
-        level.set_weather(amk.load_variable("weather", "default"), true)
-    end
+    -- время следующего выброса назначает погодный менеджер, он же
+    -- восстановит обычную погоду после кадров выброса
+    dsh_cop_weather.get_weather_mgr():prepare_new_surge()
     amk.del_variable("blowout")
-    amk.save_variable("surge_next", game_min() + (base_surge_wait_time + (math.random() - 0.5) * surge_wait_time_disp) * 60)
-    surge_running = false
     local h = hit()
     h.type = hit.strike
     h.power = 1000
@@ -756,22 +749,9 @@ function on_update(delta)
     if tg < last_tick then return end
     last_tick = tg + 1000
 
-    if surge_running then
-        local passed = game_min() - amk.load_variable("surge_t0", 0)
-        while next_stage <= 15 and passed >= stage_offsets[next_stage] do
-            db.actor:give_info_portion(stage_names[next_stage])
-            next_stage = next_stage + 1
-        end
-    else
-        local next_time = amk.load_variable("surge_next", -1)
-        if next_time > 0 and game_min() >= next_time then
-            if can_start_surge_now() then
-                start_surge()
-            else
-                amk.save_variable("surge_next", game_min() + surge_postpone_time * 60)
-            end
-        end
-    end
+    -- Стадии выброса выдаются из секций fx_blowout_day/night через give_info
+    -- (см. dsh_cop_weather), здесь обрабатываем их отложенные действия
+    -- и эффекты расколбаса.
 
     if deferred_actions then
         local info_action = deferred_actions.on_info_deferred
@@ -806,8 +786,6 @@ function on_first_update() -- выполняем восстановление в
                     parse_and_process_surge_stage(info_action)
                 end
                 deferred_actions = stage_actions
-                surge_running = true
-                next_stage = math.max(next_stage, tonumber(string.sub(stage_infoportion, 20)) + 1)
                 break
             end
         end

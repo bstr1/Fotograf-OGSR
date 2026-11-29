@@ -288,3 +288,12 @@
 </string>
 <string id="ui_inv_power_loss"><text>Потеря выносливости</text></string>
 <string id="descr_resource"><text>Ресурс</text></string>
+<string id="sleep_chose_time_string">
+    <text>Укажите количество часов для сна</text>
+</string>
+<string id="save_sleep">
+    <text>Пробуждение</text>
+</string>
+<string id="ч">
+    <text>ч</text>
+</string>

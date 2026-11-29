@@ -303,91 +303,6 @@ function start_fotograf()
     end
 end
 
-----------
--- чтение формы из нет-пакета
-----------
-function r_shape(packet)
-    local s
-    local st = {}
-    st.count = packet:r_u8()
-    st.shapes = {}
-    for i = 1, st.count do
-        s = {}
-        s.type = packet:r_u8()
-        if s.type == 0 then
-            s.center = packet:r_vec3()
-            s.radius = packet:r_float()
-        else
-            s.axis_x = packet:r_vec3()
-            s.axis_y = packet:r_vec3()
-            s.axis_z = packet:r_vec3()
-            s.offset = packet:r_vec3()
-        end
-        st.shapes[i] = s
-    end
-    return st
-end
-
-----------
--- запись формы в нет-пакет
-----------
-function w_shape(packet, st)
-    local s
-    packet:w_u8(st.count)
-    for i = 1, st.count do
-        s = st.shapes[i]
-        packet:w_u8(s.type)
-        if s.type == 0 then
-            packet:w_vec3(s.center)
-            packet:w_float(s.radius)
-        else
-            packet:w_vec3(s.axis_x)
-            packet:w_vec3(s.axis_y)
-            packet:w_vec3(s.axis_z)
-            packet:w_vec3(s.offset)
-        end
-    end
-end
-
-----------
--- перепаковка нет-пакета созданного скриптом рестрикта
-----------
-function rewrite_restrictor(sobj, custom, radius)
-    local packet = net_packet()
-    sobj:STATE_Write(packet)
-    local game_vertex_id = packet:r_u16()
-    local distance = packet:r_float()
-    local direct_control = packet:r_s32()
-    local level_vertex_id = packet:r_s32()
-    local object_flags = packet:r_s32()
-    local custom_data = packet:r_stringZ()
-    local story_id = packet:r_s32()
-    local spawn_story_id = packet:r_s32()
-    local shape = r_shape(packet)
-    local restrictor_type = packet:r_u8()
-
-    custom_data = custom
-    shape = {}
-    shape.count = 1
-    shape.shapes = {}
-    shape.shapes[1] = {}
-    shape.shapes[1].type = 0
-    shape.shapes[1].center = vector():set(0, 0, 0)
-    shape.shapes[1].radius = radius
-
-    packet:w_u16(game_vertex_id)
-    packet:w_float(distance)
-    packet:w_s32(direct_control)
-    packet:w_s32(level_vertex_id)
-    packet:w_s32(object_flags)
-    packet:w_stringZ(custom_data)
-    packet:w_s32(story_id)
-    packet:w_s32(spawn_story_id)
-    w_shape(packet, shape)
-    packet:w_u8(restrictor_type)
-    sobj:STATE_Read(packet, packet:w_tell() - packet:r_tell())
-end
-
 function manuscript_spawn()
     braad_test.spawn_ai_location("manuscript", vector():set(-540.472, 5.777, -131.298), "predbannik")
     foto.mouse_create()
@@ -399,7 +314,7 @@ function foto_start_manuscript()
 end
 
 function check_time_manuscript()
-    amk.g_start_timer("manuscript_timer", 0, 0, 1, 0)
+    dsh.start_gtimerDHMS("manuscript_timer", 0, 0, 1, 0, "fotograf.del_manuscript")
     local snd_obj = xr_sound.get_safe_sound_object([[new\manuscript]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
@@ -1280,11 +1195,14 @@ end
 ----------------------------end_fotografirovanie--------------------------
 
 function spawn_lager_uchen()
-    alife():create("kletka_cat", vector():set(-312.086, 2.326, 62.528), 473489, 797)
+    alife():create("kletka_cat", vector():set(-313.808, 2.3614, 64.402), 470437, 799)
     alife():create("swamp_soldat1", vector():set(-287.077, 3.456, 78.259), 528518, 799)
     alife():create("swamp_soldat2", vector():set(-299.397, 2.404, 61.833), 501174, 799)
     alife():create("swamp_soldat3", vector():set(-300.435, 2.485, 67.626), 499660, 799)
-    alife():create("swamp_soldat4", vector():set(-307.158, 2.426, 62.021), 484402, 799)
+
+    local obj = alife():create("swamp_soldat4", vector():set(-307.158, 2.426, 62.021), 484402, 799)
+    alife():assign_story_id(obj.id, story_ids.lazarev)
+
     alife():create("swamp_soldat5", vector():set(-211.949, 2.676, 67.251), 692474, 799)
     alife():create("swamp_soldat6", vector():set(-212.776, 2.833, 72.240), 690943, 799)
     alife():create("swamp_soldat7", vector():set(-323.282, 2.254, 63.664), 448756, 799)
@@ -1303,17 +1221,17 @@ function spawn_doktor_monstry()
 end
 
 function spawn_cat_trup1()
-    local obj = alife():create("cat_trup1", vector():set(-314.709, 2.820, 68.353), 467378, 797)
+    local obj = alife():create("cat_trup1", vector():set(-314.999, 2.3615, 66.512), 467373, 799)
     obj:set_health(0)
 end
 
 function spawn_cat_trup2()
-    local obj = alife():create("cat_trup2", vector():set(-312.318, 2.349, 67.808), 473501, 797)
+    local obj = alife():create("cat_trup2", vector():set(-314.291, 2.3612, 67.084), 468912, 799)
     obj:set_health(0)
 end
 
 function spawn_cat_trup3()
-    local obj = alife():create("cat_trup3", vector():set(-312.353, 2.337, 65.785), 473498, 797)
+    local obj = alife():create("cat_trup3", vector():set(-314.3, 2.3621, 62.4116), 468895, 799)
     obj:set_health(0)
 end
 
@@ -1847,12 +1765,12 @@ end
 
 -- Таймер отложенного диалога
 function check_time_crystalls()
-    amk.g_start_timer("dialog_wait", 0, 0, 25, 0)
+    dsh.start_gtimerDHMS("dialog_wait", 0, 0, 25, 0, "fotograf.sms_crystalls")
 end
 
 -- Проверка на прекондишен
 function check_timer_over(actor, npc)
-    return amk.has_g_timer("dialog_wait") == false
+    return dsh.timer_exists("dialog_wait") == false
 end
 
 function sms_crystalls()
@@ -2016,12 +1934,12 @@ end
 
 -- Таймер отложенного диалога
 function check_time_brown()
-    amk.g_start_timer("brown_wait", 0, 0, 20, 0)
+    dsh.start_gtimerDHMS("brown_wait", 0, 0, 20, 0, "fotograf.sms_brown")
 end
 
 -- Проверка на прекондишен
 function timer_brown_over(actor, npc)
-    return amk.has_g_timer("brown_wait") == false
+    return dsh.timer_exists("brown_wait") == false
 end
 
 function sms_brown()
@@ -2051,7 +1969,8 @@ end
 
 function recepts_ks_otdal(first_speaker, second_speaker)
     dialogs.relocate_item_section(first_speaker, "info_actor", "out", 1)
-    dialogs.relocate_money(first_speaker, 25000, "in")
+    dialogs.relocate_item_section(first_speaker, "amk_transmutator", "in")
+    dialogs.relocate_money(first_speaker, 15000, "in")
 end
 
 function recepts_tn_otdal(first_speaker, second_speaker)
@@ -2085,7 +2004,7 @@ function povar_havchik_otdal(first_speaker, second_speaker)
 end
 
 function sd_brown_dal(first_speaker, second_speaker)
-    dialogs.relocate_item_section(second_speaker, "ammo_sd", "in", 1)
+    dialogs.relocate_item_section(second_speaker, "ammo_sd", "in", 4)
 end
 
 function sms_brown_proval()
@@ -2093,7 +2012,7 @@ function sms_brown_proval()
 end
 
 function check_time_road()
-    amk.g_start_timer("road_wait", 0, 0, 5, 0)
+    dsh.start_gtimerDHMS("road_wait", 0, 0, 5, 0, "fotograf.sms_road")
 end
 
 function sms_road()
@@ -2165,12 +2084,12 @@ end
 
 -- Таймер отложенного диалога
 function check_time_brown2()
-    amk.g_start_timer("brown2_wait", 0, 0, 20, 0)
+    dsh.start_gtimerDHMS("brown2_wait", 0, 0, 20, 0, "fotograf.sms_brown2")
 end
 
 -- Проверка на прекондишен
 function timer_brown2_over(actor, npc)
-    return amk.has_g_timer("brown2_wait") == false
+    return dsh.timer_exists("brown2_wait") == false
 end
 
 function sms_brown2()
@@ -2282,12 +2201,12 @@ end
 
 -- Таймер отложенного диалога
 function check_time_levsha()
-    amk.g_start_timer("levsha_wait", 0, 10, 0, 0)
+    dsh.start_gtimerDHMS("levsha_wait", 0, 3, 0, 0, "fotograf.sms_levsha")
 end
 
 -- Проверка на прекондишен
 function timer_levsha_over(actor, npc)
-    return amk.has_g_timer("levsha_wait") == false
+    return dsh.timer_exists("levsha_wait") == false
 end
 
 function sms_levsha()
@@ -2424,65 +2343,71 @@ function pashalky_spawn()
     end
 end
 
--- Процедура детектирования новых аномалий
-function ZondDrop(obj)
-    local section = obj:section()
-    -- если это наш зонд
-    if db.actor and section and section == "anom_zond" then
-        -- ищем ближайшую аномалию
-        local id, pos, radius, dist = amk_anoms.get_nearest_anomaly(db.actor)
-        -- если есть аномалия
-        if id then
-            local sect = level.object_by_id(id):section()
-            if sect then
-                local info
-                if string.find(sect, "_zharka") and (radius - dist) > -2 then
-                    info = "zharka_first_research"
-                elseif string.find(sect, "_galant") and (radius - dist) > -1 then
-                    info = "galant_first_research"
-                elseif string.find(sect, "_buzz") and (radius - dist) > -1 then
-                    info = "buzz_first_research"
-                elseif string.find(sect, "_mincer") and (radius - dist) > -1 then
-                    info = "mincer_first_research"
-                elseif string.find(sect, "_mosquit") and (radius - dist) > -1 then
-                    info = "mosquit_first_research"
-                elseif string.find(sect, "_ice") and (radius - dist) > -1 then
-                    info = "ice_first_research"
-                elseif string.find(sect, "_gravi") and (radius - dist) > -1 then
-                    info = "gravi_first_research"
-                end
-                -- если зонд внутри радиуса аномалии
-                if info then
-                    -- удаляем зонд
-                    remove_obj(obj, "new\\zond")
-                    if not has_alife_info(info) and has_anom_pribor("anom_pribor") then
-                        db.actor:give_info_portion(info)
-                        sms_new_anom()
-                    end
-                    -- Сразу проверим на исследование всех видов аномалий и выдадим поршень
-                    if not has_alife_info("all_anom_research") and has_alife_info("zharka_first_research") and
-                        has_alife_info("galant_first_research") and has_alife_info("buzz_first_research") and
-                        has_alife_info("mincer_first_research") and has_alife_info("mosquit_first_research") and
-                        has_alife_info("ice_first_research") and has_alife_info("gravi_first_research") then
-                        -- все виды аномалий исследованы
-                        db.actor:give_info_portion("all_anom_research")
+-- Секции аномалий, которые можно исследовать зондом, и соответствующие инфопоршни.
+-- Шаблоны привязаны к началу секции, чтобы не цеплять посторонние зоны.
+local anom_research_map = {
+    { pattern = "^zone_zharka",            info = "zharka_first_research" },
+    { pattern = "^zone_witches_galantine", info = "galant_first_research" },
+    { pattern = "^zone_buzz",              info = "buzz_first_research" },
+    { pattern = "^zone_mincer",            info = "mincer_first_research" },
+    { pattern = "^zone_mosquito_bald",     info = "mosquit_first_research" },
+    { pattern = "^zone_ice",               info = "ice_first_research" },
+    { pattern = "^zone_gravi",             info = "gravi_first_research" },
+}
+ 
+-- Ищет ближайшую к точке аномалию (по мотивам ogse_anomaly.get_nearest_anomaly_by_point).
+-- Реестр аномалий ogse_anomaly в этом моде пуст: сигналы on_spawn/on_anomaly_spawn нигде
+-- не подаются, поэтому перебираем серверные объекты текущего уровня напрямую.
+-- Возвращает id серверного объекта и инфопоршень ближайшей исследуемой аномалии
+-- не дальше maxdist метров от точки, или nil.
+local function get_nearest_anomaly_for_research(point, maxdist)
+    local lname = level.name()
+    local anomid, anominfo, mindist = nil, nil, maxdist
+    for id, sobj in alife():objects() do
+        local dist = point:distance_to(sobj.position)
+        if dist < mindist then
+            -- позиция близка, проверяем, что объект с нашего уровня и вообще аномалия
+            local map = alife():level_name(game_graph():vertex(sobj.m_game_vertex_id):level_id())
+            if map == lname then
+                local sect = sobj:section_name()
+                for _, v in ipairs(anom_research_map) do
+                    if string.find(sect, v.pattern) then
+                        mindist = dist
+                        anomid = id
+                        anominfo = v.info
+                        break
                     end
                 end
             end
         end
     end
+    return anomid, anominfo
 end
-
--- универсальная функция проверка объекта на поясе
-function check_belt(name)
-    return inventory.belt[name] and inventory.belt[name] > 0
-end
--- универсальная функция удаление объекта со звуком
-function remove_obj(obj, sound)
-    if obj then
-        local snd_obj = xr_sound.get_safe_sound_object(sound)
-        snd_obj:play_at_pos(db.actor, db.actor:position())
-        amk.remove_item(obj) -- удаляем объект
+ 
+-- Процедура детектирования новых аномалий
+local function drop_zond(obj, sobj)
+    -- если это наш зонд
+    local section = obj:section()
+    if section == "anom_zond" then
+        -- ищем ближайшую аномалию (зонд бросается у ног актора)
+        local id, info = get_nearest_anomaly_for_research(db.actor:position(), 6)
+        -- если есть аномалия
+        if id and info then
+            -- удаляем зонд
+            alife():release(sobj)
+            if not has_alife_info(info) and has_anom_pribor() then
+                db.actor:give_info_portion(info)
+                sms_new_anom()
+            end
+            -- Сразу проверим на исследование всех видов аномалий и выдадим поршень
+            if not has_alife_info("all_anom_research") and has_alife_info("zharka_first_research") and
+                has_alife_info("galant_first_research") and has_alife_info("buzz_first_research") and
+                has_alife_info("mincer_first_research") and has_alife_info("mosquit_first_research") and
+                has_alife_info("ice_first_research") and has_alife_info("gravi_first_research") then
+                -- все виды аномалий исследованы
+                db.actor:give_info_portion("all_anom_research")
+            end
+        end
     end
 end
 
@@ -2497,7 +2422,7 @@ end
 
 -- проверка на наличие прибора
 function has_anom_pribor()
-    return db.actor and not db.actor:object("anom_pribor")
+    return db.actor and db.actor:object("anom_pribor")
 end
 
 -- проверка на отсутствие прибора
@@ -2537,12 +2462,12 @@ end
 
 -- Таймер отложенного диалога
 function check_time_kruglov()
-    amk.g_start_timer("kruglov_wait", 0, 3, 0, 0)
+    dsh.start_gtimerDHMS("kruglov_wait", 0, 3, 0, 0, "fotograf.sms_kruglov_detector")
 end
 
 -- Проверка на прекондишен
 function timer_kruglov_over(actor, npc)
-    return amk.has_g_timer("kruglov_wait") == false
+    return dsh.timer_exists("kruglov_wait") == false
 end
 
 function sms_kruglov_detector()
@@ -2580,12 +2505,12 @@ end
 
 -- Таймер отложенного диалога
 function check_time_osvedom()
-    amk.g_start_timer("osvedom_wait", 0, 0, 15, 0)
+    dsh.start_gtimerDHMS("osvedom_wait", 0, 0, 15, 0, "fotograf.sms_osvedom")
 end
 
 -- Проверка на прекондишен
 function timer_osvedom_over(actor, npc)
-    return amk.has_g_timer("osvedom_wait") == false
+    return dsh.timer_exists("osvedom_wait") == false
 end
 
 function sms_osvedom()
@@ -2711,7 +2636,7 @@ end
 
 function pruha_trade(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "foto_news", "out", 10)
-    if check_belt("medalka") then
+    if db.actor:object("medalka") then
         dialogs.relocate_money(db.actor, 20000, "in")
     else
         dialogs.relocate_money(db.actor, 10000, "in")
@@ -2723,35 +2648,35 @@ end
 function create_fotki_restr()
     local sobj = alife():create("space_restrictor", vector():set(30.458, 3.920, 250.032), 257507, 986)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_03_restr.ltx"
-    rewrite_restrictor(sobj, custom, 3.0)
+    val_test.rewrite_restrictor(sobj, custom, 3.0)
 
     sobj = alife():create("space_restrictor", vector():set(84.288, 17.870, -62.349), 364047, 1042)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_04_restr.ltx"
-    rewrite_restrictor(sobj, custom, 3.0)
+    val_test.rewrite_restrictor(sobj, custom, 3.0)
 
     sobj = alife():create("space_restrictor", vector():set(148.996, 15.500, 107.705), 39960, 206)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_05_restr.ltx"
-    rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(sobj, custom, 2.0)
 
     sobj = alife():create("space_restrictor", vector():set(157.816, 15.500, 115.207), 41517, 210)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_06_restr.ltx"
-    rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(sobj, custom, 2.0)
 
     sobj = alife():create("space_restrictor", vector():set(-88.990, 3.388, 207.633), 951989, 797)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_07_restr.ltx"
-    rewrite_restrictor(sobj, custom, 3.0)
+    val_test.rewrite_restrictor(sobj, custom, 3.0)
 
     sobj = alife():create("space_restrictor", vector():set(-85.408, 13.701, -49.620), 224994, 1269)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_08_restr.ltx"
-    rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(sobj, custom, 2.0)
 
     sobj = alife():create("space_restrictor", vector():set(38.275, 29.987, -92.616), 330027, 0)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_09_restr.ltx"
-    rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(sobj, custom, 2.0)
 
     sobj = alife():create("space_restrictor", vector():set(69.357, 8.459, 279.171), 181068, 602)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_10_restr.ltx"
-    rewrite_restrictor(sobj, custom, 3.0)
+    val_test.rewrite_restrictor(sobj, custom, 3.0)
 end
 
 -----------------------------end-----------------------------
@@ -2792,7 +2717,7 @@ end
 function create_katakomby_restr()
     local sobj = alife():create("space_restrictor", vector():set(24.208, -18.482, -183.894), 909220, 796)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\aver_katakomby_restr.ltx"
-    rewrite_restrictor(sobj, custom, 2.1)
+    val_test.rewrite_restrictor(sobj, custom, 2.1)
 end
 
 function aver_katakomby_spawn()
@@ -2826,7 +2751,7 @@ end
 function create_filin_restr()
     local sobj = alife():create("space_restrictor", vector():set(172.541, -8.376, -65.511), 385081, 1360)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\filin_mg_restr.ltx"
-    rewrite_restrictor(sobj, custom, 10.0)
+    val_test.rewrite_restrictor(sobj, custom, 10.0)
 end
 
 function check_filin_pribor()
@@ -2927,7 +2852,7 @@ end
 
 -- Таймер отложенного диалога
 function check_time_mg_vyhod()
-    amk.g_start_timer("mg_vyhod_wait", 0, 0, 0, 0.1)
+    dsh.start_gtimerDHMS("mg_vyhod_wait", 0, 0, 0, 0, "fotograf.sms_mg_vyhod")
 end
 
 function metka_vzryv_spawn()
@@ -3165,11 +3090,11 @@ end
 function create_uber_restr()
     local sobj = alife():create("space_restrictor", vector():set(218.709, 1.099, -15.321), 818113, 1657)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\uber_restr1.ltx"
-    rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(sobj, custom, 2.0)
 
     sobj = alife():create("space_restrictor", vector():set(205.013, 0.150, -29.494), 795921, 1658)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\uber_restr2.ltx"
-    rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(sobj, custom, 2.0)
 end
 
 function tank_ataka_spawn()
@@ -3306,7 +3231,7 @@ end
 function create_tunnel_restr()
     local sobj = alife():create("space_restrictor", vector():set(271.951, -8.786, 31.461), 899450, 1675)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\start_tunnel_restr.ltx"
-    rewrite_restrictor(sobj, custom, 9.6)
+    val_test.rewrite_restrictor(sobj, custom, 9.6)
 end
 
 function x18_mafon_spawn()
@@ -3340,12 +3265,12 @@ end
 
 -- Таймер отложенного диалога
 function check_time_ploymar()
-    amk.g_start_timer("ploymar_wait", 0, 0, 5, 0)
+    dsh.start_gtimerDHMS("ploymar_wait", 0, 0, 5, 0, "fotograf.sms_ploymar")
 end
 
 -- Проверка на прекондишен
 function check_ploymar_over(actor, npc)
-    return amk.has_g_timer("ploymar_wait") == false
+    return dsh.timer_exists("ploymar_wait") == false
 end
 
 function sms_ploymar()
@@ -3403,19 +3328,19 @@ end
 function create_ograb_restr()
     local sobj = alife():create("space_restrictor", vector():set(-73.260, -6.454, 13.699), 3196, 70)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\ograb_restr1.ltx"
-    rewrite_restrictor(sobj, custom, 1.2)
+    val_test.rewrite_restrictor(sobj, custom, 1.2)
 
     sobj = alife():create("space_restrictor", vector():set(-41.921, -6.241, -37.755), 4597, 34)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\ograb_restr2.ltx"
-    rewrite_restrictor(sobj, custom, 1.2)
+    val_test.rewrite_restrictor(sobj, custom, 1.2)
 
     sobj = alife():create("space_restrictor", vector():set(-81.178, -4.940, -70.965), 2709, 16)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\aground_antitaynik_restr.ltx"
-    rewrite_restrictor(sobj, custom, 1.2)
+    val_test.rewrite_restrictor(sobj, custom, 1.2)
 
     sobj = alife():create("space_restrictor", vector():set(-70.685, -6.874, -71.567), 3439, 16)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\aground_actor_restr.ltx"
-    rewrite_restrictor(sobj, custom, 5)
+    val_test.rewrite_restrictor(sobj, custom, 5)
 end
 
 function ograblenie_aground()
@@ -3446,7 +3371,7 @@ end
 
 -- Таймер отложенного диалога
 function check_time_taynik()
-    amk.g_start_timer("taynik_wait", 0, 0, 1, 0)
+    dsh.start_gtimerDHMS("taynik_wait", 0, 0, 1, 0, "fotograf.info_taynik")
 end
 
 function info_taynik()
@@ -3487,12 +3412,12 @@ end
 
 -- Таймер отложенного диалога
 function check_time_brown_dva()
-    amk.g_start_timer("brown_dva_wait", 0, 0, 15, 0)
+    dsh.start_gtimerDHMS("brown_dva_wait", 0, 0, 15, 0, "fotograf.sms_brown_dva")
 end
 
 -- Проверка на прекондишен
 function check_brown_dva_over(actor, npc)
-    return amk.has_g_timer("brown_dva_wait") == false
+    return dsh.timer_exists("brown_dva_wait") == false
 end
 
 function sms_brown_dva()
@@ -3542,7 +3467,7 @@ end
 function create_aground_kontra_restr()
     local sobj = alife():create("space_restrictor", vector():set(-81.178, -4.940, -70.965), 2709, 16)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\aground_kontra_restr.ltx"
-    rewrite_restrictor(sobj, custom, 1.5)
+    val_test.rewrite_restrictor(sobj, custom, 1.5)
 end
 
 function aground_kontra_spawn()
@@ -3552,7 +3477,7 @@ end
 function create_x16_fire_restr()
     local sobj = alife():create("space_restrictor", vector():set(-94.697, 21.838, -31.159), 595, 309)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\x16_fire_restr.ltx"
-    rewrite_restrictor(sobj, custom, 5)
+    val_test.rewrite_restrictor(sobj, custom, 5)
 end
 
 function x16_fire_spawn()
@@ -3663,12 +3588,12 @@ end
 
 -- Таймер отложенного диалога
 function brown_dyshlo_wait()
-    amk.g_start_timer("brown_dyshlo", 0, 0, 30, 0)
+    dsh.start_gtimerDHMS("brown_dyshlo", 0, 0, 30, 0, "fotograf.sms_brown_dyshlo")
 end
 
 -- Проверка на прекондишен
 function timer_dyshlo_over(actor, npc)
-    return amk.has_g_timer("brown_dyshlo") == false
+    return dsh.timer_exists("brown_dyshlo") == false
 end
 
 function sms_brown_dyshlo()
@@ -3788,7 +3713,7 @@ end
 function create_spynet_restr()
     local sobj = alife():create("space_restrictor", vector():set(21.637, 42.499, 7.597), 5031, 1378)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\spynet_restr.ltx"
-    rewrite_restrictor(sobj, custom, 1.5)
+    val_test.rewrite_restrictor(sobj, custom, 1.5)
 end
 
 function del_brown_dva()
@@ -3972,19 +3897,19 @@ end
 function create_escape_restr()
     local sobj = alife():create("space_restrictor", vector():set(-57.676, -21.890, 44.117), 459, 393)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\escape_restr_x10_01.ltx"
-    rewrite_restrictor(sobj, custom, 3)
+    val_test.rewrite_restrictor(sobj, custom, 3)
 
     sobj = alife():create("space_restrictor", vector():set(5.319, -19.407, 40.461), 7375, 426)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\escape_restr_x10_02.ltx"
-    rewrite_restrictor(sobj, custom, 2)
+    val_test.rewrite_restrictor(sobj, custom, 2)
 
     sobj = alife():create("space_restrictor", vector():set(-1.018, -5.823, -12.573), 2661, 132)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\escape_restr_x10_03.ltx"
-    rewrite_restrictor(sobj, custom, 3)
+    val_test.rewrite_restrictor(sobj, custom, 3)
 
     sobj = alife():create("space_restrictor", vector():set(4.609, -10.820, -4.290), 3456, 136)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\escape_restr_x10_04.ltx"
-    rewrite_restrictor(sobj, custom, 2)
+    val_test.rewrite_restrictor(sobj, custom, 2)
 end
 
 function spawn_x10_monstry_01()
@@ -4045,7 +3970,7 @@ end
 
 -- Таймер отложенного диалога
 function check_prip_zadan()
-    amk.g_start_timer("prip_zadan", 0, 0, 1, 0)
+    dsh.start_gtimerDHMS("prip_zadan", 0, 0, 1, 0, "fotograf.info_prip_zadan")
 end
 
 function info_prip_zadan()
@@ -4079,12 +4004,12 @@ end
 
 -- Таймер отложенного диалога
 function check_foto_smith()
-    amk.g_start_timer("smith_foto_wait", 0, 0, 7, 0)
+    dsh.start_gtimerDHMS("smith_foto_wait", 0, 0, 7, 0, "fotograf.sms_foto_smith")
 end
 
 -- Проверка на прекондишен
 function timer_smith_foto_over(actor, npc)
-    return amk.has_g_timer("smith_foto_wait") == false
+    return dsh.timer_exists("smith_foto_wait") == false
 end
 
 function sms_foto_smith()
@@ -4164,7 +4089,7 @@ end
 function create_spynet2_restr()
     local sobj = alife():create("space_restrictor", vector():set(24.953, 54.214, 41.922), 5394, 1378)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\spynet2_restr.ltx"
-    rewrite_restrictor(sobj, custom, 12)
+    val_test.rewrite_restrictor(sobj, custom, 12)
 end
 
 function smith_marodery_dialog_dal(first_speaker, second_speaker)
@@ -4389,13 +4314,13 @@ end
 function create_bluetree_restr()
     local sobj = alife():create("space_restrictor", vector():set(-174.480, 0.870, 414.655), 12377, 247)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\bluetree_restr.ltx"
-    rewrite_restrictor(sobj, custom, 5)
+    val_test.rewrite_restrictor(sobj, custom, 5)
 end
 
 function create_bluetree1_restr()
     local sobj = alife():create("space_restrictor", vector():set(-183.106, 1.047, 399.852), 12377, 247)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\bluetree1_restr.ltx"
-    rewrite_restrictor(sobj, custom, 1)
+    val_test.rewrite_restrictor(sobj, custom, 1)
 end
 
 ---------------------------Призраки----------------------------
@@ -4541,6 +4466,22 @@ function maroder_money()
     db.actor:give_money(-money_actor)
 end
 
+function enemy_doc()
+    local obj = level_object_by_sid(story_ids.swamp_doctor)
+    if obj then
+        obj:set_relation(game_object.enemy, db.actor)
+    end
+
+    local obj = level_object_by_sid(story_ids.feldsher)
+    if obj then
+        obj:set_relation(game_object.enemy, db.actor)
+    end
+end
+
+function enemy_maroder(community1, community2)
+    relation_registry.set_community_goodwill("maroder", "actor", -5000)
+end
+
 local function distance_check()
     if not has_alife_info("zhorik_start") or not has_alife_info("agent_mk_spawn") or has_alife_info("agent_mk_vrag") then return end
     local mk_agent = level_object_by_sid(story_ids.mk_agent)
@@ -4553,4 +4494,5 @@ function attach(sm)
     sm:subscribe({signal = "on_first_update",   fun = on_first_update})
     sm:subscribe({signal = "on_update",         fun = distance_check})
     sm:subscribe({signal = "on_take",           fun = on_take})
+    sm:subscribe({signal = "on_drop",           fun = drop_zond})
 end

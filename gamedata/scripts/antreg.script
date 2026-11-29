@@ -1,4 +1,0 @@
--- bstr: юзается в оллспавне
-function enemy_maroder(community1, community2)
-    relation_registry.set_community_goodwill("maroder", "actor", -5000)
-end

@@ -2030,6 +2030,6 @@ end
 
 -- added by Ab@dDon $DreamMod --
 function actor_stop_sleeping()
-  sleep_manager.stopper()
+  ogse_sleep_mgr.break_sleep()
 end
 

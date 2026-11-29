@@ -269,7 +269,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_01</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="848" height="480">sleep\dream_01</texture>
@@ -289,7 +289,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_02</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper3</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="576" height="320">sleep\dream_02</texture>
@@ -309,7 +309,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_03</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="848" height="480">sleep\dream_03</texture>
@@ -329,7 +329,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_04</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="704" height="396">sleep\dream_04</texture>
@@ -349,7 +349,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_05</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="704" height="396">sleep\dream_05</texture>
@@ -369,7 +369,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_06</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="704" height="396">sleep\dream_06</texture>
@@ -389,7 +389,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_07</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="848" height="480">sleep\dream_07</texture>
@@ -409,7 +409,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_08</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper3</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="704" height="396">sleep\dream_08</texture>
@@ -429,7 +429,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_09</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper2</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="1024" height="576">sleep\dream_09</texture>
@@ -449,7 +449,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_10</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="848" height="480">sleep\dream_10</texture>
@@ -469,7 +469,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_11</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper2</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="1024" height="576">sleep\dream_11</texture>
@@ -489,7 +489,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_12</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper2</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="1024" height="576">sleep\dream_12</texture>
@@ -509,7 +509,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_13</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="848" height="480">sleep\dream_13</texture>
@@ -529,7 +529,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_14</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="848" height="480">sleep\dream_14</texture>
@@ -549,7 +549,7 @@
 		<item type="video">
 			<sound>characters_voice\scenario\video\dream_15</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			 
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="0" width="848" height="480">sleep\dream_15</texture>
@@ -589,7 +589,7 @@
 		<item type="video">
 			<sound>heart\4.ogg</sound>
 			<pause_state>on</pause_state>
-			<function_on_stop>sleep_manager.stopper</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.stopper</function_on_stop>
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="1" width="1024" height="768">intro\intro_back</texture>
 			</video_wnd>
@@ -609,7 +609,7 @@
 			<sound>characters_voice\human_01\monolith\states\sleep\sleep_6.ogg</sound>
 			<pause_state>off</pause_state>
 			 
-			<function_on_stop>sleep_manager.dreamer</function_on_stop>
+			<function_on_stop>ogse_sleep_mgr.dreamer</function_on_stop>
 			<video_wnd x="0" y="0" width="1024" height="768" stretch="1">
 				<texture x="0" y="1" width="1024" height="768">intro\intro_back</texture>
 			</video_wnd>

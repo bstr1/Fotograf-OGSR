@@ -11,8 +11,10 @@ end
 
 function timeout(delay, fun, ...)
     local tmout = timeout_timer(delay, fun, ...)
+    --
     local d = debug.getinfo(2)
     tmout.script_name = d.short_src:gsub('^.-([^\\]+)%.[^.]+$', '%1') .. "." .. d.linedefined
+    --
     tmout:start()
     return tmout
 end
@@ -40,10 +42,321 @@ end
 
 function wait_condition(...)
     local tmout = condition_timer(...)
+    --
     local d = debug.getinfo(2)
     tmout.script_name = d.short_src:gsub('^.-([^\\]+)%.[^.]+$', '%1') .. "." .. d.linedefined
+    --
     tmout:start()
     return tmout
+end
+
+class "exec_on_update_timer" (ogse_qt.quick_timer)
+function exec_on_update_timer:__init(fun, ...)
+    self.fun = fun
+    self.args = { ... }
+end
+
+function exec_on_update_timer:condition()
+    return not ogse_sleep_mgr.is_sleep_active()
+end
+
+function exec_on_update_timer:action()
+    self.fun(unpack(self.args))
+end
+
+function exec_on_update(...)
+    local tmout = exec_on_update_timer(...)
+    --
+    local d = debug.getinfo(2)
+    tmout.script_name = d.short_src:gsub('^.-([^\\]+)%.[^.]+$', '%1') .. "." .. d.linedefined
+    --
+    tmout:start()
+    return tmout
+end
+
+function exec_periodic(freq, f, ...)
+    local args = { ... }
+    local t = wait_condition(function()
+        return false
+    end, function()
+    end, function(timer)
+        if freq then
+            timer:reschedule(freq)
+        end
+        f(timer, unpack(args))
+    end)
+
+    local d = debug.getinfo(2)
+    t.script_name = d.short_src:gsub('^.-([^\\]+)%.[^.]+$', '%1') .. "." .. d.linedefined
+
+    return t
+end
+
+-- http://www.amk-team.ru/forum/topic/6185-skriptovanie/?do=findComment&comment=1127456
+-- http://www.amk-team.ru/forum/topic/6185-skriptovanie/?do=findComment&comment=1127526
+function is_actor_looking_to_pos(pos, radius)
+    --[=[
+  local k = vector():sub( pos, device().cam_pos )
+  local b = k:dotproduct( device().cam_dir )
+  local c = k:dotproduct( k ) - radius * radius
+  local d = b * b - c
+  return d >= 0
+--]=]
+    return level.is_ray_intersect_sphere(device().cam_pos, device().cam_dir, pos, radius) >= 0
+end
+
+function remove_quotes(s) --Вырезать все кавычки из строки
+    return string.gsub(s, "[��\"\']", "")
+end
+
+function strip_quotes(s) --Срезать кавычки с начала и с конца строки
+    -- return string.gsub( s, '^[��\"\']*(.-)[��\"\']*$', '%1') --Срезает ВСЕ кавычки слева и справа.
+    return string.gsub(s, '^[��\"\'](.*)[��\"\']$', '%1') --Срезает самую первую кавычку слева и самую последнюю кавычку справа.
+end
+local is_creating_free_mob = false
+function se_on_before_register(sobj)
+    if is_creating_free_mob then
+        is_creating_free_mob = false
+        set_none_smart_terrain(sobj)
+    end
+end
+
+function set_none_smart_terrain(sobj)
+    local ini = sobj:spawn_ini()
+    if ini:section_exist("smart_terrains") then
+        return
+    end
+    ini.readonly = false
+    ini:w_bool("smart_terrains", "none", true)
+    sobj:save_spawn_ini()
+end
+
+-- Создать свободного моба, которого не затянет в какой-нибудь гулаг.
+function create_free_mob(...)
+    is_creating_free_mob = true
+    return alife():create(...)
+end
+
+local ini_file_cache = {}
+function cached_ini_file(fname)
+    if not ini_file_cache[fname] then
+        ini_file_cache[fname] = ini_file(fname)
+    end
+    return ini_file_cache[fname]
+end
+
+--Можно использовать эту функцию, если по каким-то причинам недоступен метод alife():use_ai_locations(sobj, false)
+function clear_used_ai_locations(sobj)
+    local pk = get_netpk(sobj, 1)
+    ASSERT((pk and pk:isOk()), "can't read netpacket of %s", sobj:name())
+    local data = pk:get()
+    data.object_flags = bit_and(data.object_flags, bit_not(object_flags.UsedAI_Locations)) -- ����� ���� flUsedAI_Locations
+    pk:set(data)
+end
+
+function clear_useful_for_ai(sobj)
+    local pk = get_netpk(sobj, 1)
+    ASSERT((pk and pk:isOk()), "can't read netpacket of %s", sobj:name())
+    local data = pk:get()
+    data.object_flags = bit_and(data.object_flags, bit_not(object_flags.UsefulForAI))
+    pk:set(data)
+end
+
+class "cached_condlist"
+function cached_condlist:__init(parsed, ttl)
+    self.parsed = parsed
+    self.ttl = ttl
+end
+
+function cached_condlist:pick_section_from_condlist(actor, npc)
+    if (not self.cached_time) or self.cached_time < time_global() then
+        self.cached_res = xr_logic.pick_section_from_condlist(actor, npc, self.parsed)
+        self.cached_time = time_global() + self.ttl
+    end
+    return self.cached_res
+end
+
+-- создать костер для лагеря сталкеров
+
+-- Пример:
+-- local p = patrol( "yan_st_stalker3_kamp_1" )
+-- dsh.create_campfire( p:point( 0 ), p:level_vertex_id( 0 ), p:game_vertex_id( 0 ), "objects\\koster_palki_nastil", 0.7 )
+function create_campfire(pos, lvid, gvid, vis, lamp_height)
+    -- кострище
+    if vis then
+        local sobj = alife():create("physic_object", pos, lvid, gvid)
+        local pk = get_netpk(sobj, 1)
+        ASSERT(pk and pk:isOk(), "can't read netpacket of %s", sobj:name())
+        local data = pk:get()
+        data.visual_name = vis
+        data.physic_type = 3
+        data.mass = 10
+        data.fixed_bones = "bone01"
+        pk:set(data)
+        sobj = alife():object(sobj.id)
+        sobj:used_ai_locations(false)
+        local ini = sobj:spawn_ini()
+        ini.readonly = false
+        for _, k in ipairs({ "dynamic", "ragdoll", "static" }) do
+            local kk = "ignore_" .. k
+            ini:w_bool("collide", kk, true)
+        end
+        sobj:save_spawn_ini()
+    end
+
+    -- аномалия
+
+    local sobj = ogse_anomaly.spawn_anomaly("zone_flame_small", pos, lvid, gvid, {
+        shtype = 0,
+        radius = 1,
+        center = { 0, 0, 0 }
+    })
+    local sr = sobj:get_space_restrictor()
+    sr.restrictor_type = global_flags.eRestrictorTypeNone
+
+    -- лампочка
+
+    local sobj = alife():create("lights_hanging_lamp_campfire", vector():set(pos.x, pos.y + (lamp_height or 0), pos.z),
+        lvid, gvid)
+    local pk = get_netpk(sobj, 1)
+    ASSERT(pk and pk:isOk(), "can't read netpacket of %s", sobj:name())
+    local data = pk:get()
+    local props = {
+        ["main_color"] = tonumber("fffab807", 16),
+        ["main_brightness"] = 0.7,
+        ["main_color_animator"] = "koster",
+        ["main_range"] = 6,
+        ["light_flags"] = tonumber("2a", 16),
+        ["health"] = 100,
+        ["main_virtual_size"] = 0.1,
+        ["ambient_radius"] = 10,
+        ["ambient_power"] = 0.40000001,
+        ["main_cone_angle"] = 2.0943952,
+        ["glow_radius"] = 0.69999999
+    }
+    for k, v in pairs(props) do
+        data[k] = v
+    end
+    pk:set(data)
+end
+function copy_hit_data(hd, t)
+    for _, k in ipairs({ "power", "dir", "who_id", "weapon_id", "bone_id", "impulse", "hit_type" }) do
+        t[k] = hd[k]
+    end
+    return t
+end							 
+function my_name_is_strelok() --Вызывается по инфопоршню esc_find_doctor_done
+    local new_name = game.translate_string("actor_name2")
+    db.actor:get_inventory_owner():SetName(new_name)
+    local sobj = alife():object(db.actor:id())
+    local trader = sobj:get_trader()
+    trader.character_name = new_name
+end
+
+function find_all_vertexes_in_radius(around_pos, radius)
+    local vertexes = {}
+    level.iterate_vertices_inside(around_pos, radius, false, function(lvid)
+        table.insert(vertexes, lvid)
+    end)
+    return vertexes
+end
+
+function is_torch_enabled()
+    if db.actor:alive() then
+        local torch = db.actor:item_in_slot(9)
+        if torch and torch:is_torch() then
+            torch = get_torch_obj(torch)
+            return torch.on
+        end
+    end
+end
+
+function shuffle(array)
+    local n, random, j, k = table.getn(array), math.random
+    for i = 1, n do
+        j, k = random(n), random(n)
+        array[j], array[k] = array[k], array[j]
+    end
+    return array
+end
+
+-------------------------------------------------------------
+function safe_file_name(fname) --Вырезаем неподдерживаемые FS символы и пробелы по краям.
+    fname = fname:clear():gsub('[%(%)]*', ""):trim()
+    if fname:len() > 60 then
+        fname = fname:sub(1, 58) .. "..."
+    end
+    return fname
+end
+
+function on_level_changer_action(obj, wnd)
+    ogse.save_var(script_name() .. ".last_lc_id", obj:id(), "u16")
+    wait_condition(
+        function() return not wnd:IsShown() end,
+        function() ogse.delete_var(script_name() .. ".last_lc_id") end,
+        function() ogsr_signals.get_mgr():reschedule(1000) end)
+end
+
+function backup_autosave()
+    local last_save_name = alife().loaded_save_name
+    if not last_save_name:find("_autosave.sav") then
+        return
+    end
+
+    local last_lc_id = ogse.load_var_safe(script_name() .. ".last_lc_id")
+    if not last_lc_id then
+        return
+    end
+
+    ogse.delete_var(script_name() .. ".last_lc_id")
+
+    local lc_sobj = alife():object(last_lc_id)
+    if not lc_sobj then
+        return
+    end
+
+    local prev_lname = lc_sobj.level_name
+    local lc_save_name = safe_file_name(string.format("%s %d. %s %s - %s.sav", game.translate_string("ui_autosave_day"),
+        news_manager.game_days(), game.translate_string("ui_autosave_trans"), game.translate_string(prev_lname),
+        game.translate_string(level.name())))
+
+    local f = getFS()
+    local last_save = f:update_path("$game_saves$", last_save_name)
+    local lc_save = f:update_path("$game_saves$", lc_save_name)
+    f:file_rename(last_save, lc_save, true)
+end
+
+local free_logic_gulag = {}
+function is_free_logic_gulag(name)
+    if free_logic_gulag[name] == nil then
+        local cond = get_string("dsh.gulag.free_logic", name, false)
+        if cond then
+            local pc = xr_logic.parse_condlist(nil, "dsh.gulag.free_logic", name, cond)
+            cond = xr_logic.pick_section_from_condlist(db.actor_proxy, db.actor_proxy, pc) ~= nil
+        end
+        free_logic_gulag[name] = cond
+    end
+    return free_logic_gulag[name]
+end
+
+function clear_smart_terrain_conditions(sobj)
+    sobj.smart_terrain_conditions = nil
+end
+function start_gtimerDHMS(name, d, h, m, s, fname, ...)
+    if ogse_st_mgr.timer_exists(name) then
+        local found = false
+        for i = 0, 65535 do
+            local id = name .. "." .. tostring(i)
+            if not ogse_st_mgr.timer_exists(id) then
+                log2("[%s.g_start_timer]: found free id %s for %s", script_name(), id, name)
+                found = true
+                name = id
+                break
+            end
+        end
+        ASSERT(found, "can't find free id for timer %s", name)
+    end
+    return ogse_st_mgr.delayed_fun_start(name):set_gdelayDHMS(d, h, m, s):init(fname, ...):start()
 end
 
 function start_timer(name, delay, fname, ...)
@@ -63,6 +376,40 @@ function start_timer(name, delay, fname, ...)
     return ogse_st_mgr.start_timer(name, delay, fname, ...)
 end
 
+function level_timeout(ms, func)
+    local t = level.add_call(function()
+        return true
+    end, function()
+        func()
+    end)
+    t:set_pause(ms)
+    return t
+end
+
+function unpack_time(v)
+    if not v then
+        return
+    end
+    local t = game.CTime()
+    t:set(unpack(v))
+    return t
+end
+
+function no_action()
+end
+
+function timer_exists(name)
+    if ogse_st_mgr.timer_exists(name) then
+        return true
+    end
+    for i = 0, 99 do
+        if ogse_st_mgr.timer_exists(name .. "." .. i) then
+            return true
+        end
+    end
+    return false
+end
+
 function get_ui_icon_equipment_name( sect )
   local icon_group = get_u32( sect, "icon_group", 0 )
   if icon_group > 0 then
@@ -71,7 +418,6 @@ function get_ui_icon_equipment_name( sect )
   return "ui\\ui_icon_equipment"
 end
 
--- list of ammo/grenade sections for a weapon (cached)
 local ammo_sections_cache = {}
 function get_ammo_sections(wpn)
     local sect = wpn:section()
@@ -79,25 +425,14 @@ function get_ammo_sections(wpn)
         local t = {}
         ammo_sections_cache[sect] = t
         for _, k in ipairs({ "ammo_class", "grenade_class" }) do
-            local str = get_string(sect, k)
-            if str then
-                t[k] = string.explode(",", str, true)
+            local s = get_string(sect, k)
+            if s then
+                t[k] = string.explode(",", s, true)
             end
         end
     end
     return ammo_sections_cache[sect]
 end
-
-
-function remove_quotes( s )
-  return string.gsub( s, "[«»\"\']", "" )
-end
-
-
-function strip_quotes( s )
-  return string.gsub( s, "^%s*[«»\"\']+%s*(.+)%s*[«»\"\']+%s*$", "%1" )
-end
-
 
 function is_artefact( sect )
   if sys_ini:line_exist( sect, "dsh_is_artefact" ) then
@@ -106,9 +441,27 @@ function is_artefact( sect )
   return string.find( sect, "af_", 1, true )
 end
 
-function copy_hit_data(hd, t)
-    for _, k in ipairs({ "power", "dir", "who_id", "weapon_id", "bone_id", "impulse", "hit_type" }) do
-        t[k] = hd[k]
+function find_random_lvid_in_radius(lvid, radius)
+    local dir = vector():set(math.random(-1000, 1000) / 1000, 0, math.random(-1000, 1000) / 1000)
+    dir:normalize()
+    local ai_step = 0.7 -- Шаг AI сетки
+    local cur_angle = 0
+    local math_pi_180 = 180 / math.pi
+    local pi2 = math.pi * 2
+    local rotate_angle = math.asin(ai_step / radius)
+    local found_lv
+    while math.abs(cur_angle) < pi2 do
+        local new_lvid = level.vertex_in_direction(lvid, dir, radius)
+        if new_lvid ~= lvid then
+            found_lv = new_lvid
+            break
+        end
+        -- Поворачиваем направление поиска
+        cur_angle = cur_angle + rotate_angle
+        dir = vector_rotate_y(dir, rotate_angle * math_pi_180)
     end
-    return t
+    if found_lv then
+        local gvid = cross_table():vertex(found_lv):game_vertex_id()
+        return found_lv, gvid
+    end
 end

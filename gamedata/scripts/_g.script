@@ -240,7 +240,53 @@ function log2(fmt, ...) --Простая обёртка для log1.
 end
 -----------------------------------------------------------------------------------------
 function clear_log() --Очистить лог
-	cmd("clear_log")	
+	cmd("clear_log")
+end
+-----------------------------------------------------------------------------------------
+function time2string(time, fmt, order) --Строка из времени CTime (см. dsh_cop_weather).
+	ASSERT(time, "[_g.time2string] 'time' is a nil reference")
+	if not fmt then
+		return time:timeToString(game.CTime.TimeToMilisecs).." "..time:dateToString(game.CTime.DateToDay)
+	else
+		local y,m,d,h,min,s,ms = time:get()
+		local args = {y=y,m=m,d=d,h=h,min=min,s=s,ms=ms}
+		if order then
+			args = {args[order[1]], args[order[2]], args[order[3]], args[order[4]], args[order[5]], args[order[6]], args[order[7]]}
+		end
+		return fmt:format(unpack(args))
+	end
+end
+-----------------------------------------------------------------------------------------
+function print_time(title, time) --Печать времени CTime в лог.
+	log1(title..": "..time2string(time))
+end
+-----------------------------------------------------------------------------------------
+function seconds2ctime(time_sec) --CTime из секунд (возможна дробная часть).
+	local s,ms = math.modf(time_sec)
+	local t = game.CTime()
+	t:setHMSms(0,0,s,ms*1000)
+	return t
+end
+-----------------------------------------------------------------------------------------
+function get_day_time_sec(t) --Время от начала суток в секундах.
+	local y,m,d,h,min,s,ms = t:get()
+	return h * 3600.0 + min * 60.0 + s + ms * 1e-3
+end
+-----------------------------------------------------------------------------------------
+function isIndoor(level_name) --KRodin: всем подземным уровням прописывается НЕ динамическая погода. По этому признаку и будем проверять.
+	return get_string(level_name, "weathers", nil, game_ini()) == "indoor"
+end
+-----------------------------------------------------------------------------------------
+-- поверхностное (простое) клонирование таблицы:
+-- создаётся копия таблицы и копии всех элементов без их клонирования,
+-- т.е. для ссылочных типов обе таблицы будут содержать ссылки на одни и те же данные
+-- метатаблицы не копируются
+function table.clone_simple(tbl)
+	local res = {}
+	for k,v in pairs(tbl) do
+		res[k] = v
+	end
+	return res
 end
 -----------------------------------------------------------------------------------------
 --*****************************************************************************************************
@@ -1380,7 +1426,7 @@ function IsMonster (object, class_id)
   end
     return false
 end
--------------------------------------------------------------------------------------------
+
 function IsStalker (object, class_id)
     local id = class_id or get_clsid (object)
     if id == clsid.actor or id == clsid.script_stalker then
@@ -1388,7 +1434,42 @@ function IsStalker (object, class_id)
     end
     return false
 end
+
+
+local anomaly_classes = {}
+-------------------------------------------------------------------------------------------	
+local outfit_classes = {}
 -------------------------------------------------------------------------------------------
+function IsActor(object, class_id)
+	local id = class_id or get_clsid(object)
+	return id == clsid.actor
+end
+-------------------------------------------------------------------------------------------
+function IsAnomaly(object, class_id)
+	local id = class_id or get_clsid(object)
+	return id and anomaly_classes[id]
+end
+-------------------------------------------------------------------------------------------
+function isOutfit(object, class_id)
+	local id = class_id or get_clsid(object)
+	return id and outfit_classes[id]
+end
+-------------------------------------------------------------------------------------------
+function isLc(object, class_id)
+	local id = class_id or get_clsid(object)
+	return id == clsid.level_changer
+end
+-------------------------------------------------------------------------------------------
+function isKnife(object, class_id)
+	local id = class_id or get_clsid(object)
+	return id == clsid.wpn_knife or id == clsid.wpn_knife_s
+end
+-------------------------------------------------------------------------------------------
+function IsInventoryBox( object, class_id )
+  local id = class_id or get_clsid( object )
+  return id == clsid.inventory_box or id == clsid.inventory_container
+end
+
 function level_object_by_sid( sid )
   local sim = alife()
 
@@ -1714,4 +1795,41 @@ function get_con_float(param)
 end
 function get_con_string(param)
 	return con:get_string(param)
+end
+
+-- получить номер локации по номеру глобального вертекса
+function location_id_by_gvid(gvid)
+	if gvid and game_graph():valid_vertex_id( gvid ) then
+		return game_graph():vertex( gvid ):level_id()
+	end
+end
+
+-- получить номер локации для клиентского объекта
+function object_location_id(obj)
+	local gvid = obj.game_vertex_id and obj:game_vertex_id() or obj.m_game_vertex_id
+	return location_id_by_gvid(gvid)
+	--return obj.level_id --Тут может вылетать, если у объекта невалидный gvid, походу.
+end
+function object_level_name(obj)
+	local lid = object_location_id( obj )
+	if lid then
+		return level_system_name_by_lid( lid )
+	end
+	--return obj.level_name --Тут может вылетать, если у объекта невалидный gvid, походу.
+end
+function level_system_name_by_lid(lid)
+	if lid then
+		return alife():level_name( lid )
+	end
+end
+function level_name_by_level_system_name(lname)
+	return game.translate_string(lname)
+end
+--системное имя уровня
+function level_system_name_by_gvid(gvid)
+	return level_system_name_by_lid(location_id_by_gvid(gvid))
+end
+--Внятное имя уровня (не системное, а то, которое изображается на карте):
+function level_name_by_gvid(gvid)
+	return level_name_by_level_system_name(level_system_name_by_gvid(gvid))
 end

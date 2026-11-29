@@ -13,7 +13,6 @@
         <phrase id="2">
             <precondition>fotograf.propusk_vorota_net</precondition>
             <text>parol_dialog_2</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="21">
             <precondition>fotograf.propusk_vorota_have</precondition>
@@ -42,13 +41,11 @@
             <precondition>fotograf.propusk_baza_net</precondition>
             <dont_has_info>borya_start_dialog_start</dont_has_info>
             <text>propusk_dialog_2</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="21">
             <precondition>fotograf.propusk_baza_net</precondition>
             <has_info>borya_start_dialog_start</has_info>
             <text>propusk_dialog_21</text>
-            <action>dialogs.break_dialog</action>
             <action>val_test.create_valspeech</action>
         </phrase>
         <phrase id="22">
@@ -83,7 +80,6 @@
             <text>smith_start_dialog_4</text>
             <give_info>smith_start_dialog_start</give_info>
             <give_info>actor_habar</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -137,7 +133,6 @@
             <text>smith_nachalo_dialog_10</text>
             <give_info>smith_nachalo_dialog_start</give_info>
             <give_info>persona_2</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -175,7 +170,6 @@
         <phrase id="6">
             <text>brityi_start_dialog_6</text>
             <give_info>brityi_start_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -206,7 +200,6 @@
             <text>brityi_mesto_dialog_4</text>
             <give_info>brityi_start_dialog_done</give_info>
             <give_info>brityi_mesto</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -294,7 +287,6 @@
             <give_info>brigadir_start_dialog_start</give_info>
             <action>fotograf.brigadir_obrez_dal</action>
             <action>fotograf.spawn_maroder_kamp</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -402,7 +394,6 @@
         <phrase id="12">
             <text>smith_one_dialog_12</text>
             <give_info>smith_one_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -1691,7 +1682,6 @@
             <text>dunya_1_16</text>
             <give_info>dunya_dialog_1_done</give_info>
             <!-- <action>mauvais.music_swamp04</action> -->
-            <action>dialogs.break_dialog</action>
             <action>chetkiu.dunya_teleport</action>
         </phrase>
     </phrase_list>
@@ -2051,7 +2041,6 @@
             <give_info>krisalov_dialog_3_done</give_info>
             <action>foto.drink_badyaga</action>
             <give_info>drink_badyaga</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
 
         <phrase id="10">
@@ -2068,7 +2057,6 @@
         <phrase id="111">
             <precondition>foto.mouse_not</precondition>
             <text>krisalov_3_111</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="12">
             <text>krisalov_3_12</text>
@@ -2123,7 +2111,6 @@
             <give_info>krisalov_dialog_5_done</give_info>
             <action>foto.drink_badyaga</action>
             <give_info>drink_badyaga</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -2257,7 +2244,6 @@
             <give_info>shubin_dialog_4_done</give_info>
             <action>fotograf.check_prip_zadan</action>
             <action>foto.dushelov_out</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -2329,7 +2315,6 @@
             <text>petrovige_0_15</text>
             <give_info>petro_dialog_1_done</give_info>
             <action>foto.speech_after_1_dialog</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -2356,7 +2341,6 @@
             <text>petrovige_1_3</text>
             <give_info>petro_dialog_2_done</give_info>
             <action>foto.transfer_art</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="4">
             <precondition>foto.no_check_art</precondition>
@@ -2400,7 +2384,6 @@
             <text>varvara_0_7</text>
             <give_info>mg_unlock</give_info>
             <action>foto.transfer_pribor</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -2439,7 +2422,6 @@
         <phrase id="7">
             <text>varvara_1_7</text>
             <give_info>varvara_dialog_1_done</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>

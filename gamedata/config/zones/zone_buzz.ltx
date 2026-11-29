@@ -76,6 +76,8 @@ blowout_wind_power             = 0.5 ;сила поднимаего ветра (
 ;рождение артефактов во время срабатывания
 spawn_blowout_artefacts        = off
 
+is_anomaly                     = true
+
 
 [zone_buzz_weak]:zone_buzz
 artefacts                      = 
@@ -121,34 +123,6 @@ max_artefact_count             = 2
 artefact_spawn_idle            = 24 ;насколько часто спонить артефакты в офлайне, в часах
 artefact_spawn_rnd             = 90 ;вероятность заспавнить артефакт в процентах.
 
-
-[amk_zone_buzz]:zone_buzz
-spawn_blowout_artefacts        = off
-min_artefact_count             = 0
-max_artefact_count             = 0
-artefact_spawn_idle            = 24 ;насколько часто спонить артефакты в офлайне, в часах
-BirthProbability               = 0
-
-
-[amk_zone_buzz_weak]:zone_buzz_weak
-spawn_blowout_artefacts        = off
-min_artefact_count             = 0
-max_artefact_count             = 0
-artefact_spawn_idle            = 24 ;насколько часто спонить артефакты в офлайне, в часах
-BirthProbability               = 0
-
-
-[amk_zone_buzz_average]:zone_buzz_average
-spawn_blowout_artefacts        = off
-min_artefact_count             = 0
-max_artefact_count             = 0
-artefact_spawn_idle            = 24 ;насколько часто спонить артефакты в офлайне, в часах
-BirthProbability               = 0
-
-
-[amk_zone_buzz_strong]:zone_buzz_strong
-spawn_blowout_artefacts        = off
-min_artefact_count             = 0
-max_artefact_count             = 0
-artefact_spawn_idle            = 24 ;насколько часто спонить артефакты в офлайне, в часах
-BirthProbability               = 0
+[noartf_buzz_average]:zone_buzz
+[noartf_buzz_weak]:zone_buzz
+[noartf_buzz_strong]:zone_buzz

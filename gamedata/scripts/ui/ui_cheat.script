@@ -75,19 +75,19 @@ function cheat:OnKeyboard(dik, keyboard_action)
 end
 
 function cheat:cheat1()
-		sleep_manager.sleep_one_hour()
+		ogse_sleep_mgr.begin_sleep(1)
 		self:on_quit()
 end
 function cheat:cheat2()
-		sleep_manager.sleep_three_hours()
+		ogse_sleep_mgr.begin_sleep(3)
 		self:on_quit()
 end
 function cheat:cheat3()
-		sleep_manager.sleep_nine_hours()
+		ogse_sleep_mgr.begin_sleep(9)
 		self:on_quit()
 end
 function cheat:cheat4()
-		sleep_manager.sleep_unlim(0)
+		ogse_sleep_mgr.begin_sleep(math.max(1, (1 - db.actor.health) * 6))
 		self:on_quit()
 end
 

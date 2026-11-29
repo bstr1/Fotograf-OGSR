@@ -51,10 +51,9 @@ function teleport_actor(pos, dir, level_name)
     end)
 end
 
------------------------------Телепортация--------------------------------
-
+-- Телепортация
 function hiding_road()
-    teleport_actor(vector():set(50.65, 3.00, 308.49), vector():set(0.030, 1.59, 0), "hiding_road")
+    teleport_actor(vector():set(123.53, 0.273, 110.72), vector():set(0, 0, 0), "hiding_road")
     local snd_obj = xr_sound.get_safe_sound_object([[car\apc_start]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
@@ -64,14 +63,6 @@ function swamp()
     local snd_obj = xr_sound.get_safe_sound_object([[car\apc_start]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
-
--- function swamp_karina()
-    -- local pp = patrol("lc_swamp_mg")
-    -- teleport_actor(pp:point(0), vector():set(0.0, 0.5, 0.0), "swamp")
--- end
-
-
-
 
 -- По локации
 function teleportation(pos, dir)
@@ -94,4 +85,16 @@ end
 
 function teleport_deadcity()
     teleportation(vector():set(132.17, 8.12, -70.50)) -- постройка между куполами
+end
+
+function teleport_voronin_to_haron()
+    dsh.wait_condition(function() return db.actor:dont_has_info("ui_talk") end, function()
+        level.add_pp_effector("black.ppe", 2006, false)
+        dsh.timeout(1000, function()
+            local actor_pos = vector():set(-257.629, -0.19, -22.992)
+            local look_dir = vector():set(-0.75, -0.0, 0.0)
+            db.actor:set_actor_position(actor_pos)
+            db.actor:set_actor_direction(-look_dir:getH())
+        end)
+    end)
 end

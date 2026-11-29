@@ -1160,7 +1160,7 @@
     <supplies>
             [spawn] \n
             wpn_mp5 \n
-            ammo_9x19_fmj = 2 \n
+            ammo_9x19_fmj = 1 \n
             device_torch \n
 #include "gameplay\character_items.xml" \n
 #include "gameplay\character_drugs.xml" \n
@@ -6477,7 +6477,7 @@
 
 <specific_character id="bandit_veteran_default1" team_default = "1">
     <name>Неизвестный бандит</name>
-    <icon x="22" y="14"></icon>
+    <icon>ui_npc_u_stalker_bandit_veteran</icon>
     <map_icon x="3" y="2"></map_icon>
     <bio>Неизвестный сталкер. Сомнительная репутация. Детальная информация отсутствует.</bio>
     
@@ -6508,7 +6508,7 @@
 
 <specific_character id="bandit_veteran_default2" team_default = "1">
     <name>Неизвестный бандит</name>
-    <icon x="22" y="14"></icon>
+    <icon>ui_npc_u_stalker_bandit_veteran</icon>
     <map_icon x="3" y="2"></map_icon>
     <bio>Неизвестный сталкер. Сомнительная репутация. Детальная информация отсутствует.</bio>
     
@@ -6539,7 +6539,7 @@
 
 <specific_character id="bandit_veteran_default3" team_default = "1">
     <name>Неизвестный бандит</name>
-    <icon x="22" y="14"></icon>
+    <icon>ui_npc_u_stalker_bandit_veteran</icon>
     <map_icon x="3" y="2"></map_icon>
     <bio>Неизвестный сталкер. Сомнительная репутация. Детальная информация отсутствует.</bio>
 

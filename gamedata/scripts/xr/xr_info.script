@@ -1,119 +1,38 @@
-----------------------------------------------------------------------------------------------------------------------
 --	Выдача информации сталкерам.
 --	автор: Диденко Руслан (Stohe)
 --	TODO: 
-----------------------------------------------------------------------------------------------------------------------
+
 local info_by_community = {
-    stalker = {"encyclopedy_mutant_crow_general", "encyclopedy_mutant_rat_general", "encyclopedy_mutant_flesh_general",
-               "encyclopedy_mutant_blind_general", "encyclopedy_mutant_cat_general", "encyclopedy_mutant_tushkano",
-               "encyclopedy_mutant_boar_general", "encyclopedy_mutant_pseudodog_general",
-               "encyclopedy_mutant_bloodsucker_general", "encyclopedy_mutant_chimera_general",
-               "encyclopedy_mutant_burer_general", "encyclopedy_mutant_zombie_general",
-               "encyclopedy_mutant_zombieg_general", "encyclopedy_mutant_pseudogiant_general",
-               "encyclopedy_mutant_poltergeist_general", "encyclopedy_mutant_controller_general",
-               "encyclopedy_mutant_snork_general", "stalker_story_10", "stalker_story_14"},
+    stalker = {"stalker_story_10", "stalker_story_14"},
 
-    monolith = {"encyclopedy_mutant_crow_general", "encyclopedy_mutant_rat_general", "encyclopedy_mutant_flesh_general",
-                "encyclopedy_mutant_blind_general", "encyclopedy_mutant_cat_general", "encyclopedy_mutant_tushkano",
-                "encyclopedy_mutant_boar_general", "encyclopedy_mutant_pseudodog_general",
-                "encyclopedy_mutant_bloodsucker_general", "encyclopedy_mutant_chimera_general",
-                "encyclopedy_mutant_burer_general", "encyclopedy_mutant_zombie_general",
-                "encyclopedy_mutant_zombieg_general", "encyclopedy_mutant_pseudogiant_general",
-                "encyclopedy_mutant_poltergeist_general", "encyclopedy_mutant_controller_general",
-                "encyclopedy_mutant_snork_general", "stalker_story_16", "stalker_story_17", "stalker_story_18",
-                "stalker_story_19", "stalker_story_20"},
+    monolith = {"stalker_story_16", "stalker_story_17", "stalker_story_18", "stalker_story_19", "stalker_story_20"},
 
-    military = {"encyclopedy_mutant_crow_general", "encyclopedy_mutant_rat_general", "encyclopedy_mutant_flesh_general",
-                "encyclopedy_mutant_blind_general", "encyclopedy_mutant_cat_general", "encyclopedy_mutant_tushkano",
-                "encyclopedy_mutant_boar_general", "encyclopedy_mutant_pseudodog_general",
-                "encyclopedy_mutant_bloodsucker_general", "encyclopedy_mutant_chimera_general",
-                "encyclopedy_mutant_burer_general", "encyclopedy_mutant_zombie_general",
-                "encyclopedy_mutant_zombieg_general", "encyclopedy_mutant_pseudogiant_general",
-                "encyclopedy_mutant_poltergeist_general", "encyclopedy_mutant_controller_general",
-                "encyclopedy_mutant_snork_general", "stalker_story_10"},
+    military = {"stalker_story_10"},
 
-    killer = {"encyclopedy_mutant_crow_general", "encyclopedy_mutant_rat_general", "encyclopedy_mutant_flesh_general",
-              "encyclopedy_mutant_blind_general", "encyclopedy_mutant_cat_general", "encyclopedy_mutant_tushkano",
-              "encyclopedy_mutant_boar_general", "encyclopedy_mutant_pseudodog_general",
-              "encyclopedy_mutant_bloodsucker_general", "encyclopedy_mutant_burer_general",
-              "encyclopedy_mutant_zombie_general", "encyclopedy_mutant_zombieg_general",
-              "encyclopedy_mutant_chimera_general", "encyclopedy_mutant_pseudogiant_general",
-              "encyclopedy_mutant_poltergeist_general", "encyclopedy_mutant_controller_general",
-              "encyclopedy_mutant_snork_general", "stalker_story_7"},
+    killer = {"stalker_story_7"},
 
-    ecolog = {"encyclopedy_mutant_crow_general", "encyclopedy_mutant_rat_general", "encyclopedy_mutant_flesh_general",
-              "encyclopedy_mutant_blind_general", "encyclopedy_mutant_cat_general", "encyclopedy_mutant_tushkano",
-              "encyclopedy_mutant_boar_general", "encyclopedy_mutant_pseudodog_general",
-              "encyclopedy_mutant_bloodsucker_general", "encyclopedy_mutant_burer_general",
-              "encyclopedy_mutant_zombie_general", "encyclopedy_mutant_zombieg_general",
-              "encyclopedy_mutant_chimera_general", "encyclopedy_mutant_pseudogiant_general",
-              "encyclopedy_mutant_poltergeist_general", "encyclopedy_mutant_controller_general",
-              "encyclopedy_mutant_snork_general"},
+    ecolog = {},
 
-    dolg = {"encyclopedy_mutant_crow_general", "encyclopedy_mutant_rat_general", "encyclopedy_mutant_flesh_general",
-            "encyclopedy_mutant_blind_general", "encyclopedy_mutant_cat_general", "encyclopedy_mutant_tushkano",
-            "encyclopedy_mutant_boar_general", "encyclopedy_mutant_pseudodog_general",
-            "encyclopedy_mutant_bloodsucker_general", "encyclopedy_mutant_burer_general",
-            "encyclopedy_mutant_zombie_general", "encyclopedy_mutant_zombieg_general",
-            "encyclopedy_mutant_chimera_general", "encyclopedy_mutant_pseudogiant_general",
-            "encyclopedy_mutant_poltergeist_general", "encyclopedy_mutant_controller_general",
-            "encyclopedy_mutant_snork_general", "stalker_story_2", "stalker_story_6", "stalker_story_10",
-            "stalker_story_13"},
+    dolg = {"stalker_story_2", "stalker_story_6", "stalker_story_10", "stalker_story_13"},
 
-    freedom = {"encyclopedy_mutant_crow_general", "encyclopedy_mutant_rat_general", "encyclopedy_mutant_flesh_general",
-               "encyclopedy_mutant_blind_general", "encyclopedy_mutant_cat_general", "encyclopedy_mutant_tushkano",
-               "encyclopedy_mutant_boar_general", "encyclopedy_mutant_pseudodog_general",
-               "encyclopedy_mutant_bloodsucker_general", "encyclopedy_mutant_burer_general",
-               "encyclopedy_mutant_zombie_general", "encyclopedy_mutant_zombieg_general",
-               "encyclopedy_mutant_chimera_general", "encyclopedy_mutant_pseudogiant_general",
-               "encyclopedy_mutant_poltergeist_general", "encyclopedy_mutant_controller_general",
-               "encyclopedy_mutant_snork_general", "stalker_story_3", "stalker_story_9", "stalker_story_10"},
+    freedom = {"stalker_story_3", "stalker_story_9", "stalker_story_10"},
 
-    bandit = {"encyclopedy_mutant_crow_general", "encyclopedy_mutant_rat_general", "encyclopedy_mutant_flesh_general",
-              "encyclopedy_mutant_blind_general", "encyclopedy_mutant_cat_general", "encyclopedy_mutant_tushkano",
-              "encyclopedy_mutant_boar_general", "encyclopedy_mutant_pseudodog_general",
-              "encyclopedy_mutant_bloodsucker_general", "encyclopedy_mutant_burer_general",
-              "encyclopedy_mutant_zombie_general", "encyclopedy_mutant_zombieg_general",
-              "encyclopedy_mutant_chimera_general", "encyclopedy_mutant_pseudogiant_general",
-              "encyclopedy_mutant_poltergeist_general", "encyclopedy_mutant_controller_general",
-              "encyclopedy_mutant_snork_general", "stalker_story_11"}
+    bandit = {"stalker_story_11"}
 
 }
 
 local info_by_rank = {
-    novice = {"encyclopedy_mutant_crow_general", "encyclopedy_mutant_rat_general", "encyclopedy_mutant_flesh_general",
-              "encyclopedy_mutant_blind_general", "encyclopedy_mutant_cat_general", "encyclopedy_mutant_boar_general"},
+    novice = {},
 
-    stalker = {"encyclopedy_mutant_tushkano", "encyclopedy_mutant_pseudodog_general",
-               "encyclopedy_mutant_bloodsucker_general", "encyclopedy_mutant_burer_general",
-               "encyclopedy_mutant_zombie_general", "encyclopedy_mutant_zombieg_general",
-               "encyclopedy_mutant_chimera_general", "encyclopedy_mutant_snork_general",
-               "encyclopedy_mutant_flesh_general", "encyclopedy_mutant_blind_general", "encyclopedy_mutant_cat_general",
-               "encyclopedy_mutant_boar_general", "stalker_story_2", "stalker_story_3", "stalker_story_7",
-               "stalker_story_11", "stalker_story_12", "stalker_story_16", "stalker_story_17", "stalker_story_18",
-               "stalker_story_19", "stalker_story_20"},
-
-    veteran = {"encyclopedy_mutant_pseudogiant_general", "encyclopedy_mutant_poltergeist_general",
-               "encyclopedy_mutant_controller_general", "encyclopedy_mutant_bloodsucker_general",
-               "encyclopedy_mutant_burer_general", "encyclopedy_mutant_zombie_general",
-               "encyclopedy_mutant_zombieg_general", "encyclopedy_mutant_chimera_general",
-               "encyclopedy_mutant_snork_general", "stalker_story_2", "stalker_story_3", "stalker_story_7",
-               "stalker_story_10", "stalker_story_11", "stalker_story_12", "stalker_story_13", "stalker_story_14",
+    stalker = {"stalker_story_2", "stalker_story_3", "stalker_story_7", "stalker_story_11", "stalker_story_12",
                "stalker_story_16", "stalker_story_17", "stalker_story_18", "stalker_story_19", "stalker_story_20"},
 
-    master = {"encyclopedy_zone_artifact_af-electra-sparkler", "encyclopedy_zone_artifact_af-electra-flash",
-              "encyclopedy_zone_artifact_af-electra-moonlight", "encyclopedy_zone_artifact_af-rusty-thorn",
-              "encyclopedy_zone_artifact_af-rusty-kristall", "encyclopedy_zone_artifact_af-rusty-sea-urchin",
-              "encyclopedy_zone_artifact_af-drops", "encyclopedy_zone_artifact_af-fireball",
-              "encyclopedy_zone_artifact_af-cristall", "encyclopedy_zone_zone-story_story-raid",
-              "encyclopedy_zone_anomalies_fuzz", "encyclopedy_zone_anomalies_radioactive",
-              "encyclopedy_zone_anomalies_electra", "encyclopedy_zone_anomalies_ameba",
-              "encyclopedy_zone_locations_yantar", "encyclopedy_zone_locations_radar",
-              "encyclopedy_zone_locations_pripiat", "encyclopedy_zone_locations_stancia",
-              "encyclopedy_mutant_pseudogiant_general", "encyclopedy_mutant_poltergeist_general",
-              "encyclopedy_mutant_controller_general", "stalker_story_6", "stalker_story_9", "stalker_story_10",
-              "stalker_story_13", "stalker_story_14", "stalker_story_16", "stalker_story_17", "stalker_story_18",
-              "stalker_story_19", "stalker_story_20"}
+    veteran = {"stalker_story_2", "stalker_story_3", "stalker_story_7", "stalker_story_10", "stalker_story_11",
+               "stalker_story_12", "stalker_story_13", "stalker_story_14", "stalker_story_16", "stalker_story_17",
+               "stalker_story_18", "stalker_story_19", "stalker_story_20"},
+
+    master = {"stalker_story_6", "stalker_story_9", "stalker_story_10", "stalker_story_13", "stalker_story_14",
+              "stalker_story_16", "stalker_story_17", "stalker_story_18", "stalker_story_19", "stalker_story_20"}
 }
 
 function loadInfo(npc, char_ini)

@@ -9,39 +9,16 @@ on_hit = hit
 on_death = death
 
 [walker@petrenko]
+def_state_standing = ward
 path_walk = petrenko_walk
 path_look = petrenko_look
-meet = no_meet
-danger = danger_condition@petrenko
-on_info = {+usa_enemy} walker@petrenko1
-on_info2 = {+uchen_enemy} walker@petrenko1 %+usa_enemy%
-on_actor_dist_le_nvis = 5 | remark@1
-
-[remark@1]
-anim = ward
-target = actor
-snd = petrenko_hello
-meet = no_meet
-danger = danger_condition@petrenko
-on_signal = sound_end | remark@2
-
-[remark@2]
-anim = ward
-target = actor
 meet = meet@petrenko
 danger = danger_condition@petrenko
-on_actor_dist_ge_nvis = 8 | walker@petrenko2
-
-[walker@petrenko2]
-path_walk = petrenko_walk
-path_look = petrenko_look
-meet = no_meet
-danger = danger_condition@petrenko
 on_info = {+usa_enemy} walker@petrenko1
 on_info2 = {+uchen_enemy} walker@petrenko1 %+usa_enemy%
-on_actor_dist_le_nvis = 5 | remark@2
 
 [walker@petrenko1]
+def_state_standing = ward
 path_walk = petrenko_walk
 path_look = petrenko_look
 meet = no_meet

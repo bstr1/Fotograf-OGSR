@@ -175,7 +175,6 @@
         <phrase id="8">
             <text>levsha_start_dialog_8</text>
             <give_info>levsha_start_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -250,7 +249,6 @@
             <text>brom_start_dialog_4</text>
             <give_info>levsha_start_dialog_dig</give_info>
             <give_info>persona_6</give_info>
-            <action>dialogs.break_dialog</action>
             <action>foto2.create_noise_restr</action>
         </phrase>
     </phrase_list>
@@ -341,7 +339,6 @@
         <phrase id="21">
             <precondition>fotograf.actor_fotik_not</precondition>
             <text>levsha_one_dialog_est_21</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="22">
             <precondition>fotograf.actor_fotik_have</precondition>
@@ -505,7 +502,6 @@
             <give_info>persona_8</give_info>
             <give_info>story_16</give_info>
             <action>fotograf.pda_lukash_otdal</action>
-            <action>dialogs.break_dialog</action>
             <action>val_test.hlam_ruk_spawn</action>
         </phrase>
     </phrase_list>
@@ -553,7 +549,6 @@
             <give_info>lukash_first_dialog_start</give_info>
             <action>fotograf.spawn_shurup_boyci</action>
             <action>mauvais.music_prom02</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -653,7 +648,6 @@
         <phrase id="4">
             <text>sahar_nach_dialog_4</text>
             <give_info>sahar_start_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -679,7 +673,6 @@
             <text>sahar_one_dialog_3</text>
             <give_info>sahar_start_dialog_mesto</give_info>
             <action>fotograf.sahar_crystalls_dal</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -725,7 +718,6 @@
             <action>fotograf.sahar_absolut_otdal</action>
             <action>fotograf.road_tonnel_spawn</action>
             <action>y_level.lch_road_swamp_road</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -763,7 +755,6 @@
             <text>vasil_nach_dialog_6</text>
             <give_info>vasil_nach_dialog_start</give_info>
             <give_info>persona_19</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -792,7 +783,6 @@
             <text>feldsher_start_dialog_4</text>
             <give_info>feldsher_start_dialog_start</give_info>
             <give_info>persona_20</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -901,7 +891,6 @@
             <give_info>doctor_tri_dialog_start</give_info>
             <give_info>persona_17</give_info>
             <action>fotograf.doctor_pismo_dal</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -1025,7 +1014,6 @@
         <phrase id="6">
             <text>sahar_crystalls_dialog_6</text>
             <give_info>sahar_crystalls_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -1231,7 +1219,6 @@
         <phrase id="4">
             <text>sidorovich_one_dialog_4</text>
             <give_info>sidorovich_one_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -1268,7 +1255,6 @@
         <phrase id="6">
             <text>borya_start_dialog_6</text>
             <give_info>borya_start_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -1383,7 +1369,6 @@
         <phrase id="6">
             <text>krasa_start_dialog_6</text>
             <give_info>krasa_start_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -1524,12 +1509,10 @@
             <text>dusha_dialog_7</text>
             <give_info>dusha_dialog_start</give_info>
             <give_info>dusha_dialog_nachalo</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="8">
             <text>dusha_dialog_8</text>
             <give_info>dusha_dialog_nachalo</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -1775,7 +1758,6 @@
         </phrase>
         <phrase id="82">
             <text>zhila_start_dialog_82</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="91">
             <precondition>fotograf.vodka_zhila_have</precondition>
@@ -1840,7 +1822,6 @@
             <text>zhila_start_dialog_105</text>
             <give_info>zhila_start_dialog_start</give_info>
             <give_info>persona_18</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -1873,7 +1854,6 @@
         </phrase>
         <phrase id="42">
             <text>zhorik_start_dialog_42</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="51">
             <precondition>fotograf.pivo_zhorik_have</precondition>
@@ -1945,7 +1925,6 @@
             <text>zhorik_start_dialog_67</text>
             <give_info>zhorik_start_dialog_start</give_info>
             <give_info>agent_mk_spawn</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -2127,7 +2106,6 @@
             <text>voronin_start_dialog_12</text>
             <give_info>voronin_start_dialog_start</give_info>
             <give_info>persona_11</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -2163,7 +2141,6 @@
         <phrase id="6">
             <text>bratan_poisk_dialog_6</text>
             <give_info>povar_spawn</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -2338,7 +2315,6 @@
         <phrase id="8">
             <text>dezertir_plan_dialog_8</text>
             <give_info>dezertir_plan_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
             <action>val_test.dezmask</action>
         </phrase>
     </phrase_list>
@@ -2385,7 +2361,6 @@
         <phrase id="8">
             <text>dezertir_oblom_dialog_8</text>
             <give_info>dezertir_oblom</give_info>
-            <action>dialogs.break_dialog</action>
             <action>val_test.dezmaskoblom</action>
         </phrase>
     </phrase_list>
@@ -2467,7 +2442,6 @@
         <phrase id="6">
             <text>edik_oblom_dialog_6</text>
             <give_info>edik_oblom</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -2509,7 +2483,6 @@
             <text>dezertir_plan_dialog_est_2</text>
             <give_info>dezertir_plan_dialog_done</give_info>
             <give_info>persona_9</give_info>
-            <action>dialogs.break_dialog</action>
             <action>chetkiu.dez_mask_teleport</action>
         </phrase>
     </phrase_list>
@@ -2647,7 +2620,6 @@
             <action>fotograf.metka_foto_09</action>
             <action>fotograf.metka_foto_10</action>
             <action>y_level.lch_swamp_prom_swamp</action>
-            <action>dialogs.break_dialog</action>
             <action>xyz_teleportation.swamp</action>
         </phrase>
     </phrase_list>
@@ -2717,7 +2689,6 @@
             <text>brown_tri_dialog_14</text>
             <give_info>brown_tri_dialog_start</give_info>
             <action>fotograf.sd_brown_dal</action>
-            <action>dialogs.break_dialog</action>
             <action>xyz_teleportation.hiding_road</action>
         </phrase>
     </phrase_list>
@@ -2826,6 +2797,7 @@
             <give_info>haron_spawn</give_info>
             <action>fotograf.metka_lch_aver</action>
             <action>mauvais.timer_music_poligon03</action>
+            <action>xyz_teleportation.teleport_voronin_to_haron</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -3128,11 +3100,13 @@
             <precondition>fotograf.not_zond</precondition>
             <text>kruglov_anoms_dialog_est_2</text>
             <give_info>kruglov_anoms_dialog_done</give_info>
+            <give_info>check_timer_kruglov</give_info>
             <action>fotograf.kruglov_pribor_otdal</action>
         </phrase>
         <phrase id="21">
             <text>kruglov_anoms_dialog_est_21</text>
             <give_info>kruglov_anoms_dialog_done</give_info>
+            <give_info>check_timer_kruglov</give_info>
             <action>fotograf.kruglov_pribor_otdal</action>
             <action>fotograf.dell_GG_zond</action>
         </phrase>
@@ -3749,7 +3723,6 @@
         <phrase id="10">
             <text>brom_mg_dialog_10</text>
             <give_info>brom_mg_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -4014,7 +3987,6 @@
             <action>fotograf.metka_vzryv_spawn</action>
             <action>fotograf.genrih_striker_dal</action>
             <action>fotograf.check_time_mg_vyhod</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -4156,7 +4128,6 @@
         <phrase id="4">
             <text>osvedom_tri_dialog_net_4</text>
             <give_info>osvedom_tri_dialog_net</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -4192,7 +4163,6 @@
         <phrase id="6">
             <text>polischuk_one_dialog_6</text>
             <give_info>uber_ataka_done</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -4299,7 +4269,6 @@
         <phrase id="8">
             <text>ploymar_start_dialog_8</text>
             <give_info>ploymar_start_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -4861,19 +4830,16 @@
             <text>sutuly_povodyr_dialog_81</text>
             <give_info>sutuly_povodyr_dialog_start</give_info>
             <action>fotograf.euro_otdal</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="82">
             <text>sutuly_povodyr_dialog_82</text>
             <give_info>sutuly_povodyr_dialog_start</give_info>
             <action>fotograf.dollar_otdal</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="83">
             <text>sutuly_povodyr_dialog_83</text>
             <give_info>sutuly_povodyr_dialog_start</give_info>
             <action>fotograf.dengi_otdal</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -5617,7 +5583,6 @@
         <phrase id="4">
             <precondition>fotograf.shubin_tushki_net</precondition>
             <text>shubin_pentagramm_dialog_est_4</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="5">
             <precondition>fotograf.shubin_tushki_have</precondition>
@@ -5632,7 +5597,6 @@
             <text>shubin_pentagramm_dialog_est_7</text>
             <give_info>shubin_pentagramm_dialog_done</give_info>
             <action>fotograf.shubin_tushki_otdal</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -5668,7 +5632,6 @@
         <phrase id="6">
             <text>brown_x10_dialog_6</text>
             <give_info>brown_x10_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -5728,7 +5691,6 @@
             <text>smith_marodery_dialog_22</text>
             <give_info>smith_marodery_dialog_start</give_info>
             <action>fotograf.spawn_mk_marodery</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="3">
             <has_info>vse_foto_sdelal</has_info>
@@ -5771,7 +5733,6 @@
         <phrase id="4">
             <text>pashka_one_dialog_4</text>
             <give_info>pashka_one_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -5810,7 +5771,6 @@
             <give_info>pashka_one_dialog_done</give_info>
             <action>fotograf.pashka_sguschenka_otdal</action>
             <action>y_level.lch_prip_peschera_prip</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -5886,7 +5846,6 @@
         <phrase id="16">
             <text>smith_sar_dialog_16</text>
             <give_info>smith_sar_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -5946,7 +5905,6 @@
         <phrase id="12">
             <text>shubin_sar_dialog_12</text>
             <give_info>shubin_sar_dialog_start</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -5976,13 +5934,11 @@
             <text>shubin_bluetree_dialog_4</text>
             <give_info>shubin_bluetree_dialog_start</give_info>
             <give_info>shubin_bluetree_dialog_soglasie</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="5">
             <text>shubin_bluetree_dialog_5</text>
             <give_info>shubin_bluetree_dialog_start</give_info>
             <give_info>shubin_bluetree_dialog_otkaz</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6198,7 +6154,6 @@
             <text>archiv_pismo_dialog_2</text>
             <give_info>archiv_pismo</give_info>
             <action>foto2.letter_otdal</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6293,7 +6248,6 @@
             <text>zub_start_dialog_6</text>
             <give_info>zub_start</give_info>
             <give_info>story_3</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6373,7 +6327,6 @@
         <phrase id="6">
             <text>poet_start_dialog_6</text>
             <give_info>poet_dialog</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6396,7 +6349,6 @@
             <give_info>persona_14</give_info>
             <give_info>persona_25</give_info>
             <action>foto2.poet_docs_otdal</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6462,7 +6414,6 @@
         <phrase id="5">
             <text>propusti_dialog_5</text>
             <give_info>tarakan</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6487,7 +6438,6 @@
             <text>prohodi_dialog_3</text>
             <give_info>tarakan_otdal</give_info>
             <action>foto2.otdal_tarakanov</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6563,7 +6513,6 @@
             <text>about_fort_dialog_16</text>
             <give_info>about_fort</give_info>
             <action>fotograf.seaman_ruk_spawn</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6738,11 +6687,9 @@
             <action>dialogs.transfer_medkit</action>
             <give_info>orm_healed</give_info>
             <give_info>island_collega</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="3">
             <text>heal_ormont_3</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6788,7 +6735,6 @@
             <give_info>orm_start</give_info>
             <give_info>ormant_krut</give_info>
             <action>fotograf.pda_pmc_aver_otdal</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6856,7 +6802,6 @@
         <phrase id="14">
             <text>orm_pribyl_dialog_14</text>
             <give_info>orm_pristupaet</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6894,13 +6839,11 @@
         <phrase id="6">
             <text>post_otklyuchil_dialog_6</text>
             <give_info>post_off</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="7">
             <text>post_otklyuchil_dialog_7</text>
             <give_info>ne_polez</give_info>
             <give_info>island_oblom</give_info>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6931,7 +6874,6 @@
             <give_info>flesh_vzyal</give_info>
             <action>foto2.flesh_peredal</action>
             <action>foto2.check_time_ormont</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -6952,7 +6894,6 @@
             <text>saharov_island_dialog_2</text>
             <give_info>saharov_island_done</give_info>
             <action>foto2.saharov_island_nagrada</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -7000,7 +6941,6 @@
             <text>plichko_two_dialog_8</text>
             <give_info>dolg_ataka_finish</give_info>
             <action>amk_mod.start_blow_timer</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>

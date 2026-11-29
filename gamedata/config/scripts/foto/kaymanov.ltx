@@ -2,7 +2,7 @@
 none = true
 
 [logic]
-active = camper@kaymanov
+active = {-kaimanov_dogovoril} camper@kaymanov, {+kaimanov_dogovoril} camper@kaymanov1
 combat_ignore = combat_ignore
 on_hit = hit
 on_death = death
@@ -13,7 +13,6 @@ path_look = kaymanov_look
 meet = no_meet
 combat_ignore_cond = always
 danger = danger_condition@kaymanov
-on_info = {+usa_enemy} camper@kaymanov1 %+uchen_enemy%
 on_actor_dist_le = 3 | remark@kaymanov
 
 [remark@kaymanov]
@@ -23,20 +22,12 @@ snd = dan
 meet = no_meet
 combat_ignore_cond = always
 danger = danger_condition@kaymanov
-on_signal = sound_end | camper@kaymanov2
-
-[camper@kaymanov2]
-path_walk = kaymanov_walk
-path_look = kaymanov_look
-meet = meet@kaymanov
-combat_ignore_cond = always
-danger = danger_condition@kaymanov
-on_info = {+usa_enemy} camper@kaymanov1 %+uchen_enemy%
+on_signal = sound_end | camper@kaymanov1 %+kaimanov_dogovoril%
 
 [camper@kaymanov1]
 path_walk = kaymanov_walk
 path_look = kaymanov_look
-meet = no_meet
+meet = meet@kaymanov
 combat_ignore_cond = always
 danger = danger_condition@kaymanov
 

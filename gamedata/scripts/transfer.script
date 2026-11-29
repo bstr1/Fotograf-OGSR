@@ -156,7 +156,7 @@ end
 
 -- // Старт ускорения времени
 function SetSpeedTime()
-    amk.save_variable("gg_need_sleep", 0)
+    dsh_sleep.set_gg_need_sleep(0)
     level.set_time_factor(4000)
 end
 

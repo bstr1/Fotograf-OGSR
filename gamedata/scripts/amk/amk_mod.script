@@ -2,14 +2,25 @@ local nrg, med, cnt, gv, lv, w
 local sound_obj_right, sound_obj_left, snd_volume, snd_obj_eq
 local sync_done = false
 
+function attach(sm)
+    sm:subscribe({signal = "on_sleep_finished", fun = reset_need_sleep_nrg})
+end
+
 function first_run()
-    amk.g_start_timer("gg_need_sleep", 0, 0, 6)
-    amk.g_start_timer("show_news", 0, 0, 10)
+    if has_alife_info("x_first_run") then
+        return
+    end
+
+	dsh.start_gtimerDHMS("show_news", 0, 0, 10, 0, "amk_mod.show_news")
+    -- amk.g_start_timer("gg_need_sleep", 0, 0, 6)
+    -- amk.g_start_timer("show_news", 0, 0, 10)
     ogse.spawn_item_in_inv("matras")
     amk_anoms.pre_blow_off()
     amk_anoms.after_blow_on()
     spawn_military_btr()
     spawn_fuel()
+
+    db.actor:give_info_portion("x_first_run")
 end
 
 function check_spawn()
@@ -64,14 +75,6 @@ function check_spawn()
     game.start_tutorial("restore_sun")
     if has_alife_info("parallel_mg") then
         level.set_weather("w_deadcity", true)
-    end
-
-    -- Временное решение со сном(lsclon)
-    if not amk.has_g_timer("gg_need_sleep") then
-        amk.g_start_timer("gg_need_sleep", 0, 0, 6)
-        if amk.load_variable("block_sleep_menu", 0) == 0 and amk.load_variable("gg_need_sleep", 0) < 0 then
-            amk.save_variable("gg_need_sleep", 0)
-        end
     end
 end
 
@@ -135,48 +138,13 @@ function show_news()
             end
         end
     end
-    amk.g_start_timer("show_news", 0, 0, math.random(40, 80))
+    dsh.start_gtimerDHMS("show_news", 0, 0, math.random(40, 80), 0, "amk_mod.show_news")
 end
 
 -- '*******************************************************************************
 -- '   **   **   **   **   **    **   **   **      SLEEP_AMK          **   **   **   **   **    **   **   **   **
 -- '*******************************************************************************
-function reduce_need_sleep(time)
-    local tmp = amk.load_variable("gg_need_sleep", 0)
-    tmp = tmp - time * 120
-    if tmp < 0 then
-        tmp = 0
-    end
-    amk.save_variable("gg_need_sleep_nrg", 0)
-    amk.save_variable("block_sleep_menu", 0)
-    amk.save_variable("gg_need_sleep", tmp)
-    test_sleep_pp()
-end
-
-function test_for_need_sleep()
-    if sleep_manager.is_sleep_active() == false then
-        amk.save_variable("gg_need_sleep", amk.load_variable("gg_need_sleep", 0) + 1)
-        test_sleep_pp()
-    end
-    amk.g_start_timer("gg_need_sleep", 0, 0, 6)
-end
-
-function test_sleep_pp()
-    local tmp = amk.load_variable("gg_need_sleep", 0)
-    if tmp > 360 then
-        sleep_manager.main(5 + amk.load_variable("gg_need_sleep_nrg", 0))
-    end
-    if tmp > 300 then
-        level.add_pp_effector("yantar_underground_psi.ppe", 999, true)
-        level.set_pp_effector_factor(999, 5.0)
-    end
-    if tmp <= 300 then
-        level.remove_pp_effector(999)
-    end
-end
-
 function check_sleep_item(obj)
-    local flagg = amk.load_variable("flagg")
     local section = obj:section()
     local stype = nil
 
@@ -184,14 +152,12 @@ function check_sleep_item(obj)
         stype = "nrg"
         -- 'elseif (section=="medkit" or section=="medkit_army" or section=="medkit_scientic") then
         -- '    stype="med"
-    elseif section == "matras" then
-        stype = "matras"
     elseif section == "treasure_item" then
         stype = "tr_item"
     end
 
     if stype ~= nil then
-        amk.start_timer("sleep_" .. stype, 0.1, obj:id())
+        dsh.start_timer("sleep_" .. stype, 0.1, "amk_mod.test_for_need_sleep_" .. stype, obj:id())
     end
 end
 
@@ -200,42 +166,9 @@ function test_for_need_sleep_nrg(oid)
         local n = amk.load_variable("gg_need_sleep_nrg", 0)
         if n < 3 then
             amk.save_variable("gg_need_sleep_nrg", n + 1)
-            amk.save_variable("gg_need_sleep", amk.load_variable("gg_need_sleep", 0) - 30 + n * 10)
-            test_sleep_pp()
+            dsh_sleep.add_gg_need_sleep(-30 + n * 10)
+            dsh_sleep.test_sleep_pp()
         end
-        amk.g_start_timer("block_sleep_menu", 0, 1, 0)
-        amk.save_variable("block_sleep_menu", 1)
-    end
-end
-
-function test_for_need_sleep_matras(oid)
-    if alife():object(oid) == nil then
-        local enemy = false
-        for a = 0, 65534 do
-            local obj = level.object_by_id(a)
-            if obj then
-                if ((IsStalker(obj) and amk.get_npc_relation(obj, db.actor) == "enemy") or IsMonster(obj)) and
-                    obj:position():distance_to(db.actor:position()) < 40 and obj:see(db.actor) then
-                    enemy = true
-                    break
-                end
-            end
-        end
-        if enemy == true then
-            amk.send_tip(game.translate_string("not_need_sleep_enemy"), nil, nil, 5)
-        else
-            if amk.load_variable("block_sleep_menu", 0) == 0 then
-                if amk.load_variable("gg_need_sleep", 0) > 10 then
-                    local spwn = ui_cheat.cheat(get_hud())
-                    level.start_stop_menu(spwn, true)
-                else
-                    amk.send_tip(game.translate_string("not_need_sleep"), nil, nil, 5)
-                end
-            else
-                amk.send_tip(game.translate_string("not_need_sleep_nrg"), nil, nil, 5)
-            end
-        end
-        ogse.spawn_item_in_inv("matras")
     end
 end
 
@@ -245,6 +178,10 @@ function test_for_need_sleep_tr_item(oid)
             news_main.create_treasurebox()
         end
     end
+end
+
+function reset_need_sleep_nrg()
+    amk.save_variable("gg_need_sleep_nrg", 0)
 end
 
 -- '*******************************************************************************
@@ -792,7 +729,7 @@ function weather_manager()
         end
     else
         if level.get_weather() == "w_deadcity" then
-            level_weathers.get_weather_manager():reset() -- restore standard level weather -- восстановим погоду        
+            dsh_cop_weather.get_weather_mgr():force_update() -- restore standard level weather -- восстановим погоду
         end
     end
     -- закончим проверку

@@ -13,7 +13,6 @@ class "actor_binder"(object_binder)
 function actor_binder:__init(obj)
     super(obj)
     self.bCheckStart = false
-    self.weather_manager = level_weathers.WeatherManager()
     self.actor_detector = xr_detector.actor_detector()
     self.am = ogsr_signals.get_mgr()
     self.am:call("on_load_before_all")
@@ -41,8 +40,6 @@ function actor_binder:net_spawn(data)
         level.enable_input()
     end
 
-    self.weather_manager:reset()
-
     if (actor_stats.add_to_ranking ~= nil) then
         actor_stats.add_to_ranking(self.object:id())
     end
@@ -56,6 +53,8 @@ function actor_binder:net_spawn(data)
 
     amk.on_game_load(obj)
     boryan67.set_scan_timer()
+
+    self.am:call("on_spawn", data)
 
     return true
 end
@@ -249,14 +248,17 @@ function actor_binder:on_item_drop(obj)
 
     local item = obj
 
-    fotograf.ZondDrop(obj)
-    tunnel.on_item_drop(obj)
+    -- tunnel.on_item_drop(obj)
     amk.on_item_drop(obj)
     amk_utils.actor_item_drop(obj)
     inventory.on_item_drop(item)
     pentagramm.on_item_drop(obj)
 
-    self.am:call("on_drop", obj)
+    if not obj then return end
+    local sobj = alife():object(obj:id())
+    if not sobj then return end
+
+    self.am:call("on_drop", obj, sobj)
 end
 
 function actor_binder:task_callback(_task, _objective, _state)
@@ -307,18 +309,6 @@ function actor_binder:update(delta)
 
     local time = time_global()
 
-    -- $DreamMod  апдейт схемы сна
-    if sleep_manager.is_sleep_active() then
-        local actor = db.actor
-        if actor:alive() then
-            xr_logic.issue_event(actor, db.storage[actor:id()]["ar_sleep"], "update")
-        else
-            sleep_manager.stopper()
-        end
-    end
-
-    -- апдейт погоды
-    self.weather_manager:update()
     -- апдейт схемы детектора
     self.actor_detector:update()
     -- апдейт звуковой схемы актера
@@ -375,25 +365,7 @@ function actor_binder:update(delta)
     end
     inventory.update()
 
-    -- Вывод сообщения о большой радиации
-    if self.object.radiation >= 0.7 then
-        local hud = get_hud()
-        local custom_static = hud:GetCustomStatic("cs_radiation_danger")
-        if custom_static == nil then
-            hud:AddCustomStatic("cs_radiation_danger", true)
-            hud:GetCustomStatic("cs_radiation_danger"):wnd():SetTextST("st_radiation_danger")
-        end
-    else
-        local hud = get_hud()
-        local custom_static = hud:GetCustomStatic("cs_radiation_danger")
-        if custom_static ~= nil then
-            hud:RemoveCustomStatic("cs_radiation_danger")
-        end
-    end
-
     if self.bCheckStart then
-        printf("SET DEFAULT INFOS")
-
         if not has_alife_info("global_dialogs") then
             self.object:give_info_portion("global_dialogs")
         end
@@ -455,7 +427,8 @@ function actor_binder:save(packet)
     ogse.save_var("game_difficulty", level.get_game_difficulty())
 
     xr_logic.pstor_save_all(self.object, packet)
-    self.weather_manager:save(packet)
+
+    ogse.save_var("bind_stalker.no_weather_packet", true)
 
     sr_psy_antenna.save(packet)
 
@@ -478,7 +451,15 @@ function actor_binder:load(reader)
     cmd("g_game_difficulty", game_difficulty_by_num[game_difficulty + 1]) --и устанавливаем его.
 
     xr_logic.pstor_load_all(self.object, reader)
-    self.weather_manager:load(reader)
+
+    if not ogse.load_var_safe("bind_stalker.no_weather_packet") then
+        reader:r_stringZ()
+        reader:r_u32()
+        local legacy_weather = reader:r_stringZ()
+        if legacy_weather ~= "nil" then
+            reader:r_float()
+        end
+    end
 
     sr_psy_antenna.load(reader)
 

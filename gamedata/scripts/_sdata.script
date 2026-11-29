@@ -494,7 +494,7 @@ function vis_int()
 			ActText = ActText.. GetString("sdata_actor_drinky").. tostring(str).." ("..math.ceil(tonumber(str)*100).."%)\\n"
 		end
 		if aSleepy==true then
-			ActText = ActText.. string.format(GetString("sdata_actor_sleepy").." %d",amk.load_variable("gg_need_sleep",0)).."%\\n"
+			ActText = ActText.. string.format(GetString("sdata_actor_sleepy").." %d",dsh_sleep.get_gg_need_sleep()).."%\\n"
 		end
 		if aMoney==true then
 			ActText = ActText.. string.format(GetString("sdata_actor_money").." %d\\n",db.actor:money())

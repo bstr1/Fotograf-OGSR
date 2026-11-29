@@ -7,31 +7,31 @@
 </string>
 
 <string id="anom_research_obj_02">
-    <text>Исследовать аномалию «Жарка»</text>
+    <text>Исследовать аномалию Жарка</text>
 </string>
 
 <string id="anom_research_obj_03">
-    <text>Исследовать аномалию «Ведьмин студень»</text>
+    <text>Исследовать аномалию Электра</text>
 </string>
 
 <string id="anom_research_obj_04">
-    <text>Исследовать аномалию «Студень»</text>
+    <text>Исследовать аномалию Холодец</text>
 </string>
 
 <string id="anom_research_obj_05">
-    <text>Исследовать аномалию «Карусель»</text>
+    <text>Исследовать аномалию Карусель</text>
 </string>
 
 <string id="anom_research_obj_06">
-    <text>Исследовать аномалию «Трамплин»</text>
+    <text>Исследовать аномалию Трамплин</text>
 </string>
 
 <string id="anom_research_obj_07">
-    <text>Исследовать аномалию «Снежка»</text>
+    <text>Исследовать аномалию Снежка</text>
 </string>
 
 <string id="anom_research_obj_08">
-    <text>Исследовать аномалию «Воронка»</text>
+    <text>Исследовать аномалию Воронка</text>
 </string>
 
 <string id="anom_research_obj_09">
@@ -1841,6 +1841,19 @@
 
 <string id="voronin_aver_obj_03">
     <text>Вернуться к полковнику Брауну</text>
+</string>
+
+
+<string id="voronin_about_haron_task">
+    <text>Поговорить с Хароном</text>
+</string>
+
+<string id="voronin_about_haron_obj_01">
+    <text>Поговорить с Хароном</text>
+</string>
+
+<string id="voronin_about_haron_obj_02">
+    <text>Узнать информацию о переходе</text>
 </string>
 
 

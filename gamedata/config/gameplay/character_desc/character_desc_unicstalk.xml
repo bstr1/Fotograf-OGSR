@@ -868,7 +868,7 @@
             wpn_hpsa \n
             ammo_9x19_fmj = 2 \n
             wpn_ak74 = 1 \n
-            ammo_7.62x39_fmj = 2 \n
+            ammo_5.45x39_fmj = 1 \n
             grenade_f1 = 1 \n
             medkit = 1 \n
             device_torch \n

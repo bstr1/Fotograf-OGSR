@@ -43,8 +43,8 @@
     <terrain_sect>stalker_terrain</terrain_sect>
 
     <rank>702</rank>
-    <reputation>10</reputation>
-    <money min="5000" max="10000" infinitive="0"/>
+    <reputation>250</reputation>
+    <money min="100000" max="200000" infinitive="1"></money>
 
     <snd_config>characters_voice\human_01\stalker\</snd_config>
     <crouch_type>-1</crouch_type>

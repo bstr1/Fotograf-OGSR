@@ -1,0 +1,89 @@
+-- алгоритм выбора погоды, имитирующий исходный из Atmosfear
+--
+-- end_w - это максимальное кол-во секций этой погоды, идущих подряд.
+-- При достижении этого кол-ва будет выбрана новая погода. А до этого
+-- момента, чем дольше длиться эта погода, тем вероятнее, что она
+-- смениться на другую. Т.к. одна секция, как правило, длится один
+-- час, для простоты можно считать, что это макс. кол-во часов.
+--
+-- tr_w  - таблица со списком возможных циклов (для перехода с данного)
+-- и их весов
+
+-- Для Fotograf: используются родные циклы погоды из environment\weathers,
+-- сами секции погоды не меняются. Циклы сгруппированы по типам погоды,
+-- от группы берётся сила ветра и диапазон веса при выборе следующего
+-- цикла. Штормовые циклы (w_storm1..3) в ротации не участвуют, как и в
+-- старых динамических графиках (dynamic_weather_graphs.ltx).
+local wind_velocity_settings = {
+    foggy  = function() return math.random(50) end,
+    clear  = function() return math.random(50, 100) end,
+    partly = function() return math.random(100, 250) end,
+    cloudy = function() return math.random(250, 600) end,
+    rain   = function() return math.random(500, 850) end,
+}
+
+-- принадлежность циклов погоды к группам
+local cycle_mood = {
+    w_clear1  = "clear",
+    w_clear2  = "clear",
+    w_clear3  = "clear",
+
+    w_partly1 = "partly",
+    w_partly2 = "partly",
+    w_partly3 = "partly",
+    w_partly4 = "partly",
+
+    w_cloudy1      = "cloudy",
+    w_cloudy2      = "cloudy",
+    w_cloudy2_dark = "cloudy",
+    w_cloudy3      = "cloudy",
+    w_cloudy3_dark = "cloudy",
+    w_cloudy4      = "cloudy",
+
+    w_rain1 = "rain",
+    w_rain2 = "rain",
+    w_rain3 = "rain",
+    w_rain4 = "rain",
+
+    w_foggy1 = "foggy",
+    w_foggy2 = "foggy",
+    w_foggy3 = "foggy",
+}
+
+-- диапазон веса для каждой группы: чем он больше, тем чаще встречается
+-- эта группа. Для каждого цикла при загрузке скрипта выбирается
+-- случайный вес из диапазона его группы
+local weight_ranges = {
+    clear  = {40, 75},
+    partly = {40, 75},
+    cloudy = {40, 75},
+    rain   = {60, 85},
+    foggy  = {10, 25},
+}
+
+local default_tr_w = {}
+for cycle, mood in pairs(cycle_mood) do
+    local range = weight_ranges[mood]
+    default_tr_w[cycle] = math.random(range[1], range[2])
+end
+
+local weather_transitions_default = {}
+for cycle, mood in pairs(cycle_mood) do
+    weather_transitions_default[cycle] = {
+        wind_velocity = wind_velocity_settings[mood],
+        end_w = 1,
+        tr_w = default_tr_w
+    }
+end
+
+local weather_transitions = {
+    ["default"] = weather_transitions_default
+}
+
+function get_data()
+    return weather_transitions
+end
+
+function get_data_common(data)
+    return weather_transitions_default[data]
+end
