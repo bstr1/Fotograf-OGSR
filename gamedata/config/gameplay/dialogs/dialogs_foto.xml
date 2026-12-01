@@ -3723,6 +3723,7 @@
         <phrase id="10">
             <text>brom_mg_dialog_10</text>
             <give_info>brom_mg_dialog_start</give_info>
+            <give_info>red_palatka_spawn</give_info>
         </phrase>
     </phrase_list>
 </dialog>

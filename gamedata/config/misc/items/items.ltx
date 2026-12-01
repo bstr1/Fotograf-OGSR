@@ -325,31 +325,27 @@ attach_position_offset          = 0.160570,-0.060214,0.020071
 attach_bone_name                = bip01_l_hand
 auto_attach                     = false
 
-[psy_detector]:detector_simple
-class                           = D_SIMDET
 
-visual                          = equipments\item_datchik3.ogf
-description                     = psy_detector_description
-radius                          = 10
-buzzer_radius                   = 1.5
-noise                           = zone_mosquito_bald       ;detectors\geiger_noise_loop
-buzzer                          = zone_mosquito_bald       ;detectors\DA-2_alarm_loop
-;slot                           = 3
-ef_detector_type                = 1
+[psy_detector]:identity_immunities
+class                              = II_ATTCH
+cform                              = skeleton
 
-quest_item                      = false
+visual                             = equipments\item_datchik3.ogf
+radius                             = 10
+quest_item                         = false
 
-inv_name                        = psy_detector_inv_name
-inv_name_short                  = psy_detector_inv_name
-inv_weight                      = 0.5
+description                        = psy_detector_description
 
-inv_grid_width                  = 1
-inv_grid_height                 = 1
-inv_grid_x                      = 11
-inv_grid_y                      = 24
-cost                            = 25000
-belt                            = true
+inv_name                           = psy_detector_inv_name
+inv_name_short                     = psy_detector_inv_name
+inv_weight                         = 0.5
 
+inv_grid_width                     = 1
+inv_grid_height                    = 1
+inv_grid_x                         = 11
+inv_grid_y                         = 24
+
+cost                               = 25000
 
 
 [filin_pribor]:detector_simple

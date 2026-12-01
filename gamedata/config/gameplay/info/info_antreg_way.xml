@@ -1445,7 +1445,6 @@
 <info_portion id="red_palatka_spawn">
     <action>garry_object.palatka_spawn</action>
     <action>garry_object.palatka_trup_spawn</action>
-    <action>anomalia_spawn.spawn_palatka_anom</action>
 </info_portion>
 
 <info_portion id="genrih_dead"></info_portion>
@@ -1520,10 +1519,6 @@
 <info_portion id="osvedom_tri_dialog_net"></info_portion>
 
 <info_portion id="shema_proval"></info_portion>
-
-<info_portion id="del_c_lcs">
-    <action>foto2.del_c_lcs</action>
-</info_portion>
 
 <info_portion id="uber_ataka_start">
     <action>fotograf.tank_ataka_spawn</action>
@@ -2025,7 +2020,6 @@
 <info_portion id="krisalov_dudka_used"></info_portion>
 <info_portion id="krisalov_dudka_wrong"></info_portion>
 <info_portion id="krisalov_has_mouse"></info_portion>
-<info_portion id="actor_has_mouse"></info_portion>
 <info_portion id="actor_has_present"></info_portion>
 <info_portion id="krisalov_timer"></info_portion>
 <info_portion id="krisalov_timer1"></info_portion>

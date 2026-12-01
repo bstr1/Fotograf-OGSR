@@ -430,8 +430,6 @@ function af_transform_universal_end(params)
                 archievements.acv_count_event("acv_art", 100, "Сварщик")
             end
         end
-
-        -- sms2(translate("trans_finished_title").." из %c[255,255,0,0]"..from_komp)
     end
 
     -- даїм инфопорциі, если есть
@@ -956,18 +954,7 @@ end
 function other_spawn(obj, from_komp)
     local sobj = alife():object(obj.id)
     alife():use_ai_locations(sobj, false) -- Чтобы не проваливался под карту
-    if bind_det_arts and bind_det_arts.add_art then
-        bind_det_arts.add_art(sobj)
-    end
-    local sect = sobj:section_name()
-    local var = get_string(sect, "inv_name")
-    if var then
-        local text = "[" .. translate(sobj.level_name) .. "]: " .. translate("trans_finished_title") ..
-                         " из %c[255,255,0,0]" .. from_komp .. ": \\n%c[255,129,255,0]" .. translate(var)
-        text = string.gsub(text, ",:", ":")
-        map_adds(sobj.id, "artefact_location", text)
-        sms2(text)
-        -- else
-        --     map_adds(sobj.id, "red_location", translate("trans_finished_title") .. " из %c[255,255,0,0]" .. from_komp)
-    end
+    -- if bind_det_arts and bind_det_arts.add_art then
+    --     bind_det_arts.add_art(sobj)
+    -- end
 end

@@ -119,21 +119,10 @@ function create_anom(name_anom, posit_anom, lvid_anom, gvid_anom, radius_anom, p
 
 end
 
------------------------------------спавним кристалл аномалии и арты-----------------------------------
-
-function spawn_ostrov_zone()
-    -- this.create_anom('zone_ostrov', vector():set(-140.657, 14.587, 180.358), 139623, 1, 1, 1)
-end
-
-function spawn_palatka_anom()
-    this.create_anom('zone_buzz', vector():set(156.043, -9.396, -196.847), 342766, 1330, 1, 1)
-end
 
 function spawn_prom_buzz()
     this.create_anom('zone_buzz_strong', vector():set(220.684, -1.495, 30.542), 511918, 1154, 3, 50)
 end
-
----------------------------------------------------------------------
 
 function spawn_zarskelet()
     alife():create("skelet_3", vector():set(-191.694, 0.611, 399.632), 12377, 247)

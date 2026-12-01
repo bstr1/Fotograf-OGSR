@@ -213,7 +213,8 @@ function barzasada_spawn()
     alife():create("naem_bar_02", vector():set(43.196465, -0.000896, 52.055515), 29236, 241)
     alife():create("naem_bar_03", vector():set(51.128185, -0.001461, 42.140671), 29236, 241)
 end
--- ================================================= Крысолов ==============================================
+
+-- Крысолов
 -- реплика ГГ при виде мышиного кубла
 function mouse_speech(actor, obj)
     local sound = sound_object("ambient\\new\\actor_mouseg1")
@@ -221,6 +222,7 @@ function mouse_speech(actor, obj)
         sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
     end
 end
+
 -- реплика ГГ при попадании в кубло
 function mouse_speech_hit(actor, obj)
     local sound = sound_object("ambient\\new\\actor_mouseg2")
@@ -228,6 +230,7 @@ function mouse_speech_hit(actor, obj)
         sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
     end
 end
+
 -- создание мышиного кубла
 function mouse_create()
     local pos, lv, gv = vector():set(25.892, -3.172, -3.292), 983575, 744
@@ -239,29 +242,29 @@ function mouse_create()
     sobj = alife():create("space_restrictor", pos, lv, gv) -- создаем рестриктор
     val_test.rewrite_restrictor(sobj, custom, 2.9)
 end
--- получение дудки
+
 function krisalov_dudka(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "dudka", "in", 1)
     dialogs.relocate_item_section(second_speaker, "ammo_12x70_buck", "in", 3)
     dialogs.relocate_item_section(second_speaker, "grenade_f1", "in", 2)
 end
--- прекондишен наличия мышей
+
 function mouse_have(first_speaker, second_speaker)
     return new_dialog.count_item("mutant_mouse", 13)
 end
--- прекондишен отсутствия мышей
+
 function mouse_not(first_speaker, second_speaker)
-    return new_dialog.count_item("mutant_mouse", 13) == false
+    return db.actor and not db.actor:object("mutant_mouse", 13)
 end
--- прекондишен пользования дудкой
+
 function dudka_used(first_speaker, second_speaker)
     return has_alife_info("krisalov_dudka_used")
 end
--- прекондишен не пользования дудкой
+
 function dudka_not_used(first_speaker, second_speaker)
     return not has_alife_info("krisalov_dudka_used")
 end
--- отдаем мышей 
+
 function krisalov_timer_action()
     db.actor:give_info_portion("krisalov_timer")
 end
@@ -273,47 +276,48 @@ end
 function krisalov_mouse(first_speaker, second_speaker)
     dialogs.relocate_item_section(first_speaker, "mutant_mouse", "out", 13)
 end
--- получаем коньяк
+
 function krisalov_cognac(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "cognac", "in", 1)
 end
--- включаем таймер
+
 function krisalov_timer(first_speaker, second_speaker)
     dsh.start_gtimerDHMS("krisa_timer", 0, 2, 0, 0, "foto.krisalov_timer_action") -- заводим таймер на 2 часа
 end
--- включаем таймер1
+
 function krisalov_timer1(first_speaker, second_speaker)
     dsh.start_gtimerDHMS("krisa_timer1", 0, 1, 0, 0, "foto.krisalov_timer1_action") -- заводим таймер на 1 час
 end
--- прекондишен наличия мышей
+
 function krisalov_has_mouse(first_speaker, second_speaker)
     return has_alife_info("krisalov_has_mouse")
 end
--- прекондишен отсутствия мышей
+
 function krisalov_dont_has_mouse(first_speaker, second_speaker)
     return not has_alife_info("krisalov_has_mouse")
 end
--- получаем микстуру
+
 function krisalov_badyaga(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "nastoyka", "in", 1)
 end
--- пьем микстуру
+
 function drink_badyaga(first_speaker, second_speaker)
-    game.start_tutorial("gluk_01") -- прокрутим фильмец
+    game.start_tutorial("gluk_01")
 end
+
 -- постпроцесс после приема микстуры
 function stopper()
     level.add_cam_effector("camera_effects\\drunk.anm", 15, false)
     level.add_cam_effector("camera_effects\\prison_1.anm", 16, false)
-    -- level.add_pp_effector("snd_shock.ppe", 2012, false)
-    -- level.add_pp_effector("duality_circle.ppe", 2013, false)
 end
+
 -- проверка на необходимость удаления кубла
 function check_kublo()
     if not has_alife_info("zone_mouse_release") and has_alife_info("krisalov_dudka") and level.name() ~= "predbannik" then
         db.actor:give_info_portion("zone_mouse_release")
     end
 end
+
 -- удаление кубла
 function mouse_release()
     local sobj
@@ -326,40 +330,42 @@ function mouse_release()
     end
 end
 
--- ========================================== Кресты Шубина ==========================================
+-- Кресты Шубина
 -- таблица координат зон обнаружения
-local tbl_find = { ----МИРОТВОРЧЕСКИЙ КОРПУС------
+local tbl_find = { -- МИРОТВОРЧЕСКИЙ КОРПУС
 {"find_good", vector():set(-48.991, 13.567, 135.425), 867579, 724}, -- 1
 {"find_good", vector():set(-39.253, 12.915, 132.294), 880588, 724}, -- 2
 {"find_bad", vector():set(-47.897, 13.434, 126.125), 867565, 724}, -- 3
-----БОЛОТА---------
+-- БОЛОТА
 {"find_bad", vector():set(-77.599, 3.061, 242.264), 974587, 797}, -- 4
-----ПРОМЗОНА------
+-- ПРОМЗОНА
 {"find_bad", vector():set(6.698, 11.809, -572.327), 204143, 965}, -- 5
 {"find_good", vector():set(191.050, 5.300, -196.293), 499616, 1147}, -- 6
 {"find_bad", vector():set(170.382, 6.500, 374.120), 484118, 1141}, -- 7
-----ЛЕС----
+-- ЛЕС
 {"find_bad", vector():set(144.145, -0.441, -355.681), 1120283, 788}, -- 8
-----БАР-------
+-- БАР
 {"find_bad", vector():set(212.687, 0.375, -56.850), 52165, 269}, -- 9
 {"find_good", vector():set(236.447, -0.066, -28.782), 59683, 265}, -- 10
 {"find_good", vector():set(230.825, -0.100, 52.979), 59075, 177}, -- 11
 {"find_good", vector():set(31.613, -0.100, 179.352), 20166, 243} -- 12
 }
+
 -- таблица координат зон души
-local tbl_soul = { ----МИРОТВОРЧЕСКИЙ КОРПУС------
+local tbl_soul = { -- МИРОТВОРЧЕСКИЙ КОРПУС
 {"soul_good", vector():set(-51.238, 16.657, 135.906), 863434, 724, "af_shubin_artgood"},
 {"soul_good", vector():set(-41.402, 16.191, 133.089), 878414, 724, "af_shubin_artgood"},
-{"soul_bad", vector():set(-50.126, 16.761, 126.970), 864449, 724, "af_shubin_artbad"}, ----БОЛОТА---------
-{"soul_bad", vector():set(-75.131, 5.626, 242.349), 982120, 797, "af_shubin_artbad"}, ----ПРОМЗОНА------
+{"soul_bad", vector():set(-50.126, 16.761, 126.970), 864449, 724, "af_shubin_artbad"}, -- БОЛОТА
+{"soul_bad", vector():set(-75.131, 5.626, 242.349), 982120, 797, "af_shubin_artbad"}, -- ПРОМЗОНА
 {"soul_bad", vector():set(8.721, 15.001, -574.152), 207153, 965, "af_shubin_artbad"},
 {"soul_good", vector():set(189.147, 8.595, -196.273), 499127, 1147, "af_shubin_artgood"},
-{"soul_bad", vector():set(168.206, 9.502, 372.234), 481448, 1141, "af_shubin_artbad"}, ----ЛЕС----
-{"soul_bad", vector():set(144.419, 2.611, -353.173), 1120286, 788, "af_shubin_artbad"}, ----БАР-------
+{"soul_bad", vector():set(168.206, 9.502, 372.234), 481448, 1141, "af_shubin_artbad"}, -- ЛЕС
+{"soul_bad", vector():set(144.419, 2.611, -353.173), 1120286, 788, "af_shubin_artbad"}, -- БАР
 {"soul_bad", vector():set(214.461, 3.575, -58.645), 52680, 269, "af_shubin_artbad"},
 {"soul_good", vector():set(236.158, 2.753, -31.058), 60648, 267, "af_shubin_artgood"},
 {"soul_good", vector():set(230.730, 2.853, 50.584), 59071, 177, "af_evergy1_false"},
 {"soul_good", vector():set(34.108, 3.000, 179.997), 20610, 243, "af_shubin_artgood"}}
+
 -- спавн рестрикторов зон
 function spawn_krest_zone()
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\krest_restr"
@@ -412,6 +418,7 @@ function spawn_krest_zone()
         val_test.rewrite_restrictor(sobj, "[logic]\ncfg = scripts\\foto\\restr\\krest_restr.ltx", 65)
     end
 end
+
 -- спавн зоны обнаружения при входе в рестриктор
 function spawn_find_zone(actor, obj, p)
     local zone = tbl_find[p[1]] -- выбираем строку параметров из таблицы
@@ -420,6 +427,7 @@ function spawn_find_zone(actor, obj, p)
         amk.save_variable("KrestID", sobj.id) -- сохраним ИД
     end
 end
+
 -- удаление зоны по таймеру
 function del_zone(actor, obj, p)
     local id = amk.load_variable("KrestID", nil)
@@ -431,6 +439,7 @@ function del_zone(actor, obj, p)
         end
     end
 end
+
 -- спавн зоны души по сигналу дудки
 function spawn_soul_zone(actor, obj, p)
     local zone = tbl_soul[p[1]] -- выбираем строку параметров из таблицы
@@ -439,11 +448,13 @@ function spawn_soul_zone(actor, obj, p)
         amk.save_variable("KrestID", sobj.id) -- сохраним ИД
     end
 end
+
 -- спавн артефакта
 function spawn_art(actor, obj, p)
     local zone = tbl_soul[p[1]] -- выбираем строку параметров из таблицы
     local sobj = alife():create(zone[5], zone[2], zone[3], zone[4]) -- создаем артефакт
 end
+
 -- удаление финальной зоны по таймеру
 function del_krest_zone(actor, obj, p)
     local sobj
@@ -468,11 +479,11 @@ function del_krest_zone(actor, obj, p)
         amk.save_variable("KrestStep", count) -- сохраняем счетчик
     end
 end
+
 -- убиваем актера
-function kill_actor(actor, obj, p)
-    local actor = db.actor
-    if actor then
-        actor:kill(actor)
+function kill_actor(obj, p)
+    if db.actor then
+        db.actor:kill(db.actor)
     end
     -- выдаем реплику после смерти
     local sound = sound_object("ambient\\new\\actor_krest_dead")
@@ -480,6 +491,7 @@ function kill_actor(actor, obj, p)
         sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
     end
 end
+
 -- таблица подмен предметов
 local tbl_exchange = {
     ['statya_false'] = 'statya',
@@ -499,6 +511,7 @@ local tbl_exchange = {
     ['af_evergy15_false'] = 'evergy4_true',
     ['af_evergy16_false'] = 'young_d'
 }
+
 -- получение предмета
 function take_item(obj)
     local sect = obj:section()
@@ -516,10 +529,6 @@ function take_item(obj)
                 level.add_cam_effector("camera_effects\\shell_shock.anm", 25, false)
                 level.add_pp_effector("necropolis.ppe", 4002, false)
             end
-        end
-    elseif obj:section() == "mutant_mouse" then
-        if new_dialog.count_item("mutant_mouse", 13) and not has_alife_info("actor_has_mouse") then
-            db.actor:give_info_portion("actor_has_mouse")
         end
     elseif sect == "af_evergy_true" then
         -- включаем эффекторы подбора правильного арта
@@ -539,10 +548,12 @@ function speech_fake(actor, obj, p)
         sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
     end
 end
+
 local tbl_speech = {
     ["predbannik"] = "ambient\\new\\actor_krest_1",
     ["l05_bar"] = "ambient\\new\\actor_krest_5"
 }
+
 -- реплики на локациях
 function speech_krest(actor, obj, p)
     local lname = level.name() -- получим имя уровня
@@ -551,24 +562,17 @@ function speech_krest(actor, obj, p)
         sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
     end
 end
--- получаем дудку и Душелов
+
 function dushelov_in(first_speaker, second_speaker)
-    -- выдаем инвентарь
     dialogs.relocate_item_section(second_speaker, "dudka_shu", "in", 1)
     dialogs.relocate_item_section(second_speaker, "dushelov", "in", 1)
-    -- спавним зоны-кресты
-    spawn_krest_zone()
 end
--- отдаем дудку 
+
 function dushelov_out(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "dudka_shu", "out", 1)
-    -- dialogs.relocate_item_section(second_speaker,"dushelov","out")
 end
 
--- ----------------------------------------------------------------------------------
--- ----------------------------------- МГ параллельный мир --------------------------
--- ----------------------------------------------------------------------------------
-
+-- МГ параллельный мир
 local tbl_mg = amk.load_table("mg_tbl", nil) or {} -- таблица идов компонентов параллельного мира
 
 -- сохранение идов в таблицу
@@ -603,6 +607,7 @@ function mg_start_spawn()
     pos, lv, gv = vector():set(-0.770, 10.237, 41.618), 297216, 1324 -- координаты точки
     sobj = alife():create("space_restrictor", pos, lv, gv) -- создаем 
     val_test.rewrite_restrictor(sobj, "[logic]\ncfg = scripts\\foto\\restr\\mg_stairway.ltx", 2)
+
     -- спавним прибор
     pos, lv, gv = vector():set(7.770, 15.624, 36.174), 297216, 1324 -- координаты точки 
     sobj = alife():create("pribor_mg1", pos, lv, gv) -- Спавним прибор в квартире
@@ -610,9 +615,10 @@ function mg_start_spawn()
         amk.save_variable("pribor_mg1", sobj.id)
         level.client_spawn_manager():add(sobj.id, 0, this.FixObject, 0) -- фиксируем объект
     end
+
     -- спавним Петровича
-    sobj = alife():create("petrovige", vector():set(8.096271, 15.624468, 37.180599), 297216, 1324)
-    store_id(sobj)
+    local obj = alife():create("petrovige", vector():set(8.096271, 15.624468, 37.180599), 297216, 1324)
+    alife():assign_story_id(obj.id, story_ids.petrovige)
 end
 
 -- перефиксация прибора
@@ -627,22 +633,19 @@ function fix_pribor()
 end
 
 -- удаление Варвары
-function varvara_release(actor, obj, p)
-    local id = amk.load_variable("VarvaraID", nil)
-    local sobj = id and alife():object(id)
-    if sobj then
-        alife():release(sobj, true)
+function varvara_release()
+    local obj = alife():story_object(story_ids.varvara)
+    if obj then
+        alife():release(obj, true)
     end
-    amk.del_variable("VarvaraID")
 end
 
 -- блокируем переход из МГ
-function break_mg_lc(actor, obj, p)
-    local actor = db.actor
+function break_mg_lc(obj, p)
     local pos = vector():set(131.0353, 8.3637, -74.7372) -- координаты точки телепортации
-    if actor and actor:alive() then -- если актер еще живой
+    if db.actor and db.actor:alive() then -- если актер еще живой
         level.add_pp_effector("blink.ppe", 9112, false)
-        actor:set_actor_position(pos) -- отбрасываем от перехода
+        db.actor:set_actor_position(pos) -- отбрасываем от перехода
         -- выдаем реплику
         local sound
         if not has_alife_info("mg_1_jump") then
@@ -654,7 +657,7 @@ function break_mg_lc(actor, obj, p)
         elseif not has_alife_info("mg_3_jump") then
             sound = sound_object("ambient\\new\\actor_67")
             db.actor:give_info_portion("mg_3_jump")
-                news_manager.send_tip(db.actor, "%c[red]Фотограф:\\n%c[default]И что теперь делать? Может стоит поискать кого-нибудь в городе?", nil, nil, 15000)
+            news_manager.send_tip(db.actor, "%c[red]Фотограф:\\n%c[default]И что теперь делать? Может стоит поискать кого-нибудь в городе?", nil, nil, 15000)
         end
         if sound then
             sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
@@ -662,22 +665,18 @@ function break_mg_lc(actor, obj, p)
     end
 end
 
--- условие для диалога - наличие артефакта у ГГ
 function check_art(first_speaker, second_speaker)
     return new_dialog.count_item("af_evergy_true", 1)
 end
 
--- условие для диалога - отсутствие артефакта у ГГ
 function no_check_art(first_speaker, second_speaker)
-    return new_dialog.count_item("af_evergy_true", 1) == false
+    return db.actor and not db.actor:object("af_evergy_true")
 end
 
--- передача арта Петровичу
 function transfer_art(first_speaker, second_speaker)
     dialogs.relocate_item_section(first_speaker, "af_evergy_true", "out", 1)
 end
 
--- передача прибора Варваре
 function transfer_pribor(first_speaker, second_speaker)
     dialogs.relocate_item_section(first_speaker, "pribor_wu", "out", 1)
 end
@@ -995,10 +994,9 @@ function parallel_spawn(first_speaker, second_speaker)
     sobj = alife():create("af_evergy3_false", pos, lv, gv) -- зона нограви убирайся !
 
     -- спавним Варвару
-    sobj = alife():create("varvara", vector():set(3.378602, 15.625038, 31.860179), 297216, 1324)
-    if sobj then
-        amk.save_variable("VarvaraID", sobj.id) -- сохраним ИД Варвары
-    end
+    local obj = alife_create("varvara", "deadcity", vector():set(3.378602, 15.625038, 31.860179))
+    alife():assign_story_id(obj.id, story_ids.varvara)
+
     -- меняем погоду
     db.actor:give_info_portion("parallel_mg")
     level.set_weather("w_deadcity", true)
@@ -1042,7 +1040,8 @@ function parallel_release(first_speaker, second_speaker)
     end
     amk.del_variable("pribor_mg1")
 end
--- ----------------------------------------------- ПЕЩЕРА ------------------------------------------------
+
+-- ПЕЩЕРА
 -- спавним аномалии в Пещере
 function spawn_peschera()
     pos, lv, gv = vector():set(-324.914, 70.517, 149.640), 31534, 1444 -- координаты точки 
@@ -1119,23 +1118,22 @@ function spawn_peschera()
     an_spawn("trap_06c", 1.5, pos, lv, gv, 0, 0001) -- создаем зону "wall" (teleport)
 end
 
--- ----------------------------------- Лесник ----------------------------
--- проверка на наличие настойки
 function nastoyka_have(first_speaker, second_speaker)
     return new_dialog.count_item("nastoyka", 2)
 end
--- получение вознаграждения
+
 function ded_evro(first_speaker, second_speaker)
     dialogs.relocate_item_section(first_speaker, "nastoyka", "out", 2)
     dialogs.relocate_item_section(first_speaker, "euro", "in", 1)
 end
 
--- ---------------------------------------------Лабиринт Макса -------------------------------------------
+-- Лабиринт Макса
 -- таблицы порядка прохождения пробок
 local tbl_exit = {
     [1] = {2, 5, 4, 1, 3},
     [2] = {5, 4, 1, 3, 2}
 }
+
 -- таблицы координат точек выброса из пробок
 local tbl_in = {
     [1] = vector():set(-41.381763458252, 2.539398431778, 274.2248840332),
@@ -1144,6 +1142,7 @@ local tbl_in = {
     [4] = vector():set(10.030694961548, -0.92744517326355, 273.2763671875),
     [5] = vector():set(-26.933506011963, 1.4174120426178, 274.73556518555)
 }
+
 local tbl_out = {
     [1] = vector():set(-61.150344848633, 2.5396547317505, 274.4875793457),
     [2] = vector():set(-92.8486328125, 0.23988220095634, 258.70816040039),
@@ -1151,6 +1150,7 @@ local tbl_out = {
     [4] = vector():set(8.8761739730835, -0.76214480400085, 265.54077148438),
     [5] = vector():set(-21.530372619629, -0.96148157119751, 281.92971801758)
 }
+
 -- таблица координат телепортов
 local tbl_fuse = {
     [1] = {vector():set(-50.820205688477, 2.539130449295, 274.37142944336), 107038, 889},
@@ -1159,11 +1159,13 @@ local tbl_fuse = {
     [4] = {vector():set(9.9859266281128, -0.76211017370224, 268.80960083008), 212618, 963},
     [5] = {vector():set(-23.690941619873, -0.42527949810028, 278.16485595703), 152293, 944}
 }
+
 -- таблица координат переключателей
 local tbl_switch = {
     [1] = {vector():set(-40.145050048828, -0.96058177947998, 281.98077392578), 124486, 944},
     [2] = {vector():set(-54.899837493896, -0.96035528182983, 239.01078796387), 101428, 863}
 }
+
 -- проверка Макса
 function check_max()
     local sobj
@@ -1176,6 +1178,7 @@ function check_max()
     end
     return false
 end
+
 -- спавн лабиринта
 function max_spawn()
     if not check_max() then
@@ -1203,6 +1206,7 @@ function max_spawn()
 
     db.actor:give_info_portion("max_no_entrance")
 end
+
 -- переключатель конфигураций
 function max_switch(actor, obj, params)
     local p = params[1]
@@ -1281,18 +1285,16 @@ function max_teleport(actor, obj, params)
     end
 end
 
--- выдача антирадов
 function max_antirad(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "antirad", "in", 1)
     dialogs.relocate_item_section(second_speaker, "antirad", "in", 1)
     dialogs.relocate_item_section(second_speaker, "antirad", "in", 1)
 end
--- проверка наличия рюкзака
+
 function max_ruk_have(first_speaker, second_speaker)
     return new_dialog.count_item("max_ruk", 1)
 end
 
--- обмен с Максом
 function max_transfer(first_speaker, second_speaker)
     dialogs.relocate_item_section(first_speaker, "max_ruk", "out", 1)
     dialogs.relocate_item_section(second_speaker, "treasure_item", "in", 1)

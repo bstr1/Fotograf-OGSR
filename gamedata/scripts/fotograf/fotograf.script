@@ -9,7 +9,8 @@ local function on_take(obj, sobj)
         local snd_obj = xr_sound.get_safe_sound_object([[zwuk\controller_evil]])
         snd_obj:play(db.actor, 0, sound_object.s2d)
 
-	elseif obj:section() == "korona" and db.actor:has_info("obmen") and db.actor:dont_has_info("greta_dark") then
+	elseif obj:section() == "korona" and db.actor:has_info("obmen") and db.actor:dont_has_info("greta_dark") and db.actor:dont_has_info("korona_est") then
+        db.actor:give_info_portion("korona_est")
 		local snd_obj = xr_sound.get_safe_sound_object([[zwuk\mandra]])
 		snd_obj:play(db.actor, 0, sound_object.s2d)
 		
@@ -101,6 +102,35 @@ local function on_take(obj, sobj)
         db.actor:give_info_portion("crow_story")
     elseif obj:section() == "mutant_mouse" and db.actor:dont_has_info("mouse_story") then
         db.actor:give_info_portion("mouse_story")
+
+    elseif obj:section() == "c_doc1" and db.actor:dont_has_info("c1_est") then
+        db.actor:give_info_portion("c1_est")
+    elseif obj:section() == "c_doc2" and db.actor:dont_has_info("c2_est") then
+        db.actor:give_info_portion("c2_est")
+    elseif obj:section() == "c_doc3" and db.actor:dont_has_info("c3_est") then
+        db.actor:give_info_portion("c3_est")
+    elseif obj:section() == "c_doc4" and db.actor:dont_has_info("c4_est") then
+        db.actor:give_info_portion("c4_est")
+    elseif obj:section() == "c_doc5" and db.actor:dont_has_info("c5_est") then
+        db.actor:give_info_portion("c5_est")
+    elseif obj:section() == "c_doc6" and db.actor:dont_has_info("c6_est") then
+        db.actor:give_info_portion("c6_est")
+    elseif obj:section() == "c_doc7" and db.actor:dont_has_info("c7_est") then
+        db.actor:give_info_portion("c7_est")
+    elseif obj:section() == "c_doc8" and db.actor:dont_has_info("c8_est") then
+        db.actor:give_info_portion("c8_est")
+    elseif obj:section() == "c_doc9" and db.actor:dont_has_info("c9_est") then
+        db.actor:give_info_portion("c9_est")
+    elseif obj:section() == "c_doc10" and db.actor:dont_has_info("c10_est") then
+        db.actor:give_info_portion("c10_est")
+    elseif obj:section() == "c_doc11" and db.actor:dont_has_info("c11_est") then
+        db.actor:give_info_portion("c11_est")
+
+    elseif obj:section() == "academ_flash" and db.actor:dont_has_info("flesh_in") then
+        db.actor:give_info_portion("flesh_in")
+    elseif obj:section() == "exo_outfit_fake" then
+        alife():release(sobj)
+        db.actor:give_info_portion("prom_popal")
     end
 end
 
@@ -1029,8 +1059,7 @@ function camera1_update()
 end
 
 function sms_mozhno_foto()
-    news_manager.send_tip(db.actor,
-        "Выбран правильный ракурс для фото. Можно снимать!", nil, nil, 5000)
+    news_manager.send_tip(db.actor, "Выбран правильный ракурс для фото. Можно снимать!", nil, nil, 5000)
 end
 
 function sms_vzone()
@@ -1047,9 +1076,7 @@ function sms_sdelal_foto()
 end
 
 function sms_nevzone()
-    news_manager.send_tip(db.actor,
-        "Вы потеряли точку для фотосъёмки.\\nВернитесь на точку.", nil, nil,
-        5000)
+    news_manager.send_tip(db.actor, "Вы потеряли точку для фотосъёмки.\\nВернитесь на точку.", nil, nil, 5000)
 end
 
 function spawn_foto_01()
@@ -1774,9 +1801,7 @@ function check_timer_over(actor, npc)
 end
 
 function sms_crystalls()
-    news_manager.send_tip(db.actor,
-        "%c[255,255,75,75]Это Сахаров.\\nЗайдите ко мне, есть важные новости.",
-        nil, nil, 20000)
+    news_manager.send_tip(db.actor, "%c[255,255,75,75]Это Сахаров.\\nЗайдите ко мне, есть важные новости.", nil, nil, 20000)
 end
 
 function antirad_10_have()
@@ -3094,7 +3119,7 @@ function create_uber_restr()
 
     sobj = alife():create("space_restrictor", vector():set(205.013, 0.150, -29.494), 795921, 1658)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\uber_restr2.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(sobj, custom, 60.0)
 end
 
 function tank_ataka_spawn()
@@ -3347,7 +3372,7 @@ function ograblenie_aground()
     level.add_cam_effector("camera_effects\\prison_1.anm", 25, false, "")
     level.add_pp_effector("yantar_underground_psi.ppe", 2007, false)
     level.add_pp_effector("total_recall.ppe", 2008, false)
-    db.actor:set_actor_position(vector():set(-70.685, -6.874, -71.567)) -- на пол в тайнике
+    db.actor:set_actor_position(vector():set(-69.78, -6.874, -71.577)) -- на пол в тайнике
     db.actor:set_actor_direction(vector():set(0, 0, 0))
     local snd_obj = xr_sound.get_safe_sound_object([[characters_voice\human_01\stalker\states\breath\breath_2]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
@@ -3356,16 +3381,12 @@ function ograblenie_aground()
 end
 
 function del_mihas_und()
-    local sobj
-    for a = 1, 65535 do
-        sobj = alife():object(a)
-        if sobj and sobj:section_name() == "mihas_und" then
-            alife():release(sobj, true)
-            level.add_pp_effector("yantar_underground_psi.ppe", 2007, false)
-            level.add_pp_effector("teleport.ppe", 65015, false)
-            local snd_obj = xr_sound.get_safe_sound_object([[forest\new\mandra]])
-            break
-        end
+    level.add_pp_effector("yantar_underground_psi.ppe", 2007, false)
+    level.add_pp_effector("teleport.ppe", 65015, false)
+    local snd_obj = xr_sound.get_safe_sound_object([[forest\new\mandra]])
+    local obj = alife():story_object(story_ids.mihas_und)
+    if obj then
+        alife():release(obj, true)
     end
 end
 
@@ -3378,10 +3399,9 @@ function info_taynik()
     db.actor:give_info_portion("antitaynik_restr_del")
 end
 
--------------------aground_marodery--------------------
-
 function spawn_mihas_und()
-    alife():create("mihas_und", vector():set(-69.757, -6.874, -70.019), 3441, 16)
+    local obj = alife():create("mihas_und", vector():set(-69.757, -6.874, -70.019), 3441, 16)
+    alife():assign_story_id(obj.id, story_ids.mihas_und)
 end
 
 function spawn_shmel_und()
@@ -3597,13 +3617,9 @@ function timer_dyshlo_over(actor, npc)
 end
 
 function sms_brown_dyshlo()
-    news_manager.send_tip(db.actor,
-        "%c[255,255,75,75]Это Браун.\\nЗайди ко мне, Фотограф,\\nесть важные новости по 'Червоне Дышло'.",
-        nil, nil, 15000)
+    news_manager.send_tip(db.actor, "%c[255,255,75,75]Это Браун.\\nЗайди ко мне, Фотограф,\\nесть важные новости по 'Червоне Дышло'.", nil, nil, 15000)
     db.actor:give_info_portion("brown_timer_dyshlo_over")
 end
-
-------------Убивание наёмников на фабрике в Червоне Дышло------------
 
 function kill_dyshlo_killers(first_speaker, second_speaker)
     if not alife() then
@@ -3805,9 +3821,7 @@ function actor_loshara_shubin()
 end
 
 function sms_plichko_dyshlo()
-    news_manager.send_tip(db.actor,
-        "%c[255,255,75,75]Это сержант Пличко.\\nЗайди ко мне, Фотограф,\\nесть важное дело.",
-        nil, nil, 15000)
+    news_manager.send_tip(db.actor, "%c[255,255,75,75]Это сержант Пличко.\\nЗайди ко мне, Фотограф,\\nесть важное дело.", nil, nil, 15000)
 end
 
 function killers6_dyshlo_spawn()
@@ -3966,8 +3980,6 @@ function shubin3_spawn()
     alife():assign_story_id(obj.id, story_ids.shubin3)
 end
 
----------------------------------------last_part---------------------------------
-
 -- Таймер отложенного диалога
 function check_prip_zadan()
     dsh.start_gtimerDHMS("prip_zadan", 0, 0, 1, 0, "fotograf.info_prip_zadan")
@@ -4013,9 +4025,7 @@ function timer_smith_foto_over(actor, npc)
 end
 
 function sms_foto_smith()
-    news_manager.send_tip(db.actor,
-        "%c[255,255,75,75]Это генерал Смит.\\nЗайди ко мне, Фотограф, давненько не виделись.",
-        nil, nil, 20000)
+    news_manager.send_tip(db.actor, "%c[255,255,75,75]Это генерал Смит.\\nЗайди ко мне, Фотограф, давненько не виделись.", nil, nil, 20000)
 end
 
 function del_shubin3()
@@ -4199,8 +4209,6 @@ function trans_actor_sar()
     level.add_pp_effector("dark.ppe", 1779, true)
     level.add_pp_effector("dark.ppe", 1780, true)
     level.add_pp_effector("dark.ppe", 1781, true)
-    get_console():execute("unbind cam_2")
-    get_console():execute("unbind cam_3")
     level.disable_input()
 end
 
@@ -4208,8 +4216,6 @@ function wake_up_actor_sar()
     level.remove_pp_effector(1779)
     level.remove_pp_effector(1780)
     level.remove_pp_effector(1781)
-    get_console():execute("bind cam_2 kF10")
-    get_console():execute("bind cam_3 kF11")
     level.add_cam_effector("camera_effects\\prison_1.anm", 25, false, "")
     level.add_pp_effector("blink.ppe", 2003, false)
     level.add_pp_effector("yantar_underground_psi.ppe", 2007, false)
@@ -4245,8 +4251,6 @@ function dark_start()
     level.add_pp_effector("dark.ppe", 1779, true)
     level.add_pp_effector("dark.ppe", 1780, true)
     level.add_pp_effector("dark.ppe", 1781, true)
-    get_console():execute("unbind cam_2")
-    get_console():execute("unbind cam_3")
     local snd_obj = xr_sound.get_safe_sound_object([[new\start_affect]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
     level.disable_input()
@@ -4256,8 +4260,6 @@ function dark_stop()
     level.remove_pp_effector(1779)
     level.remove_pp_effector(1780)
     level.remove_pp_effector(1781)
-    get_console():execute("bind cam_2 kF10")
-    get_console():execute("bind cam_3 kF11")
     level.enable_input()
 end
 
@@ -4270,8 +4272,6 @@ function kill_actor_sar()
     snd_obj:play(db.actor, 0, sound_object.s2d)
     level.add_cam_effector("camera_effects\\hit_back_left.anm", 26, false, "")
 end
-
------------------------Enemyzation-------------------------
 
 function set_enemyzation(community1, community2)
     relation_registry.set_community_goodwill("stalker", "actor", -5000)
@@ -4436,8 +4436,9 @@ local in_object
 
 function transfer_object_items(item)
     local sect = item:section()
-    if sect == "detector_simple" or sect == "matras" or sect == "bioradar" or sect == "detector_kruglov" 
-    or sect == "device_torch" or sect == "wpn_knife" or sect == "wpn_knife_extreme" or sect == "wpn_binoc" then
+    if sect == "detector_simple" or sect == "matras" or sect == "bioradar" or sect == "detector_kruglov"
+    or sect == "device_torch" or sect == "wpn_knife" or sect == "wpn_knife_m9" or sect == "wpn_knife_ots04" or sect == "wpn_knife_extreme"
+    or sect == "wpn_knife_km2000" or sect == "wpn_binoc" then
         return
     end
     out_object:transfer_item(item, in_object)

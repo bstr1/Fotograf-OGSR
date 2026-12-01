@@ -136,9 +136,6 @@ function check_locations()
         if not has_alife_info("german_mg_spawn") then
             db.actor:give_info_portion("german_mg_spawn")
         end
-        if has_alife_info("brom_mg_dialog_start") and not has_alife_info("red_palatka_spawn") then
-            db.actor:give_info_portion("red_palatka_spawn")
-        end
 
         -- Припять
     elseif level.name() == "l11_pripyat" then
@@ -266,9 +263,6 @@ function check_locations()
     if level.name() ~= "aver" then
         if has_alife_info("crystall_aver_spawn") then
             db.actor:disable_info_portion("crystall_aver_spawn")
-        end
-        if has_alife_info("greta_dark") and not has_alife_info("del_c_lcs") then
-            db.actor:give_info_portion("del_c_lcs")
         end
         if has_alife_info("shubin_dialog_4_done") and not has_alife_info("del_shubin3") then
             db.actor:give_info_portion("del_shubin3")

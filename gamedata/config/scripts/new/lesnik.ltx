@@ -4,7 +4,7 @@ none = true
 [dont_spawn_loot]
 
 [logic]
-active = walker@1
+active = {-ded_start_dialog_start} walker@1, {+ded_start_dialog_start} walker@2
 danger = danger_condition@lesnik
 
 [walker@1]
@@ -20,13 +20,13 @@ snd = lesnik
 meet = no_meet
 combat_ignore_cond = always
 danger = danger_condition@lesnik
-on_signal = sound_end | remark@11
+on_signal = sound_end | walker@2
 
-[remark@11]
-target = actor
-meet = meet
-combat_ignore_cond = always
+[walker@2]
+path_walk = lesnik_walk
+path_look = lesnik_look
 danger = danger_condition@lesnik
+meet = meet
 
 [danger_condition@lesnik]
 ignore_distance = 0

@@ -1055,8 +1055,6 @@
      <objective>
           <text>german_spasenie_obj_07</text>
           <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
-          <map_location_type hint="Связной">blue_location</map_location_type>
-          <object_story_id>osvedom_dva</object_story_id>
           <infoportion_complete>german_spasenie_finish</infoportion_complete>
      </objective>
 </game_task>
@@ -1096,7 +1094,7 @@
           <text>filin_vino_obj_02</text>
           <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
           <map_location_type hint="Лазарев">blue_location</map_location_type>
-          <object_story_id>uchen_kaymanov</object_story_id>
+          <object_story_id>lazarev</object_story_id>
           <function_complete>fotograf.filin_vino_have</function_complete>
           <infoportion_set_complete>filin_vino_have</infoportion_set_complete>
      </objective>
@@ -1153,6 +1151,8 @@
      </objective>
      <objective>
           <text>brom_likvidator_obj_03</text>
+          <map_location_type hint="Бром">blue_location</map_location_type>
+          <object_story_id>brom</object_story_id>
           <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
           <infoportion_complete>brom_mg_dialog_done</infoportion_complete>
      </objective>
@@ -1284,13 +1284,15 @@
      <objective>
           <text>ploymar_zadan_obj_03</text>
           <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
-          <map_location_type hint="Браун">blue_location</map_location_type>
-          <object_story_id>brown_dva</object_story_id>
+          <map_location_type hint="Профессор Плоймар">blue_location</map_location_type>
+          <object_story_id>uchen_06</object_story_id>
           <infoportion_complete>ploymar_start_dialog_done</infoportion_complete>
      </objective>
      <objective>
           <text>ploymar_zadan_obj_04</text>
           <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <map_location_type hint="Браун">blue_location</map_location_type>
+          <object_story_id>brown_dva</object_story_id>
           <infoportion_complete>x18_vernulsya</infoportion_complete>
      </objective>
 </game_task>

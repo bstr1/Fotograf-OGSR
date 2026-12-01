@@ -11,7 +11,7 @@
           <text>radio_obj_02</text>
           <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
           <map_location_type hint="Профессор Кайманов">blue_location</map_location_type>
-          <object_story_id>bar_Barman</object_story_id>
+          <object_story_id>uchen_kaymanov</object_story_id>
           <infoportion_complete>kayman_docs_est</infoportion_complete>
           <infoportion_fail>kayman_oblom</infoportion_fail>
      </objective>
@@ -64,6 +64,8 @@
      <objective>
           <text>archiv_pismo_obj_02</text>
           <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <map_location_type hint="Зубарев">blue_location</map_location_type>
+          <object_story_id>zubarev</object_story_id>
           <infoportion_complete>zub_start</infoportion_complete>
      </objective>
      <objective>
@@ -209,7 +211,7 @@
      </objective>
      <objective>
           <text>nastoyka_obj_02</text>
-          <infoportion_complete>actor_has_mouse</infoportion_complete>
+          <function_complete>foto.mouse_have</function_complete>
      </objective>
      <objective>
           <text>nastoyka_obj_03</text>
@@ -355,7 +357,7 @@
           <text>ekza_poisk_obj_02</text>
           <map_location_type hint="Ирокез">blue_location</map_location_type>
           <object_story_id>irokez_skin</object_story_id>
-          <function_complete>foto2.kont_skin_have</function_complete>
+          <infoportion_complete>skin_irokez</infoportion_complete>
      </objective>
      <objective>
           <text>ekza_poisk_obj_03</text>

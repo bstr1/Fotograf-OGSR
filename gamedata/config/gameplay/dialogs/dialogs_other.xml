@@ -209,7 +209,6 @@
         </phrase>
         <phrase id="612">
             <text>trader_bratok_dialog_612</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="621">
             <precondition>new_dialog.two_af_mincer_meat_have</precondition>
@@ -218,7 +217,6 @@
         </phrase>
         <phrase id="622">
             <text>trader_bratok_dialog_622</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="5111">
             <text>trader_bratok_dialog_5111</text>
@@ -299,7 +297,6 @@
         </phrase>
         <phrase id="512">
             <text>trader_bratok_dialog_512</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="521">
             <precondition>new_dialog.four_vodka_have</precondition>
@@ -308,7 +305,6 @@
         </phrase>
         <phrase id="522">
             <text>trader_bratok_dialog_522</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="531">
             <precondition>new_dialog.five_bread_have</precondition>
@@ -317,7 +313,6 @@
         </phrase>
         <phrase id="532">
             <text>trader_bratok_dialog_532</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="541">
             <precondition>new_dialog.tri_mineral_have</precondition>
@@ -326,7 +321,6 @@
         </phrase>
         <phrase id="542">
             <text>trader_bratok_dialog_542</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="551">
             <precondition>new_dialog.five_kolbasa_have</precondition>
@@ -335,7 +329,6 @@
         </phrase>
         <phrase id="552">
             <text>trader_bratok_dialog_552</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="561">
             <precondition>new_dialog.four_vodka_have</precondition>
@@ -344,7 +337,6 @@
         </phrase>
         <phrase id="562">
             <text>trader_bratok_dialog_562</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="571">
             <precondition>new_dialog.one_af_cristall_flower_have</precondition>
@@ -353,7 +345,6 @@
         </phrase>
         <phrase id="572">
             <text>trader_bratok_dialog_572</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="581">
             <precondition>new_dialog.one_af_ameba_slug_have</precondition>
@@ -362,7 +353,6 @@
         </phrase>
         <phrase id="582">
             <text>trader_bratok_dialog_582</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -506,7 +496,6 @@
         </phrase>
         <phrase id="121211">
             <text>bar_bar_barmen_start_121211</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="11">
             <text />
@@ -1042,7 +1031,6 @@
         <phrase id="18">
             <text>totalizator_18</text>
             <action>totalizator.disable_portion</action>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="19">
             <text>totalizator_19</text>
@@ -1052,7 +1040,6 @@
         </phrase>
         <phrase id="20">
             <text>totalizator_20</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="21">
             <text>totalizator_21</text>
@@ -1061,7 +1048,6 @@
         </phrase>
         <phrase id="22">
             <text>totalizator_22</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -1144,7 +1130,6 @@
         </phrase>
         <phrase id="6">
             <text>take_deposit_6</text>
-            <action>dialogs.break_dialog</action>
         </phrase>
     </phrase_list>
 </dialog>

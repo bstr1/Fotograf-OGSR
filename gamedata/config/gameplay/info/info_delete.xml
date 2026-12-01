@@ -2,6 +2,18 @@
 <info_portion id="agent_mk_ohr1_see"></info_portion>
 <info_portion id="agent_mk_ohr2_see"></info_portion>
 
+<info_portion id="actor_has_mouse"></info_portion>
+<info_portion id="pnv_in"></info_portion>
+
+<info_portion id="pnv_out">
+    <action>foto2.pnv_no</action>
+</info_portion>
+
+<info_portion id="del_c_lcs">
+    <action>foto2.del_c_lcs</action>
+</info_portion>
+
+
 <!-- money -->
 <info_portion id="delete_2">
     <action>fotograf.money_2</action>

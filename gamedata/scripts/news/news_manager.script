@@ -56,7 +56,6 @@ news = {
     tips_agr_stalker_help_2 = xr_sound.get_safe_sound_object([[characters_voice\scenario\agroprom\stalker_help_2]]),
     tips_agr_trader_documents = xr_sound.get_safe_sound_object([[characters_voice\scenario\agroprom\trader_pda_1]]),
     tips_bun_komand = xr_sound.get_safe_sound_object([[characters_voice\scenario\bun\patrol_prikaz]]),
-    tips_esc_trader_about_anomalies = xr_sound.get_safe_sound_object([[characters_voice\scenario\trader\trader_tutorial_anomalies_1]]),
     tips_gar_hellcar_alarm = xr_sound.get_safe_sound_object([[characters_voice\scenario\garbage\neutrals_commander_pda_1]]),
     val_monolith_trader_pda1 = xr_sound.get_safe_sound_object([[characters_voice\scenario\val\trader_dialog1]]),
     val_rob_leader_jeer_1 = xr_sound.get_safe_sound_object([[characters_voice\scenario\val\rob_leader_jeer_1_p]]),

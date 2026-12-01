@@ -1929,7 +1929,6 @@
             <next>2</next>
             <next>5</next>
         </phrase>
-
         <phrase id="2">
             <precondition>foto.dudka_used</precondition>
             <text>krisalov_2_2</text>
@@ -1943,7 +1942,6 @@
             <text>krisalov_2_4</text>
             <next>8</next>
         </phrase>
-
         <phrase id="5">
             <precondition>foto.dudka_not_used</precondition>
             <text>krisalov_2_5</text>
@@ -1957,13 +1955,10 @@
             <text>krisalov_2_7</text>
             <next>8</next>
         </phrase>
-
         <phrase id="8">
             <text>krisalov_2_8</text>
             <next>9</next>
-            <next>13</next>
         </phrase>
-
         <phrase id="9">
             <text>krisalov_2_9</text>
             <next>10</next>
@@ -1983,24 +1978,6 @@
             <action>foto.krisalov_timer</action>
             <action>foto.krisalov_mouse</action>
             <action>foto.krisalov_cognac</action>
-        </phrase>
-
-        <phrase id="13">
-            <text>krisalov_2_13</text>
-            <next>14</next>
-        </phrase>
-        <phrase id="14">
-            <text>krisalov_2_14</text>
-            <next>15</next>
-        </phrase>
-        <phrase id="15">
-            <text>krisalov_2_11</text>
-            <next>16</next>
-        </phrase>
-        <phrase id="16">
-            <text>krisalov_2_12</text>
-            <give_info>krisalov_dialog_2_done</give_info>
-            <action>foto.krisalov_timer</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -2206,6 +2183,7 @@
             <text>shubin_3_13</text>
             <give_info>shubin_dialog_3_done</give_info>
             <action>foto.dushelov_in</action>
+            <action>foto.spawn_krest_zone</action>
             <action>mauvais.music_aver07</action>
         </phrase>
     </phrase_list>

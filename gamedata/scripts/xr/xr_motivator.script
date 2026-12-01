@@ -221,11 +221,13 @@ local dead_story_npc = {
     [30316] = true,
     [30326] = true,
     [30327] = true,
+    [30329] = true,
     [30342] = true,
     [30343] = true,
     [30344] = true,
     [30345] = true
 }
+
 function motivator_binder:before_hit_callback(hit_data)
     local sid = self.object:story_id()
     local dead = dead_story_npc[sid]
