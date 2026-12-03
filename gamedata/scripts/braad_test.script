@@ -15,6 +15,7 @@ local function on_info(npc, info_id)
 		spawn_ai_location("fonarik", vector():set(86.20, 5.85, -267.23), "hiding_road")
 		spawn_ai_location("raciya_new", vector():set(211.64093017578, 1.9080609083176, 4.052951335907), "hiding_road")
 		spawn_ai_location("tiski", vector():set(57.165, 1.167, -259.001), "hiding_road")
+		spawn_ai_location("wpn_svd_nimble", vector():set(239.47, 6.39, -20.20), "hiding_road")
 
 		spawn_ai_location("samopisec", vector():set(-85.16, 8.47, 210.73), "promzone")
 		spawn_ai_location("koloda", vector():set(55.014, 22.949, -141.729), "promzone")

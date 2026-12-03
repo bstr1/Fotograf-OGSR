@@ -12,7 +12,7 @@ function attach(sm)
 	sm:subscribe({signal = "on_after_blowout",          fun = this.on_after_blowout})
 	sm:subscribe({signal = "on_anomaly_spawn",          fun = this.on_anomaly_spawn})
 	sm:subscribe({signal = "on_anomaly_net_destroy",    fun = this.on_anomaly_net_destroy})
-	-- sm:subscribe({signal = "on_first_update",           fun = this.debug_zone})
+	sm:subscribe({signal = "on_first_update",           fun = this.debug_zone})
 end
 
 local DISABLE_ANOMS_RESPAWN = false -- DBG
@@ -947,13 +947,32 @@ function check_hideouts( pos )
 	return true
 end
 
+local way_files = {
+	dyshlo               = "way_01_dyshlo.ltx",
+	l03u_agr_underground = "way_02_l03u_agr_underground.ltx",
+	l04u_labx18          = "way_03_l04u_labx18.ltx",
+	l05_bar              = "way_04_l05_bar.ltx",
+	l08u_brainlab        = "way_05_l08u_brainlab.ltx",
+	l10u_bunker          = "way_06_l10u_bunker.ltx",
+	l11_pripyat          = "way_07_l11_pripyat.ltx",
+	predbannik           = "way_08_predbannik.ltx",
+	aver                 = "way_09_aver.ltx",
+	swamp                = "way_10_swamp.ltx",
+	promzone             = "way_11_promzone.ltx",
+	deadcity             = "way_12_deadcity.ltx",
+	l12u_sarcofag        = "way_13_l12u_sarcofag.ltx",
+	av_peshera           = "way_14_av_peshera.ltx",
+	hiding_road          = "way_15_hiding_road.ltx",
+}
+
 function debug_zone()
-	if level.name() ~= "promzone" then
+	local fname = way_files[level.name()]
+	if not fname then
 		return
 	end
 
 	local sphere_radius = 0.5
-	local file = io.open(getFS():update_path("$game_spawn$", "all\\waypoints\\way_11_promzone.ltx"), "r")
+	local file = io.open(getFS():update_path("$game_spawn$", "all\\waypoints\\" .. fname), "r")
 	if not file then
 		return
 	end

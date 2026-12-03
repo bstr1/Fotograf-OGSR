@@ -1,5 +1,8 @@
 local treasure_manager = nil
 local re_online_queue = {}
+local opt = {
+    need_text = system_ini():r_s32("options", "treasure_need_text")
+}
 
 function attach(sm)
     sm:subscribe({ signal = "on_update", fun = process_queue })
@@ -164,10 +167,14 @@ function CTreasure:give_treasure(k)
         news_manager.send_treasure(v.name)
 
         -- ' Пометить на карте
-        local text = "%c[255,238,155,23]" .. game.translate_string(v.name) .. "\\n" .. "%c[default]" .. game.translate_string(v.description)
-        level.map_add_object_spot_ser(obj.id, "treasure", text)
+        local text = "%c[255,238,155,23]" .. game.translate_string(v.name) .. "\\n" .. "%c[default]" ..
+                         game.translate_string(v.description)
+        if opt.need_text == 1 then
+            text = text .. "\\n" .. "%c[255,225,0,0]" .. game.translate_string("stash_manager_string") .. "\\n"
+        end
 
         -- ' Сгенерить вещи
+        local sep = ""
         for kk, vv in pairs(v.items) do
             if ammo_section[vv.section] == true then
                 se_respawn.create_ammo(vv.section, obj.position, obj.m_level_vertex_id, obj.m_game_vertex_id, obj.id,
@@ -177,7 +184,16 @@ function CTreasure:give_treasure(k)
                     alife():create(vv.section, obj.position, obj.m_level_vertex_id, obj.m_game_vertex_id, obj.id)
                 end
             end
+            if opt.need_text == 1 then
+                local nm = get_treasure_name(vv.section)
+                if not string.find(text, nm, 1, true) then
+                    text = text .. "%c[255,155,238,23]" .. sep .. nm
+                    sep = ", "
+                end
+            end
         end
+
+        level.map_add_object_spot_ser(obj.id, "treasure", text)
 
         -- ' Пометим тайник как выданный
         self.treasure_info[k].active = true
@@ -288,4 +304,8 @@ function load(reader)
 end
 function clear_treasure_manager()
     treasure_manager = nil
+end
+
+function get_treasure_name(section)
+    return game.translate_string(get_string(section, "inv_name", section))
 end

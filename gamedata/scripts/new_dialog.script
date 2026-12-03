@@ -305,7 +305,7 @@ end
 
 function sahar_tri_af_soul_dal(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "tarakan_lich2", "out", 20)
-    dialogs.relocate_item_section(first_speaker, "wpn_g28", "in", 1)
+    dialogs.relocate_item_section(first_speaker, "wpn_mosin", "in", 1)
 end
 
 function sahar_tri_af_cristall_have()
@@ -314,7 +314,7 @@ end
 
 function sahar_tri_af_cristall_dal(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "vypolzen_hrebet", "out", 10)
-    dialogs.relocate_item_section(first_speaker, "wpn_vpo101", "in", 1)
+    dialogs.relocate_item_section(first_speaker, "wpn_mosin", "in", 1)
 end
 
 function sahar_two_af_electra_moonlight_have()

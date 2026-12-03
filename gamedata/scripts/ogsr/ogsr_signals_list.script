@@ -18,6 +18,8 @@ addons = {
 	"ogse_qt",
 	"ogse_surge_mgr",
 	"ogse_sleep_mgr",
+	"ogsr_actor_animation",
+	"ogsr_night_vision",
 	"ogsr_quick_saveload",
 	"ui_inv_descr",
 	"braad_test",

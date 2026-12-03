@@ -292,7 +292,6 @@ function actor_binder:update(delta)
         crystall_spawn.check_locations()
         observer.on_start()
         corspoff = false
-        foto.fix_pribor()
         cars.respawn_aero()
         foto.check_kublo()
     end
@@ -385,26 +384,6 @@ function actor_binder:update(delta)
     fotograf.camera_update()
     fotograf.camera1_update()
     transfer.GetTimeMidnight()
-    -- added by Red75. Контроль за переполнением 
-    if self.warning then
-        self.warning = nil
-        get_hud():AddCustomStatic("hud_save_warning")
-        local wnd = get_hud():GetCustomStatic("hud_save_warning"):wnd()
-        if self.critical == 1 then
-            wnd:SetTextST(game.translate_string("amk_warn_trans"))
-            self.critical = nil
-        elseif self.critical == 2 then
-            wnd:SetTextST(game.translate_string("amk_warn_trans_critical"))
-            self.critical = nil
-        else
-            wnd:SetTextST(game.translate_string("amk_warn_attention"))
-        end
-    elseif self.wt and self.wt < time_global() then
-        self.wt = nil
-        if get_hud():GetCustomStatic("hud_save_warning") then
-            get_hud():RemoveCustomStatic("hud_save_warning")
-        end
-    end
 
     if xrs_ai then
         xrs_ai.actor_update(delta)
@@ -423,8 +402,6 @@ function actor_binder:save(packet)
     ogse.save_var("game_difficulty", level.get_game_difficulty())
 
     xr_logic.pstor_save_all(self.object, packet)
-
-    ogse.save_var("bind_stalker.no_weather_packet", true)
 
     sr_psy_antenna.save(packet)
 
@@ -447,15 +424,6 @@ function actor_binder:load(reader)
     cmd("g_game_difficulty", game_difficulty_by_num[game_difficulty + 1]) --и устанавливаем его.
 
     xr_logic.pstor_load_all(self.object, reader)
-
-    if not ogse.load_var_safe("bind_stalker.no_weather_packet") then
-        reader:r_stringZ()
-        reader:r_u32()
-        local legacy_weather = reader:r_stringZ()
-        if legacy_weather ~= "nil" then
-            reader:r_float()
-        end
-    end
 
     sr_psy_antenna.load(reader)
 

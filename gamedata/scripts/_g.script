@@ -335,6 +335,10 @@ function cmd2(scmd, arg)
 		cmd(scmd, tostring(arg))
 	end
 end
+function get_con_bool(scmd)
+	ASSERT(scmd, "[get_con_bool] scmd is a nil reference")
+	return get_console():get_bool(scmd)
+end
 --==============================================================================================
 log = function(...) --[[log1(...)]] end
 --***************************************************************************************************************
@@ -434,9 +438,9 @@ function debug_get_level_object(obj_name)
     local res = level.debug_object(obj_name)
     while res == nil do
 
-// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-// !!!!! НЕ ЗАКОММЕНТАРИВАЙТЕ, ИНАЧЕ НЕ БУДЕТ ВИДНО ОШИБОК ПРИ РАССТАНОВКЕ ОБЪЕКТОВ !!!!!
-// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+-- !!!!! НЕ ЗАКОММЕНТАРИВАЙТЕ, ИНАЧЕ НЕ БУДЕТ ВИДНО ОШИБОК ПРИ РАССТАНОВКЕ ОБЪЕКТОВ !!!!!
+-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         printf("get_level_object() is waiting for object \"%s\"", obj_name)
 
         res         = level.object(obj_name)
@@ -458,7 +462,7 @@ function distance_between(obj1, obj2)
     return obj1:position():distance_to(obj2:position())
 end
 
-// Если один объект nil, например нет актера, то считаем, что он далеко
+-- Если один объект nil, например нет актера, то считаем, что он далеко
 function distance_between_safe(obj1, obj2)
     if(obj1 == nil or obj2 == nil) then return 100000 end
 	return obj1:position():distance_to(obj2:position())
@@ -1129,7 +1133,7 @@ function vector_cross (v1, v2)
     return vector ():set (v1.y  * v2.z  - v1.z  * v2.y, v1.z  * v2.x  - v1.x  * v2.z, v1.x  * v2.y  - v1.y  * v2.x)
 end
 
-//Вращает вектор вокруг оси y против часовой стрелки
+-- Вращает вектор вокруг оси y против часовой стрелки
 
 function vector_rotate_y (v, angle)
     angle = angle * 0.017453292519943295769236907684886
@@ -1250,7 +1254,7 @@ function object_type(obj)
 end
 
 
-// Является ли оbj монстром
+--  Является ли оbj монстром
 function is_object_monster(obj)
   local otype = get_clsid(obj)
   if(otype == clsid.crow      or
@@ -1758,6 +1762,98 @@ function get_bool(section, param, def_val, ini_file)
 	end
 end
 
+-- получить класс из секции, полезно в том случае, если нет объекта (и недоступен метод clsid), а есть только имя секции
+function get_class(section)
+	ASSERT(sys_ini:section_exist(section), "get_class: section '"..section.."' doesn't exist")
+	ASSERT(sys_ini:line_exist(section, "class"), "get_class: there is no 'class' parameter in the section '"..section.."'")
+	return sys_ini:r_clsid(section, "class")
+end
+
+function get_rect(section, param, def_val, ini_file)
+	local ini = ini_file or sys_ini
+	if ini:line_exist(section, param) then
+		local pos = get_names(section, param, ini)
+		log3("pos %f %f %f %f", pos[1], pos[2], pos[3], pos[4])
+		return Frect():set(tonumber(pos[1]), tonumber(pos[2]), tonumber(pos[3]), tonumber(pos[4]))
+
+	else
+		return def_val
+	end
+	return nil
+end
+
+-- читает строку вида "s1,s2,s3" и парсит на строковые значения, разделённые запятой, в таблицу вида {s1, s2, s3}
+function get_names(section, param, ini_file)
+	local ini = ini_file or sys_ini
+	ASSERT(ini:section_exist(section), "get_names: section '"..section.."' doesn't exist")
+	local s = ini:r_string(section, param)
+	return split_comma_separated_list(s)
+end
+
+-- читает строку вида "s1,s2,s3" и парсит на численные значения, разделённые запятой, в таблицу вида {n1, n2, n3}
+function get_numbers(section, param, ini_file)
+	local t = {}
+	for i,sv in ipairs(get_names(section, param, ini_file)) do
+		local v = tonumber(sv)
+		ASSERT(v, "get_numbers: can not convert to number item ["..i.."]: "..sv)
+		table.insert(t, v)
+	end
+	return t
+end
+
+function get_section_keys(section, ini_file)
+	local ini = ini_file or sys_ini
+	ASSERT(ini:section_exist(section), "get_section_keys: section '"..section.."' doesn't exist")
+	local t = {}
+	for i=0,ini:line_count(section)-1 do
+		local _, key, v = ini:r_line(section, i)
+		t[i+1] = key
+	end
+	return t
+end
+
+function get_section_keys_and_values( section, ini_file )
+  local ini = ini_file or sys_ini
+  ASSERT( ini:section_exist( section ), "get_section_keys: section '" .. section .. "' doesn't exist" )
+  local t = {}
+  for i = 0, ini:line_count( section ) - 1 do
+  local _, key, v = ini:r_line( section, i )
+    t[ key ] = v
+  end
+  return t
+end
+
+function get_vector(section, param, def_val, ini_file)
+	local ini = ini_file or sys_ini
+	ASSERT(ini:section_exist(section), "get_vector: section '"..section.."' doesn't exist")
+	if ini:line_exist(section, param) then
+		local pos = get_names(section, param, ini)
+		return vector():set(tonumber(pos[1]), tonumber(pos[2]), tonumber(pos[3]))
+	else 
+		if def_val then
+			return def_val
+		else
+			return vector():set(0,0,0)
+		end
+	end
+end
+
+-- значение по умолчанию должно задаваться таблицей {num1, num2}
+function get_vector2(section, param, def_val, ini_file)
+	local ini = ini_file or sys_ini
+	ASSERT(ini:section_exist(section), "get_vector2: section '"..section.."' doesn't exist")
+	if ini:line_exist(section, param) then
+		local pos = get_names(section, param, ini)
+		return vector2():set(tonumber(pos[1]), tonumber(pos[2]))
+	else
+		if def_val then
+			return def_val
+		else
+			return vector2():set(0,0)
+		end
+	end
+end
+
 function split_comma_separated_list(s)
 	return string.explode(",", s)
 end
@@ -1765,6 +1861,13 @@ end
 math.clamp = function( n, min, max )
 	if min>max then min,max=max,min end
 	return (n>max and max) or (n<min and min) or n
+end
+
+function spawn_patrol(section, patrol_name)
+  local patrol = patrol(patrol_name)
+  local obj = alife():create(section, patrol:point(0), patrol:level_vertex_id(0), patrol:game_vertex_id(0))
+  alife():use_ai_locations(obj, false)
+  return obj
 end
 
 function get_lv_gv(level_name, pos)

@@ -192,26 +192,27 @@ function priborchik_otdal(first_speaker, second_speaker)
 end
 
 function vertoblom_spawn()
-    alife():create("prom_pseudodog_00", vector():set(-78.843254, 7.212838, 194.976746), 63993, 872)
-    alife():create("prom_pseudodog_01", vector():set(-70.959831, 8.467693, 210.011673), 77106, 872)
-    alife():create("prom_pseudodog_02", vector():set(-107.666443, 8.472002, 218.840607), 25447, 833)
-    alife():create("prom_ruk", vector():set(-94.250694, 8.472929, 211.650116), 41485, 849)
-    alife():create("bar_ruk", vector():set(21.977196, -12.148690, -199.955109), 45850, 282)
-    alife():create("naem_mg_01", vector():set(-42.604530, -4.680447, -190.107422), 262413, 1276)
-    alife():create("naem_mg_02", vector():set(-42.457127, -4.270785, -165.482162), 262448, 1289)
-    alife():create("naem_mg_03", vector():set(-35.777439, -4.452134, -158.533981), 26769, 1289)
+    spawn_patrol("prom_pseudodog_00", "prom_pseudodog_33")
+    spawn_patrol("prom_pseudodog_01", "prom_pseudodog_33")
+    spawn_patrol("prom_pseudodog_02", "prom_pseudodog_33")
+    spawn_patrol("naem_mg_01", "deadcity_ovrag4")
+    spawn_patrol("naem_mg_02", "deadcity_ovrag4")
+    spawn_patrol("naem_mg_03", "deadcity_ovrag4")
+
+    alife_create("prom_ruk", "promzone", vector():set(-94.25, 8.473, 211.65))
+    alife_create("bar_ruk", "l05_bar", vector():set(275.708, 5.033, -135.586))
 end
 
 function promzasada_spawn()
-    alife():create("maroder_prom_01", vector():set(-27.686277, 19.867495, -253.540115), 141744, 924)
-    alife():create("maroder_prom_02", vector():set(-28.160500, 20.560978, -259.505493), 141735, 924)
-    alife():create("maroder_prom_03", vector():set(-28.420261, 21.012035, -265.993988), 140640, 924)
+    spawn_patrol("maroder_prom_01", "prom_rad")
+    spawn_patrol("maroder_prom_02", "prom_rad")
+    spawn_patrol("maroder_prom_03", "prom_rad")
 end
 
 function barzasada_spawn()
-    alife():create("naem_bar_01", vector():set(42.062580, -0.001864, 66.125145), 29236, 241)
-    alife():create("naem_bar_02", vector():set(43.196465, -0.000896, 52.055515), 29236, 241)
-    alife():create("naem_bar_03", vector():set(51.128185, -0.001461, 42.140671), 29236, 241)
+    alife_create("naem_bar_01", "l05_bar", vector():set(42.062, -0.001864, 66.125))
+    alife_create("naem_bar_02", "l05_bar", vector():set(43.196, -0.000896, 52.055))
+    alife_create("naem_bar_03", "l05_bar", vector():set(51.128, -0.001461, 42.141))
 end
 
 -- Крысолов
@@ -236,9 +237,11 @@ function mouse_create()
     local pos, lv, gv = vector():set(25.892, -3.172, -3.292), 983575, 744
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\mouse_restr.ltx"
     an_spawn("zone_mouse", 3, pos, lv, gv, 0.1) -- создаем зону
+
     local sobj = alife():create("space_restrictor", pos, lv, gv) -- создаем рестриктор
     val_test.rewrite_restrictor(sobj, custom, 4.5)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\mouse_restr1.ltx"
+
     sobj = alife():create("space_restrictor", pos, lv, gv) -- создаем рестриктор
     val_test.rewrite_restrictor(sobj, custom, 2.9)
 end
@@ -321,7 +324,7 @@ end
 -- удаление кубла
 function mouse_release()
     local sobj
-    for a = 1, 65534 do
+    for a = 1, 65535 do
         sobj = alife():object(a)
         if sobj and sobj:section_name() == "zone_mouse" then
             alife():release(sobj, true)
@@ -583,53 +586,24 @@ function store_id(sobj)
     end
 end
 
--- фиксатор объектов
-function FixObject(arg, id, obj)
-    if obj then
-        local pshell = obj:get_physics_shell()
-        if pshell then
-            local element = pshell:get_element_by_order(0)
-            if element and not element:is_fixed() then
-                element:fix()
-            end
-        end
-    end
-end
-
--- Начальный спавн в МГ после исхода немцев
 function mg_start_spawn()
-    local sobj
     -- спавним рестриктор блокировки перехода в Лес
-    local pos, lv, gv = vector():set(183.521, -5.947, -53.960), 386856, 1360
-    sobj = alife():create("space_restrictor", pos, lv, gv) -- создаем 
-    val_test.rewrite_restrictor(sobj, "[logic]\ncfg = scripts\\foto\\restr\\mg_block.ltx", 15)
+    local obj = alife_create("space_restrictor", "deadcity", vector():set(183.521, -5.947, -53.960))
+    local custom = "[logic]\ncfg = scripts\\foto\\restr\\mg_block.ltx"
+    val_test.rewrite_restrictor(obj, custom, 15)
+
     -- спавним рестриктор реплики на лестнице
-    pos, lv, gv = vector():set(-0.770, 10.237, 41.618), 297216, 1324 -- координаты точки
-    sobj = alife():create("space_restrictor", pos, lv, gv) -- создаем 
-    val_test.rewrite_restrictor(sobj, "[logic]\ncfg = scripts\\foto\\restr\\mg_stairway.ltx", 2)
+    local obj = alife_create("space_restrictor", "deadcity", vector():set(-0.770, 10.237, 41.618))
+    local custom = "[logic]\ncfg = scripts\\foto\\restr\\mg_stairway.ltx"
+    val_test.rewrite_restrictor(obj, custom, 2)
 
     -- спавним прибор
-    pos, lv, gv = vector():set(7.770, 15.624, 36.174), 297216, 1324 -- координаты точки 
-    sobj = alife():create("pribor_mg1", pos, lv, gv) -- Спавним прибор в квартире
-    if sobj then
-        amk.save_variable("pribor_mg1", sobj.id)
-        level.client_spawn_manager():add(sobj.id, 0, this.FixObject, 0) -- фиксируем объект
-    end
+    local obj = alife_create("pribor_mg1", "deadcity", vector():set(7.770, 15.624, 36.174))
+    alife():assign_story_id(obj.id, story_ids.pribor_mg1)
 
     -- спавним Петровича
-    local obj = alife():create("petrovige", vector():set(8.096271, 15.624468, 37.180599), 297216, 1324)
+    local obj = alife_create("petrovige", "deadcity", vector():set(8.096271, 15.624468, 37.180599))
     alife():assign_story_id(obj.id, story_ids.petrovige)
-end
-
--- перефиксация прибора
-function fix_pribor()
-    local sobj_id = amk.load_variable("pribor_mg1", nil)
-    if sobj_id then
-        local sobj = alife():object(sobj_id)
-        if sobj then
-            level.client_spawn_manager():add(sobj.id, 0, this.FixObject, 0)
-        end
-    end
 end
 
 -- удаление Варвары
@@ -706,7 +680,7 @@ end
 
 -- реплика после осмотра статьи
 function speech_statya()
-    if not has_alife_info("mg_statya") then
+    if db.actor:dont_has_info("mg_statya") then
         sound = sound_object("ambient\\new\\actor_statya")
         if sound then
             sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
@@ -918,80 +892,43 @@ function parallel_spawn(first_speaker, second_speaker)
     store_id(sobj)
 
     -- спавн артефактов
-    pos, lv, gv = vector():set(-47.362, 1.649, -77.473), 260109, 1284 -- координаты точки 
-    sobj = alife():create("af_evergy4_false", pos, lv, gv) -- грави-школа
-    pos, lv, gv = vector():set(-43.362, 1.649, -85.473), 260109, 1284 -- координаты точки 
-    sobj = alife():create("af_evergy10_false", pos, lv, gv) -- грави-школа
-    pos, lv, gv = vector():set(-39.449, 1.481, 77.751), 265934, 1287 -- координаты точки 
-    sobj = alife():create("af_evergy2_false", pos, lv, gv) -- грави-выход со двора
-    pos, lv, gv = vector():set(-35.599, 1.481, 59.425), 266531, 1285 -- координаты точки 
-    sobj = alife():create("af_evergy4_false", pos, lv, gv) -- грави-выход со двора
-    pos, lv, gv = vector():set(-128.656, 1.480, -70.319), 187526, 1240 -- координаты точки 
-    sobj = alife():create("af_evergy2_false", pos, lv, gv) -- грави-горком-ларёк
-    pos, lv, gv = vector():set(-120.656, 1.480, -76.319), 187526, 1240 -- координаты точки 
-    sobj = alife():create("af_evergy10_false", pos, lv, gv) -- грави-горком-ларёк
-    pos, lv, gv = vector():set(-7.734, 2.575, 96.198), 293798, 1322 -- координаты точки 
-    sobj = alife():create("af_evergy3_false", pos, lv, gv) -- двор, где трубы
-    pos, lv, gv = vector():set(-1.605, 11.448, 57.488), 296250, 1324 -- координаты точки 
-    sobj = alife():create("af_evergy16_false", pos, lv, gv) -- двор, где провода
-    pos, lv, gv = vector():set(33.547, 1.500, -83.213), 322605, 1327 -- координаты точки 
-    sobj = alife():create("af_evergy10_false", pos, lv, gv) -- классики
-    pos, lv, gv = vector():set(-144.122, 9.233, -7.363), 173709, 1236 -- координаты точки 
-    sobj = alife():create("af_evergy7_false", pos, lv, gv) -- развалины на площади (запад
-    pos, lv, gv = vector():set(-34.943, 6.291, 1.509), 269514, 1293 -- координаты точки 
-    sobj = alife():create("af_evergy2_false", pos, lv, gv) -- развалины на площади (восток
-    pos, lv, gv = vector():set(-95.468, 5.000, -92.408), 218871, 1265 -- координаты точки 
-    sobj = alife():create("af_evergy2_false", pos, lv, gv) -- фонтан
-    pos, lv, gv = vector():set(-22.606, 6.340, -61.370), 279890, 1304 -- координаты точки 
-    sobj = alife():create("af_evergy9_false", pos, lv, gv) -- школа
-    pos, lv, gv = vector():set(-60.818, 3.584, -145.652), 244518, 1275 -- координаты точки 
-    sobj = alife():create("af_evergy14_false", pos, lv, gv) -- южный СТРАЖ
-    pos, lv, gv = vector():set(-62.818, 3.584, -145.652), 244518, 1275 -- координаты точки 
-    sobj = alife():create("af_evergy11_false", pos, lv, gv) -- южный СТРАЖ
-    pos, lv, gv = vector():set(-262.633, 2.587, 17.279), 72179, 1196 -- координаты точки 
-    sobj = alife():create("af_evergy11_false", pos, lv, gv) -- западный СТРАЖ!
-    pos, lv, gv = vector():set(-213.553, 6.399, 36.774), 119868, 1223 -- координаты точки 
-    sobj = alife():create("af_evergy12_false", pos, lv, gv) -- дом западный СТРАЖ!
-    pos, lv, gv = vector():set(93.395, 1.369, 14.538), 360327, 1347 -- координаты точки 
-    sobj = alife():create("af_evergy12_false", pos, lv, gv) -- ВОСТОЧНЫЙ СТРАЖ
-    pos, lv, gv = vector():set(61.626, 4.496, 35.437), 343066, 1335 -- координаты точки 
-    sobj = alife():create("af_evergy11_false", pos, lv, gv) -- дом ВОСТОЧНЫЙ СТРАЖ
-    pos, lv, gv = vector():set(-302.786, 13.598, -208.840), 313788, 1330 -- координаты точки 
-    sobj = alife():create("af_evergy_true", pos, lv, gv) -- настоящий "источник энергии"!
-    pos, lv, gv = vector():set(-262.572, -7.711, 171.618), 76704, 1195 -- координаты точки 
-    sobj = alife():create("af_evergy6_false", pos, lv, gv) -- зона тумана!
-    pos, lv, gv = vector():set(113.238, -9.698, 165.567), 360858, 1348 -- координаты точки 
-    sobj = alife():create("af_evergy8_false", pos, lv, gv) -- "Низины_4" (за колючкой)!
-    pos, lv, gv = vector():set(97.144, -9.717, 169.547), 360858, 1348 -- координаты точки 
-    sobj = alife():create("af_evergy16_false", pos, lv, gv) -- "Низины_4" (за колючкой)!
-    pos, lv, gv = vector():set(-94.339, -9.803, 208.407), 216512, 1245 -- координаты точки 
-    sobj = alife():create("af_evergy5_false", pos, lv, gv) -- "Низины_3" (между туманом и холодильником)!
-    pos, lv, gv = vector():set(-101.352, -7.149, 207.834), 208884, 1245 -- координаты точки 
-    sobj = alife():create("af_evergy15_false", pos, lv, gv) -- "Низины_3" (между туманом и холодильником)!
-    pos, lv, gv = vector():set(-369.328, -6.824, -197.565), 22423, 1179 -- координаты точки 
-    sobj = alife():create("af_evergy15_false", pos, lv, gv) -- "Низины_2" (где искомый арт)!
-    pos, lv, gv = vector():set(-365.596, -7.616, -217.844), 22423, 1179 -- координаты точки 
-    sobj = alife():create("af_evergy16_false", pos, lv, gv) -- "Низины_2" (где искомый арт)!
-    pos, lv, gv = vector():set(91.616, -7.759, -145.130), 362177, 1354 -- координаты точки 
-    sobj = alife():create("af_evergy5_false", pos, lv, gv) -- "Низины_1" (рядом со школой)!
-    pos, lv, gv = vector():set(101.859, -7.682, -158.344), 367443, 1354 -- координаты точки 
-    sobj = alife():create("af_evergy15_false", pos, lv, gv) -- "Низины_1" (рядом со школой)!
-    pos, lv, gv = vector():set(-372.440, -10.585, 216.857), 56142, 1191 -- координаты точки 
-    sobj = alife():create("af_evergy14_false", pos, lv, gv) -- "Низины_5" !
-    pos, lv, gv = vector():set(-354.912, -10.807, 224.309), 56142, 1191 -- координаты точки 
-    sobj = alife():create("af_evergy15_false", pos, lv, gv) -- "Низины_5" !
-    pos, lv, gv = vector():set(-364.182, -10.0596, 239.094), 56142, 1191 -- координаты точки 
-    sobj = alife():create("af_evergy12_false", pos, lv, gv) -- "Низины_5" !
-    pos, lv, gv = vector():set(-332.403, -4.592, 28.745), 28430, 1176 -- координаты точки 
-    sobj = alife():create("af_evergy8_false", pos, lv, gv) -- Рядом со стражем западным в кустах !
-    pos, lv, gv = vector():set(-208.915, 7.342, -104.571), 123731, 1206 -- координаты точки 
-    sobj = alife():create("af_evergy5_false", pos, lv, gv) -- Крыша домика во дворе с нограви !
-    pos, lv, gv = vector():set(-169.755, 3.899, -43.076), 154742, 1225 -- координаты точки 
-    sobj = alife():create("af_evergy4_false", pos, lv, gv) -- зона нограви во дворе !
-    pos, lv, gv = vector():set(-171.276, 3.870, -24.879), 153700, 1225 -- координаты точки 
-    sobj = alife():create("af_evergy10_false", pos, lv, gv) -- зона нограви во дворе !
-    pos, lv, gv = vector():set(-135.636, 1.681, 19.256), 184144, 1236 -- координаты точки 
-    sobj = alife():create("af_evergy3_false", pos, lv, gv) -- зона нограви убирайся !
+    alife_create("af_evergy_true", "deadcity", vector():set(-302.786, 13.598, -208.840))
+    alife_create("af_evergy2_false", "deadcity", vector():set(-128.656, 1.480, -70.319))
+    alife_create("af_evergy2_false", "deadcity", vector():set(-34.943, 6.291, 1.509))
+    alife_create("af_evergy2_false", "deadcity", vector():set(-39.449, 1.481, 77.751))
+    alife_create("af_evergy2_false", "deadcity", vector():set(-95.468, 5.000, -92.408))
+    alife_create("af_evergy3_false", "deadcity", vector():set(-135.636, 1.681, 19.256))
+    alife_create("af_evergy3_false", "deadcity", vector():set(-7.734, 2.575, 96.198))
+    alife_create("af_evergy4_false", "deadcity", vector():set(-169.755, 3.899, -43.076))
+    alife_create("af_evergy4_false", "deadcity", vector():set(-35.599, 1.481, 59.425))
+    alife_create("af_evergy4_false", "deadcity", vector():set(-47.362, 1.649, -77.473))
+    alife_create("af_evergy5_false", "deadcity", vector():set(-208.915, 7.342, -104.571))
+    alife_create("af_evergy5_false", "deadcity", vector():set(-94.339, -9.803, 208.407))
+    alife_create("af_evergy5_false", "deadcity", vector():set(91.616, -7.759, -145.13))
+    alife_create("af_evergy6_false", "deadcity", vector():set(-262.572, -7.711, 171.618))
+    alife_create("af_evergy7_false", "deadcity", vector():set(-144.122, 9.233, -7.363))
+    alife_create("af_evergy8_false", "deadcity", vector():set(-332.403, -4.592, 28.745))
+    alife_create("af_evergy8_false", "deadcity", vector():set(113.238, -9.698, 165.567))
+    alife_create("af_evergy9_false", "deadcity", vector():set(-22.606, 6.340, -61.370))
+    alife_create("af_evergy10_false", "deadcity", vector():set(-120.656, 1.480, -76.319))
+    alife_create("af_evergy10_false", "deadcity", vector():set(-171.276, 3.870, -24.879))
+    alife_create("af_evergy10_false", "deadcity", vector():set(-43.362, 1.649, -85.473))
+    alife_create("af_evergy10_false", "deadcity", vector():set(33.547, 1.500, -83.213))
+    alife_create("af_evergy11_false", "deadcity", vector():set(-262.633, 2.587, 17.279))
+    alife_create("af_evergy11_false", "deadcity", vector():set(-62.818, 3.584, -145.652))
+    alife_create("af_evergy11_false", "deadcity", vector():set(61.626, 4.496, 35.437))
+    alife_create("af_evergy12_false", "deadcity", vector():set(-213.553, 6.399, 36.774))
+    alife_create("af_evergy12_false", "deadcity", vector():set(-364.182, -10.0596, 239.094))
+    alife_create("af_evergy12_false", "deadcity", vector():set(93.395, 1.369, 14.538))
+    alife_create("af_evergy14_false", "deadcity", vector():set(-372.440, -10.585, 216.857))
+    alife_create("af_evergy14_false", "deadcity", vector():set(-60.818, 3.584, -145.652))
+    alife_create("af_evergy15_false", "deadcity", vector():set(-101.352, -7.149, 207.834))
+    alife_create("af_evergy15_false", "deadcity", vector():set(-354.912, -10.807, 224.309))
+    alife_create("af_evergy15_false", "deadcity", vector():set(-369.328, -6.824, -197.565))
+    alife_create("af_evergy15_false", "deadcity", vector():set(101.859, -7.682, -158.344))
+    alife_create("af_evergy16_false", "deadcity", vector():set(-1.605, 11.448, 57.488))
+    alife_create("af_evergy16_false", "deadcity", vector():set(-365.596, -7.616, -217.844))
+    alife_create("af_evergy16_false", "deadcity", vector():set(97.144, -9.717, 169.547))
 
     -- спавним Варвару
     local obj = alife_create("varvara", "deadcity", vector():set(3.378602, 15.625038, 31.860179))
@@ -1007,11 +944,12 @@ function parallel_release(first_speaker, second_speaker)
     -- включаем эффекторы деактивации
     level.add_pp_effector("deadcity_wake_old.ppe", 4001, false)
 
-    local sobj, sect
     -- возвращаем погоду
     db.actor:disable_info_portion("parallel_mg")
     dsh_cop_weather.get_weather_mgr():force_update()
+
     -- удаляем аномалии
+    local sobj, sect
     for a = 1, table.getn(tbl_mg) do
         sobj = alife():object(tbl_mg[a])
         if sobj then
@@ -1020,8 +958,9 @@ function parallel_release(first_speaker, second_speaker)
     end
     tbl_mg = {}
     amk.del_variable("mg_tbl")
+
     -- удаляем предметы параллельного мира
-    for a = 1, 65534 do
+    for a = 1, 65535 do
         sobj = alife():object(a)
         if sobj then
             sect = sobj:section_name()
@@ -1032,13 +971,16 @@ function parallel_release(first_speaker, second_speaker)
             end
         end
     end
-    -- удаляем прибор
-    local id = amk.load_variable("pribor_mg1", nil)
-    local sobj = id and alife():object(id)
-    if sobj then
-        alife():release(sobj, true)
+
+    local obj = alife():story_object(story_ids.pribor_mg1)
+    if obj then
+        alife():release(obj, true)
     end
-    amk.del_variable("pribor_mg1")
+
+    local obj = alife():story_object(story_ids.petrovige)
+    if obj then
+        alife():release(obj, true)
+    end
 end
 
 -- ПЕЩЕРА
@@ -1170,7 +1112,7 @@ local tbl_switch = {
 function check_max()
     local sobj
     -- проверим живой ли Макс
-    for i = 0, 65534 do
+    for i = 0, 65535 do
         sobj = alife():object(i)
         if sobj and sobj:name() == 'max' and sobj:alive() then -- живой
             return true
@@ -1212,7 +1154,7 @@ function max_switch(actor, obj, params)
     local p = params[1]
     amk.save_variable("MaxSwitch", p) -- запомним схему прохождения
     -- создаем рюкзак Макса
-    sobj = alife():create("max_ruk", vector():set(-77.2018, -0.6892, 261.9612), 66338, 864)
+    alife_create("max_ruk", "promzone", vector():set(-77.2018, -0.6892, 261.9612))
 end
 
 -- пробка

@@ -740,8 +740,8 @@ function verka_spawn()
 end
 
 -- прекондишн наличия сгущёнки и монпасье у ГГ
-function has_repboxes()
-    return new_dialog.count_item("sguschenka") and new_dialog.count_item("sweets")
+function has_repboxes(first_speaker, second_speaker)
+    return new_dialog.count_item("sguschenka", 1) and new_dialog.count_item("sweets", 1)
 end
 
 -- передача сгущёнки и монпасье Харону
@@ -1458,7 +1458,7 @@ end
 
 -- проверка монпансье
 function check_monpansie()
-    return new_dialog.count_item("sweets", 1) and new_dialog.count_item("konfeta", 2)
+    return new_dialog.count_item("sweets", 1)
 end
 
 -- обмен частей монстров на деньги

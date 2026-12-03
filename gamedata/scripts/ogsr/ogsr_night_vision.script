@@ -1,0 +1,146 @@
+-- ==========================================================Настройки=================================================================
+-- Флаги
+local night_vision_fx_on
+
+-- Звуки
+local snd_nv_start = xr_sound.get_safe_sound_object("weapons\\nv_start") -- звук включения ПНВ
+local snd_nv_work  = xr_sound.get_safe_sound_object("weapons\\nv_loop")  -- звук работающего ПНВ
+local snd_nv_stop  = xr_sound.get_safe_sound_object("weapons\\nv_off")   -- звук выключения ПНВ
+
+-- Уровень громкости звуков
+local snd_nv_fx_volume        = 0.5 -- общий уровень громкости звуков
+local snd_nv_start_subvolume  = 1   -- громкость звука включения ПНВ
+local snd_nv_work_subvolume   = 0.3 -- громкость звука работающего ПНВ
+local snd_nv_stop_subvolume   = 1   -- громкость звука выключения ПНВ
+-- ====================================================================================================================================
+
+local function lcalls(count, radius, sub)
+    local cnt = count
+    nvg_distortion_timer = true
+    level.add_call(
+        function()
+            cnt = cnt - 2.5
+            local add = sub and cnt or (count - cnt)
+            cmd("r_pnv_radius", radius * (add / count))
+            cmd("r_pnv_position", add)
+            return cnt == 0
+        end,
+        function()
+            if sub then
+                cmd("r_pnv_mode", 0)
+            else
+                cmd("r_pnv_alfa_vignete", 1)
+            end
+            nvg_distortion_timer = nil
+        end
+    )
+end
+
+local function apply_nv_settings(section)
+    if not section then return end
+
+    local r_pnv_mode = get_u32(section, "r_pnv_mode", 0)
+    if r_pnv_mode > 0 then
+        local color = get_vector(section, "r_pnv_color")
+        local heat_fade_distance = get_vector(section, "heat_fade_distance")
+        local heat_vision_blurring = get_vector(section, "heat_vision_blurring")
+        local heat_vision_steps = get_vector(section, "heat_vision_steps")
+        cmd("pnv_color", string.format("%f,%f,%f", color.x, color.y, color.z))
+        cmd("r_pnv_noise", get_float(section, "r_pnv_noise"))
+        cmd("r_pnv_scanlines", get_float(section, "r_pnv_scanlines"))
+        cmd("r_pnv_scintillation", get_float(section, "r_pnv_scintillation"))
+        cmd("r_pnv_num_tubes", get_float(section, "r_pnv_num_tubes"))
+        cmd("r_pnv_gain_current", get_float(section, "r_pnv_gain_current"))
+        cmd("r_pnv_gain_offset", get_float(section, "r_pnv_gain_offset"))
+        cmd("r_pnv_size_vignet", get_float(section, "r_pnv_size_vignet"))
+        cmd("r_pnv_alfa_vignete", get_float(section, "r_pnv_alfa_vignete"))
+        cmd("r_pnv_washout_thresh", get_float(section, "r_pnv_washout_thresh"))
+        cmd("r_pnv_glitch", get_float(section, "r_pnv_glitch"))
+        cmd("r_pnv_mode", r_pnv_mode)
+        cmd("heat_fade_distance", string.format("%f,%f,%f", heat_fade_distance.x, heat_fade_distance.y, heat_fade_distance.z))
+        cmd("heat_vision_blurring", string.format("%f,%f,%f", heat_vision_blurring.x, heat_vision_blurring.y, heat_vision_blurring.z))
+        cmd("heat_vision_steps", string.format("%f,%f,%f", heat_vision_steps.x, heat_vision_steps.y, heat_vision_steps.z))
+        lcalls(100, get_float(section, "r_pnv_radius"), false)
+    end
+end
+
+local function snd_fx_start() -- Старт звукового сопровождения работы ПНВ
+    if snd_nv_start then
+        snd_nv_start:play_at_pos(db.actor, vector():set(0, 0, 0), 0, sound_object.s2d)
+        snd_nv_start.volume = snd_nv_fx_volume * snd_nv_start_subvolume
+    end
+    if snd_nv_work then
+        snd_nv_work:play_at_pos(db.actor, vector():set(0, 0, 0), 0, sound_object.s2d + sound_object.looped)
+        snd_nv_work.volume = snd_nv_fx_volume * snd_nv_work_subvolume
+    end
+end
+
+local function snd_fx_stop() -- Остановка звукового сопровождения работы ПНВ
+    if snd_nv_start:playing() then snd_nv_start:stop() end
+    if snd_nv_work:playing() then snd_nv_work:stop() end
+    if snd_nv_stop then
+        snd_nv_stop:play_at_pos(db.actor, vector():set(0, 0, 0), 0, sound_object.s2d)
+        snd_nv_stop.volume = snd_nv_fx_volume * snd_nv_stop_subvolume
+    end
+end
+
+local function turn_on_nv_fx(section) -- Старт ПНВ
+    apply_nv_settings(section)
+    night_vision_fx_on = true
+    snd_fx_start()
+end
+
+local function turn_off_nv_fx() -- Остановка ПНВ
+    if not is_nv_working() then return end
+    local section = get_nightvision_section_for_nv_fx()
+    lcalls(100, get_float(section, "r_pnv_radius", 0.5), true)
+    night_vision_fx_on = false
+    snd_fx_stop()
+end
+
+local function nv_fx_on() -- Старт/остановка работы прибора ПНВ
+    local section = get_nightvision_section_for_nv_fx()
+    if section then
+        turn_on_nv_fx(section)
+    end
+end
+
+function is_nv_working() return night_vision_fx_on end -- Проверка, включен ли ПНВ.
+
+function call_pnv()
+    if is_nv_working() then
+        turn_off_nv_fx()
+    else
+        nv_fx_on()
+    end
+end
+
+function get_nightvision_section_for_nv_fx()
+    local nv_in_slot = db.actor:item_in_slot(11)
+    return nv_in_slot and nv_in_slot:section()
+end
+
+local function try_to_restart_nv_fx() -- Восстанавливаем работу ПНВ после загрузки сейва
+    night_vision_fx_on = ogse.load_var("pnv", false)
+    cmd("r_pnv_mode", 0)
+    if is_nv_working() then
+        nv_fx_on() -- включаем обычный ПНВ
+    end
+end
+
+local function chek_drop_pnv(obj) -- Проверка выкладывания работающего ПНВ
+    if not db.actor:item_in_slot(11) and is_nv_working() then
+        ogsr_actor_animation.torch_and_nvg_switch(true)
+    end
+end
+
+local function on_save() -- Сохраняем состояние работы пнв
+    ogse.save_var("pnv", night_vision_fx_on)
+end
+
+function attach(sm)
+    sm:subscribe({signal = "on_first_update", fun = try_to_restart_nv_fx})
+    sm:subscribe({signal = "on_drop",         fun = chek_drop_pnv})
+    sm:subscribe({signal = "on_item_to_ruck", fun = chek_drop_pnv})
+    sm:subscribe({signal = "on_save",         fun = on_save})
+end

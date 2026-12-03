@@ -125,11 +125,12 @@ silencer_light_color                  = 0.6,0.5,0.3
 silencer_light_range                  = 0.01
 silencer_light_time                   = 0.2
 silencer_light_var_color              = 0.05
-silencer_light_var_range              = 0.5[wpn_sks_hud]:hud_base
-aim_hud_offset_pos                    = -0.078000,0.035000,-0.09
-aim_hud_offset_rot                    = -0.005500,0.000000,0.000000
-aim_hud_offset_pos_16x9               = -0.078000,0.035000,-0.09
-aim_hud_offset_rot_16x9               = -0.005500,0.000000,0.000000
+silencer_light_var_range              = 0.5
+[wpn_sks_hud]:hud_base
+aim_hud_offset_pos                    = -0.0785,0.035,-0.09
+aim_hud_offset_rot                    = -0.0055,0,0
+aim_hud_offset_pos_16x9               = -0.0785,0.035,-0.09
+aim_hud_offset_rot_16x9               = -0.0055,0,0
 
 anm_show                              = sks_draw, idle
 anm_show_empty                        = sks_draw, idle_empty
@@ -164,9 +165,9 @@ anm_shoot_aim                         = sks_shoot_aim, shoot
 anm_reload                            = sks_reload, reload
 anm_reload_empty                      = sks_reload_empty, reload_empty
 anm_reload_jammed                     = sks_misfire, misfire
-anm_reload_jammed_empty               = sks_misfire, misfire_last
-; anm_headlamp_on                       = sks_flash
-; anm_headlamp_on_empty                 = sks_flash, idle_empty
+anm_headlamp_on_empty               = sks_misfire, misfire_last
+anm_headlamp_on                       = sks_flash
+anm_headlamp_on_empty                 = sks_flash, idle_empty
 anm_gasmask                           = sks_clear
 anm_gasmask_empty                     = sks_clear, idle_empty
 

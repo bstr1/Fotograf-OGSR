@@ -694,24 +694,17 @@ function generic_rukzak_binder:net_spawn( data )
   self.object:set_callback(
     callback.use_object, generic_rukzak_binder.use_callback, self
   )
-  self.am:call( "on_ph_spawn", self.object, self )
   return true
 end
 
 
 function generic_rukzak_binder:update( delta )
   object_binder.update( self, delta )
-  self.am:call( "on_physic_obj_update", self.object, delta )
-  self.am:call(
-    "on_ph_update." .. self.object:id(), self.object, delta
-  )
 end
 
 
 function generic_rukzak_binder:net_destroy()
   self.object:set_callback( callback.use_object, nil )
-  self.am:call( "on_ph_net_destroy", self.object, self )
-  self.am:cleanup_signal_subs( "on_ph_update." .. self.object:id() )
   object_binder.net_destroy( self )
 end
 
@@ -1755,82 +1748,6 @@ function get_format_count( c, cd )
       return ", "
     end
   end
-end
-
-
-function on_inv_box_found( id, who )
-  local boxs = alife():object( id )
-  if not boxs then return end
-  if boxs:section_name() ~= "dsh_treasure_item" then return end
-  local items   = load_rukzak( id )
-  local changed = false
-  local allow_sms = false
-  local lname     = who.level_name
-  log3( "[%s]: on_inv_box_found trying: boxs: [%s], who: [%s], level: [%s]", script_name(), boxs:name(), who:name(), lname )
-  for _, item in ipairs( items ) do
-    if item.section == "zamok" then return false end
-    if item.section == "amk_metka" then allow_sms = true end
-  end
-  for _, item in ipairs( items ) do
-    if is_item_valuable( item ) and math.random() < 0.5 then
-      local count = item.count
-      local box_size
-      if item.game_type == "ammo" then
-        box_size = get_u32( item.section, "box_size" )
-      end
-      while count > 0 do
-        local sobj
-        if item.game_type == "ammo" then
-          if count > box_size then
-            sobj  = spawn_ammo_in_inv( item.section, box_size, who )
-            count = count - box_size
-          else
-            sobj  = spawn_ammo_in_inv( item.section, count,    who )
-            count = 0
-          end
-        else
-          if item.game_type == "weapon" then
-            sobj = spawn_weapon_in_inv( item.section, item.info, who )
-          else
-            sobj = spawn_item_in_inv( item.section, who )
-          end
-          count = count - 1
-        end
-        if item.condition < 100 then
-          local iitem = sobj:get_inventory_item()
-          iitem.item_condition = item.condition / 100
-        end
-		--[[
-        if not amk_offline_alife.items[ who.id ] then
-          amk_offline_alife.items[ who.id ] = {}
-        end
-        table.insert(
-          amk_offline_alife.items[ who.id ], {
-            id    = sobj.id,
-            lname = lname,
-            name  = sobj:name(),
-          }
-        )
-		]]
-      end
-      item.count = 0
-      changed = true
-    end
-  end
-  if changed then
-    save_rukzak( id, items )
-    log3( "[%s]: The backpack [%s] was hacked by [%s] on level [%s]", script_name(), boxs:name(), who:name(), lname )
-    op2.mylog( "[%s]: The backpack [%s] was hacked by [%s] on level [%s]", script_name(), boxs:name(), who:name(), lname )
-    if db.actor and allow_sms then
-      db.actor:give_game_news( "%c[255,160,160,160]" .. translate( "st_tip" ) .. "\\n"
-        .. "%c[red]ВНИМАНИЕ!\\n%c[default]Один из тайников на локации %c[255,255,127,80]"
-        .. dsh.remove_quotes( translate( boxs.level_name ) ) .. "%c[default] был кем-то вскрыт!", "ui\\ui_iconsTotal", Frect():set( 0, 846, 83, 47 ), 0, 60000
-      )
-      voice( [[device\pda\pda_sos]] ):play( db.actor, 0, sound_object.s2d )
-    end
-  end
-  add_gps_list( id )
-  return changed
 end
 
 

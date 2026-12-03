@@ -3318,7 +3318,7 @@ function shema_labs_otdal(first_speaker, second_speaker)
     dialogs.relocate_item_section(first_speaker, "shema_labs", "out", 1)
     dialogs.relocate_item_section(first_speaker, "vacsina_aks", "out", 1)
     dialogs.relocate_money(first_speaker, 20000, "in")
-    dialogs.relocate_item_section(second_speaker, "wpn_vityaz", "in", 1)
+    dialogs.relocate_item_section(second_speaker, "wpn_m700", "in", 1)
     dialogs.relocate_item_section(second_speaker, "ammo_7.62x51_ap", "in", 2)
 end
 
@@ -3353,11 +3353,11 @@ end
 function create_ograb_restr()
     local sobj = alife():create("space_restrictor", vector():set(-73.260, -6.454, 13.699), 3196, 70)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\ograb_restr1.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 1.2)
+    val_test.rewrite_restrictor(sobj, custom, 2)
 
     sobj = alife():create("space_restrictor", vector():set(-41.921, -6.241, -37.755), 4597, 34)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\ograb_restr2.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 1.2)
+    val_test.rewrite_restrictor(sobj, custom, 5)
 
     sobj = alife():create("space_restrictor", vector():set(-81.178, -4.940, -70.965), 2709, 16)
     custom = "[logic]\ncfg = scripts\\foto\\restr\\aground_antitaynik_restr.ltx"
