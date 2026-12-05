@@ -334,7 +334,7 @@ function start_fotograf()
 end
 
 function manuscript_spawn()
-    braad_test.spawn_ai_location("manuscript", vector():set(-540.472, 5.777, -131.298), "predbannik")
+    alife_create("manuscript", "predbannik", vector():set(-540.472, 5.777, -131.298))
     foto.mouse_create()
     boryan67.shubin_restr()
 end
@@ -354,59 +354,56 @@ function del_manuscript()
 end
 
 function trup_x16_spawn()
-    local obj = alife():create("trup_x16", vector():set(52.587, 5.584, 9.906), 5569, 317)
+    local obj = alife_create("trup_x16", "l08u_brainlab", vector():set(52.587, 5.584, 9.906))
     alife():assign_story_id(obj.id, story_ids.trup_x16)
     obj:set_health(0)
 end
 
 function trup_x10_spawn()
-    local obj = alife():create("trup_x10", vector():set(-55.946, -23.592, -3.479), 538, 379)
+    local obj = alife_create("trup_x10", "l10u_bunker", vector():set(-55.946, -23.592, -3.479))
     alife():assign_story_id(obj.id, story_ids.trup_x10)
     obj:set_health(0)
 end
 
 function x18_uber_spawn()
-    alife():create("tank1", vector():set(16.321, -10.820, -25.123), 5314, 140)
-    alife():create("tank2", vector():set(19.937, -10.821, -27.344), 5749, 140)
-    alife():create("tank3", vector():set(23.838, -10.817, -27.959), 6277, 140)
-    alife():create("tank4", vector():set(29.547, -10.823, -24.572), 6869, 139)
-    alife():create("tank5", vector():set(31.391, -10.823, -21.274), 7046, 139)
-    alife():create("tank6", vector():set(31.358, -10.814, -12.184), 7059, 139)
-
-    local obj = alife():create("uchen_06", vector():set(28.224, -6.619, -14.617), 6746, 141)
+    spawn_patrol("tank1", "tank1_walk")
+    spawn_patrol("tank2", "tank2_walk")
+    spawn_patrol("tank3", "tank3_walk")
+    spawn_patrol("tank4", "tank4_walk")
+    spawn_patrol("tank5", "tank5_walk")
+    spawn_patrol("tank6", "tank6_walk")
+    
+    local obj = spawn_patrol("uchen_06", "uchen_06_walk")
     alife():assign_story_id(obj.id, story_ids.uchen_06)
 
-    local obj = alife():create("uchen_x18_01", vector():set(28.433, -6.619, -18.404), 6807, 141)
+    local obj = spawn_patrol("uchen_x18_01", "uchen-x18_01_walk")
     alife():assign_story_id(obj.id, story_ids.uchen_x18_01)
 
-    local obj = alife():create("uchen_x18_02", vector():set(20.060, -6.618, -17.336), 5845, 141)
+    local obj = spawn_patrol("uchen_x18_02", "uchen-x18_02_walk")
     alife():assign_story_id(obj.id, story_ids.uchen_x18_02)
 
-    local obj = alife():create("uchen_x18_03", vector():set(22.896, -6.618, -17.007), 6194, 141)
+    local obj = spawn_patrol("uchen_x18_03", "uchen-x18_03_walk")
     alife():assign_story_id(obj.id, story_ids.uchen_x18_03)
 
-    local obj = alife():create("uchen_x18_04", vector():set(36.287, -6.360, -33.469), 7231, 143)
+    local obj = spawn_patrol("uchen_x18_04", "uchen-x18_04_walk")
     alife():assign_story_id(obj.id, story_ids.uchen_x18_04)
 end
 
 function x18_elektro_spawn()
-    alife():create("elektro_chimera", vector():set(10.402, -16.343, 72.666), 4377, 165)
+    alife_create("elektro_chimera", "l04u_labx18", vector():set(10.402, -16.343, 72.666))
 end
 
-----------------------------road_kontra_spawn----------------------------
-
+-- road_kontra_spawn
 function road_tonnel_spawn()
-    alife():create("tonnel_kontra", vector():set(-275.251, -0.078, 103.301), 63568, 1516)
+    spawn_patrol("tonnel_kontra", "road_tonnel")
 end
 
---------------------------dyshlo_kontra_spawn----------------------------
-
+-- dyshlo_kontra_spawn
 function dyshlo_kontra_spawn()
-    alife():create("dyshlo_kontra", vector():set(56.057, 29.905, -193.061), 351482, 0)
+    spawn_patrol("dyshlo_kontra", "dyshlo_monolith1")
 end
 
---------------------------actor_about_mutantes---------------------------
-
+-- actor_about_mutantes
 function about_bloodsucker()
     local snd_obj = xr_sound.get_safe_sound_object([[actor_about_mutantes\actor_bloodsucker]])
     snd_obj:play(db.actor, 0, sound_object.s2d)

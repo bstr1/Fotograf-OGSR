@@ -91,7 +91,7 @@ function transfer()
             sobj.ammo_type      = spawn.ammo_type
             local fl = flags8()
             fl:assign(spawn.addons or 0)
-            sobj.addon_flags = fl                  -- навесы
+            sobj.addon_flags = fl -- навесы
         end
         ogse.delete_var("tunnel_wpn")
     end

@@ -1565,7 +1565,7 @@ function spawn_restrov()
 
     local obj = alife_create("space_restrictor", "dyshlo", vector():set(-152.571, 12.971, 186.588))
     local custom = "[logic]\ncfg = scripts\\new\\restr\\und_island_sound.ltx"
-    val_test.rewrite_restrictor(obj, custom, 15)
+    val_test.rewrite_restrictor(obj, custom, 25)
 
     local obj = alife_create("space_restrictor", "dyshlo", vector():set(-159.810, 14.799, 182.142))
     local custom = "[logic]\ncfg = scripts\\new\\restr\\act_island.ltx"
@@ -1639,96 +1639,38 @@ end
 function island_skala()
     local obj = alife_create("space_restrictor", "dyshlo", vector():set(-149.258, 22.168, 179.264))
     local custom = "[logic]\ncfg = scripts\\new\\restr\\port_island.ltx"
-    val_test.rewrite_restrictor(obj, custom, 10)
+    val_test.rewrite_restrictor(obj, custom, 3)
 end
 
+-- bstr: чек монстров в округе для смски Сахарова, нафига это нужно?
 function scan_monster()
-    local dist = 30 -- дистанция в метрах
-    local obj, sobj
+    -- local dist = 30 -- дистанция в метрах
+    -- local obj, sobj
     if not db.actor or not db.actor:alive() then
         return
     end
-    for a = 1, 65535 do
-        obj = level.object_by_id(a) -- ищем на уровне
-        sobj = alife():object(a)
-        if sobj and obj and IsMonster(sobj) and obj:alive() and obj:position():distance_to(db.actor:position()) < dist then
-            return -- есть хоть один живой в радиусе
-        end
-    end
+    -- for a = 1, 65535 do
+    --     obj = level.object_by_id(a) -- ищем на уровне
+    --     sobj = alife():object(a)
+    --     if sobj and obj and IsMonster(sobj) and obj:alive() and obj:position():distance_to(db.actor:position()) < dist then
+    --         return -- есть хоть один живой в радиусе
+    --     end
+    -- end
     -- нет живых монстров в радиусе
     if not has_alife_info("enable_voice") then
         db.actor:give_info_portion("enable_voice")
     end
 end
 
-local tbl_marksman = {{
-    position = {
-        x = -160.052826,
-        y = 16.633885,
-        z = 217.854401
-    },
-    lv = 118274,
-    gv = 1,
-    sect = "marksman1"
-}, {
-    position = {
-        x = -177.912903,
-        y = 17.130827,
-        z = 206.783218
-    },
-    lv = 99062,
-    gv = 1,
-    sect = "marksman2"
-}, {
-    position = {
-        x = -201.556824,
-        y = 17.083298,
-        z = 188.734756
-    },
-    lv = 73241,
-    gv = 1,
-    sect = "marksman3"
-}, {
-    position = {
-        x = -196.239166,
-        y = 14.616874,
-        z = 165.503922
-    },
-    lv = 79252,
-    gv = 1,
-    sect = "marksman4"
-}}
--- создаем случайного стрелка
-function marksman_rnd()
-    -- при каждом вызове добиваемся гарантированного неповторения
-    local x = amk.load_variable("marksman", nil) -- читаем переменную
-    local y
-    repeat
-        y = math.random(table.getn(tbl_marksman)) -- выбираем случайного стрелка
-    until x ~= y -- повторяем если совпало
-    amk.save_variable("marksman", y) -- сохраняем значение
-    local a = tbl_marksman[y] -- получаем данные из таблицы
-    local sobj = alife():create(a.sect, vector():set(a.position.x, a.position.y, a.position.z), a.lv, a.gv) -- создаем стрелка
-    if sobj then
-        amk.save_variable("marksman_id", sobj.id) -- запоминаем ID
-    end
+-- Наёмники атакуют Ормонта
+function marksman_first()
+    spawn_patrol("marksman1", "mark2_walk")
+    spawn_patrol("marksman2", "mark1_walk")
 end
--- удаляем стрелка если он смотался
-function marksman_del()
-    amk.del_variable("marksman") -- удаляем переменную
-    local sobj_id = amk.load_variable("marksman_id", nil) -- читаем ид
-    if sobj_id then
-        local sobj = alife():object(sobj_id) -- получаем серверный объект
-        if sobj then
-            alife():release(sobj, true) -- удаляем серверный объект
-        end
-        amk.del_variable("marksman_id") -- удаляем переменную
-    end
-end
--- зачищаем переменные стрелка если он убит
-function marksman_clear()
-    amk.del_variable("marksman") -- удаляем переменную
-    amk.del_variable("marksman_id") -- удаляем переменную
+
+function marksman_second()
+    spawn_patrol("marksman3", "mark4_walk")
+    spawn_patrol("marksman4", "mark3_walk")
 end
 
 -- Таймер ожидания появления острова

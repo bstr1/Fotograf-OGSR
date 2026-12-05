@@ -98,3 +98,10 @@ function teleport_voronin_to_haron()
         end)
     end)
 end
+
+function teleport_test()
+    local actor_pos = vector():set(345.585, 5.68, -160.677)
+    local look_dir = vector():set(0, 0, 0)
+    db.actor:set_actor_position(actor_pos)
+    db.actor:set_actor_direction(-look_dir:getH())
+end

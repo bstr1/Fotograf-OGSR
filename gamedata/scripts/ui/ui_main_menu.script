@@ -204,7 +204,7 @@ function main_menu:OnKeyboard(dik, keyboard_action)
 			-- pokazometr.bablo()
 			
         elseif dik == DIK_keys.DIK_Z then -- personal_test
-            foto2.dark_anom_spawn()
+            xyz_teleportation.teleport_test()
             get_console():execute("main_menu off")
         elseif dik == DIK_keys.DIK_X then -- personal_test
             chetkiu.spawn_mg()

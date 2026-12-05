@@ -1,3 +1,4 @@
+-- bstr: перенести в fotograf.script
 function spawn_bluetree()
     alife_create("bluetree", "l05_bar", vector():set(-183.106, 1.047, 399.852))
 end

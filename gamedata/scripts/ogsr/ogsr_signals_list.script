@@ -13,7 +13,7 @@ addons = {
 	"dsh_sleep",
 	"fotograf",
 	"key_handlers",
-	"ogse_anomaly",
+	-- "ogse_anomaly",
 	"ogse_st_mgr",
 	"ogse_qt",
 	"ogse_surge_mgr",
@@ -26,4 +26,5 @@ addons = {
 	"ogse_torch",
 	"tunnel",
 	"treasure_manager",
+	"biodetector",
 }

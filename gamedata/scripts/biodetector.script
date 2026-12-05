@@ -1,93 +1,371 @@
-local counter = 1
-local max_count = 25 -- количество меток максимум
-local max_dist = 60 -- макс расстояние до цели
-local screen_max_dist = 100 -- макс расстояние в пикселях радара
-local center_x = 876 -- отсюда отсчитываем, центр радара
-local center_y = 140 -- отсюда отсчитываем, центр радара
-local tex_arr = {}
-local col_arr = {}
+-------------------------------------------------------------------------
+-- ƒинамический биорадар с локатором, затуханием и универсальным худом --
+-------------------------------------------------------------------------
 
-function draw_dot(dx, dy, color, tex)
-    local hud = get_hud()
-
-    local custom_static = hud:GetCustomStatic("target_dot_" .. counter)
-    if custom_static == nil then
-        hud:AddCustomStatic("target_dot_" .. counter, true)
-        custom_static = hud:GetCustomStatic("target_dot_" .. counter)
-    end
-
-    custom_static:wnd():SetWndPos(center_x + dx, center_y + dy)
-
-    tex = tex or [[biomap\white_dot]]
-    if not tex_arr[counter] or tex_arr[counter] ~= tex then
-        custom_static:wnd():InitTexture(tex)
-        tex_arr[counter] = tex
-    end
-    color = color or GetARGB(255, 255, 0, 0)
-    if not col_arr[counter] or col_arr[counter] ~= color then
-        custom_static:wnd():SetColor(color)
-        col_arr[counter] = color
-    end
-
+function attach(sm)
+	sm:subscribe({signal = "on_item_to_slot", fun = this.on_item_to_slot})
 end
 
-function transform_coords(tpos)
-    local sdir = device().cam_dir
-    local dir = tpos:sub(db.actor:position())
-    local dx = dir.x / max_dist * screen_max_dist
-    local dy = -dir.z / max_dist * screen_max_dist
-    local vect = vector():set(dx, 0, dy)
-    vect = vector_rotate_y(vect, math.atan2(-sdir.x, sdir.z) / math.pi * 180)
-    return vect.x, vect.z
+local detectors = {
+	["bioradar"] = true,
+	["bioradar2"] = true
+}
+local det_sect
+function on_item_to_slot(obj)
+	local sect = obj:section()
+	if detectors[sect] then
+		det_sect = sect
+		subscribe()
+	end
+end
+
+function on_drop_det(obj)
+	if not db.actor:item_in_slot(12) then
+		det_sect = nil
+		unsubscribe()
+	end
+end
+
+local signals
+function subscribe()
+	if not signals then
+		signals = {
+			{signal = "on_drop_before_all", fun = this.on_drop_det},
+			{signal = "on_item_to_ruck", fun = this.on_drop_det},
+			{signal = "on_update", fun = this.update}
+		}
+		local sm = ogsr_signals.get_mgr()
+		for _, s in ipairs(signals) do
+			sm:subscribe(s)
+		end
+	end
+end
+
+function unsubscribe()
+	if signals then
+		local sm = ogsr_signals.get_mgr()
+		for _, s in ipairs(signals) do
+			sm:unsubscribe(s)
+		end
+		signals = nil
+	end
+end
+
+local fading = true				-- затухание (без локатора не работает)
+local dynamic_bioradar = true	-- вращающийся локатор и затухание
+
+local counter = 1
+local max_count = 100	-- количество отображаемых объектов
+local max_dist = 60
+local screen_max_dist = 100
+local max_dist_rel = screen_max_dist/max_dist
+local biomap_x_offset = 2	-- смещение начала рисунка от правого кра¤ текстуры
+local biomap_y_offset = 16	-- смещение начала рисунка от верхнего кра¤ текстуры
+-- все координаты и размеры должны совпадать с указанными в конфиге текстуры
+local biomap_width = 256
+local biomap_heigth = 256
+-- верхний левый угол окна
+local biomap_x = 1024-biomap_width+biomap_x_offset		-- = 770
+local biomap_y = -biomap_y_offset						-- = -16
+local center_x = biomap_x+biomap_width/2
+local center_y = biomap_y+biomap_heigth/2
+-- коэф. сжати¤ в зависимоcти от разрешени¤
+local new_x, new_y
+local old_x = 0
+local old_y = 0
+local koef_x = 1
+local delta_x = 0
+
+local hud = get_hud()
+local dots = {}
+local tex = [[biomap\white_dot]]
+local detectorShowed = false
+local math_pi_180 = 180/math.pi
+local two_pi = 2*math.pi
+local biomap			 -- худ, окно вращающегос¤ локатора
+local angle = 0			 -- текущий угол локатора в радианах
+local step_angle = 1.5/math_pi_180 -- шаг за апдейт в радианах (скорость поворота)
+local alpha = 255			-- степень затухани¤
+local min_alpha = 0.2		-- % от полной ¤ркости в самом темном участке (интенсивность затухани¤)
+
+local colors = {
+	[ "npcs" ] = {
+		[ "rotan"         ] = { 64,  155, 155 },
+		[ "new_hell"      ] = { 192, 60,  196 },
+		[ "zanoza"        ] = { 64,  153, 79  },
+		[ "tushkano"      ] = { 64,  255, 255 },
+		[ "zombie"        ] = { 127, 127, 127 },
+		[ "tarakan"       ] = { 255, 0,   120 },
+		[ "carlic"        ] = { 64,  255, 255 },
+		[ "pseudodog"     ] = { 171, 94,  23  },
+		[ "bloodsucker"   ] = { 255, 0,   120 },
+		[ "oboroten"      ] = { 255, 0,   0   },
+		[ "rat_"          ] = { 1,   1,   254 },
+		[ "chimera"       ] = { 255, 0,   0   },
+		[ "flesh"         ] = { 64,  153, 79  },
+		[ "karlito"       ] = { 64,  255, 255 },
+		[ "psy_dog"       ] = { 171, 94,  23  },
+		[ "ghoul_"        ] = { 127, 127, 127 },
+		[ "spider"        ] = { 164, 153, 79  },
+		["cat_arachnophobia"]={ 164, 153, 79  },
+		[ "dog_"          ] = { 252, 158, 66  },
+		[ "bibliotekar"   ] = { 94,  3,   80  },
+		[ "deathclaw"     ] = { 94,  3,   80  },
+		[ "burer"         ] = { 0,   238, 255 },
+		[ "volkodav"      ] = { 1,   1,   254 },
+		[ "molerat"       ] = { 1,   1,   254 },
+		[ "gigant"        ] = { 255, 0,   255 },
+		[ "psyonik"       ] = { 0,   238, 255 },
+		[ "cat"           ] = { 252, 158, 66  },
+		[ "controller"    ] = { 0,   238, 255 },
+		[ "boar"          ] = { 64,  153, 79  },
+		[ "fracture"      ] = { 94,  3,   80  },
+		[ "polter"        ] = { 0,   238, 255 },
+		[ "kikimora"      ] = { 1,   1,   254 },
+		[ "kontroller"    ] = { 0,   238, 255 },
+		[ "nosales"       ] = { 64,  255, 255 },
+		[ "bear"          ] = { 64,  153, 79  },
+		[ "vypolzen"      ] = { 145, 71,  214 },
+		[ "snork"         ] = { 145, 71,  214 },
+		[ "vodjanoj"      ] = { 127, 127, 127 },
+		[ "zombie_plague" ] = { 127, 127, 127 }
+	},
+	[ "stalker"     ] = { 255, 255, 0   },
+	[ "corpse"      ] = { 127, 127, 127 },
+	[ "corpse_loot" ] = { 0,   0,   0   },
+	[ "actor"       ] = { 0,   255, 0   }
+}
+
+function getColor(obj)
+	if obj:is_actor() then
+		return colors["actor"]
+	else
+		if obj:is_stalker() then
+			if obj:alive() then
+				return colors["stalker"]
+			else
+				return colors["corpse"]
+			end
+		else
+			local sect, part = sectFound(obj:section())
+			if sect then
+				local sectData = colors["npcs"][sect]
+				local partOnBelt = (det_sect == "bioradar2")
+				if not partOnBelt and part then
+
+					for i = 1, #part do
+						if inventory.belt[part[i]] and inventory.belt[part[i]] > 0 then
+							partOnBelt = true
+							break
+						end
+					end
+
+					--[=[
+					for i = 1, #sectData["parts"] do
+						if inventory.on_belt(sectData["parts"][i]) then
+							partOnBelt = true
+							break
+						end
+					end
+					--]=]
+				end
+
+				if partOnBelt then
+					if obj:alive() then
+						return sectData
+					elseif not obj:alive() and obj:object_count() > 0 then
+						return colors["corpse_loot"]
+					else
+					    return colors["corpse"]
+					end
+				else
+					return nil
+				end
+			else
+				return nil
+			end
+        end
+    end
+end
+
+local sect_cache, part_cache = {}, {}
+local str_fnd = string.find
+function sectFound(sect)
+	if not sect_cache[sect] then
+		for k, v in pairs(colors["npcs"]) do
+			if str_fnd(sect, k) then
+				sect_cache[sect] = k
+				-- Manool: это дл¤ того, чтобы задавать цвет в конфиге
+--				local s = get_string(sect, "biodetector.color")
+--				if s then
+--					colors["npcs"][k] = string.explode(",", s, true)
+--				end
+				break
+			end
+		end
+	end
+
+	-- Manool: проверка на части будет проводитьс¤ из конфигов
+	if not part_cache[sect] then
+		part_cache[sect] = {}
+		local s = get_string(sect, "Spawn_Inventory_Item_Section")
+		if not s then goto SKIP end
+
+		-- Manool: это на случай, если строка такого вида: Spawn_Inventory_Item_Section = mutant_krovosos_red_jaw, 0.05, mutant_krovosos_jaw, 0.2
+		for k, v in pairs(parse_key_value(s)) do
+			table.insert(part_cache[sect], k)
+		end
+
+		if #part_cache[sect] < 1 then
+			table.insert(part_cache[sect], s)
+		end
+		:: SKIP ::
+	end
+
+	return sect_cache[sect], part_cache[sect]
 end
 
 function update()
-    local bio_belt = inventory.belt["bioradar"]
-    local custom_static
-    if bio_belt == nil then
-        local map = get_hud()
-        if map:GetCustomStatic("biomap") ~= nil then
-            custom_static = map:GetCustomStatic("biomap")
-            custom_static:wnd():SetWndPos(-1000, -1000)
-        end
-        for a = 1, max_count do
-            if map:GetCustomStatic("target_dot_" .. a) ~= nil then
-                custom_static = map:GetCustomStatic("target_dot_" .. a)
-                custom_static:wnd():SetWndPos(-100, -100)
-            end
-        end
-        return
-    end
-    local hud = get_hud()
-    if hud:GetCustomStatic("biomap") == nil then
-        hud:AddCustomStatic("biomap", true)
-    end
-    local biomap_static = hud:GetCustomStatic("biomap")
-    biomap_static:wnd():SetWndPos(752, 16)
-    counter = 1
-    local stalker, monster, x, y, o, so
-    for id, obj in pairs(db.storage) do
-        o = level.object_by_id(id)
-        so = alife():object(id)
-        if so and o then
-            stalker = IsStalker(so)
-            monster = IsMonster(so)
-            if (stalker or monster) and o:alive() and o:position():distance_to_xz(db.actor:position()) <= max_dist then
-                x, y = transform_coords(o:position())
-                draw_dot(x, y, nil, nil)
-                counter = counter + 1
-                if counter > max_count then
-                    break
-                end
-            end
-        end
-    end
-    if counter <= max_count then
-        for a = counter, max_count do
-            custom_static = hud:GetCustomStatic("target_dot_" .. a)
-            if custom_static ~= nil then
-                custom_static:wnd():SetWndPos(-100, -100)
-            end
-        end
-    end
+--    local t = profile_timer()
+--    t:start()
+	if det_sect and hud_present() then
+		detectorShowed = true
+		--get_console():execute("load ~~~ biomap on belt")
+
+		new_x = device().width
+		new_y = device().height
+		if new_x ~= old_x or new_y ~= old_y then
+			old_x = new_x
+			old_y = new_y
+			koef_x = (new_y/new_x)/(768/1024)
+			-- прив¤зываем к правому краю экрана
+			delta_x = 0
+			if koef_x > 1 then												-- 1280*1024 (чуть выт¤нуто по Y)
+				delta_x = 2
+			elseif koef_x < 1 then											-- широкоформат
+				delta_x = 20
+			end
+			biomap_x = 1024-biomap_width+biomap_x_offset+delta_x			-- 770 без дельты - базовое расширение движка
+			center_x = biomap_x+biomap_width/2
+			biodetectorRemove()
+			--get_console():execute("load ~~~ biomap created, koef_x: "..koef_x..", new_x: "..new_x..", biomap_x: "..biomap_x)
+		end
+		if not hud:GetCustomStatic("biomap") then
+			biomap=hud:AddCustomStatic("biomap", true):wnd()
+			biomap:SetWndPos(biomap_x, biomap_y)
+			if dynamic_bioradar then
+				biomap = hud:AddCustomStatic("biomap_sweep", true):wnd()
+				biomap:SetWndPos(biomap_x, biomap_y)
+			end
+		end
+
+		local actorPos = db.actor:position()
+		local objPos, x, y, dir, color, corner --, clsid
+		local custom_static
+		local dotName
+		local vect
+		local sdir = device().cam_dir
+
+		-- вращение локатора. угол от 0 до 2ѕи
+		if dynamic_bioradar then
+			angle=angle-step_angle
+			if angle < 0 then
+				angle = angle+two_pi
+			end
+			biomap:SetHeading(angle) -- поворачиваем локатор
+		end
+
+		counter = 1
+		for id,obj in pairs(db.creatures) do
+			-- clsid = obj:clsid()
+			objPos = obj:position()
+			if objPos:distance_to_xz(actorPos) <= max_dist and (obj:is_custom_monster() or obj:is_actor()) then
+				-- определ¤ем цвет
+				color = getColor(obj)
+				if color then -- есть цвет - рисуем
+					-- получаем координаты точки
+					dir = objPos:sub(actorPos)
+					vect = vector_rotate_y(vector():set(dir.x*max_dist_rel, 0, -dir.z*max_dist_rel), math.atan2(-sdir.x, sdir.z)*math_pi_180)
+					-- абсолютные координаты точки
+					x = vect.x*math.sqrt(koef_x)
+					y = vect.z
+
+					-- вычисл¤ем альфу
+					alpha = 255
+					if dynamic_bioradar and fading and id ~= db.actor:id() then			-- актор в центре не затухает
+						-- затухание в зависимости о углового рассто¤ни¤ до локатора. все переводим в диапазон от 0 до 2ѕи иначе глючит
+						corner = math.atan2(x,y)-angle+math.pi/2
+						while corner < 0 do
+							corner = corner+two_pi
+						end
+						--get_console():execute("load ~~~ atan2(x,y) "..math.atan2(x,y)..", angle: "..angle)
+
+						alpha = (1-corner/(two_pi))					-- % затухани¤
+						alpha = 255*(alpha+min_alpha*(1-alpha))		-- интенсивность
+						--get_console():execute("load ~~~ corner: "..corner..", alpha: "..alpha)
+					end
+					color = GetARGB(alpha,color[1],color[2],color[3])
+
+					-- координаты точки относительно биорадара
+					x = x+center_x
+					y = y+center_y
+					--get_console():execute("load ~~~ dot created, x: "..x..", y: "..y)
+
+					-- рисуем точку
+					dotName = "target_dot_"..counter
+					custom_static = hud:GetCustomStatic(dotName)
+					if not custom_static then
+						custom_static = hud:AddCustomStatic(dotName, true)
+						custom_static:wnd():InitTexture(tex)
+					end
+					custom_static:wnd():SetColor(color)
+					custom_static:wnd():SetWndPos(x, y)
+					dots[counter] = true
+					counter = counter+1
+					if counter > max_count then
+						break
+					end
+				end
+			end
+		end
+		if counter<=max_count then
+			-- зачистка неактуальных точек
+			for i = counter, max_count do
+				if dots[i] then
+					hud:RemoveCustomStatic("target_dot_"..i)
+					dots[i] = nil
+				end
+			end
+		end
+	else
+		if detectorShowed then
+			biodetectorRemove()
+		end
+	end
+--    t:stop()
+--    get_console():execute("load ~~~ TIME SPEND biodetector.update(): "..t:time())
+end
+
+function biodetectorRemove()
+	detectorShowed = false
+	if hud:GetCustomStatic("biomap") then
+		hud:RemoveCustomStatic("biomap")
+		-- убираем вращающийс¤ локатор
+		if hud:GetCustomStatic("biomap_sweep") then
+			hud:RemoveCustomStatic("biomap_sweep")
+		end
+		--get_console():execute("load ~~~ biomap removed: "..tostring(hud:GetCustomStatic("biomap")))
+	end
+	if dots then
+		local dotName
+		for i = 1, max_count do
+			if dots[i] then
+				dotName = "target_dot_"..i
+				if hud:GetCustomStatic(dotName) then
+					hud:RemoveCustomStatic(dotName)
+				end
+			end
+		end
+		dots = {}
+	end
 end

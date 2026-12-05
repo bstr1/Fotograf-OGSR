@@ -1,10 +1,3 @@
---[[---------------------------------------------------------------------------------------------------------------------------------
- File            : observer.script
- Description    : Наблюдатели
- Copyright        : 2012 © boryan67
- Author            : boryan67(Dracula) & Aleksandr44 
- Last edit        : 07.09.2012 
---]] --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Таблицы координат по локациям
 local tbl_promzone = {{
     position = {
@@ -1288,9 +1281,9 @@ local tbl_pripyat = {{
     lv = 259383,
     gv = 558
 }}
--------------------------------------------------------------------------------
+
 local observerID -- ИД НАБЛЮДАТЕЛЯ
--------------------------------------------------------------------------------
+
 function get_obj()
     local lev_name = level.name()
     local tbl = nil
@@ -1339,9 +1332,8 @@ function get_obj()
         end
         -- если поиск позиции прошел удачно, то спавним наблюдателя
         if num_pos then
-            local sim = alife()
             temp = tbl[num_pos]
-            local sobj = sim:create("observer_set", vector():set(temp.position.x, temp.position.y, temp.position.z),
+            local sobj = alife():create("observer_set", vector():set(temp.position.x, temp.position.y, temp.position.z),
                 temp.lv, temp.gv)
             if sobj then
                 obj = level.object_by_id(sobj.id) -- получаем клиентский объект
@@ -1354,16 +1346,14 @@ function get_obj()
         end
     end
 end
--------------------------------------------------------------------------------
 
 function del_obj()
     observerID = amk.load_variable("observer", 0)
     if observerID == 0 then
         return
     end
-    local sim = alife()
     local obj
-    local sobj = sim:object(observerID) -- получаем серверный объект
+    local sobj = alife():object(observerID) -- получаем серверный объект
     if sobj then
         obj = level.object_by_id(sobj.id)
     end -- получаем клиентский объект
@@ -1376,19 +1366,17 @@ function del_obj()
         })
     end
     if sobj then -- объект существует
-        sim:release(sobj, true) -- удаляем серверный объект
+        alife():release(sobj, true) -- удаляем серверный объект
         observerID = 0 -- чистим ID
         amk.save_variable("observer", observerID)
     end
 end
--------------------------------------------------------------------------------
 
 function on_start()
     observerID = amk.load_variable("observer", 0)
     local sobj, obj
-    local sim = alife()
     if observerID > 0 then -- ID существует
-        sobj = sim:object(observerID) -- получаем серверный объект
+        sobj = alife():object(observerID) -- получаем серверный объект
         if sobj then
             obj = level.object_by_id(sobj.id) -- получаем клиентский объект
             if obj then
@@ -1410,7 +1398,6 @@ function on_start()
         sar_respawn()
     end -- спавн Наблюдателей в Саркофаге
 end
--------------------------------------------------------------------------------
 
 -- респавн Наблюдателей в Саркофаге
 -- таблица координат Наблюдателей
@@ -1421,23 +1408,23 @@ local tbl_sar = {
     [4] = {'nablyudatel_04', vector():set(43.373, 53.577, 18.911), 7727, 1378},
     [5] = {'nablyudatel_05', vector():set(24.835, 50.938, 24.778), 5460, 1378}
 }
+
 function sar_respawn()
     local id, sobj, rec
-    local sim = alife()
     for n = 1, 5 do
         -- для начала почистим всех существующих Наблюдателей
         id = amk.load_variable("sar_observer" .. tostring(n), 0)
         if id > 0 then
-            sobj = sim:object(id)
+            sobj = alife():object(id)
             amk.del_variable("sar_observer" .. tostring(n))
             if sobj then
-                sim:release(sobj, true)
+                alife():release(sobj, true)
             end
         end
         -- заспавним снова
         rec = tbl_sar[n]
         if not has_alife_info(rec[1] .. '_dead') then -- если нет информации о его смерти
-            sobj = sim:create(rec[1], rec[2], rec[3], rec[4]) -- пересоздадим
+            sobj = alife():create(rec[1], rec[2], rec[3], rec[4]) -- пересоздадим
             if sobj then
                 amk.save_variable("sar_observer" .. tostring(n), sobj.id) -- запомним ид
             end

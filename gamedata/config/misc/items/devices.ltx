@@ -130,3 +130,88 @@ auto_attach            = false
 bone_name              = bip01_r_hand
 position_offset        = 0.0,0.0,0.0
 angle_offset           = 1.570790,1.570790,3.92699
+
+
+[nv_bad]:identity_immunities
+class                                    = II_ATTCH
+cform                                    = skeleton
+visual                                   = equipments\light_night.ogf
+radius                                   = 1
+description                              = nv_bad_descr
+
+slot                                     = 11
+default_to_ruck                          = false
+
+inv_name                                 = nv_bad
+inv_name_short                           = nv_bad
+inv_weight                               = 0.2
+
+inv_grid_width                           = 2
+inv_grid_height                          = 1
+inv_grid_x                               = 0
+inv_grid_y                               = 2
+cost                                     = 8500
+
+r_pnv_color                              = 0.1, 0.6, 0.3
+r_pnv_mode                               = 1
+r_pnv_noise                              = 0.15
+r_pnv_scanlines                          = 0.15
+r_pnv_radius                             = 0.45
+r_pnv_scintillation                      = 0.998
+
+r_pnv_num_tubes                          = 2
+r_pnv_gain_current                       = 2.0
+r_pnv_gain_offset                        = 1.0
+r_pnv_size_vignet                        = 0.1
+r_pnv_alfa_vignete                       = 1
+r_pnv_washout_thresh                     = 0.1
+r_pnv_glitch                             = 0
+
+[nv_good]:nv_bad
+description                              = nv_good_descr
+inv_name                                 = nv_good
+inv_name_short                           = nv_good
+inv_weight                               = 0.15
+inv_grid_width                           = 2
+inv_grid_height                          = 1
+inv_grid_x                               = 2
+inv_grid_y                               = 2
+cost                                     = 17500
+nightvision_sect                         = effector_nightvision_good
+
+r_pnv_color                              = 0.2, 0.9, 0.37
+r_pnv_mode                               = 1
+r_pnv_noise                              = 0.04
+r_pnv_scanlines                          = 0.05
+r_pnv_radius                             = 0.5
+r_pnv_scintillation                      = 0.999
+
+r_pnv_num_tubes                          = 2
+r_pnv_gain_current                       = 2
+r_pnv_gain_offset                        = 0.5
+r_pnv_size_vignet                        = 0.05
+r_pnv_alfa_vignete                       = 1
+r_pnv_washout_thresh                     = 0.4
+r_pnv_glitch                             = 0
+
+[nv_bast]:nv_bad
+description                              = nv_bast_descr
+inv_name                                 = nv_bast
+inv_name_short                           = nv_bast
+inv_weight                               = 0.13
+inv_grid_width                           = 2
+inv_grid_height                          = 1
+inv_grid_x                               = 4
+inv_grid_y                               = 2
+cost                                     = 45000
+nightvision_sect                         = effector_nightvision_bast
+
+r_pnv_color                              = 0.2, 0.8, 0.6
+r_pnv_mode                               = 3
+r_pnv_noise                              = 0.05
+r_pnv_scanlines                          = 0.05
+r_pnv_radius                             = 0.5
+r_pnv_scintillation                      = 0.998
+heat_fade_distance                       = 1.0, 10.0, 0.0, 0.0
+heat_vision_blurring                     = 0.0, 1.0, 0.0, 0.0
+heat_vision_steps                        = 0.0, 0.3, 0.5, 0.0

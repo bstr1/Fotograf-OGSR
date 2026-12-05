@@ -29,13 +29,12 @@ function dez_mask_teleport(first_speaker, second_speaker)
     dsh.wait_condition(function() return db.actor:dont_has_info("ui_talk") end, function()
         level.add_pp_effector("black.ppe", 2006, false)
         dsh.timeout(1000, function()
-            local sim = alife()
             local pos = patrol("dez_mask1_walk")
             local last = pos:count() - 1
             for a = 1, 65534 do
-                local sobj = sim:object(a)
+                local sobj = alife():object(a)
                 if sobj and sobj:section_name() == "dez_mask" then
-                    sim:teleport_object(a, pos:point(last), pos:level_vertex_id(last), pos:game_vertex_id(last))
+                    alife():teleport_object(a, pos:point(last), pos:level_vertex_id(last), pos:game_vertex_id(last))
                     break
                 end
             end
@@ -49,13 +48,12 @@ function dunya_teleport(first_speaker, second_speaker)
     dsh.wait_condition(function() return db.actor:dont_has_info("ui_talk") end, function()
         level.add_pp_effector("black.ppe", 2006, false)
         dsh.timeout(1000, function()
-            local sim = alife()
             local pos = patrol("dunya_from_swamp_way")
             local last = pos:count() - 1
             for a = 1, 65534 do
-                local sobj = sim:object(a)
+                local sobj = alife():object(a)
                 if sobj and sobj:section_name() == "dunya" then
-                    sim:teleport_object(a, pos:point(last), pos:level_vertex_id(last), pos:game_vertex_id(last))
+                    alife():teleport_object(a, pos:point(last), pos:level_vertex_id(last), pos:game_vertex_id(last))
                     break
                 end
             end
@@ -69,13 +67,12 @@ function verka_teleport(first_speaker, second_speaker)
     dsh.wait_condition(function() return db.actor:dont_has_info("ui_talk") end, function()
         level.add_pp_effector("black.ppe", 2006, false)
         dsh.timeout(1000, function()
-            local sim = alife()
-            local pos = patrol("verka1_walk")
+              local pos = patrol("verka1_walk")
             local last = pos:count() - 1
             for a = 1, 65534 do
-                local sobj = sim:object(a)
+                local sobj = alife():object(a)
                 if sobj and sobj:section_name() == "verka" then
-                    sim:teleport_object(a, pos:point(last), pos:level_vertex_id(last), pos:game_vertex_id(last))
+                    alife():teleport_object(a, pos:point(last), pos:level_vertex_id(last), pos:game_vertex_id(last))
                     break
                 end
             end
@@ -92,13 +89,12 @@ function ormant_teleport(first_speaker, second_speaker)
     dsh.wait_condition(function() return db.actor:dont_has_info("ui_talk") end, function()
         level.add_pp_effector("black.ppe", 2006, false)
         dsh.timeout(1000, function()
-            local sim = alife()
             local pos = patrol("orm_walk_1")
             local last = pos:count() - 1
-            for a = 1, 65534 do
-                local sobj = sim:object(a)
+            for a = 1, 65535 do
+                local sobj = alife():object(a)
                 if sobj and sobj:section_name() == "ormont" then
-                    sim:teleport_object(a, pos:point(last), pos:level_vertex_id(last), pos:game_vertex_id(last))
+                    alife():teleport_object(a, pos:point(last), pos:level_vertex_id(last), pos:game_vertex_id(last))
                     break
                 end
             end
@@ -113,11 +109,10 @@ end
 
 function mg_group_release()
     local mg_group_sids = {20048, 20049, 20050, 20051, 20052, 20053, 20054, 20055, 20056, 30198, 30199, 30223, 30224, 30231, 30232, 30235}
-    local sim = alife()
     for _, sid in ipairs(mg_group_sids) do
-        local sobj = sim:story_object(sid)
+        local sobj = alife():story_object(sid)
         if sobj then
-            sim:release(sobj, true)
+            alife():release(sobj, true)
         end
     end
 end
