@@ -31,7 +31,6 @@
 <info_portion id="music_swamp02"></info_portion>
 <info_portion id="music_mk04">
     <action>mauvais.music_mk04</action>
-    <action>fotograf.check_foto_smith</action>
 </info_portion>
 
 <!-- cars -->
@@ -1728,9 +1727,7 @@
 <info_portion id="naem_dyshlo_22_dead"></info_portion>
 <info_portion id="naem_dyshlo_23_dead"></info_portion>
 
-<info_portion id="blowout_end_dyshlo">
-    <action>fotograf.sms_plichko_dyshlo</action>
-</info_portion>
+<info_portion id="blowout_end_dyshlo"></info_portion>
 
 <info_portion id="plichko_tri_dialog_start">
     <task>dyshlo_glavar</task>
@@ -1828,7 +1825,6 @@
     <action>fotograf.pashka_spawn</action>
     <action>fotograf.taynik_shubin_spawn</action>
     <action>mauvais.timer_music_prip02</action>
-    <action>amk_mod.start_blow_timer</action>
 </info_portion>
 
 <info_portion id="pashka_one_dialog_start">
@@ -1862,9 +1858,7 @@
 
 <info_portion id="shubin_sar_enemy"></info_portion>
 
-<info_portion id="midnight_timer_start">
-    <action>transfer.SetSpeedTime</action>
-</info_portion>
+<info_portion id="midnight_timer_start"></info_portion>
 <info_portion id="midnight_timer_finish"></info_portion>
 
 <info_portion id="bluetree_spawn">
@@ -1874,7 +1868,6 @@
     <action>anomalia_spawn.spawn_zarskelet</action>
     <action>foto.spawn_zharks</action>
     <action>fotograf.spawn_inv_bluetree</action>
-    <action>fotograf.del_lch_bluetree</action>
     <action>fotograf.del_shubin_sar</action>
 </info_portion>
 
@@ -1971,9 +1964,7 @@
 <info_portion id="shubin_enemy3"></info_portion>
 <info_portion id="shubin_need_help"></info_portion>
 <info_portion id="shubin_first_help"></info_portion>
-<info_portion id="shubin_dialog_3_done">
-    <task>shubin_soul</task>
-</info_portion>
+<info_portion id="shubin_dialog_3_done"></info_portion>
 <info_portion id="shubin_dialog_4_done"></info_portion>
 
 <info_portion id="info_prip_zadan">

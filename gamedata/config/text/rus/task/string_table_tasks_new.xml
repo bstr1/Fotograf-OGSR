@@ -1694,23 +1694,6 @@
 </string>
 
 
-<string id="shubin_soul_task">
-    <text>Искупление</text>
-</string>
-
-<string id="shubin_soul_obj_01">
-    <text>Освободить души погибших сталкеров</text>
-</string>
-
-<string id="shubin_soul_obj_02">
-    <text>Освободить души погибших сталкеров</text>
-</string>
-
-<string id="shubin_soul_obj_03">
-    <text>Вернуться к Шубину</text>
-</string>
-
-
 <string id="sidor_brigadir_task">
     <text>Встретиться с Бригадиром</text>
 </string>

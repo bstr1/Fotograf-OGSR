@@ -357,7 +357,6 @@
     </phrase_list>
 </dialog>
 
-
 <!-- ФИЛИН -->
 <dialog id="sahar_trade">
     <has_info>filin_vino_dialog_done</has_info>
@@ -455,7 +454,6 @@
         </phrase>
     </phrase_list>
 </dialog>
-
 
 <!-- ДЯДЯ МИША -->
 <dialog id="bar_bar_barmen_start">
@@ -749,8 +747,6 @@
     </phrase_list>
 </dialog>
 
-
-<!-- МАЗАЙ -->
 <dialog id="freeman_change_predlag">
     <dont_has_info>freeman_turist_about_trade</dont_has_info>
     <phrase_list>
@@ -784,6 +780,7 @@
         </phrase>
     </phrase_list>
 </dialog>
+
 <dialog id="freeman_change">
     <has_info>freeman_turist_about_trade</has_info>
     <phrase_list>
@@ -928,6 +925,37 @@
     </phrase_list>
 </dialog>
 
+<dialog id="shurup_change">
+    <has_info>dezertir_car_dialog_done</has_info>
+    <phrase_list>
+        <phrase id="0">
+            <text>shurup_change_0</text>
+            <next>1</next>
+        </phrase>
+        <phrase id="1">
+            <text>shurup_change_1</text>
+            <next>2</next>
+            <next>3</next>
+            <next>4</next>
+        </phrase>
+        <phrase id="2">
+            <text>shurup_change_2</text>
+            <precondition>new_dialog.shurup_change_toplivo_have</precondition>
+            <text>svoboda_change_211</text>
+            <action>new_dialog.shurup_change_toplivo_otdal</action>
+        </phrase>
+        <phrase id="3">
+            <text>shurup_change_3</text>
+            <precondition>new_dialog.shurup_change_vodka_have</precondition>
+            <text>svoboda_change_212</text>
+            <action>new_dialog.shurup_change_vodka_otdal</action>
+        </phrase>
+        <phrase id="4">
+            <text>shurup_change_4</text>
+        </phrase>
+    </phrase_list>
+</dialog>
+
 <dialog id="totalizator">
     <precondition>totalizator.precond_2</precondition>
     <dont_has_info>totalizator</dont_has_info>
@@ -1051,6 +1079,7 @@
         </phrase>
     </phrase_list>
 </dialog>
+
 <dialog id="give_prize">
     <precondition>totalizator.precond</precondition>
     <dont_has_info>totalizator</dont_has_info>
@@ -1082,6 +1111,7 @@
         </phrase>
     </phrase_list>
 </dialog>
+
 <dialog id="give_dolg">
     <precondition>totalizator.precond_3</precondition>
     <phrase_list>
@@ -1095,6 +1125,7 @@
         </phrase>
     </phrase_list>
 </dialog>
+
 <dialog id="take_deposit">
     <precondition>totalizator.precond_4</precondition>
     <phrase_list>

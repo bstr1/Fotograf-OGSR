@@ -480,29 +480,29 @@
 <string id="svoboda_change_21">
   <text>У меня вот что есть на обмен:\n
 SIG SG552 Commando за 7 банок печёночного паштета.\n
-SIG SG551 за 6 бутылок водки.\n
-Винтовка M16A1 за 5 пачек копчёного бифштекса.\n
-Colt M4A1 за 5 суточных армейских сухпайков.\n
-FA MAS Prototype3 за 10 антирадов.\n
-SIG 550 снайперский за 3 двухсуточных армейских сухпайка.\n</text>
+HK G36E за 6 бутылок водки.\n
+M4A1 за 5 пачек копчёного бифштекса.\n
+FN2000 за 5 суточных армейских сухпайков.\n
+Steyr AUG A1 за 10 антирадов.\n
+HK 416A5 за 8 двухсуточных армейских сухпайка.\n</text>
 </string>
 <string id="svoboda_change_211">
   <text>Давай SIG SG552 Commando</text>
 </string>
 <string id="svoboda_change_212">
-  <text>Давай SIG SG551</text>
+  <text>Давай HK G36E</text>
 </string>
 <string id="svoboda_change_213">
-  <text>Давай Винтовку M16A1</text>
+  <text>Давай M4A1</text>
 </string>
 <string id="svoboda_change_214">
-  <text>Давай Colt M4A1</text>
+  <text>Давай FN2000</text>
 </string>
 <string id="svoboda_change_215">
-  <text>Давай FA MAS Prototype3</text>
+  <text>Давай Steyr AUG A1</text>
 </string>
 <string id="svoboda_change_216">
-  <text>Давай SIG 550 снайперский</text>
+  <text>Давай HK 416A5</text>
 </string>
 <string id="svoboda_change_217">
   <text>Не-е, по таким ценам - ну его... Я лучше с калашом похожу.</text>
@@ -527,6 +527,24 @@ SIG 550 снайперский за 3 двухсуточных армейски�
 </string>
 <string id="svoboda_change_411">
   <text>Давай армейские аптечки.</text>
+</string>
+
+<string id="shurup_change_0">
+  <text>Шуруп, мне нужна горючая смесь для огнемёта. %c[orange][Бартер]</text>
+</string>
+<string id="shurup_change_1">
+  <text>Расценки такие:\n
+150 горючей смеси за канистру с бензином, канистру с дизтопливом и баллон с коллоидным газом.\n
+150 горючей смеси за ящик водки.</text>
+</string>
+<string id="shurup_change_2">
+  <text>Как раз топливо взял.</text>
+</string>
+<string id="shurup_change_3">
+  <text>Держи 20 бутылок.</text>
+</string>
+<string id="shurup_change_4">
+  <text>Блин, забыл что-то взять.</text>
 </string>
 
 <string id="sahar_trade_0">

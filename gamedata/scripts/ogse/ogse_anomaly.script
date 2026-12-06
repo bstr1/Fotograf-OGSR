@@ -12,7 +12,7 @@ function attach(sm)
 	sm:subscribe({signal = "on_after_blowout",          fun = this.on_after_blowout})
 	sm:subscribe({signal = "on_anomaly_spawn",          fun = this.on_anomaly_spawn})
 	sm:subscribe({signal = "on_anomaly_net_destroy",    fun = this.on_anomaly_net_destroy})
-	sm:subscribe({signal = "on_first_update",           fun = this.debug_zone})
+	-- sm:subscribe({signal = "on_first_update",           fun = this.debug_zone})
 end
 
 local DISABLE_ANOMS_RESPAWN = false -- DBG

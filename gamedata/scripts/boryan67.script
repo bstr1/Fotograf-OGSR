@@ -963,7 +963,6 @@ local count_fotos = 0
 -- проверка, сколько ГГ сдал фоток для газеты
 function check_fotos(first_speaker, second_speaker)
     local info
-    local actor = db.actor
     count_fotos = 0
     -- подсчитываем количество отснятых перцев
     for a = 1, 100, 1 do
@@ -973,7 +972,7 @@ function check_fotos(first_speaker, second_speaker)
         end
     end
     -- проверяем остаток в инвентаре
-    actor:iterate_inventory(find_items, actor) -- перебираем инвентарь ГГ
+    db.actor:iterate_inventory(find_items, db.actor) -- перебираем инвентарь ГГ
     return count_fotos >= 50
 end
 
@@ -1240,9 +1239,8 @@ local tbl_priz = {"chernigov", "old_melnik", "vodka", "bread", "conserva", "kolb
 
 -- анализ нуждается ли ГГ в помощи
 function need_help(actor, obj)
-    local actor = db.actor
-    if actor.health < 0.75 or actor:get_bleeding() > 0.5 or InfectCount > 4000 or actor.radiation > 0.3 or actor.power <
-        0.5 or actor.thirst < 0.3 then
+    if db.actor.health < 0.75 or db.actor:get_bleeding() > 0.5 or InfectCount > 4000 or db.actor.radiation > 0.3 or db.actor.power <
+        0.5 or db.actor.thirst < 0.3 then
         if not has_alife_info("shubin_need_help") then
             db.actor:give_info_portion("shubin_need_help")
         end
@@ -1258,23 +1256,23 @@ end
 -- Шубин спешит на помощь
 function shubin_help(actor, obj)
     local item = nil
-    -----
-    if InfectCount > 8000 or actor.health < 0.25 then
+
+    if InfectCount > 8000 or db.actor.health < 0.25 then
         item = "medkit_scientic"
-    elseif InfectCount > 4000 or actor.health < 0.5 then
+    elseif InfectCount > 4000 or db.actor.health < 0.5 then
         item = "medkit_army"
-    elseif actor.health < 0.75 then
+    elseif db.actor.health < 0.75 then
         item = "medkit"
-    elseif actor.radiation > 0.3 then
+    elseif db.actor.radiation > 0.3 then
         item = "antirad"
-    elseif actor.power < 0.5 then
+    elseif db.actor.power < 0.5 then
         item = "energy_drink"
-    elseif actor.thirst < 0.3 then
+    elseif db.actor.thirst < 0.3 then
         item = "mineral"
-    elseif actor:get_bleeding() > 0.5 then
+    elseif db.actor:get_bleeding() > 0.5 then
         item = "bandage"
     end
-    ------
+
     if obj then
         local pos, lvid, gvid, sobj
         pos = obj:position()
@@ -1307,7 +1305,6 @@ function create_shubin(actor, obj)
         gvid = obj:game_vertex_id()
         sobj = alife():create("shubin", pos, lvid, gvid)
         if sobj then
-            amk.save_variable("ShubinID", sobj.id) -- сохраняем ИД        
             level.add_pp_effector("blink.ppe", 9112, false) -- создадим вспышку
             play_particle({
                 particle = "anomaly2\\group_items\\mauv_shubin",
@@ -1321,21 +1318,11 @@ end
 
 -- удаление Шубина
 function remove_shubin(actor, obj)
-    local shubin_id = amk.load_variable("ShubinID", nil)
-    if shubin_id then
-        local sobj = alife():object(shubin_id)
-        local obj = level.object_by_id(shubin_id)
-        if obj then
-            local pos = obj:position()
-            play_particle({
-                particle = "anomaly2\\group_items\\mauv_shubin_exit",
-                pos = pos,
-                sound = "$no_sound"
-            })
-        end
-        if sobj then -- Шубин существует
-            alife():release(sobj, true) -- удаляем серверный объект
-            amk.del_variable("ShubinID")
+    local obj
+    for a = 1, 65535 do
+        obj = alife():object(a)
+        if obj and obj:section_name() == "shubin" then
+            alife():release(obj, true)
             if has_alife_info("shubin_enemy") then
                 local snd_obj = xr_sound.get_safe_sound_object([[characters_voice\scenario\backup\shubin_wound]])
                 snd_obj:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
@@ -1370,7 +1357,6 @@ function GG_hit()
 end
 
 -- телепорт-заглушка в Х-16
-
 function x16_teleport()
     local actor = db.actor
     if actor and actor:alive() then

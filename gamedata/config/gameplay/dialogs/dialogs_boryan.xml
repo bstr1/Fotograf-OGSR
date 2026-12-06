@@ -2182,9 +2182,8 @@
         <phrase id="13">
             <text>shubin_3_13</text>
             <give_info>shubin_dialog_3_done</give_info>
-            <action>foto.dushelov_in</action>
-            <action>foto.spawn_krest_zone</action>
-            <action>mauvais.music_aver07</action>
+            <give_info>krest_finish</give_info>
+            <give_info>music_mk04</give_info>
         </phrase>
     </phrase_list>
 </dialog>
@@ -2220,8 +2219,8 @@
         <phrase id="6">
             <text>shubin_4_6</text>
             <give_info>shubin_dialog_4_done</give_info>
-            <action>fotograf.check_prip_zadan</action>
-            <action>foto.dushelov_out</action>
+            <give_info>info_prip_zadan</give_info>
+            <action>fotograf.sms_foto_smith</action>
         </phrase>
     </phrase_list>
 </dialog>

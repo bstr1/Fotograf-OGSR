@@ -192,8 +192,7 @@ function start_fotograf()
             not has_alife_info("dolg_ataka_have") and not has_alife_info("dolg_ataka_proval") then
             db.actor:give_info_portion("dolg_ataka_proval")
 
-        elseif has_alife_info("dolg_ataka_finish") and has_alife_info("blowout_end") and
-            not has_alife_info("blowout_end_dyshlo") then
+        elseif has_alife_info("dolg_ataka_finish") and not has_alife_info("blowout_end_dyshlo") then
             db.actor:give_info_portion("blowout_end_dyshlo")
 
         elseif has_alife_info("maroder_prom_01_dead") and has_alife_info("maroder_prom_02_dead") and
@@ -3301,7 +3300,7 @@ function sms_ploymar()
 end
 
 function del_stihoplet()
-    local obj = alife():story_object(story_ids.poet)
+    local obj = alife():story_object(story_ids.poet_dva)
     if obj then
         alife():release(obj, true)
     end
@@ -3817,10 +3816,6 @@ function actor_loshara_shubin()
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
-function sms_plichko_dyshlo()
-    news_manager.send_tip(db.actor, "%c[255,255,75,75]Это сержант Пличко.\\nЗайди ко мне, Фотограф,\\nесть важное дело.", nil, nil, 15000)
-end
-
 function killers6_dyshlo_spawn()
     alife():create("killer_dyshlo_21", vector():set(48.330, 15.368, 235.284), 343836, 1)
     alife():create("killer_dyshlo_22", vector():set(52.984, 15.456, 221.473), 349097, 1)
@@ -3977,15 +3972,6 @@ function shubin3_spawn()
     alife():assign_story_id(obj.id, story_ids.shubin3)
 end
 
--- Таймер отложенного диалога
-function check_prip_zadan()
-    dsh.start_gtimerDHMS("prip_zadan", 0, 0, 1, 0, "fotograf.info_prip_zadan")
-end
-
-function info_prip_zadan()
-    db.actor:give_info_portion("info_prip_zadan")
-end
-
 function set_polischuk_friend()
     local obj = level_object_by_sid(story_ids.polischuk)
     if obj then
@@ -4009,16 +3995,6 @@ function set_smith_enemy_bak()
     if obj then
         obj:set_relation(game_object.enemy, db.actor)
     end
-end
-
--- Таймер отложенного диалога
-function check_foto_smith()
-    dsh.start_gtimerDHMS("smith_foto_wait", 0, 0, 7, 0, "fotograf.sms_foto_smith")
-end
-
--- Проверка на прекондишен
-function timer_smith_foto_over(actor, npc)
-    return dsh.timer_exists("smith_foto_wait") == false
 end
 
 function sms_foto_smith()
@@ -4086,6 +4062,7 @@ end
 
 function pashka_spawn()
     local obj = alife():create("pashka", vector():set(-3.535, -5.160, 189.842), 97946, 534)
+    alife():assign_story_id(obj.id, story_ids.pashka)
 end
 
 function spawn_peschera_tayniki()
@@ -4161,38 +4138,24 @@ function del_brown_sar()
 end
 
 -- спавн Шубина в Саркофаге
-function shubin_sar_spawn(param1, param2)
-    local pos = vector():set(49.600, 16.874, 29.251) -- зададим позицию
-    local sobj = alife():create("shubin_sar", pos, 8680, 1423) -- создадим Шубина
-    if sobj then
-        amk.save_variable("ShubinSarID", sobj.id) -- сохраняем ИД        
+function shubin_sar_spawn()
+    local obj = spawn_patrol("shubin_sar", "shubin_sar_walk")
+    alife():assign_story_id(obj.id, story_ids.shubin_sar)
+
+    if obj then
         level.add_pp_effector("blink.ppe", 9115, false) -- создадим вспышку
-        -- amk_particle.amk_particle({particle="anomaly2\\group_items\\mauv_shubin", pos=pos, sound="$no_sound",true})
     end
 end
 
 -- удаление Шубина в Саркофаге
-function del_shubin_sar(actor, obj)
-    local shubinsar_id = amk.load_variable("ShubinSarID", nil)
-    if shubinsar_id then
-        local sobj = alife():object(shubinsar_id)
-        local obj = level.object_by_id(shubinsar_id)
-        if obj then
-            local pos = obj:position()
-            amk_particle.amk_particle({
-                particle = "anomaly2\\group_items\\mauv_shubin_exit",
-                pos = pos,
-                sound = "$no_sound"
-            })
-        end
-        if sobj then -- Шубин в Саркофаге существует
-            alife():release(sobj, true) -- удаляем серверный объект
-            amk.del_variable("ShubinSarID")
-            if has_alife_info("shubin_sar_enemy") then
-                local snd_obj = xr_sound.get_safe_sound_object([[characters_voice\scenario\backup\shubin_wound]])
-                snd_obj:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
-            end
-        end
+function del_shubin_sar()
+    local obj = alife():story_object(story_ids.shubin_sar)
+    if obj then
+        alife():release(obj, true)
+    end
+    if has_alife_info("shubin_sar_enemy") then
+        local snd_obj = xr_sound.get_safe_sound_object([[characters_voice\scenario\backup\shubin_wound]])
+        snd_obj:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
     end
 end
 
@@ -4281,19 +4244,6 @@ function set_enemyzation(community1, community2)
     relation_registry.set_community_goodwill("bratok", "actor", -5000)
     relation_registry.set_community_goodwill("newstalk", "actor", -5000)
     relation_registry.set_community_goodwill("hunter", "actor", -5000)
-end
-
-------------------------------------------------------------
-
-function set_lch_bluetree()
-    y_level.create_level_changer(30350, db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id(), 12377, 247, vector():set(-174.480, 0.870, 414.655), vector():set(0.0, 2.5, 0.0), "l05_bar", 1)
-end
-
-function del_lch_bluetree()
-    local sobj = alife():story_object(30350)
-    if sobj then
-        alife():release(sobj, true)
-    end
 end
 
 function start_actor_bluetree()

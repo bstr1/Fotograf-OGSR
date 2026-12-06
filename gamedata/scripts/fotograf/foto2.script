@@ -1856,7 +1856,7 @@ function kont_reorg()
     spawn_patrol("m_controller_normal", "catcher_vhod3_walk")
     spawn_patrol("m_controller_normal", "catcher_prison1_walk")
     spawn_patrol("m_controller_normal", "catcher_prison2_walk")
-    spawn_patrol("m_controller_normal_skin", "catcher_main_walk")
+    spawn_patrol("m_controller_normal", "catcher_main_walk")
 end
 
 local tbl_sectl = {

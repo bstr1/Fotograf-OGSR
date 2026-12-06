@@ -333,168 +333,6 @@ function mouse_release()
     end
 end
 
--- Кресты Шубина
--- таблица координат зон обнаружения
-local tbl_find = { -- МИРОТВОРЧЕСКИЙ КОРПУС
-{"find_good", vector():set(-48.991, 13.567, 135.425), 867579, 724}, -- 1
-{"find_good", vector():set(-39.253, 12.915, 132.294), 880588, 724}, -- 2
-{"find_bad", vector():set(-47.897, 13.434, 126.125), 867565, 724}, -- 3
--- БОЛОТА
-{"find_bad", vector():set(-77.599, 3.061, 242.264), 974587, 797}, -- 4
--- ПРОМЗОНА
-{"find_bad", vector():set(6.698, 11.809, -572.327), 204143, 965}, -- 5
-{"find_good", vector():set(191.050, 5.300, -196.293), 499616, 1147}, -- 6
-{"find_bad", vector():set(170.382, 6.500, 374.120), 484118, 1141}, -- 7
--- ЛЕС
-{"find_bad", vector():set(144.145, -0.441, -355.681), 1120283, 788}, -- 8
--- БАР
-{"find_bad", vector():set(212.687, 0.375, -56.850), 52165, 269}, -- 9
-{"find_good", vector():set(236.447, -0.066, -28.782), 59683, 265}, -- 10
-{"find_good", vector():set(230.825, -0.100, 52.979), 59075, 177}, -- 11
-{"find_good", vector():set(31.613, -0.100, 179.352), 20166, 243} -- 12
-}
-
--- таблица координат зон души
-local tbl_soul = { -- МИРОТВОРЧЕСКИЙ КОРПУС
-{"soul_good", vector():set(-51.238, 16.657, 135.906), 863434, 724, "af_shubin_artgood"},
-{"soul_good", vector():set(-41.402, 16.191, 133.089), 878414, 724, "af_shubin_artgood"},
-{"soul_bad", vector():set(-50.126, 16.761, 126.970), 864449, 724, "af_shubin_artbad"}, -- БОЛОТА
-{"soul_bad", vector():set(-75.131, 5.626, 242.349), 982120, 797, "af_shubin_artbad"}, -- ПРОМЗОНА
-{"soul_bad", vector():set(8.721, 15.001, -574.152), 207153, 965, "af_shubin_artbad"},
-{"soul_good", vector():set(189.147, 8.595, -196.273), 499127, 1147, "af_shubin_artgood"},
-{"soul_bad", vector():set(168.206, 9.502, 372.234), 481448, 1141, "af_shubin_artbad"}, -- ЛЕС
-{"soul_bad", vector():set(144.419, 2.611, -353.173), 1120286, 788, "af_shubin_artbad"}, -- БАР
-{"soul_bad", vector():set(214.461, 3.575, -58.645), 52680, 269, "af_shubin_artbad"},
-{"soul_good", vector():set(236.158, 2.753, -31.058), 60648, 267, "af_shubin_artgood"},
-{"soul_good", vector():set(230.730, 2.853, 50.584), 59071, 177, "af_evergy1_false"},
-{"soul_good", vector():set(34.108, 3.000, 179.997), 20610, 243, "af_shubin_artgood"}}
-
--- спавн рестрикторов зон
-function spawn_krest_zone()
-    local custom = "[logic]\ncfg = scripts\\foto\\restr\\krest_restr"
-    local custom_end = ".ltx"
-    local zone, sobj, str
-    local radius = 7 -- радиус зон
-    local count = amk.load_variable("KrestStep", 0)
-    if count == 0 then
-        -- начало, спавним МК
-        for a = 1, 3 do
-            zone = tbl_find[a] -- выбираем строку параметров из таблицы
-            sobj = alife():create("space_restrictor", zone[2], zone[3], zone[4]) -- создаем зону
-            str = custom .. tostring(a) .. custom_end
-            val_test.rewrite_restrictor(sobj, str, radius)
-        end
-        -- создадим рестриктор для реплики
-        local pos, lv, gv = vector():set(-48.991, 11.567, 135.425), 867579, 724
-        sobj = alife():create("space_restrictor", pos, lv, gv) -- создаем 
-        val_test.rewrite_restrictor(sobj, "[logic]\ncfg = scripts\\foto\\restr\\krest_restr.ltx", 60)
-    elseif count == 1 then
-        -- спавним Болото
-        local a = 4
-        zone = tbl_find[a] -- выбираем строку параметров из таблицы
-        sobj = alife():create("space_restrictor", zone[2], zone[3], zone[4]) -- создаем зону
-        str = custom .. tostring(a) .. custom_end
-        val_test.rewrite_restrictor(sobj, str, radius)
-        -- спавним Промзону
-        for a = 5, 7 do
-            zone = tbl_find[a] -- выбираем строку параметров из таблицы
-            sobj = alife():create("space_restrictor", zone[2], zone[3], zone[4]) -- создаем зону
-            str = custom .. tostring(a) .. custom_end
-            val_test.rewrite_restrictor(sobj, str, radius)
-        end
-        -- спавним Лес
-        local a = 8
-        zone = tbl_find[a] -- выбираем строку параметров из таблицы
-        sobj = alife():create("space_restrictor", zone[2], zone[3], zone[4]) -- создаем зону
-        str = custom .. tostring(a) .. custom_end
-        val_test.rewrite_restrictor(sobj, str, radius)
-        -- спавним Бар
-        for a = 9, 12 do
-            zone = tbl_find[a] -- выбираем строку параметров из таблицы
-            sobj = alife():create("space_restrictor", zone[2], zone[3], zone[4]) -- создаем зону
-            str = custom .. tostring(a) .. custom_end
-            val_test.rewrite_restrictor(sobj, str, radius)
-        end
-        -- создадим рестриктор для реплики
-        local pos, lv, gv = vector():set(212.687, 0.375, -56.850), 52165, 269
-        sobj = alife():create("space_restrictor", pos, lv, gv) -- создаем 
-        val_test.rewrite_restrictor(sobj, "[logic]\ncfg = scripts\\foto\\restr\\krest_restr.ltx", 65)
-    end
-end
-
--- спавн зоны обнаружения при входе в рестриктор
-function spawn_find_zone(actor, obj, p)
-    local zone = tbl_find[p[1]] -- выбираем строку параметров из таблицы
-    local sobj = alife():create(zone[1], zone[2], zone[3], zone[4]) -- создаем зону
-    if sobj then
-        amk.save_variable("KrestID", sobj.id) -- сохраним ИД
-    end
-end
-
--- удаление зоны по таймеру
-function del_zone(actor, obj, p)
-    local id = amk.load_variable("KrestID", nil)
-    if id then
-        local sobj = alife():object(id)
-        if sobj then
-            alife():release(sobj, true) -- удаляем серверный объект
-            amk.save_variable("KrestID", nil)
-        end
-    end
-end
-
--- спавн зоны души по сигналу дудки
-function spawn_soul_zone(actor, obj, p)
-    local zone = tbl_soul[p[1]] -- выбираем строку параметров из таблицы
-    local sobj = alife():create(zone[1], zone[2], zone[3], zone[4]) -- создаем зону
-    if sobj then
-        amk.save_variable("KrestID", sobj.id) -- сохраним ИД
-    end
-end
-
--- спавн артефакта
-function spawn_art(actor, obj, p)
-    local zone = tbl_soul[p[1]] -- выбираем строку параметров из таблицы
-    local sobj = alife():create(zone[5], zone[2], zone[3], zone[4]) -- создаем артефакт
-end
-
--- удаление финальной зоны по таймеру
-function del_krest_zone(actor, obj, p)
-    local sobj
-    for a = 1, 65534 do
-        sobj = alife():object(a)
-        if sobj and (sobj:section_name() == "krest_good" or sobj:section_name() == "krest_bad") then
-            alife():release(sobj, true)
-            break
-        end
-    end
-    local count = amk.load_variable("KrestStep", 0)
-    count = count + 1 -- увеличиваем счетчик зон
-    if count == 11 then -- все зоны пройдены
-        db.actor:give_info_portion("krest_finish") -- выдаем поршень
-        -- толкаем речь 
-        local sound = sound_object("ambient\\new\\actor_krest_end")
-        if sound then
-            sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
-        end
-        amk.save_variable("KrestStep", nil) -- чистим переменную
-    else
-        amk.save_variable("KrestStep", count) -- сохраняем счетчик
-    end
-end
-
--- убиваем актера
-function kill_actor(obj, p)
-    if db.actor then
-        db.actor:kill(db.actor)
-    end
-    -- выдаем реплику после смерти
-    local sound = sound_object("ambient\\new\\actor_krest_dead")
-    if sound then
-        sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
-    end
-end
-
 -- таблица подмен предметов
 local tbl_exchange = {
     ['statya_false'] = 'statya',
@@ -550,29 +388,6 @@ function speech_fake(actor, obj, p)
     if sound then
         sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
     end
-end
-
-local tbl_speech = {
-    ["predbannik"] = "ambient\\new\\actor_krest_1",
-    ["l05_bar"] = "ambient\\new\\actor_krest_5"
-}
-
--- реплики на локациях
-function speech_krest(actor, obj, p)
-    local lname = level.name() -- получим имя уровня
-    local sound = sound_object(tbl_speech[lname])
-    if sound then
-        sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
-    end
-end
-
-function dushelov_in(first_speaker, second_speaker)
-    dialogs.relocate_item_section(second_speaker, "dudka_shu", "in", 1)
-    dialogs.relocate_item_section(second_speaker, "dushelov", "in", 1)
-end
-
-function dushelov_out(first_speaker, second_speaker)
-    dialogs.relocate_item_section(second_speaker, "dudka_shu", "out", 1)
 end
 
 -- МГ параллельный мир
@@ -1320,15 +1135,17 @@ function an_spawn(anom_name, plosh, position, level_vertex_id, game_vertex_id, p
 end
 
 function spawn_zharks()
-    pos, lv, gv = vector():set(-183.106, 1.047, 399.852), 12377, 247 -- координаты точки 
-    an_spawn("blue_tree", 0.0, pos, lv, gv, 0.0001) -- создаем зону bluetree
-    pos, lv, gv = vector():set(-191.694, 0.611, 399.632), 12377, 247 -- координаты точки 
-    an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
-    pos, lv, gv = vector():set(-174.468, 1.506, 399.645), 12377, 247 -- координаты точки 
-    an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
-    pos, lv, gv = vector():set(-183.369, 1.434, 391.089), 12377, 247 -- координаты точки 
-    an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
-    pos, lv, gv = vector():set(-183.465, 0.641, 408.311), 12377, 247 -- координаты точки 
-    an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
+    -- bstr: нет сетки для аномалий и вылетает из-за blue_tree
+
+    -- pos, lv, gv = vector():set(-183.106, 1.047, 399.852), 12377, 247 -- координаты точки 
+    -- an_spawn("blue_tree", 0.0, pos, lv, gv, 0.0001) -- создаем зону bluetree
+    -- pos, lv, gv = vector():set(-191.694, 0.611, 399.632), 12377, 247 -- координаты точки 
+    -- an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
+    -- pos, lv, gv = vector():set(-174.468, 1.506, 399.645), 12377, 247 -- координаты точки 
+    -- an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
+    -- pos, lv, gv = vector():set(-183.369, 1.434, 391.089), 12377, 247 -- координаты точки 
+    -- an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
+    -- pos, lv, gv = vector():set(-183.465, 0.641, 408.311), 12377, 247 -- координаты точки 
+    -- an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
 end
 

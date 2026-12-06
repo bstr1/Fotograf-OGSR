@@ -1,0 +1,11 @@
+<w>
+    <file name="ui\ui_actor_sleep_screen">
+        <texture id="ui_inv_state_health" x="3224" y="1732" width="76" height="76"/>
+        <texture id="ui_inv_state_psy" x="3148" y="1732" width="76" height="76"/>
+        <texture id="ui_inv_state_bleeding" x="2996" y="1808" width="76" height="76"/>
+        <texture id="ui_inv_state_radiation" x="3072" y="1960" width="76" height="76"/>
+        <texture id="ui_inv_state_power" x="3148" y="2036" width="76" height="76"/>
+        <texture id="ui_inv_state_satiety" x="3072" y="2264" width="76" height="76"/>
+        <texture id="ui_inv_state_thirst" x="3224" y="1884" width="76" height="76"/>
+    </file>
+</w>

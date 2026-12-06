@@ -207,7 +207,7 @@ function main_menu:OnKeyboard(dik, keyboard_action)
             xyz_teleportation.teleport_test()
             get_console():execute("main_menu off")
         elseif dik == DIK_keys.DIK_X then -- personal_test
-            chetkiu.spawn_mg()
+            foto.mg_start_spawn()
             get_console():execute("main_menu off")
         elseif dik == DIK_keys.DIK_C then -- personal_test
             chetkiu.spawn_smg()

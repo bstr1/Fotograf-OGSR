@@ -23,6 +23,25 @@ map_chg = level.map_change_spot_hint
 
 ai = nil
 
+-- Добавил экспорт для движкового psHUD_Flags - level.get_hud_flags() и для HUD().GetUI()->GameIndicatorsShown() - level.game_indicators_shown().
+-- Константы для добавления в _g.script (пока не делал экспорт):
+HUD_CROSSHAIR         = 1 * 2 ^ 0
+HUD_CROSSHAIR_DIST    = 1 * 2 ^ 1
+HUD_WEAPON            = 1 * 2 ^ 2
+HUD_INFO              = 1 * 2 ^ 3
+HUD_DRAW              = 1 * 2 ^ 4
+HUD_CROSSHAIR_RT      = 1 * 2 ^ 5
+HUD_WEAPON_RT         = 1 * 2 ^ 6
+HUD_CROSSHAIR_DYNAMIC = 1 * 2 ^ 7
+HUD_CROSSHAIR_RT2     = 1 * 2 ^ 9
+HUD_DRAW_RT           = 1 * 2 ^ 10
+HUD_CROSSHAIR_BUILD   = 1 * 2 ^ 11
+
+-- Нормальный (копия движкового) способ проверить что игра показывает худ:
+function hud_present()
+	return level.game_indicators_shown() and level.get_hud_flags():is(bit_or(HUD_DRAW, HUD_DRAW_RT))
+end
+
 math_random = math.random--*********************************************************************************************************
 --==============================================================================================
 log1("--LUA version: ["..(jit.version or _VERSION).."]")

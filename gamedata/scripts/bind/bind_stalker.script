@@ -397,7 +397,6 @@ function actor_binder:update(delta)
     foto2.pro_info()
     fotograf.camera_update()
     fotograf.camera1_update()
-    transfer.GetTimeMidnight()
 
     if xrs_ai then
         xrs_ai.actor_update(delta)

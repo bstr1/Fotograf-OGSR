@@ -355,7 +355,6 @@
             <give_info>levsha_one_dialog_est</give_info>
             <action>fotograf.levsha_crystalls_otdal</action>
             <action>fotograf.check_time_levsha</action>
-            <action>amk_mod.start_blow_timer</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -929,7 +928,6 @@
             <text>sahar_tri_dialog_6</text>
             <give_info>sahar_tri_dialog_start</give_info>
             <action>fotograf.lavrov_pda_otdal</action>
-            <action>amk_mod.start_blow_timer</action>
             <action>mauvais.timer_music_poligon02</action>
             <action>fotograf.check_time_crystalls</action>
         </phrase>
@@ -5347,7 +5345,7 @@
         <phrase id="4">
             <text>plichko_one_dialog_4</text>
             <give_info>dolg_ataka_finish</give_info>
-            <action>amk_mod.start_blow_timer</action>
+            <give_info>voronin_dyshlo_spawn</give_info>
         </phrase>
     </phrase_list>
 </dialog>
@@ -5385,8 +5383,6 @@
             <text>plichko_tri_dialog_6</text>
             <give_info>plichko_tri_dialog_start</give_info>
             <action>fotograf.killers6_dyshlo_spawn</action>
-            <action>foto2.varvara_spawn</action>
-            <action>foto2.petrovige_spawn</action>
         </phrase>
     </phrase_list>
 </dialog>
@@ -5666,8 +5662,7 @@
 </dialog>
 
 <dialog id="smith_marodery_dialog">
-    <precondition>fotograf.timer_smith_foto_over</precondition>
-    <has_info>shubin_dialog_3_done</has_info>
+    <has_info>shubin_dialog_4_done</has_info>
     <dont_has_info>smith_marodery_dialog_start</dont_has_info>
     <phrase_list>
         <phrase id="0">
@@ -6941,7 +6936,6 @@
         <phrase id="8">
             <text>plichko_two_dialog_8</text>
             <give_info>dolg_ataka_finish</give_info>
-            <action>amk_mod.start_blow_timer</action>
         </phrase>
     </phrase_list>
 </dialog>

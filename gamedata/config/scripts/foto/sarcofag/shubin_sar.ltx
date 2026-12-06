@@ -71,7 +71,7 @@ target = actor
 meet = no_meet
 combat_ignore_cond = always
 danger = danger_condition
-on_timer = 3000 | remark@7 %=fotograf.dark_start +midnight_timer_start%
+on_timer = 3000 | remark@7 %=fotograf.dark_start +midnight_timer_start +midnight_timer_finish%
 on_info = {+shubin_sar_enemy} %=fotograf.del_shubin_sar%
 
 [remark@7]
@@ -96,7 +96,7 @@ target = actor
 meet = no_meet
 combat_ignore_cond = always
 danger = danger_condition
-on_timer = 3000 | {+midnight_timer_finish} remark@10 %=fotograf.dark_stop =fotograf.set_lch_bluetree%
+on_timer = 3000 | {+midnight_timer_finish} remark@10 %=fotograf.dark_stop =xyz_teleportation.sarcofag_to_bar%
 on_info = {+shubin_sar_enemy} %=fotograf.del_shubin_sar%
 
 [remark@10]

@@ -179,25 +179,9 @@
      </objective>
      <objective>
           <text>flight_island_obj_04</text>
+          <map_location_type hint="Сахаров">blue_location</map_location_type>
+          <object_story_id>uchen_saharov</object_story_id>
           <infoportion_complete>saharov_island_done</infoportion_complete>
-     </objective>
-</game_task>
-
-<game_task id="shubin_soul">
-     <title>shubin_soul_task</title>
-     <objective>
-          <text>shubin_soul_obj_01</text>
-          <icon>ui_iconsTotal_krest</icon>
-          <infoportion_complete>shubin_dialog_4_done</infoportion_complete>
-          <article>soul_poisk</article>
-     </objective>
-     <objective>
-          <text>shubin_soul_obj_02</text>
-          <infoportion_complete>krest_finish</infoportion_complete>
-     </objective>
-     <objective>
-          <text>shubin_soul_obj_03</text>
-          <infoportion_complete>shubin_dialog_4_done</infoportion_complete>
      </objective>
 </game_task>
 

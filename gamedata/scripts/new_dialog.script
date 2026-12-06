@@ -389,3 +389,113 @@ function freeman_ten_mutant_hand_kontroler_dal(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "medkit_army", "in", 5)
     dialogs.relocate_item_section(second_speaker, "antirad", "in", 5)
 end
+
+function svoboda_af_buliz_have()
+    return count_item("pashtet", 7)
+end
+
+function svoboda_af_buliz_dal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "pashtet", "out", 7)
+    dialogs.relocate_item_section(second_speaker, "wpn_sig550", "in", 1)
+end
+
+function svoboda_af_cry_2_have()
+    return count_item("vodka", 6)
+end
+
+function svoboda_af_cry_2_dal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "vodka", "out", 6)
+    dialogs.relocate_item_section(second_speaker, "wpn_g36", "in", 1)
+end
+
+function svoboda_af_simbion_have()
+    return count_item("meat", 5)
+end
+
+function svoboda_af_simbion_dal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "meat", "out", 5)
+    dialogs.relocate_item_section(second_speaker, "wpn_lr300", "in", 1)
+end
+
+function svoboda_gold_art_have()
+    return count_item("paek2", 5)
+end
+
+function svoboda_gold_art_dal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "paek2", "out", 5)
+    dialogs.relocate_item_section(second_speaker, "wpn_fn2000", "in", 1)
+end
+
+function svoboda_gold_art_famas_have()
+    return count_item("antirad", 10)
+end
+
+function svoboda_gold_art_famas_dal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "antirad", "out", 10)
+    dialogs.relocate_item_section(second_speaker, "wpn_aug", "in", 1)
+end
+
+function svoboda_af_spirit_1_have()
+    return count_item("paek2", 8)
+end
+
+function svoboda_af_spirit_1_dal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "paek2", "out", 8)
+    dialogs.relocate_item_section(second_speaker, "wpn_sig550_luckygun", "in", 1)
+end
+
+function svoboda_two_af_drops_have()
+    return count_item("oliv", 2)
+end
+
+function svoboda_two_af_drops_dal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "oliv", "out", 2)
+    dialogs.relocate_item_section(second_speaker, "ammo_5.56x45_ap", "in", 3)
+end
+
+function svoboda_two_af_blood_have()
+    return count_item("oreh", 2)
+end
+
+function svoboda_two_af_blood_dal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "oreh", "out", 2)
+    dialogs.relocate_item_section(second_speaker, "ammo_5.56x45_ss190", "in", 3)
+end
+
+function svoboda_two_af_electra_sparkler_have()
+    return count_item("galet_s", 2)
+end
+
+function svoboda_two_af_electra_sparkler_dal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "galet_s", "out", 2)
+    dialogs.relocate_item_section(second_speaker, "grenade_f1", "in", 3)
+end
+
+function svoboda_tri_af_ameba_slime_have()
+    return count_item("tush", 3)
+end
+
+function svoboda_tri_af_ameba_slime_dal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "tush", "out", 3)
+    dialogs.relocate_item_section(second_speaker, "medkit_army", "in", 2)
+end
+
+function shurup_change_toplivo_have()
+    return count_item("amk_kanistra", 1) and count_item("amk_kanistro", 1) and count_item("amk_ballon", 1)
+end
+
+function shurup_change_toplivo_otdal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "amk_kanistra", "out", 1)
+    dialogs.relocate_item_section(first_speaker, "amk_kanistro", "out", 1)
+    dialogs.relocate_item_section(first_speaker, "amk_ballon", "out", 1)
+    dialogs.relocate_item_section(second_speaker, "ammo_flame", "in", 1)
+end
+
+function shurup_change_vodka_have()
+    return count_item("vodka", 20)
+end
+
+function shurup_change_vodka_otdal(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "vodka", "out", 20)
+    dialogs.relocate_item_section(second_speaker, "ammo_flame", "in", 1)
+end

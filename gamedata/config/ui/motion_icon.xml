@@ -1,50 +1,89 @@
 
 <window x="0" y="0" w="640" h="480" r="227" g="121" b="222" texture="1">
 
-	<background  x="0" y="640" width="125" height="125">
-		<texture>ui_hud_stamina_full</texture>
+	<background x="0" y="0" width="1024" height="768">
+		<texture></texture>
+		<!-- Выносливость -->
+		<auto_static x="800" y="680" width="200" height="12" stretch="1">
+			<texture x="170" y="0" width="256" height="16">ui\reference_hud</texture>
+		</auto_static>
+		<!-- Выносливость -->
+		<auto_static x="783" y="680" width="13.333" height="13" stretch="1">
+			<texture x="64" y="0" width="32" height="32">ui\hud_status_symbols</texture>
+		</auto_static>
+
+
+		<!-- Шум иконка -->
+		<auto_static x="10" y="710" width="15" height="15" stretch="1">
+			<texture x="32" y="256" width="32" height="32">ui\reference_stealth</texture>
+		</auto_static>
+		<!-- Шум -->
+		<auto_static x="33" y="712" width="106.667" height="10" stretch="1">
+			<texture x="170" y="0" width="256" height="16">ui\reference_hud</texture>
+		</auto_static>
+
+
+		<!-- Видимость иконка -->
+		<auto_static x="10" y="737" width="15" height="15" stretch="1">
+			<texture x="0" y="256" width="32" height="32">ui\reference_stealth</texture>
+		</auto_static>
+		<!-- Видимость -->
+		<auto_static x="33" y="739" width="106.667" height="10" stretch="1">
+			<texture x="170" y="0" width="256" height="16">ui\reference_hud</texture>
+		</auto_static>
+
+		<!-- ХП -->
+		<auto_static x="783" y="646" width="13.333" height="13" stretch="1">
+			<texture x="0" y="0" width="32" height="32">ui\hud_status_symbols</texture>
+		</auto_static>
+		
+		<!-- Броня -->
+		<auto_static x="783" y="663" width="13.333" height="13" stretch="1">
+			<texture x="32" y="0" width="32" height="32">ui\hud_status_symbols</texture>
+		</auto_static>
 	</background>
-	
-	<state_normal x="38" y="36" width="65" height="75">
+
+
+	<state_normal x="-9999" y="210" width="21" height="22" stretch="1">
 		<texture>ui_hud_soldier_normal</texture>
 	</state_normal>
 
-
-	<state_crouch x="38" y="36" width="65" height="75">
+	<state_crouch x="-9999" y="210" width="21" height="22" stretch="1">
 		<texture>ui_hud_soldier_crouch</texture>
 	</state_crouch>
 
-	<state_creep x="38" y="36" width="65" height="75">
+	<state_creep x="-9999" y="210" width="21" height="22" stretch="1">
 		<texture>ui_hud_soldier_creep</texture>
 	</state_creep>
 
-	<state_climb x="38" y="36" width="65" height="75">
+	<state_climb x="-9999" y="210" width="21" height="22" stretch="1">
 		<texture>ui_hud_soldier_climb</texture>
 	</state_climb>
 
-	<state_run x="38" y="36" width="65" height="75">
+	<state_run x="-9999" y="210" width="21" height="22" stretch="1">
 		<texture>ui_hud_soldier_run</texture>
 	</state_run>
 
-	<state_sprint x="38" y="36" width="65" height="75">
+	<state_sprint x="-9999" y="210" width="21" height="22" stretch="1">
 		<texture>ui_hud_soldier_sprint</texture>
 	</state_sprint>
 
-	<power_progress  x="25" y="15" width="96" height="7" horz="1" min="0" max="100" pos="50">
-		<progress>
-			<texture>ui_hud_shk_stamina</texture>
+
+	<power_progress x="803" y="683" width="194.667" height="6" horz="1" min="0" max="100" pos="100">
+		<progress stretch="1">
+			<texture x="170" y="44" width="256" height="8">ui\reference_hud</texture>
 		</progress>
 	</power_progress>
-	
-	<luminosity_progress x="117" y="38" width="10" height="71" horz="0" min="0" max="100" pos="100">
-		<progress>
-			<texture>ui_hud_shk_light</texture>
+
+	<luminosity_progress x="35" y="741" width="103.667" height="6" horz="1" min="0" max="100" pos="100">
+		<progress stretch="1">
+			<texture x="40" y="40" width="176" height="6">ui\reference_stealth</texture>
 		</progress>
 	</luminosity_progress>
-	
-	<noise_progress x="19" y="38" width="10" height="71" horz="0" min="0" max="200" pos="100">
-		<progress>
-			<texture>ui_hud_shk_noise</texture>
+
+	<noise_progress x="35" y="714" width="103.667" height="6" horz="1" min="0" max="200" pos="100">
+		<progress stretch="1">
+			<texture x="296" y="40" width="176" height="6">ui\reference_stealth</texture>
 		</progress>
 	</noise_progress>
 </window>

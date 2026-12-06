@@ -84,8 +84,8 @@ meet = no_meet
 combat_ignore_cond = always
 danger = danger_condition
 on_info = {+tree_enemy} remark@2 %=killactor%
-on_actor_dist_ge_nvis = 35 | {+shubin_bluetree_dialog_soglasie} remark@2 %=fotograf.kill_actor_end%, {+shubin_bluetree_dialog_otkaz} remark@9 %+shubin_bluetree_dialog_done =amk_mod.start_blow_timer%
-on_timer = 90000 | {-actor_molodets} remark@9 %+shubin_bluetree_dialog_done =amk_mod.start_blow_timer% 
+on_actor_dist_ge_nvis = 35 | {+shubin_bluetree_dialog_soglasie} remark@2 %=fotograf.kill_actor_end%, {+shubin_bluetree_dialog_otkaz} remark@9 %+shubin_bluetree_dialog_done%
+on_timer = 90000 | {-actor_molodets} remark@9 %+shubin_bluetree_dialog_done% 
 
 [remark@9]
 target = actor
