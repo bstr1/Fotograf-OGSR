@@ -1105,40 +1105,6 @@
     <actor_dialog>haron_dialog_3</actor_dialog>
 </specific_character>
 
-<!--haron_dva-->
-<specific_character id="haron_dva" team_default = "1">
-    <name>Харон</name>
-    <icon>ui_npc_haron</icon>
-    <map_icon x="5" y="0"></map_icon>
-    <bio>gar_stalker_regular_bio</bio>
-
-    <class>haron_dva</class>
-    <community>newstalk</community>
-    <terrain_sect>stalker_terrain</terrain_sect>
-    <money min="10000" max="11000" infinitive="0"></money>
-
-    <rank>685</rank>
-    <reputation>80</reputation>
-
-    <visual>actors\haron</visual>
-    <snd_config>characters_voice\human_01\freedom\</snd_config>
-    <crouch_type>-1</crouch_type>
-
-    <supplies>
-    [spawn] \n
-    wpn_tt33 \n
-    ammo_7.62x25 = 3 \n
-    medkit = 1 \n
-    device_torch \n
-#include "gameplay\character_food.xml" \n
-#include "gameplay\character_drugs.xml"
-    </supplies>
-
-    <actor_dialog>haron_start_dialog</actor_dialog>
-    <start_dialog>hello_dialog</start_dialog>
-    <actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
-</specific_character>
-
 <!--bandit_01-->
 <specific_character id="bandit_01" team_default = "1">
     <name>GENERATE_NAME_bandit</name>

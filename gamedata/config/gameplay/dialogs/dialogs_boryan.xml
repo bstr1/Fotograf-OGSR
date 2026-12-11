@@ -963,7 +963,7 @@
             <text>petrograf_1_6</text>
             <give_info>petrograf_dialog_1_done</give_info>
             <give_info>petrograf_collect</give_info>
-            <action>petrograf.collect_priz</action>
+            <action>fotograf.collect_priz</action>
         </phrase>
         <phrase id="7">
             <text>petrograf_1_7</text>
@@ -975,7 +975,7 @@
 <dialog id="petrograf_dialog_2">
     <dont_has_info>petrograf_dialog_2_done</dont_has_info>
     <has_info>petrograf_collect</has_info>
-    <precondition>petrograf.collect_minerals</precondition>
+    <precondition>fotograf.collect_minerals</precondition>
     <phrase_list>
         <phrase id="0">
             <text>petrograf_2_0</text>
@@ -995,14 +995,14 @@
         </phrase>
         <phrase id="4">
             <text>petrograf_2_4</text>
-            <action>petrograf.transfer_minerals</action>
+            <action>fotograf.transfer_minerals</action>
             <give_info>petrograf_dialog_2_done</give_info>
         </phrase>
     </phrase_list>
 </dialog>
 
 <dialog id="petrograf_dialog_3">
-    <precondition>petrograf.has_perdonit</precondition>
+    <precondition>fotograf.has_perdonit</precondition>
     <phrase_list>
         <phrase id="0">
             <text>petrograf_3_0</text>
@@ -1030,7 +1030,7 @@
         </phrase>
         <phrase id="6">
             <text>petrograf_3_6</text>
-            <action>petrograf.transfer_perdonit</action>
+            <action>fotograf.transfer_perdonit</action>
             <give_info>transfer_perdonit</give_info>
         </phrase>
     </phrase_list>

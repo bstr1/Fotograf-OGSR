@@ -1,0 +1,19 @@
+<ui_texture>
+	<file_name>ui\ui_la_talk</file_name>
+
+	<texture id="ui_la_talk_new_bg" x="0" y="0" width="4096" height="3072" />
+
+	<texture id="ui_la_talk_bottom" x="0" y="3960" width="4096" height="136" />
+
+	<texture id="ui_la_blank" x="0" y="3992" width="8" height="8" />
+
+	<texture id="ui_la_talk3_dialogue_b"    x="0" y="3992" width="8" height="8" />
+	<texture id="ui_la_talk3_dialogue_back" x="0" y="4000" width="8" height="8" />
+	<texture id="ui_la_talk3_dialogue_e"    x="0" y="4008" width="8" height="8" />
+	<texture id="ui_la_talk3_dialogue2_b"    x="0" y="4016" width="8" height="8" />
+	<texture id="ui_la_talk3_dialogue2_back" x="0" y="4024" width="8" height="8" />
+	<texture id="ui_la_talk3_dialogue2_e"    x="0" y="4032" width="8" height="8" />
+
+	<texture id="ui_la_trade3_new_button_t" x="0" y="4040" width="8" height="8" />
+	<texture id="ui_la_trade3_new_button_h" x="0" y="4048" width="8" height="8" />
+</ui_texture>

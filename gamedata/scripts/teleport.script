@@ -1,6 +1,0 @@
--- bstr: перенести в другой файл
-function spawn_teleport12() -- телепорт, перебрасывающий к выходу из Пещеры
-    local se_obj = alife():create("m_teleport_12", vector():set(139.032, 30.808, 427.500), 172377, 1506)
-    alife():assign_story_id(se_obj.id, 30247)
-end
-

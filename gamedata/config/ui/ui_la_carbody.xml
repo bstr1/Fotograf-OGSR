@@ -1,0 +1,5 @@
+<ui_texture>
+	<file_name>ui\ui_la_carbody</file_name>
+
+	<texture id="ui_la_carbody_new_bg" x="0" y="0" width="4096" height="3072" />
+</ui_texture>

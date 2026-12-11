@@ -453,12 +453,14 @@
 		<mini_map  spot="treasure_spot_mini"/>
 	</treasure>
 
-	<treasure_spot  x="0" y="0" width="19" height="16" alignment="c" stretch="1" scale="1">
+	<treasure_spot  x="0" y="0" width="25" height="22" alignment="c" stretch="1">
 		<texture x="800" y="873" width="160" height="140">ui\ui_la_mapspots</texture>
 	</treasure_spot>
 
-	<treasure_spot_mini  x="0" y="0" width="15" height="15" alignment="c" stretch="1" scale="1">
-		<texture>ui_sm_mapQuest_gold</texture>
+	<treasure_spot_mini  x="0" y="0" width="20" height="20" alignment="c" stretch="1">
+		<texture x="800" y="873" width="160" height="140">ui\ui_la_mapspots</texture>
+		<texture_above x="0" y="784" width="80" height="80">ui\ui_la_mapspots</texture_above>
+		<texture_below x="80" y="784" width="80" height="80">ui\ui_la_mapspots</texture_below>
 	</treasure_spot_mini>
 
 

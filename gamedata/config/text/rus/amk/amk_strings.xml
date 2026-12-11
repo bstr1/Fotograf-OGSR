@@ -51,28 +51,6 @@
   <text>Погиб сталкер:</text>
 </string>
 
-<string id="alc_too_much_die">
-  <text>Уфф... Многовато выпил. Помереть теперь только!</text>
-</string>
-<string id="alc_too_much">
-  <text>Что-то перепил я малость...</text>
-</string>
-<string id="alc_todo_alcoholic">
-  <text>Ну вот, допился до алкоголизма</text>
-</string>
-<string id="alc_need_drink">
-  <text>Уф... Выпить бы малость...</text>
-</string>
-<string id="alc_need_drink_big">
-  <text>Уф... Совсем хреново! Водки бы выпить!</text>
-</string>
-<string id="alc_coded">
-  <text>Наконец-то закодировался...</text>
-</string>
-<string id="alc_no_more_need">
-  <text>Немного отвык от водяры... Главное продержаться теперь ещё недельку-другую...</text>
-</string>
-
 <string id="amk_sleep_title">
   <text>Сон</text>
 </string>

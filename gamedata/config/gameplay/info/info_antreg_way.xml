@@ -971,7 +971,7 @@
 <info_portion id="haron_spawn"></info_portion>
 
 <info_portion id="peschera_contra_spawn">
-    <action>teleport.spawn_teleport12</action>
+    <action>fotograf.spawn_teleport12</action>
     <action>mauvais.music_peschera_enter</action>
     <action>fotograf.actor_in_hell</action>
 </info_portion>
@@ -1442,8 +1442,8 @@
 </info_portion>
 
 <info_portion id="red_palatka_spawn">
-    <action>garry_object.palatka_spawn</action>
-    <action>garry_object.palatka_trup_spawn</action>
+    <action>foto2.palatka_spawn</action>
+    <action>foto2.palatka_trup_spawn</action>
 </info_portion>
 
 <info_portion id="genrih_dead"></info_portion>
@@ -1864,7 +1864,7 @@
 <info_portion id="bluetree_spawn">
     <action>fotograf.create_bluetree_restr</action>
     <action>fotograf.create_bluetree1_restr</action>
-    <action>garry_object.spawn_bluetree</action>
+    <action>foto2.spawn_bluetree</action>
     <action>anomalia_spawn.spawn_zarskelet</action>
     <action>foto.spawn_zharks</action>
     <action>fotograf.spawn_inv_bluetree</action>
@@ -1900,11 +1900,11 @@
 
 <!-- поршни Петрограф -->
 <info_portion id="petrograf_start">
-    <action>petrograf.create_petrograf</action>
+    <action>fotograf.create_petrograf</action>
 </info_portion>
 <info_portion id="petrograf_dialog_0_done"></info_portion>
 <info_portion id="perdonit_enable">
-    <action>petrograf.create_perdonit</action>
+    <action>fotograf.create_perdonit</action>
 </info_portion>
 <info_portion id="perdonit_taken"></info_portion>
 <info_portion id="petrograf_dialog_1_done"></info_portion>
@@ -2023,8 +2023,6 @@
     <action>foto.mouse_release</action>
 </info_portion>
 <!-- поршни кресты Шубина -->
-<info_portion id="krest_find_disable"></info_portion>
-<info_portion id="krest_dudka_used"></info_portion>
 <info_portion id="krest_finish"></info_portion>
 <!-- поршни МГ параллельный мир -->
 <info_portion id="parallel_mg"></info_portion>

@@ -26,16 +26,16 @@ end
 
 -- Callback на взятие предмета в инвентарь гг
 function actor_item_take(obj)
-    if obj ~= nil and RestrictionStock ~= nil then
-        restriction_stock.restriction_of_stock(obj, 0)
-    end
+    -- if obj ~= nil and RestrictionStock ~= nil then
+    --     restriction_stock.restriction_of_stock(obj, 0)
+    -- end
 end
 
 -- Callback на потерю предмета из инвенаря гг
 function actor_item_drop(obj)
-    if obj ~= nil and RestrictionStock ~= nil then
-        restriction_stock.restriction_of_stock(obj, 1)
-    end
+    -- if obj ~= nil and RestrictionStock ~= nil then
+    --     restriction_stock.restriction_of_stock(obj, 1)
+    -- end
 end
 
 -- Callback на апдейт актора  (работает постоянно)

@@ -1,7 +1,7 @@
 
 <window>
-	<minimap>
-		<level_frame x="9" y="6" width="177" height="185"/>
+	<minimap alpha="200">
+		<level_frame x="9" y="6" width="176" height="185"/>
 		
 		<background x="9" y="6" width="177" height="185" stretch="1"> 
 			<texture>ui_hud_la_map_simple</texture>

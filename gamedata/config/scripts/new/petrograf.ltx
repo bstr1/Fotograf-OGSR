@@ -20,7 +20,7 @@ target = actor
 combat_ignore_cond = always
 meet = no_meet
 danger = danger_condition
-on_actor_dist_ge_nvis = 3 | remark@2 %=petrograf.activate_0%
+on_actor_dist_ge_nvis = 3 | remark@2 %=fotograf.activate_0%
 
 ; начинаем активацию - стадия 0 - берем в руки и читаем читки заклинаний
 [remark@2]
@@ -29,7 +29,7 @@ combat_ignore_cond = always
 anim = probe_0
 meet = no_meet
 danger = danger_condition
-on_timer = 19000 | remark@3	%=petrograf.activate_1%
+on_timer = 19000 | remark@3	%=fotograf.activate_1%
 
 ; стадия 1 - Пердонит начинает активироваться
 [remark@3]
@@ -38,7 +38,7 @@ combat_ignore_cond = always
 anim = probe_0
 meet = no_meet
 danger = danger_condition
-on_timer = 3000 | remark@4 %=petrograf.activate_2%
+on_timer = 3000 | remark@4 %=fotograf.activate_2%
 
 ; стадия 2 -
 [remark@4]
@@ -47,7 +47,7 @@ combat_ignore_cond = always
 anim = probe_0
 meet = no_meet
 danger = danger_condition
-on_timer = 4000 | remark@5 %=petrograf.activate_3%
+on_timer = 4000 | remark@5 %=fotograf.activate_3%
 
 ; стадия 3 - 
 [remark@5]
@@ -56,7 +56,7 @@ combat_ignore_cond = always
 anim = probe_0
 meet = no_meet
 danger = danger_condition
-on_timer = 300 | nil %=petrograf.remove_petrograf% ;все, Петрографа удаляем
+on_timer = 300 | nil %=fotograf.remove_petrograf% ;все, Петрографа удаляем
 
 [danger_condition]
 ignore_distance = 0

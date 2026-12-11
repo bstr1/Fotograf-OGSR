@@ -194,8 +194,7 @@ local tbl_multiportions = {
     ["evergy2_true"] = "evergy2_true",
     ["statya"] = "statya",
     ["pribor_zh"] = "pribor_zh",
-    ["dudka"] = "dudka",
-    ["dudka_shu"] = "dudka_shu"
+    ["dudka"] = "dudka"
 }
 
 -- Прекондишены по заражению
@@ -321,21 +320,6 @@ function use_object(obj)
         if sound then
             sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
         end
-        -- или в другую дудку
-    elseif sect == "dudka_shu" then
-        -- закроем окно инвентаря
-        inv_wnd = level.main_input_receiver()
-        if inv_wnd then
-            inv_wnd:GetHolder():start_stop_menu(inv_wnd, true)
-        end
-        local sound = sound_object("anomaly\\dudka_shu")
-        if sound then
-            sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
-        end
-        if not has_alife_info("krest_dudka_used") then
-            db.actor:give_info_portion("krest_dudka_used")
-        end -- выдаем поршень использования
-        -- это прибор Живец-1
     elseif sect == "pribor_zh" then
         -- закроем окно инвентаря
         inv_wnd = level.main_input_receiver()
@@ -576,64 +560,6 @@ function InfectUpdate()
     FirstRun = false
 end
 
-local all_weight = 0
-local packet = net_packet()
-local get_ini = system_ini()
-function GetInvWeight()
-    all_weight = 0
-    local npc = db.actor
-    if npc ~= nil then
-        npc:iterate_inventory(check_all_actor_items, npc)
-    end
-    return all_weight
-end
-function check_all_actor_items(actor, item)
-    local add_weight = 0
-    local count = 0
-    local se_obj
-    local key_class
-    local section = item:section()
-    if section then
-        if get_ini:section_exist(section) then
-            if get_ini:line_exist(section, "inv_weight") then
-                if get_ini:line_exist(section, "class") then
-                    key_class = get_ini:r_string_wq(section, "class")
-                    if key_class == "AMMO" then
-                        se_obj = alife():object(item:id())
-                        packet = net_packet()
-                        cse_alife_item_ammo.STATE_Write(se_obj, packet)
-                        packet:r_seek(packet:w_tell() - 2)
-                        count = packet:r_u16() -- кол-во боеприпаса в пачке --
-                        add_weight = Get_ammo_weight(section, count)
-                    else
-                        add_weight = get_ini:r_float(section, "inv_weight")
-                    end
-                end
-                all_weight = all_weight + add_weight
-            end
-        end
-    end
-end
-
-function Get_ammo_weight(section, count)
-    local count_in_box = 0 -- кол-во патронов в полной пачке --
-    local box_weight = 0 -- вес полной пачки патронов --
-    if get_ini:section_exist(section) then
-        if get_ini:line_exist(section, "inv_weight") then
-            box_weight = get_ini:r_float(section, "inv_weight")
-        end
-
-        if get_ini:line_exist(section, "box_size") then
-            count_in_box = get_ini:r_float(section, "box_size")
-        end
-    end
-    if box_weight > 0 and count_in_box > 0 then
-        return (box_weight / count_in_box) * count
-    else
-        return 0
-    end
-end
-
 -- сообщения об удачном ограблении нычки
 local tbl_good =
     {"Вау, как мне повезло сегодня! Такой хабар с нычки чей-то снял - просто Клондайк! Низкий поклон за труды, продолжай в том же духе!",
@@ -728,14 +654,13 @@ end
 
 -- Создание Харона в МГ
 function haron_spawn()
-    local obj = alife():create("haronchik", vector():set(-296.28750610352, 9.6740570068359, -172.44869995117), 49266,
-        1199)
+    local obj = spawn_patrol("haronchik", "haronchik_walk")
     alife():assign_story_id(obj.id, story_ids.haronchik)
 end
 
 -- Создание Верки в МГ
 function verka_spawn()
-    local obj = alife():create("verka", vector():set(-71.179534912109, 1.2130371332169, -242.8204498291), 236993, 1259)
+    local obj = spawn_patrol("verka", "verka_walk")
     alife():assign_story_id(obj.id, story_ids.verka)
 end
 
@@ -780,8 +705,7 @@ end
 
 -- создание клада деда Западло
 function zapadlo_habar(first_speaker, second_speaker)
-    local sobj = alife():create("prip_1_ruk", vector():set(31.910470962524, 2.5804259777069, -139.71539306641), 141425,
-        459)
+    alife_create("prip_1_ruk", "l11_pripyat", vector():set(31.91, 2.58, -139.715))
 end
 
 local box_sections = {
@@ -840,9 +764,7 @@ end
 local function send_theft_sms(thief)
     local sms
     if thief == "verka" then
-        sms = tbl_1[math.random(1, table.getn(tbl_1))] .. tbl_2[math.random(1, table.getn(tbl_2))] ..
-                  tbl_3[math.random(1, table.getn(tbl_3))] .. tbl_4[math.random(1, table.getn(tbl_4))] ..
-                  "Верка Заподлянка."
+        sms = tbl_1[math.random(1, table.getn(tbl_1))] .. tbl_2[math.random(1, table.getn(tbl_2))] .. tbl_3[math.random(1, table.getn(tbl_3))] .. tbl_4[math.random(1, table.getn(tbl_4))] .. "Верка Заподлянка."
         news_manager.send_tip(db.actor, sms, 0, "stalker", 20000)
     else
         sms = tbl_good[math.random(table.getn(tbl_good))] .. " Дед Западло." -- получили случайное сообщение
@@ -1052,9 +974,6 @@ function voronin_priz(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "ammo_7.62x54r", "in", 1)
 end
 
--- ==================Добрый Шубин=================
-
--- Таблица возможных мест появления Шубина
 local tbl_shubin = { -- l03u_agr_underground
 {
     position = {
@@ -1404,8 +1323,7 @@ end
 
 -- проверка наличия подарков для Дуни
 function actor_present_have(first_speaker, second_speaker)
-    return new_dialog.count_item("beloe", 1) and new_dialog.count_item("kagor", 1) and
-               new_dialog.count_item("konfeta", 1)
+    return new_dialog.count_item("beloe", 1) and new_dialog.count_item("kagor", 1) and new_dialog.count_item("konfeta", 1)
 end
 
 -- передача подарков Дуне
@@ -1426,7 +1344,7 @@ function transfer_ration(first_speaker, second_speaker)
 end
 
 function create_dunya()
-    local obj = alife():create("dunya", vector():set(-317.342, 11.413, 60.872), 462787, 797) -- создаем Дульсинею
+    local obj = spawn_patrol("dunya", "dunya_walk")
     alife():assign_story_id(obj.id, story_ids.dunya)
 end
 
@@ -1484,18 +1402,6 @@ function dunya_transfer_2_sound()
     local sound = sound_object("ambient\\new\\actor_dunya_2")
     if sound then
         sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
-    end
-end
-
--- прекондишн для спавна из диалога, например
-function spawn_time(first_speaker, second_speaker)
-    return level.get_time_hours() >= 23 and has_alife_info("german_spasenie_gotovo") and level.name() == "hiding_road"
-end
--- проверка условий для спавна из спавн
-function spawn_time_action(first_speaker, second_speaker)
-    if spawn_time() then
-        -- собственно спавн
-        news_manager.send_tip(db.actor, "spawn_time") -- отладка, удалить
     end
 end
 

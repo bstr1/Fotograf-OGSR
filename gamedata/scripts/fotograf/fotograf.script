@@ -375,16 +375,16 @@ function x18_uber_spawn()
     local obj = spawn_patrol("uchen_06", "uchen_06_walk")
     alife():assign_story_id(obj.id, story_ids.uchen_06)
 
-    local obj = spawn_patrol("uchen_x18_01", "uchen-x18_01_walk")
+    local obj = spawn_patrol("uchen_x18_01", "uchen_x18_01_walk")
     alife():assign_story_id(obj.id, story_ids.uchen_x18_01)
 
-    local obj = spawn_patrol("uchen_x18_02", "uchen-x18_02_walk")
+    local obj = spawn_patrol("uchen_x18_02", "uchen_x18_02_walk")
     alife():assign_story_id(obj.id, story_ids.uchen_x18_02)
 
-    local obj = spawn_patrol("uchen_x18_03", "uchen-x18_03_walk")
+    local obj = spawn_patrol("uchen_x18_03", "uchen_x18_03_walk")
     alife():assign_story_id(obj.id, story_ids.uchen_x18_03)
 
-    local obj = spawn_patrol("uchen_x18_04", "uchen-x18_04_walk")
+    local obj = spawn_patrol("uchen_x18_04", "uchen_x18_04_walk")
     alife():assign_story_id(obj.id, story_ids.uchen_x18_04)
 end
 
@@ -811,18 +811,15 @@ local tbl_svd = {{
     lv = 1431070,
     gv = 791
 }}
+
 function freedom_stvol1_spawn()
     local a = tbl_svd[math.random(table.getn(tbl_svd))]
     alife():create("wpn_svu_nimble", vector():set(a.position.x, a.position.y, a.position.z), a.lv, a.gv)
 end
 
----------------------------------money-----------------------------------
-
 function money_2()
     db.actor:give_money(2000)
 end
-
-------------------------------start_foto---------------------------------
 
 function start_syujet()
     level.add_cam_effector("camera_effects\\prison_1.anm", 25, false, "")
@@ -843,7 +840,7 @@ function end_foto_video(actor, npc)
 end
 
 function spawn_edik_mafon()
-    alife():create("edik_mafon", vector():set(-95.506, -2.323, -52.635), 311893, 1566)
+    alife_create("edik_mafon", "hiding_road", vector():set(-95.506, -2.323, -52.635))
 end
 
 function add_actor_habar()
@@ -866,33 +863,40 @@ function actor_fotik1_not(first_speaker, second_speaker)
     return db.actor and not db.actor:object("wpn_foto1")
 end
 
------------------------------------baza_road_spawn---------------------------------------
-
 function road_baza_spawn()
-    alife():create("road_bandana", vector():set(287.292, 0.001, -41.518), 921997, 1678)
-    alife():create("road_bandana1", vector():set(261.680, 0.001, -40.765), 881600, 1678)
-    alife():create("road_bandana4", vector():set(287.380, 0.557, -36.486), 922943, 1678)
-    alife():create("road_bandana5", vector():set(257.357, 0.663, -42.100), 875292, 1666)
-    alife():create("road_soldat", vector():set(256.957, 0.001, -26.165), 874271, 1666)
-    alife():create("road_patrul1", vector():set(215.484, 0.001, -50.926), 813804, 1653)
-    alife():create("road_patrul2", vector():set(212.122, 0.005, -50.870), 807845, 1653)
-    alife():create("road_patrul3", vector():set(274.345, 0.005, -35.183), 902840, 1678)
-    alife():create("road_patrul4", vector():set(229.625, 0.005, 36.174), 834569, 1661)
-    alife():create("road_antigas1", vector():set(248.764, -0.001, 35.937), 861800, 1661)
-    alife():create("road_antigas2", vector():set(220.450, 0.150, 36.601), 821167, 1661)
-    alife():create("road_sniper", vector():set(215.002, 19.700, -5.175), 812785, 1654)
-    alife():create("road_vyshka1", vector():set(272.921, 18.247, 11.847), 900564, 1676)
-    alife():create("road_vyshka2", vector():set(271.615, 10.568, 10.899), 898217, 1676)
-    alife():create("road_patrul5", vector():set(205.461, 5.551, 28.271), 797477, 1654)
-    alife():create("road_vnutri1", vector():set(213.077, 5.550, -13.528), 809144, 1654)
-    alife():create("road_vnutri2", vector():set(210.947, 5.551, 2.177), 805654, 1654)
-    alife():create("road_vnutri3", vector():set(210.580, 5.550, 16.087), 805707, 1654)
-    alife():create("road_vnutri4", vector():set(216.187, 5.550, 30.691), 815323, 1654)
-    alife():create("road_vnutri5", vector():set(213.683, 5.550, -5.932), 810395, 1654)
-    alife():create("road_vnutri6", vector():set(215.588, 5.551, 23.289), 814099, 1654)
-    alife():create("road_vnutri7", vector():set(209.696, 7.795, -25.807), 804309, 1654)
-    alife():create("road_vnutri8", vector():set(210.076, 5.550, -8.612), 804447, 1654)
-    alife():create("road_vnutri9", vector():set(208.758, 1.105, -11.823), 802142, 1654)
+    spawn_patrol("road_bandana", "road_bandana_walk")
+    spawn_patrol("road_bandana1", "road_bandana1_walk")
+    spawn_patrol("road_bandana4", "road_bandana4_walk")
+    spawn_patrol("road_bandana5", "road_bandana5_walk")
+    spawn_patrol("road_soldat", "road_soldat_walk")
+    spawn_patrol("road_patrul1", "road_patrul1_walk")
+    spawn_patrol("road_patrul2", "road_patrul2_walk")
+    spawn_patrol("road_patrul3", "road_patrul3_walk")
+    spawn_patrol("road_patrul4", "road_patrul4_walk")
+    spawn_patrol("road_antigas1", "road_antigas1_walk")
+    spawn_patrol("road_antigas2", "road_antigas2_walk")
+    spawn_patrol("road_sniper", "road_sniper_walk")
+    spawn_patrol("road_vyshka1", "road_vyshka1_walk")
+    spawn_patrol("road_vyshka2", "road_vyshka2_walk")
+    spawn_patrol("road_patrul5", "road_patrul5_walk")
+    spawn_patrol("road_vnutri1", "road_vnutri1_walk")
+    spawn_patrol("road_vnutri2", "road_vnutri2_walk")
+    spawn_patrol("road_vnutri3", "road_vnutri3_walk")
+    spawn_patrol("road_vnutri4", "road_vnutri4_walk")
+    spawn_patrol("road_vnutri5", "road_vnutri5_walk")
+    spawn_patrol("road_vnutri6", "road_vnutri6_walk")
+    spawn_patrol("road_vnutri7", "road_vnutri7_walk")
+    spawn_patrol("road_vnutri8", "road_vnutri8_walk")
+    spawn_patrol("road_vnutri9", "road_vnutri9_walk")
+    spawn_patrol("baza_patrul1", "baza_patrul1_walk")
+    spawn_patrol("baza_patrul2", "baza_patrul2_walk")
+    spawn_patrol("baza_patrul3", "baza_patrul3_walk")
+    spawn_patrol("baza_ugarazhey", "baza_ugarazhey_walk")
+    spawn_patrol("baza_uvhoda", "baza_uvhoda_walk2")
+    spawn_patrol("baza_vyshka1", "baza_vyshka1_walk")
+    spawn_patrol("baza_vyshka2", "baza_vyshka2_walk")
+    spawn_patrol("baza_ohranauchen1", "baza_ohranauchen1_walk")
+    spawn_patrol("baza_ohranauchen2", "baza_ohranauchen2_walk")
 
     local obj = alife():create("uchen_01", vector():set(-50.268, 4.124, 291.767), 383404, 1585)
     alife():assign_story_id(obj.id, story_ids.uchen_01)
@@ -908,16 +912,6 @@ function road_baza_spawn()
 
     local obj = alife():create("uchen_05", vector():set(-57.696, 4.124, 292.996), 372735, 1585)
     alife():assign_story_id(obj.id, story_ids.uchen_05)
-
-    alife():create("baza_patrul1", vector():set(-5.956, 3.002, 305.586), 452766, 1585)
-    alife():create("baza_patrul2", vector():set(45.134, 2.299, 276.917), 537824, 1596)
-    alife():create("baza_patrul3", vector():set(45.313, 3.000, 333.382), 539086, 1602)
-    alife():create("baza_ugarazhey", vector():set(-81.392, 3.002, 315.798), 335941, 1565)
-    alife():create("baza_uvhoda", vector():set(-32.676, 4.135, 313.350), 410506, 1585)
-    alife():create("baza_vyshka1", vector():set(-46.968, 18.148, 363.720), 388888, 1584)
-    alife():create("baza_vyshka2", vector():set(7.094, 18.148, 250.290), 474420, 1579)
-    alife():create("baza_ohranauchen1", vector():set(-53.726, 4.125, 288.158), 378086, 1585)
-    alife():create("baza_ohranauchen2", vector():set(-37.874, 4.124, 296.386), 402849, 1585)
 end
 
 function enemy_soldaty(community1, community2)
@@ -957,61 +951,61 @@ function enemy_borovikov()
 end
 
 function spawn_usa_baza()
-    alife():create("nato_antigas1", vector():set(-526.428, 1.157, -142.743), 138247, 628)
-    alife():create("nato_antigas2", vector():set(-526.618, 1.440, -134.169), 138259, 628)
-    alife():create("nato_antigas3", vector():set(-529.746, 1.798, -126.307), 133217, 628)
-    alife():create("nato_antigas4", vector():set(-442.420, 1.766, -127.919), 265204, 643)
-    alife():create("nato_antigas5", vector():set(-442.833, -5.741, -141.927), 264077, 648)
-    alife():create("nato_antigas6", vector():set(-442.950, -5.742, -154.653), 264041, 648)
-    alife():create("nato_specnaz1", vector():set(-540.474, 5.775, -133.561), 118709, 626)
-    alife():create("nato_specnaz2", vector():set(-540.751, 9.743, -128.392), 117730, 626)
-    alife():create("nato_specnaz3", vector():set(-537.540, 9.744, -121.607), 122524, 626)
-    alife():create("nato_specnaz4", vector():set(-447.774, 1.823, -115.363), 256385, 643)
-    alife():create("nato_specnaz5", vector():set(-436.639, -5.740, -149.618), 273796, 648)
-    alife():create("nato_specnaz6", vector():set(-450.122, -0.902, -177.725), 252976, 647)
-    alife():create("nato_mask1", vector():set(-446.750, -5.741, -140.846), 258558, 644)
-    alife():create("nato_mask2", vector():set(-452.612, -5.741, -140.779), 248701, 644)
-    alife():create("nato_mask3", vector():set(-500.846, 1.519, -127.733), 177203, 628)
-    alife():create("nato_mask4", vector():set(-476.735, -0.779, -183.730), 214118, 647)
-    alife():create("nato_mask5", vector():set(-514.465, -0.683, -187.996), 155785, 629)
-    alife():create("nato_mask6", vector():set(-448.689, 1.366, -134.572), 255268, 643)
+    spawn_patrol("nato_antigas1", "antigas1_walk")
+    spawn_patrol("nato_antigas2", "antigas2_walk")
+    spawn_patrol("nato_antigas3", "antigas3_walk")
+    spawn_patrol("nato_antigas4", "antigas4_walk")
+    spawn_patrol("nato_antigas5", "antigas5_walk")
+    spawn_patrol("nato_antigas6", "antigas6_walk")
+    spawn_patrol("nato_specnaz1", "specnaz1_walk")
+    spawn_patrol("nato_specnaz2", "specnaz2_walk")
+    spawn_patrol("nato_specnaz3", "specnaz3_walk")
+    spawn_patrol("nato_specnaz4", "specnaz4_walk")
+    spawn_patrol("nato_specnaz5", "specnaz5_walk")
+    spawn_patrol("nato_specnaz6", "specnaz6_walk")
+    spawn_patrol("nato_mask1", "nato_mask1_walk")
+    spawn_patrol("nato_mask2", "nato_mask2_walk")
+    spawn_patrol("nato_mask3", "nato_mask3_walk")
+    spawn_patrol("nato_mask4", "nato_mask4_walk")
+    spawn_patrol("nato_mask5", "nato_mask5_walk")
+    spawn_patrol("nato_mask6", "nato_mask6_walk")
 end
 
 function spawn_usa_blokpost()
-    alife():create("usa_antigas1", vector():set(-553.561, 14.585, 275.467), 99665, 623)
-    alife():create("usa_antigas2", vector():set(-550.822, 14.568, 276.877), 103950, 623)
-    alife():create("usa_antigas3", vector():set(-560.208, 14.498, 293.099), 90385, 623)
-    alife():create("usa_mask1", vector():set(-553.178, 14.463, 289.640), 100757, 623)
-    alife():create("usa_mask2", vector():set(-538.075, 28.132, 283.652), 122064, 623)
-    alife():create("usa_mask3", vector():set(-499.283, 51.047, 354.921), 179974, 633)
-    alife():create("usa_specnaz1", vector():set(-562.797, 15.654, 266.985), 86321, 622)
-    alife():create("usa_specnaz2", vector():set(-563.491, 14.964, 289.301), 85304, 623)
+    spawn_patrol("usa_antigas1", "usa_antigas1_walk")
+    spawn_patrol("usa_antigas2", "usa_antigas2_walk2")
+    spawn_patrol("usa_antigas3", "usa_antigas3_walk")
+    spawn_patrol("usa_mask1", "usa_mask1_walk")
+    spawn_patrol("usa_mask2", "usa_mask2_walk")
+    spawn_patrol("usa_mask3", "usa_mask3_walk")
+    spawn_patrol("usa_specnaz1", "usa_specnaz1_walk")
+    spawn_patrol("usa_specnaz2", "usa_specnaz2_walk")
 end
 
 function spawn_stalkers_pred1()
-    alife():create("stalker_pred6", vector():set(-65.493, 1.566, 330.514), 841711, 718)
-    alife():create("stalker_pred8", vector():set(-65.929, 1.669, 349.060), 841733, 718)
+    spawn_patrol("stalker_pred6", "stalker_pred6_walk")
+    spawn_patrol("stalker_pred8", "stalker_pred8_walk")
 end
 
 function spawn_stalkers_pred2()
-    local obj = alife():create("maroder_trup", vector():set(-334.908, -6.098, 346.625), 427058, 663)
+    local obj = alife_create("maroder_trup", "predbannik", vector():set(-334.908, -6.098, 346.625))
     alife():assign_story_id(obj.id, story_ids.maroder_trup)
     obj:set_health(0)
 end
 
 function spawn_peschera_monstry()
-    alife():create("zombi_stalk1", vector():set(-268.193, 10.185, 239.227), 526701, 672)
-    alife():create("zombi_stalk1", vector():set(-268.193, 10.185, 239.227), 526701, 672)
-    alife():create("zombi_stalk2", vector():set(-268.193, 10.185, 239.227), 526701, 672)
-    alife():create("zombi_stalk2", vector():set(-268.193, 10.185, 239.227), 526701, 672)
-    alife():create("zombi_stalk3", vector():set(-268.193, 10.185, 239.227), 526701, 672)
-    alife():create("zombi_stalk3", vector():set(-268.193, 10.185, 239.227), 526701, 672)
-    alife():create("zombi_stalk4", vector():set(-268.193, 10.185, 239.227), 526701, 672)
-    alife():create("zombi_stalk4", vector():set(-268.193, 10.185, 239.227), 526701, 672)
-    alife():create("zombi_stalk5", vector():set(-268.193, 10.185, 239.227), 526701, 672)
-    alife():create("zombi_stalk6", vector():set(-268.193, 10.185, 239.227), 526701, 672)
-    alife():create("zombi_stalk7", vector():set(-268.193, 10.185, 239.227), 526701, 672)
-    alife():create("zombi_stalk8", vector():set(-268.193, 10.185, 239.227), 526701, 672)
+    spawn_patrol("zombi_stalk1", "zombi_stalk")
+    spawn_patrol("zombi_stalk1", "zombi_stalk")
+    spawn_patrol("zombi_stalk2", "zombi_stalk")
+    spawn_patrol("zombi_stalk2", "zombi_stalk")
+    spawn_patrol("zombi_stalk3", "zombi_stalk")
+    spawn_patrol("zombi_stalk3", "zombi_stalk")
+    spawn_patrol("zombi_stalk4", "zombi_stalk")
+    spawn_patrol("zombi_stalk4", "zombi_stalk")
+    spawn_patrol("zombi_stalk5", "zombi_stalk")
+    spawn_patrol("zombi_stalk6", "zombi_stalk")
+    spawn_patrol("zombi_stalk7", "zombi_stalk")
+    spawn_patrol("zombi_stalk8", "zombi_stalk")
 end
 
 ----------------------------------Фотографирование----------------------------
@@ -1215,184 +1209,175 @@ function del_metka_foto(sect, type)
     end
 end
 
-----------------------------end_fotografirovanie--------------------------
-
 function spawn_lager_uchen()
-    alife():create("kletka_cat", vector():set(-313.808, 2.3614, 64.402), 470437, 799)
-    alife():create("swamp_soldat1", vector():set(-287.077, 3.456, 78.259), 528518, 799)
-    alife():create("swamp_soldat2", vector():set(-299.397, 2.404, 61.833), 501174, 799)
-    alife():create("swamp_soldat3", vector():set(-300.435, 2.485, 67.626), 499660, 799)
+    spawn_patrol("kletka_cat", "kletka_cat_walk")
+    spawn_patrol("swamp_soldat1", "swamp_skit1_walk")
+    spawn_patrol("swamp_soldat2", "swamp_skit2_walk")
+    spawn_patrol("swamp_soldat3", "swamp_skit3_walk")
 
-    local obj = alife():create("swamp_soldat4", vector():set(-307.158, 2.426, 62.021), 484402, 799)
+    local obj = spawn_patrol("swamp_soldat4", "swamp_skit4_walk")
     alife():assign_story_id(obj.id, story_ids.lazarev)
 
-    alife():create("swamp_soldat5", vector():set(-211.949, 2.676, 67.251), 692474, 799)
-    alife():create("swamp_soldat6", vector():set(-212.776, 2.833, 72.240), 690943, 799)
-    alife():create("swamp_soldat7", vector():set(-323.282, 2.254, 63.664), 448756, 799)
-    alife():create("swamp_soldat8", vector():set(-323.469, 2.291, 72.433), 448780, 799)
+    spawn_patrol("swamp_soldat5", "swamp_skit5_walk")
+    spawn_patrol("swamp_soldat6", "swamp_skit6_walk")
+    spawn_patrol("swamp_soldat7", "swamp_skit7_walk")
+    spawn_patrol("swamp_soldat8", "swamp_skit8_walk")
 end
 
 function spawn_doktor_monstry()
-    alife():create("doktor_dog", vector():set(194.563, 2.801, -40.246), 1571917, 799)
-    alife():create("doktor_izlom", vector():set(188.591, 2.801, -36.130), 1558273, 799)
-    alife():create("doktor_flesh", vector():set(184.964, 2.716, -20.105), 1550743, 799)
-    alife():create("doktor_cat", vector():set(190.041, 3.500, -41.372), 1561267, 799)
-    alife():create("doktor_zombie1", vector():set(191.838, 2.815, -39.280), 1565820, 799)
-    alife():create("doktor_zombie2", vector():set(198.464, 2.800, -38.992), 1579494, 799)
-    alife():create("doktor_zombie3", vector():set(198.447, 2.800, -37.182), 1579502, 799)
-    alife():create("doktor_zombie4", vector():set(196.817, 2.801, -39.648), 1576460, 799)
+    spawn_patrol("doktor_dog", "doktor_dog_walk")
+    spawn_patrol("doktor_izlom", "doktor_izlom_walk")
+    spawn_patrol("doktor_flesh", "doktor_flesh_walk")
+    spawn_patrol("doktor_cat", "doktor_cat_walk")
+    spawn_patrol("doktor_zombie1", "doktor_zombie1_walk")
+    spawn_patrol("doktor_zombie2", "doktor_zombie2_walk")
+    spawn_patrol("doktor_zombie3", "doktor_zombie3_walk")
+    spawn_patrol("doktor_zombie4", "doktor_zombie4_walk")
 end
 
 function spawn_cat_trup1()
-    local obj = alife():create("cat_trup1", vector():set(-314.999, 2.3615, 66.512), 467373, 799)
+    local obj = alife_create("cat_trup1", "swamp", vector():set(-314.999, 2.3615, 66.512))
     obj:set_health(0)
 end
 
 function spawn_cat_trup2()
-    local obj = alife():create("cat_trup2", vector():set(-314.291, 2.3612, 67.084), 468912, 799)
+    local obj = alife_create("cat_trup2", "swamp", vector():set(-314.291, 2.3612, 67.084))
     obj:set_health(0)
 end
 
 function spawn_cat_trup3()
-    local obj = alife():create("cat_trup3", vector():set(-314.3, 2.3621, 62.4116), 468895, 799)
+    local obj = alife_create("cat_trup3", "swamp", vector():set(-314.3, 2.3621, 62.4116))
     obj:set_health(0)
 end
 
 function spawn_mk_bratki()
-    local obj = alife():create("krysolov", vector():set(29.561, -3.169, 2.127), 989276, 744)
+    local obj = spawn_patrol("krysolov", "krysolov_walk")
     alife():assign_story_id(obj.id, story_ids.krysolov)
 
     alife():create("koster_gorit", vector():set(90.281, 4.113, -30.083), 1085323, 761)
-    alife():create("bratok_kamp_01", vector():set(90.281, 4.185, -30.083), 1085323, 761)
-    alife():create("bratok_kamp_02", vector():set(90.281, 4.185, -30.083), 1085323, 761)
-    alife():create("bratok_kamp_03", vector():set(90.281, 4.185, -30.083), 1085323, 761)
-    alife():create("bratok_kamp_04", vector():set(90.281, 4.185, -30.083), 1085323, 761)
-    alife():create("bratok_kamp_05", vector():set(90.281, 4.185, -30.083), 1085323, 761)
-    alife():create("bratok_06", vector():set(5.630, 7.985, -25.490), 951643, 737)
-    alife():create("bratok_07", vector():set(7.220, 2.764, 0.521), 953941, 737)
-    alife():create("bratok_08", vector():set(71.344, 10.096, 26.634), 1055300, 757)
-    alife():create("bratok_09", vector():set(48.137, 3.786, 70.602), 1018989, 746)
-    alife():create("bratok_veteranpatr", vector():set(74.569, 2.495, -7.741), 1060851, 750)
-    alife():create("bratok_veteranloh", vector():set(-41.644, 2.426, -5.078), 878229, 725)
-    alife():create("bratok_masterohr", vector():set(49.057, 3.934, 92.359), 1020192, 747)
-    alife():create("bratok_barohr", vector():set(52.427, 3.999, 90.237), 1025947, 747)
-    alife():create("bratok_bar_01", vector():set(78.793, -0.995, 99.629), 1066603, 747)
-    alife():create("bratok_bar_02", vector():set(76.047, -0.994, 99.927), 1062170, 747)
-    alife():create("bratok_bar_03", vector():set(72.566, -1.001, 94.746), 1056515, 747)
-    alife():create("bratok_bar_04", vector():set(69.144, -0.995, 94.212), 1052057, 747)
-    alife():create("bratok_bar_05", vector():set(69.949, -1.008, 92.918), 1053192, 747)
-    alife():create("bratok_bar_06", vector():set(75.141, -0.994, 87.444), 1060981, 747)
-    alife():create("bratok_bar_07", vector():set(78.864, -0.994, 97.436), 1066597, 747)
+
+    spawn_patrol("bratok_kamp_01", "kamp_kosterok_center")
+    spawn_patrol("bratok_kamp_02", "kamp_kosterok_center")
+    spawn_patrol("bratok_kamp_03", "kamp_kosterok_center")
+    spawn_patrol("bratok_kamp_04", "kamp_kosterok_center")
+    spawn_patrol("bratok_kamp_05", "kamp_kosterok_center")
+
+    spawn_patrol("bratok_06", "bandit_06_walk")
+    spawn_patrol("bratok_07", "bandit_07_walk")
+    spawn_patrol("bratok_08", "bandit_08_walk")
+    spawn_patrol("bratok_09", "bandit_09_walk")
+
+    spawn_patrol("bratok_veteranpatr", "bandit_veteranpatr_walk")
+    spawn_patrol("bratok_veteranloh", "bandit_veteranloh_walk")
+    spawn_patrol("bratok_masterohr", "bandit_masterohr_walk")
+    spawn_patrol("bratok_barohr", "bandit_barohr1_walk")
+    spawn_patrol("bratok_bar_01", "bratok_bar_01_walk")
+    spawn_patrol("bratok_bar_02", "bratok_bar_02_walk")
+    spawn_patrol("bratok_bar_02", "bratok_bar_02_walk")
+    spawn_patrol("bratok_bar_03", "bratok_bar_03_walk")
+    spawn_patrol("bratok_bar_04", "bratok_bar_04_walk")
+    spawn_patrol("bratok_bar_05", "bratok_bar_05_walk")
+    spawn_patrol("bratok_bar_06", "bratok_bar_06_walk")
+    spawn_patrol("bratok_bar_07", "bratok_bar_07_walk")
 end
 
 function spawn_mk_marodery()
-    alife():create("maroder_boss", vector():set(2.141, 13.304, 55.790), 946258, 738)
-    alife():create("maroder_stalk1", vector():set(17.532, 9.893, 32.586), 970455, 742)
-    alife():create("maroder_stalk2", vector():set(18.996, 9.703, 28.667), 972595, 742)
-    alife():create("maroder_stalk3", vector():set(8.579, 15.803, 59.236), 956201, 741)
-    alife():create("maroder_stalk4", vector():set(8.481, 15.778, 55.055), 956195, 741)
-    alife():create("maroder_stalk5", vector():set(11.177, 14.637, 36.860), 960535, 741)
-    alife():create("maroder_stalk6", vector():set(15.179, 14.198, 23.764), 967138, 742)
-    alife():create("maroder_stalk7", vector():set(22.006, 13.837, 34.452), 976937, 741)
+    spawn_patrol("maroder_boss", "maroder_boss_walk")
+    spawn_patrol("maroder_stalk1", "maroder1_walk")
+    spawn_patrol("maroder_stalk2", "maroder2_walk")
+    spawn_patrol("maroder_stalk3", "maroder3_walk")
+    spawn_patrol("maroder_stalk4", "maroder4_walk")
+    spawn_patrol("maroder_stalk5", "maroder5_walk")
+    spawn_patrol("maroder_stalk6", "maroder6_walk")
+    spawn_patrol("maroder_stalk7", "maroder7_walk")
 end
 
 function spawn_maroder_kamp()
-    alife():create("maroder_kamp_01", vector():set(-219.379, 31.390, 277.473), 603039, 693)
-    alife():create("maroder_kamp_01", vector():set(-219.379, 31.390, 277.473), 603039, 693)
-    alife():create("maroder_kamp_01", vector():set(-219.379, 31.390, 277.473), 603039, 693)
-    alife():create("maroder_kamp_01", vector():set(-219.379, 31.390, 277.473), 603039, 693)
-    alife():create("maroder_kamp_02", vector():set(-226.021, 30.686, 277.309), 592697, 693)
+    spawn_patrol("maroder_kamp_01", "maroder_kamp_01_center")
+    spawn_patrol("maroder_kamp_01", "maroder_kamp_01_center")
+    spawn_patrol("maroder_kamp_01", "maroder_kamp_01_center")
+    spawn_patrol("maroder_kamp_01", "maroder_kamp_01_center")
+    spawn_patrol("maroder_kamp_02", "maroder_kamp_02_walk")
 end
 
 function spawn_maroder_kamp1()
-    alife():create("maroder_kamp_03", vector():set(-234.272, 16.970, 239.207), 579703, 688)
-    alife():create("maroder_kamp_03", vector():set(-234.272, 16.975, 239.207), 579703, 688)
-    alife():create("maroder_kamp_03", vector():set(-234.272, 16.980, 239.207), 579703, 688)
+    spawn_patrol("maroder_kamp_03", "maroder_kamp_03_center")
+    spawn_patrol("maroder_kamp_03", "maroder_kamp_03_center")
+    spawn_patrol("maroder_kamp_03", "maroder_kamp_03_center")
 end
 
 function spawn_bar_ataka()
-    alife():create("bar_ataka_kamp1", vector():set(340.149, 5.665, -160.555), 74608, 170)
-    alife():create("bar_ataka_kamp2", vector():set(340.149, 5.670, -160.555), 74608, 170)
-    alife():create("bar_ataka_kamp3", vector():set(350.282, 6.386, -159.099), 75995, 285)
-    alife():create("bar_ataka_kamp4", vector():set(340.149, 5.680, -160.555), 74608, 170)
-    alife():create("bar_ataka_kamp5", vector():set(347.409, 5.723, -161.311), 75518, 285)
+    spawn_patrol("bar_ataka_kamp1", "kamp_bar_ataka_center")
+    spawn_patrol("bar_ataka_kamp2", "kamp_bar_ataka_center")
+    spawn_patrol("bar_ataka_kamp3", "kamp_bar_ataka_center")
+    spawn_patrol("bar_ataka_kamp4", "kamp_bar_ataka_center")
+    spawn_patrol("bar_ataka_kamp5", "kamp_bar_ataka_center")
 
-    alife():create("bar_pseudodog_00", vector():set(147.057, -0.002, 60.302), 39508, 229)
-    alife():create("bar_pseudodog_01", vector():set(147.057, -0.002, 60.302), 39508, 229)
-    alife():create("bar_pseudodog_02", vector():set(147.057, -0.002, 60.302), 39508, 229)
-
-    alife():create("bar_boar_00", vector():set(116.854, -1.704, 110.345), 34147, 215)
-    alife():create("bar_boar_01", vector():set(116.854, -1.704, 110.345), 34147, 215)
-
-    alife():create("bar_flesh_00", vector():set(96.053, 0.001, 140.647), 31046, 221)
-    alife():create("bar_flesh_01", vector():set(96.053, 0.001, 140.647), 31046, 221)
-
-    alife():create("bar_snork_00", vector():set(173.559, 0.001, 106.600), 44047, 188)
-    alife():create("bar_snork_01", vector():set(173.559, 0.001, 106.600), 44047, 188)
-    alife():create("bar_snork_02", vector():set(173.559, 0.001, 106.600), 44047, 188)
-
-    alife():create("bar_izlom_00", vector():set(193.071, 0.105, 50.217), 46225, 178)
-
-    alife():create("bar_burer_00", vector():set(136.267, -4.823, 22.333), 36899, 238)
-
-    alife():create("bar_dog_00", vector():set(56.935, 0.001, 157.422), 26467, 242)
-    alife():create("bar_dog_01", vector():set(56.935, 0.001, 157.422), 26467, 242)
-    alife():create("bar_dog_02", vector():set(56.935, 0.001, 157.422), 26467, 242)
-    alife():create("bar_dog_03", vector():set(56.935, 0.001, 157.422), 26467, 242)
+    spawn_patrol("bar_pseudodog_00", "bar_pseudodog_00")
+    spawn_patrol("bar_pseudodog_01", "bar_pseudodog_00")
+    spawn_patrol("bar_pseudodog_02", "bar_pseudodog_00")
+    spawn_patrol("bar_boar_00", "bar_boar_00")
+    spawn_patrol("bar_boar_01", "bar_boar_00")
+    spawn_patrol("bar_flesh_00", "bar_flesh_00")
+    spawn_patrol("bar_flesh_01", "bar_flesh_00")
+    spawn_patrol("bar_snork_00", "bar_snork_00")
+    spawn_patrol("bar_snork_01", "bar_snork_00")
+    spawn_patrol("bar_snork_02", "bar_snork_00")
+    spawn_patrol("bar_izlom_00", "bar_izlom_00")
+    spawn_patrol("bar_burer_00", "bar_burer_00")
+    spawn_patrol("bar_dog_00", "bar_dog_00")
+    spawn_patrol("bar_dog_01", "bar_dog_00")
+    spawn_patrol("bar_dog_02", "bar_dog_00")
+    spawn_patrol("bar_dog_03", "bar_dog_00")
 end
 
 function spawn_bar_ataka2()
-    alife():create("bar_pseudodog_03", vector():set(147.057, -0.002, 60.302), 39508, 229)
-    alife():create("bar_pseudodog_04", vector():set(147.057, -0.002, 60.302), 39508, 229)
-
-    alife():create("bar_boar_02", vector():set(116.854, -1.704, 110.345), 34147, 215)
-    alife():create("bar_boar_03", vector():set(116.854, -1.704, 110.345), 34147, 215)
-
-    alife():create("bar_flesh_02", vector():set(96.053, 0.001, 140.647), 31046, 221)
-    alife():create("bar_flesh_03", vector():set(96.053, 0.001, 140.647), 31046, 221)
-    alife():create("bar_chimera_01", vector():set(96.053, 0.025, 140.647), 31046, 221)
-
-    alife():create("bar_snork_03", vector():set(173.559, 0.001, 106.600), 44047, 188)
-    alife():create("bar_snork_04", vector():set(173.559, 0.001, 106.600), 44047, 188)
-    alife():create("bar_snork_05", vector():set(173.559, 0.001, 106.600), 44047, 188)
-
-    alife():create("bar_izlom_01", vector():set(193.071, 0.105, 50.217), 46225, 178)
-    alife():create("bar_krovosos_01", vector():set(193.071, 0.125, 50.217), 46225, 178)
-
-    alife():create("bar_dog_04", vector():set(56.935, 0.001, 157.422), 26467, 242)
-    alife():create("bar_dog_05", vector():set(56.935, 0.001, 157.422), 26467, 242)
-    alife():create("bar_dog_06", vector():set(56.935, 0.001, 157.422), 26467, 242)
-    alife():create("bar_dog_07", vector():set(56.935, 0.001, 157.422), 26467, 242)
+    spawn_patrol("bar_pseudodog_03", "bar_pseudodog_00")
+    spawn_patrol("bar_pseudodog_04", "bar_pseudodog_00")
+    spawn_patrol("bar_boar_02", "bar_boar_00")
+    spawn_patrol("bar_boar_03", "bar_boar_00")
+    spawn_patrol("bar_flesh_02", "bar_flesh_00")
+    spawn_patrol("bar_flesh_03", "bar_flesh_00")
+    spawn_patrol("bar_chimera_01", "bar_flesh_00")
+    spawn_patrol("bar_snork_03", "bar_snork_00")
+    spawn_patrol("bar_snork_04", "bar_snork_00")
+    spawn_patrol("bar_snork_05", "bar_snork_00")
+    spawn_patrol("bar_izlom_01", "bar_izlom_00")
+    spawn_patrol("bar_krovosos_01", "bar_izlom_00")
+    spawn_patrol("bar_dog_04", "bar_dog_00")
+    spawn_patrol("bar_dog_05", "bar_dog_00")
+    spawn_patrol("bar_dog_06", "bar_dog_00")
+    spawn_patrol("bar_dog_07", "bar_dog_00")
 end
 
 function spawn_bar_ataka3()
-    alife():create("bar_kontra_01", vector():set(102.831, 0.001, 60.295), 32255, 225)
-    alife():create("bar_burer_01", vector():set(224.539, -5.449, 127.013), 56633, 199)
-    alife():create("bar_podmoga_01", vector():set(87.961, 0.001, 140.668), 30506, 221)
-    alife():create("bar_podmoga_02", vector():set(87.961, 0.015, 140.668), 30506, 221)
-    alife():create("bar_podmoga_03", vector():set(87.961, 0.025, 140.668), 30506, 221)
-    alife():create("bar_podmoga_04", vector():set(87.961, 0.035, 140.668), 30506, 221)
-    alife():create("bar_podmoga_05", vector():set(87.961, 0.045, 140.668), 30506, 221)
+    spawn_patrol("bar_kontra_01", "bar_kontra_00")
+    spawn_patrol("bar_burer_01", "bar_burer_01")
+    spawn_patrol("bar_podmoga_01", "bar_podmoga_01_walk")
+    spawn_patrol("bar_podmoga_02", "bar_podmoga_02_walk")
+    spawn_patrol("bar_podmoga_03", "bar_podmoga_03_walk")
+    spawn_patrol("bar_podmoga_04", "bar_podmoga_04_walk")
+    spawn_patrol("bar_podmoga_05", "bar_podmoga_05_walk")
 end
 
 function spawn_bar_leha()
-    local obj = alife():create("bar_leha", vector():set(174.062, 0.100, 43.090), 44088, 259)
+    local obj = spawn_patrol("bar_leha", "leha_walk")
     obj.custom_data = "[logic]\ncfg = scripts\\foto\\bar\\leha.ltx"
     alife():assign_story_id(obj.id, story_ids.bar_leha)
 end
 
 function spawn_bar_diggers1()
-    local obj = alife():create("bar_digger_kamp5", vector():set(162.295, -21.000, 89.868), 42245, 183)
+    local obj = spawn_patrol("bar_digger_kamp5", "kamp_bar_digger_center")
     obj.custom_data = "[logic]\ncfg = scripts\\foto\\bar\\bar_digger_kamp5.ltx"
     alife():assign_story_id(obj.id, story_ids.brom)
 end
 
 function spawn_bar_diggers2()
-    alife():create("bar_digger_kamp1", vector():set(162.295, -21.000, 89.868), 42245, 183)
-    alife():create("bar_digger_kamp2", vector():set(162.295, -21.000, 89.868), 42245, 183)
-    alife():create("bar_digger_kamp3", vector():set(162.295, -21.000, 89.868), 42245, 183)
-    alife():create("bar_digger_kamp4", vector():set(162.295, -21.000, 89.868), 42245, 183)
-    alife():create("bar_digger_kamp6", vector():set(162.295, -21.000, 89.868), 42245, 183)
+    spawn_patrol("bar_digger_kamp1", "kamp_bar_digger_center")
+    spawn_patrol("bar_digger_kamp2", "kamp_bar_digger_center")
+    spawn_patrol("bar_digger_kamp3", "kamp_bar_digger_center")
+    spawn_patrol("bar_digger_kamp4", "kamp_bar_digger_center")
+    spawn_patrol("bar_digger_kamp6", "kamp_bar_digger_center")
 end
 
 function teleport_bar_arena()
@@ -1522,8 +1507,8 @@ function decoder_otdal(first_speaker, second_speaker)
 end
 
 function spawn_prom_bandity()
-    alife():create("bandit_zasada01", vector():set(15.515, 16.255, -414.688), 223693, 973)
-    alife():create("bandit_zasada02", vector():set(20.963, 17.075, -407.302), 235242, 973)
+    spawn_patrol("bandit_zasada01", "bandit_zasada01_walk")
+    spawn_patrol("bandit_zasada02", "bandit_zasada02_walk")
 end
 
 function pda_lukash_dal(first_speaker, second_speaker)
@@ -1535,35 +1520,35 @@ function pda_lukash_otdal(first_speaker, second_speaker)
 end
 
 function spawn_shurup_boyci()
-    alife():create("dezertir_ataka01", vector():set(114.286, 4.986, 171.928), 416291, 1080)
-    alife():create("dezertir_ataka02", vector():set(114.286, 4.987, 171.928), 416291, 1080)
-    alife():create("dezertir_ataka03", vector():set(114.286, 4.988, 171.928), 416291, 1080)
-    alife():create("dezertir_ataka04", vector():set(114.286, 4.989, 171.928), 416291, 1080)
-    alife():create("dezertir_ataka05", vector():set(114.286, 4.990, 171.928), 416291, 1080)
-    alife():create("dezertir_ataka06", vector():set(114.286, 4.991, 171.928), 416291, 1080)
+    spawn_patrol("dezertir_ataka01", "dezertir_ataka01_walk")
+    spawn_patrol("dezertir_ataka02", "dezertir_ataka02_walk")
+    spawn_patrol("dezertir_ataka03", "dezertir_ataka03_walk")
+    spawn_patrol("dezertir_ataka04", "dezertir_ataka04_walk")
+    spawn_patrol("dezertir_ataka05", "dezertir_ataka05_walk")
+    spawn_patrol("dezertir_ataka06", "dezertir_ataka06_walk")
 end
 
 function spawn_shurup_boyci2()
-    alife():create("dezertir_ataka07", vector():set(-18.392, 4.039, 297.944), 157791, 933)
-    alife():create("dezertir_ataka08", vector():set(5.230, 13.995, 267.742), 202113, 950)
+    spawn_patrol("dezertir_ataka07", "dezertir_ataka07_walk")
+    spawn_patrol("dezertir_ataka08", "dezertir_ataka08_walk")
 end
 
 function spawn_prom_desant1()
-    alife():create("prom_desant1", vector():set(-3.572, 3.050, 298.506), 184177, 933)
-    alife():create("prom_desant2", vector():set(-3.572, 3.053, 298.506), 184177, 933)
-    alife():create("prom_desant3", vector():set(-3.572, 3.058, 298.506), 184177, 933)
-    alife():create("prom_desant4", vector():set(-3.572, 3.063, 298.506), 184177, 933)
-    alife():create("prom_desant5", vector():set(-22.691, 3.040, 244.191), 151150, 935)
-    alife():create("prom_desant6", vector():set(-22.691, 3.040, 244.191), 151150, 935)
+    spawn_patrol("prom_desant1", "promz_angar_stalker_smart_guard_1_walk")
+    spawn_patrol("prom_desant2", "promz_angar_stalker_smart_guard_1_walk")
+    spawn_patrol("prom_desant3", "promz_angar_stalker_smart_guard_1_walk")
+    spawn_patrol("prom_desant4", "promz_angar_stalker_smart_guard_1_walk")
+    spawn_patrol("prom_desant5", "promz_angar_stalker_smart_guard_1_walk")
+    spawn_patrol("prom_desant6", "promz_angar_stalker_smart_guard_1_walk")
 end
 
 function spawn_prom_desant2()
-    alife():create("prom_desant7", vector():set(5.297, 3.035, 257.191), 203604, 950)
-    alife():create("prom_desant8", vector():set(5.297, 3.038, 257.191), 203604, 950)
-    alife():create("prom_desant9", vector():set(5.297, 3.042, 257.191), 203604, 950)
-    alife():create("prom_desant10", vector():set(5.297, 3.045, 257.191), 203604, 950)
-    alife():create("prom_desant11", vector():set(-22.691, 3.040, 244.191), 151150, 935)
-    alife():create("prom_desant12", vector():set(-22.691, 3.040, 244.191), 151150, 935)
+    spawn_patrol("prom_desant7", "dezertir_ataka07_walk")
+    spawn_patrol("prom_desant8", "dezertir_ataka07_walk")
+    spawn_patrol("prom_desant9", "dezertir_ataka07_walk")
+    spawn_patrol("prom_desant10", "dezertir_ataka07_walk")
+    spawn_patrol("prom_desant11", "dezertir_ataka07_walk")
+    spawn_patrol("prom_desant12", "dezertir_ataka07_walk")
 end
 
 function sound_heli_prom()
@@ -1623,7 +1608,6 @@ function lukash_boom()
 	end
 end
 
-----------------------------------lukash_angar---------------------------------
 
 function lukash_angar_have(task, info)
     if db.actor and db.actor:has_info("lukash_mesto") and db.actor:has_info("max_mesto") and db.actor:has_info("skryaga_mesto") and
@@ -1632,8 +1616,6 @@ function lukash_angar_have(task, info)
     end
     return false
 end
-
-------------------------------------Расстрел------------------------------------
 
 function set_rasstrel1(sid)
     local npc = level_object_by_sid(30326)
@@ -1648,8 +1630,6 @@ function set_rasstrel2(sid)
         npc:set_character_community("freedom", 0, 0)
     end
 end
-
--------------------------------brown_start-------------------------------
 
 function brown_poslanie_dal(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "pismo_brown", "in", 1)
@@ -1666,7 +1646,7 @@ function mario_snaryaga_dal(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "paek2", "in", 1)
     dialogs.relocate_item_section(second_speaker, "grenade_rgd5", "in", 1)
     dialogs.relocate_item_section(second_speaker, "ammo_11.43x23_fmj", "in", 3)
-	dialogs.relocate_item_section(second_speaker, "outfit_soldier_m1", "in", 1)
+	dialogs.relocate_item_section(second_speaker, "stalker_guard_outfit", "in", 1)
 end
 
 function mario_snaryaga2_dal(first_speaker, second_speaker)
@@ -1677,8 +1657,6 @@ function mario_snaryaga2_dal(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "ammo_12x76_zhekan", "in", 2)
     dialogs.relocate_item_section(second_speaker, "ammo_11.43x23_fmj", "in", 2)
 end
-
---------------------------------mk_propusk-------------------------------
 
 function propusk_vorota_have(first_speaker, second_speaker)
     return new_dialog.count_item("propusk", 1)
@@ -1752,7 +1730,7 @@ function sahar_absolut_otdal(first_speaker, second_speaker)
 end
 
 function lavrov_spawn()
-    local obj = alife():create("lavrov_trup", vector():set(58.024, 1.686, -243.371), 1272861, 798)
+    local obj = alife_create("lavrov_trup", "swamp", vector():set(58.024, 1.686, -243.371))
     alife():assign_story_id(obj.id, story_ids.lavrov_trup)
     obj:set_health(0)
 end
@@ -1908,7 +1886,7 @@ function havchik_otdal(first_speaker, second_speaker)
 end
 
 function spawn_bratok_dusha()
-    alife():create("bratok_dusha", vector():set(-40.039, 2.428, 4.424), 880412, 725)
+    spawn_patrol("bratok_dusha", "bratok_dusha_walk")
 end
 
 function glushak_have()
@@ -2042,18 +2020,18 @@ function sms_road()
 end
 
 function spawn_road_ataka()
-    alife():create("road_ataka01", vector():set(-174.745, -3.273, -58.291), 189012, 1530)
-    alife():create("road_ataka02", vector():set(-174.745, -3.273, -58.291), 189012, 1530)
-    alife():create("road_ataka03", vector():set(-174.745, -3.273, -58.291), 189012, 1530)
-    alife():create("road_ataka04", vector():set(-10.466, -3.022, -22.739), 445573, 1588)
-    alife():create("road_ataka05", vector():set(-10.466, -3.022, -22.739), 445573, 1588)
-    alife():create("road_ataka06", vector():set(-10.466, -3.022, -22.739), 445573, 1588)
-    alife():create("road_ataka07", vector():set(-74.790, -3.020, -41.815), 345474, 1566)
-    alife():create("road_ataka08", vector():set(-74.790, -3.020, -41.815), 345474, 1566)
-    alife():create("road_ataka09", vector():set(-74.790, -3.020, -41.815), 345474, 1566)
-    alife():create("road_ataka10", vector():set(-111.835, -3.011, 32.715), 287961, 1551)
-    alife():create("road_ataka11", vector():set(-111.835, -3.011, 32.715), 287961, 1551)
-    alife():create("road_ataka12", vector():set(-111.835, -3.011, 32.715), 287961, 1551)
+    spawn_patrol("road_ataka01", "road_dogs_ataka")
+    spawn_patrol("road_ataka02", "road_dogs_ataka")
+    spawn_patrol("road_ataka03", "road_dogs_ataka")
+    spawn_patrol("road_ataka04", "road_dogs_ataka")
+    spawn_patrol("road_ataka05", "road_dogs_ataka")
+    spawn_patrol("road_ataka06", "road_dogs_ataka")
+    spawn_patrol("road_ataka07", "road_dogs_ataka")
+    spawn_patrol("road_ataka08", "road_dogs_ataka")
+    spawn_patrol("road_ataka09", "road_dogs_ataka")
+    spawn_patrol("road_ataka10", "road_dogs_ataka")
+    spawn_patrol("road_ataka11", "road_dogs_ataka")
+    spawn_patrol("road_ataka12", "road_dogs_ataka")
 end
 
 function edik_need_have(task, info)
@@ -2073,7 +2051,7 @@ function edik_ataka_dal(first_speaker, second_speaker)
 end
 
 function spawn_dez_mask()
-    alife():create("dez_mask", vector():set(91.037, 4.599, -265.486), 614899, 1615)
+    spawn_patrol("dez_mask", "dez_mask_walk")
 end
 
 function edik_aptechki_have()
@@ -2126,16 +2104,16 @@ function haron_case_otdal(first_speaker, second_speaker)
 end
 
 function spawn_prom_agent()
-    local obj = alife():create("agent_prom", vector():set(96.855, -0.175, 89.715), 387615, 1065)
+    local obj = spawn_patrol("agent_prom", "agent_prom_center1")
     alife():assign_story_id(obj.id, story_ids.agent_prom)
 
-    local obj = alife():create("agent_prom_ohr1", vector():set(96.845, -0.175, 89.735), 387615, 1065)
+    local obj = spawn_patrol("agent_prom_ohr1", "agent_prom_center1")
     alife():assign_story_id(obj.id, story_ids.agent_prom_ohr1)
 
-    local obj = alife():create("agent_prom_ohr2", vector():set(96.835, -0.175, 89.720), 387615, 1065)
+    local obj = spawn_patrol("agent_prom_ohr2", "agent_prom_center1")
     alife():assign_story_id(obj.id, story_ids.agent_prom_ohr2)
 
-    local obj = alife():create("agent_prom_ohr3", vector():set(96.855, -0.175, 89.750), 387615, 1065)
+    local obj = spawn_patrol("agent_prom_ohr3", "agent_prom_center1")
     alife():assign_story_id(obj.id, story_ids.agent_prom_ohr3)
 end
 
@@ -2168,10 +2146,10 @@ function del_agent_prom_ohr3()
 end
 
 function spawn_aver_agent()
-    alife():create("agent_aver", vector():set(-252.594, -4.440, -299.363), 436636, 780)
-    alife():create("agent_aver_ohr1", vector():set(-252.580, -4.440, -299.363), 436636, 780)
-    alife():create("agent_aver_ohr2", vector():set(-252.594, -4.440, -299.323), 436636, 780)
-    alife():create("agent_aver_ohr3", vector():set(-252.550, -4.440, -299.393), 436636, 780)
+    spawn_patrol("agent_aver", "agent_aver_center1")
+    spawn_patrol("agent_aver_ohr1", "agent_aver_center1")
+    spawn_patrol("agent_aver_ohr2", "agent_aver_center1")
+    spawn_patrol("agent_aver_ohr3", "agent_aver_center1")
 end
 
 function spawn_metka_lch_prom()
@@ -2364,23 +2342,16 @@ function pashalky_spawn()
     end
 end
 
--- Секции аномалий, которые можно исследовать зондом, и соответствующие инфопоршни.
--- Шаблоны привязаны к началу секции, чтобы не цеплять посторонние зоны.
 local anom_research_map = {
-    { pattern = "^zone_zharka",            info = "zharka_first_research" },
-    { pattern = "^zone_witches_galantine", info = "galant_first_research" },
-    { pattern = "^zone_buzz",              info = "buzz_first_research" },
-    { pattern = "^zone_mincer",            info = "mincer_first_research" },
-    { pattern = "^zone_mosquito_bald",     info = "mosquit_first_research" },
-    { pattern = "^zone_ice",               info = "ice_first_research" },
-    { pattern = "^zone_gravi",             info = "gravi_first_research" },
+    {pattern = "^zone_zharka",            info = "zharka_first_research"},
+    {pattern = "^zone_witches_galantine", info = "galant_first_research"},
+    {pattern = "^zone_buzz",              info = "buzz_first_research"},
+    {pattern = "^zone_mincer",            info = "mincer_first_research"},
+    {pattern = "^zone_mosquito_bald",     info = "mosquit_first_research"},
+    {pattern = "^zone_ice",               info = "ice_first_research"},
+    {pattern = "^zone_gravi",             info = "gravi_first_research"},
 }
  
--- Ищет ближайшую к точке аномалию (по мотивам ogse_anomaly.get_nearest_anomaly_by_point).
--- Реестр аномалий ogse_anomaly в этом моде пуст: сигналы on_spawn/on_anomaly_spawn нигде
--- не подаются, поэтому перебираем серверные объекты текущего уровня напрямую.
--- Возвращает id серверного объекта и инфопоршень ближайшей исследуемой аномалии
--- не дальше maxdist метров от точки, или nil.
 local function get_nearest_anomaly_for_research(point, maxdist)
     local lname = level.name()
     local anomid, anominfo, mindist = nil, nil, maxdist
@@ -2461,7 +2432,7 @@ function not_zond()
     return db.actor and not db.actor:object("anom_zond") and db.actor:object("anom_pribor")
 end
 
-function dell_GG_zond()
+function dell_zond()
     local id, item, sect, sobj
     local count = db.actor:object_count()
     for i = 0, count - 1 do
@@ -2511,12 +2482,6 @@ function del_haron_new()
     end
 end
 
-function spawn_haron_dva()
-    local obj = alife():create("haron_dva", vector():set(9.693, 56.273, 48.022), 5205, 2417)
-    obj.custom_data = "[logic]\ncfg = scripts\\foto\\haron_dva.ltx"
-    alife():assign_story_id(obj.id, story_ids.haron_dva)
-end
-
 function del_brown()
     local obj = alife():story_object(story_ids.brown)
     if obj then
@@ -2547,54 +2512,50 @@ function del_osvedom()
 end
 
 function spawn_osvedom_new()
-    local obj = alife():create("osvedom_new", vector():set(-311.602, 1.118, -28.234), 335440, 777)
+    local obj = spawn_patrol("osvedom_new", "osvedom_les_walk")
     obj.custom_data = "[logic]\ncfg = scripts\\foto\\osvedom_new.ltx"
     alife():assign_story_id(obj.id, story_ids.osvedom_new)
 end
 
 function spawn_lesnik_mafon()
-    alife():create("lesnik_mafon", vector():set(-349.315, -8.484, -7.685), 268833, 777)
+    spawn_patrol("lesnik_mafon", "lesnik_walk")
 end
 
 function spawn_les_hunters()
-    alife():create("hunter_mafon", vector():set(140.506, -3.445, -309.708), 1114372, 788)
-    alife():create("hunter1", vector():set(142.003, -4.094, -302.350), 1116793, 788)
-    alife():create("hunter2", vector():set(141.915, -4.200, -298.922), 1116798, 788)
-    alife():create("hunter_patrul", vector():set(130.743, -5.208, -284.496), 1097236, 788)
-    -- alife():create("sutuly",vector():set(147.818,-2.872,-309.515),1126422,788)
-    -- alife():create("mazay",vector():set(139.077,-4.003,-309.409),1111936,788)
-    -- alife():create("grek",vector():set(133.612,-4.454,-298.870),1101975,788)
-    -- alife():create("zahar",vector():set(133.612,-4.454,-298.870),1109484,788)
+    spawn_patrol("hunter_mafon", "1111111111111")
+    spawn_patrol("hunter1", "hunter1_walk")
+    spawn_patrol("hunter2", "hunter2_walk")
+    spawn_patrol("hunter_patrul", "hunter_patrul_walk")
 end
 
 function x16_uchen_spawn()
-    alife():create("zombik_stalk10", vector():set(15.855, 5.585, 13.628), 4500, 317)
-    alife():create("zombik_stalk12", vector():set(15.855, 5.585, 13.628), 4500, 317)
-    alife():create("zombik_stalk11", vector():set(-6.552, 1.119, -14.854), 4181, 316)
-    alife():create("zombik_stalk12", vector():set(-6.552, 1.119, -14.854), 4181, 316)
+    alife_create("zombik_stalk10", "l08u_brainlab", vector():set(15.855, 5.585, 13.628))
+    alife_create("zombik_stalk12", "l08u_brainlab", vector():set(15.855, 5.585, 13.628))
+    alife_create("zombik_stalk11", "l08u_brainlab", vector():set(-6.552, 1.119, -14.854))
+    alife_create("zombik_stalk12", "l08u_brainlab", vector():set(-6.552, 1.119, -14.854))
 end
 
 function x16_claw_spawn()
-    alife():create("x16_claw", vector():set(-68.608, 19.395, -10.728), 1084, 310)
+    spawn_patrol("x16_claw", "x16_claw_home")
 end
 
 function x16_burer_spawn()
-    alife():create("burer_strong", vector():set(-28.190, -4.120, -4.347), 3475, 316)
+    spawn_patrol("burer_strong", "x162_st_burer_home_1")
 end
 
 function x10_uchen_spawn()
-    alife():create("zombik_stalk10", vector():set(-5.623, -8.989, -6.587), 4680, 447)
-    alife():create("zombik_stalk12", vector():set(-5.623, -8.989, -6.587), 4680, 447)
-    alife():create("zombik_stalk10", vector():set(-1.357, -9.013, -20.782), 5510, 357)
+    alife_create("zombik_stalk10", "l10u_bunker", vector():set(-5.623, -8.989, -6.587))
+    alife_create("zombik_stalk12", "l10u_bunker", vector():set(-5.623, -8.989, -6.587))
+    alife_create("zombik_stalk10", "l10u_bunker", vector():set(-1.357, -9.013, -20.782))
 end
 
 function x10_fire_spawn()
-    alife():create("fire_chimera", vector():set(-31.449, -23.517, -16.873), 2128, 371)
+    spawn_patrol("fire_chimera", "x16_controller_home_1")
 end
 
 function x10_krovososy_spawn()
-    alife():create("bloodsucker_normal", vector():set(0.243, -9.974, 25.858), 5988, 376)
-    alife():create("bloodsucker_strong", vector():set(0.243, -9.974, 25.858), 5988, 376)
+    alife_create("bloodsucker_normal", "l10u_bunker", vector():set(0.243, -9.974, 25.858))
+    alife_create("bloodsucker_strong", "l10u_bunker", vector():set(0.243, -9.974, 25.858))
 end
 
 function prip_podzemka_spawn()
@@ -2602,9 +2563,9 @@ function prip_podzemka_spawn()
 end
 
 function aver_peschera_spawn()
-    alife():create("aver_polter01", vector():set(26.716, -23.028, -178.879), 913199, 785)
-    alife():create("aver_polter02", vector():set(26.716, -23.028, -178.879), 913199, 785)
-    alife():create("aver_polter03", vector():set(17.954, -23.148, -177.681), 897965, 785)
+    spawn_patrol("aver_polter01", "aver_peschera1")
+    spawn_patrol("aver_polter02", "aver_peschera2")
+    spawn_patrol("aver_polter03", "aver_peschera3")
 end
 
 local tbl_seaman_ruk = {{
@@ -2646,7 +2607,7 @@ function seaman_ruk_spawn()
 end
 
 function pruha_spawn()
-    local obj = alife():create("pruha", vector():set(-54.098, -3.205, -283.581), 858711, 726)
+    local obj = spawn_patrol("pruha", "pruha_walk")
     obj.custom_data = "[logic]\ncfg = scripts\\foto\\pruha.ltx"
     alife():assign_story_id(obj.id, story_ids.pruha)
 end
@@ -2664,7 +2625,6 @@ function pruha_trade(first_speaker, second_speaker)
     end
 end
 
---------------------------restrs_fotografirovanie-------------------------
 
 function create_fotki_restr()
     local sobj = alife():create("space_restrictor", vector():set(30.458, 3.920, 250.032), 257507, 986)
@@ -2700,8 +2660,6 @@ function create_fotki_restr()
     val_test.rewrite_restrictor(sobj, custom, 3.0)
 end
 
------------------------------end-----------------------------
-
 function smith_dal_main(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "wpn_g28", "in", 1)
     dialogs.relocate_item_section(second_speaker, "ammo_7.62x51_ap", "in", 3)
@@ -2720,8 +2678,6 @@ function fotki_have(task, info)
     return false
 end
 
-----------------------------PART_2-----------------------------
-
 function osvedom_aver_dal(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "grenade_f1", "in", 2)
     dialogs.relocate_item_section(second_speaker, "grenade_rgd5", "in", 3)
@@ -2730,7 +2686,7 @@ function osvedom_aver_dal(first_speaker, second_speaker)
 end
 
 function hunter_trup_spawn()
-    local obj = alife():create("hunter_trup", vector():set(15.409, -20.976, -159.711), 893038, 796)
+    local obj = spawn_patrol("hunter_trup", "aver_peschera1")
     alife():assign_story_id(obj.id, story_ids.hunter_trup)
     obj:set_health(0)
 end
@@ -2742,8 +2698,8 @@ function create_katakomby_restr()
 end
 
 function aver_katakomby_spawn()
-    alife():create("aver_polter04", vector():set(19.966, -20.350, -160.411), 901765, 796)
-    alife():create("aver_polter05", vector():set(19.965, -20.355, -160.412), 901765, 796)
+    spawn_patrol("aver_polter04", "aver_peschera3")
+    spawn_patrol("aver_polter05", "aver_peschera3")
 end
 
 function hunter_case_have()
@@ -2755,9 +2711,9 @@ function hunter_case_otdal(first_speaker, second_speaker)
 end
 
 function tayniki_vino_spawn()
-    alife():create("taynik_vino1", vector():set(40.234, 1.488, -104.645), 1232646, 798)
-    alife():create("taynik_vino2", vector():set(53.097, 1.488, -130.390), 1262142, 798)
-    alife():create("taynik_vino3", vector():set(50.169, 1.488, -108.107), 1255947, 798)
+    alife_create("taynik_vino1", "swamp", vector():set(40.234, 1.488, -104.645))
+    alife_create("taynik_vino2", "swamp", vector():set(53.097, 1.488, -130.390))
+    alife_create("taynik_vino3", "swamp", vector():set(50.169, 1.488, -108.107))
 end
 
 function filin_vino_have()
@@ -2784,7 +2740,7 @@ function check_filin_pribor()
 end
 
 function filin_priemnik_spawn()
-    alife():create("filin_priemnik", vector():set(-367.505, 40.540, 379.698), 237018, 775)
+    alife_create("filin_priemnik", "aver", vector():set(-367.505, 40.540, 379.698))
 end
 
 function filin_pribor_have()
@@ -2847,7 +2803,7 @@ function likvidator_spawn()
 end
 
 function german_mafon_spawn()
-    alife():create("german_mafon", vector():set(-85.470, 7.385, 53.540), 225160, 1251)
+    alife_create("german_mafon", "deadcity", vector():set(-85.470, 7.385, 53.540))
 end
 
 function genrih_dal(first_speaker, second_speaker)
@@ -2857,7 +2813,7 @@ function genrih_dal(first_speaker, second_speaker)
 end
 
 function wulf_trup_spawn()
-    local obj = alife():create("wulf_trup", vector():set(-250.064, -0.591, -244.744), 87324, 1200)
+    local obj = alife_create("wulf_trup", "deadcity", vector():set(-250.064, -0.591, -244.744))
     alife():assign_story_id(obj.id, story_ids.wulf_trup)
     obj:set_health(0)
 end
@@ -2877,9 +2833,9 @@ function check_time_mg_vyhod()
 end
 
 function metka_vzryv_spawn()
-    alife():create("metka_vzryv1", vector():set(-90.723, 1.725, 31.610), 219719, 1262)
-    alife():create("metka_vzryv2", vector():set(-86.609, 2.189, -69.922), 223598, 1269)
-    alife():create("metka_vzryv3", vector():set(-105.022, 2.188, -66.359), 205675, 1249)
+    alife_create("metka_vzryv1", "deadcity", vector():set(-90.723, 1.725, 31.610))
+    alife_create("metka_vzryv2", "deadcity", vector():set(-86.609, 2.189, -69.922))
+    alife_create("metka_vzryv3", "deadcity", vector():set(-105.022, 2.188, -66.359))
 end
 
 function sms_mg_vyhod()
@@ -2972,8 +2928,6 @@ function genrih_striker_dal(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "monolit_black_outfit", "in", 1)
     dialogs.relocate_item_section(second_speaker, "wpn_usas12", "in", 1)
 end
-
----------------------del_german------------------------
 
 function del_genrih()
     local obj = alife():story_object(story_ids.genrih)
@@ -3087,8 +3041,6 @@ function del_koop_ohran_vhod()
     end
 end
 
--------------------del_german_end----------------------
-
 function del_osvedom_new()
     local obj = alife():story_object(story_ids.osvedom_new)
     if obj then
@@ -3106,8 +3058,6 @@ function shema_labs_have(first_speaker, second_speaker)
     return new_dialog.count_item("shema_labs", 1)
 end
 
--------------------ubers_ataka------------------
-
 function create_uber_restr()
     local sobj = alife():create("space_restrictor", vector():set(218.709, 1.099, -15.321), 818113, 1657)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\uber_restr1.ltx"
@@ -3119,12 +3069,12 @@ function create_uber_restr()
 end
 
 function tank_ataka_spawn()
-    alife():create("tank_ataka1", vector():set(263.496, -10.682, 44.330), 884057, 1672)
-    alife():create("tank_ataka2", vector():set(266.903, -10.712, 44.774), 890056, 1672)
-    alife():create("tank_ataka3", vector():set(270.500, -10.745, 45.239), 895985, 1672)
-    alife():create("tank_ataka4", vector():set(274.025, -10.877, 47.219), 901839, 1672)
-    alife():create("tank_ataka5", vector():set(277.387, -10.861, 46.924), 907650, 1672)
-    alife():create("tank_ataka6", vector():set(279.994, -10.484, 41.780), 912188, 1675)
+    spawn_patrol("tank_ataka1", "baza_ukr_ohr2_walk")
+    spawn_patrol("tank_ataka2", "baza_ukr_ohr2_walk")
+    spawn_patrol("tank_ataka3", "baza_ukr_ohr2_walk")
+    spawn_patrol("tank_ataka4", "baza_ukr_ohr2_walk")
+    spawn_patrol("tank_ataka5", "baza_ukr_ohr2_walk")
+    spawn_patrol("tank_ataka6", "baza_ukr_ohr2_walk")
 end
 
 function uber_trevoga()
@@ -3152,24 +3102,22 @@ function brown_shoot()
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
-------------Убивание солдат на базе на Полигоне------------
--- таблица объектов для киляния
 local baza_tbl = {
+    ["baza_ukr_ohr"] = true,
+    ["baza_ukr_ohr2"] = true,
+    ["road_antigas1"] = true,
+    ["road_antigas2"] = true,
     ["road_bandana"] = true,
     ["road_bandana1"] = true,
     ["road_bandana4"] = true,
     ["road_bandana5"] = true,
-    ["road_soldat"] = true,
     ["road_patrul1"] = true,
     ["road_patrul2"] = true,
     ["road_patrul3"] = true,
     ["road_patrul4"] = true,
     ["road_patrul5"] = true,
-    ["road_antigas1"] = true,
-    ["road_antigas2"] = true,
     ["road_sniper"] = true,
-    ["road_vyshka1"] = true,
-    ["road_vyshka2"] = true,
+    ["road_soldat"] = true,
     ["road_vnutri1"] = true,
     ["road_vnutri2"] = true,
     ["road_vnutri3"] = true,
@@ -3179,16 +3127,14 @@ local baza_tbl = {
     ["road_vnutri7"] = true,
     ["road_vnutri8"] = true,
     ["road_vnutri9"] = true,
-    ["baza_ukr_ohr"] = true,
-    ["baza_ukr_ohr2"] = true
+    ["road_vyshka1"] = true,
+    ["road_vyshka2"] = true
 }
 
--- Вызов убийства по таблице baza_tbl
 function kill_baza_nps()
     kill_group(baza_tbl)
 end
 
--- Собственно убийство группы
 function kill_group(tbl)
     local obj, sect
     for a = 1, 65535 do
@@ -3204,34 +3150,26 @@ function kill_group(tbl)
     end
 end
 
---------------------Блокировка движения актёра----------------------
-
--- Блокировка движения
 function no_move()
-    -- запрет управления
     level.disable_input()
 end
 
--- Разблокировка движения
 function restore_move()
-    -- разрешение управления
     level.enable_input()
 end
 
---------------------------------------------------------------------
-
 function road_mir_spawn()
-    alife():create("road_bandana_mir", vector():set(287.292, 0.001, -41.518), 921997, 1678)
+    spawn_patrol("road_bandana_mir", "road_bandana_walk")
     -- alife():create("road_bandana1_mir",vector():set(261.680,0.001,-40.765),881600,1678)
     -- alife():create("road_bandana4_mir",vector():set(287.380,0.557,-36.486),922943,1678)
-    alife():create("road_bandana5_mir", vector():set(257.357, 0.663, -42.100), 875292, 1666)
-    alife():create("road_soldat_mir", vector():set(256.957, 0.001, -26.165), 874271, 1666)
+    spawn_patrol("road_bandana5_mir", "road_bandana5_walk")
+    spawn_patrol("road_soldat_mir", "road_soldat_walk")
 
     -- alife():create("road_patrul1_mir",vector():set(215.484,0.001,-50.926),813804,1653)
-    alife():create("road_patrul2_mir", vector():set(212.122, 0.005, -50.870), 807845, 1653)
-    alife():create("road_patrul3_mir", vector():set(274.345, 0.005, -35.183), 902840, 1678)
-    alife():create("road_patrul4_mir", vector():set(229.625, 0.005, 36.174), 834569, 1661)
-    alife():create("road_patrul5_mir", vector():set(205.461, 5.551, 28.271), 797477, 1654)
+    spawn_patrol("road_patrul2_mir", "road_patrul2_walk")
+    spawn_patrol("road_patrul3_mir", "road_patrul3_walk")
+    spawn_patrol("road_patrul4_mir", "road_patrul4_walk")
+    spawn_patrol("road_patrul5_mir", "road_patrul5_walk")
     -- alife():create("road_antigas1_mir",vector():set(248.764,-0.001,35.937),861800,1661)
     -- alife():create("road_antigas2_mir",vector():set(220.450,0.150,36.601),821167,1661)
     -- alife():create("road_sniper_mir",vector():set(215.002,19.700,-5.175),812785,1654)
@@ -3239,14 +3177,14 @@ function road_mir_spawn()
     -- alife():create("road_vyshka2_mir",vector():set(271.615,10.568,10.899),898217,1676)
 
     -- alife():create("road_vnutri1_mir",vector():set(213.077,5.550,-13.528),809144,1654)
-    alife():create("road_vnutri2_mir", vector():set(210.947, 5.551, 2.177), 805654, 1654)
+    spawn_patrol("road_vnutri2_mir", "road_vnutri2_walk")
     -- alife():create("road_vnutri3_mir",vector():set(210.580,5.550,16.087),805707,1654)
     -- alife():create("road_vnutri4_mir",vector():set(216.187,5.550,30.691),815323,1654)
     -- alife():create("road_vnutri5_mir",vector():set(213.683,5.550,-5.932),810395,1654)
     -- alife():create("road_vnutri6_mir",vector():set(215.588,5.551,23.289),814099,1654)
     -- alife():create("road_vnutri7_mir",vector():set(209.696,7.795,-25.807),804309,1654)
-    alife():create("road_vnutri8_mir", vector():set(210.076, 5.550, -8.612), 804447, 1654)
-    alife():create("road_vnutri9_mir", vector():set(208.758, 1.105, -11.823), 802142, 1654)
+    spawn_patrol("road_vnutri8_mir", "road_vnutri8_walk")
+    spawn_patrol("road_vnutri9_mir", "road_vnutri9_walk")
 end
 
 function create_tunnel_restr()
@@ -3256,7 +3194,7 @@ function create_tunnel_restr()
 end
 
 function x18_mafon_spawn()
-    alife():create("x18_mafon", vector():set(29.371, -5.061, -17.210), 6809, 141)
+    alife_create("x18_mafon", "l04u_labx18", vector():set(29.371, -5.061, -17.210))
 end
 
 function brown_outfit_dal(first_speaker, second_speaker)
@@ -3280,7 +3218,7 @@ function del_ploymar()
 end
 
 function ploymar_dva_spawn()
-    local obj = alife():create("uchen_061", vector():set(263.490, -12.661, 123.003), 884278, 1671)
+    local obj = spawn_patrol("uchen_061", "uchen_061_walk")
     alife():assign_story_id(obj.id, story_ids.uchen_061)
 end
 
@@ -3396,24 +3334,24 @@ function info_taynik()
 end
 
 function spawn_mihas_und()
-    local obj = alife():create("mihas_und", vector():set(-69.757, -6.874, -70.019), 3441, 16)
+    local obj = spawn_patrol("mihas_und", "mihas_und_walk")
     alife():assign_story_id(obj.id, story_ids.mihas_und)
 end
 
 function spawn_shmel_und()
-    alife():create("shmel_und", vector():set(-79.371, -5.012, -70.664), 2863, 16)
+    spawn_patrol("shmel_und", "shmel_und_walk")
 end
 
 function spawn_genetik_und()
-    alife():create("genetik_und", vector():set(-53.001, -6.489, 6.762), 4093, 27)
+    spawn_patrol("genetik_und", "genetik_und_walk")
 end
 
 function spawn_aground_marodery()
-    alife():create("mihas1_und", vector():set(-45.515, -4.235, 12.963), 4422, 26)
-    alife():create("aksenov_und", vector():set(-58.247, -6.499, 4.260), 3961, 76)
-    alife():create("maroder1_und", vector():set(-59.471, -6.497, 12.856), 3906, 77)
-    alife():create("maroder2_und", vector():set(-51.532, -6.514, 21.657), 4179, 25)
-    alife():create("maroder3_und", vector():set(-64.922, -6.499, 4.136), 3733, 75)
+    spawn_patrol("mihas1_und", "mihas1_und_walk")
+    spawn_patrol("aksenov_und", "aksenov_und_walk")
+    spawn_patrol("maroder1_und", "maroder1_und_walk")
+    spawn_patrol("maroder2_und", "maroder2_und_walk")
+    spawn_patrol("maroder3_und", "maroder3_und_walk")
 end
 
 function del_mihas_zapiski()
@@ -3446,7 +3384,7 @@ function brown_six_dialog_dal(first_speaker, second_speaker)
 end
 
 function spawn_trup_x18()
-    local obj = alife():create("trup_x18", vector():set(-28.913, -10.812, -25.596), 517, 153)
+    local obj = alife_create("trup_x18", "l04u_labx18", vector():set(-28.913, -10.812, -25.596))
     alife():assign_story_id(obj.id, story_ids.trup_x18)
     obj:set_health(0)
 end
@@ -3473,11 +3411,11 @@ function glaza_ploti_otdal(first_speaker, second_speaker)
 end
 
 function spawn_dyshlo_zasada()
-    alife():create("dyshlo_zasada1", vector():set(-262.770, 20.224, -17.889), 10149, 0)
-    alife():create("dyshlo_zasada2", vector():set(-266.498, 20.624, -15.010), 7334, 0)
-    alife():create("dyshlo_zasada3", vector():set(-263.711, 20.955, -9.056), 9132, 0)
-    alife():create("dyshlo_zasada4", vector():set(-262.090, 20.606, -12.612), 10722, 0)
-    alife():create("dyshlo_zasada5", vector():set(-298.483, 21.648, -28.695), 1113, 0)
+    spawn_patrol("dyshlo_zasada1", "dyshlo_zasada1_walk")
+    spawn_patrol("dyshlo_zasada2", "dyshlo_zasada2_walk")
+    spawn_patrol("dyshlo_zasada3", "dyshlo_zasada3_walk")
+    spawn_patrol("dyshlo_zasada4", "dyshlo_zasada4_walk")
+    spawn_patrol("dyshlo_zasada5", "dyshlo_zasada5_walk")
 end
 
 function create_aground_kontra_restr()
@@ -3497,18 +3435,18 @@ function create_x16_fire_restr()
 end
 
 function x16_fire_spawn()
-    alife():create("fire_chimera", vector():set(-126.172, 21.565, -30.518), 73, 309)
+    alife_create("fire_chimera", "l08u_brainlab", vector():set(-126.172, 21.565, -30.518))
 end
 
 function x10_elektro_spawn()
-    alife():create("elektro_chimera", vector():set(-19.928, -9.549, -34.758), 3555, 329)
-    alife():create("m_poltergeist_normal_tele", vector():set(-0.845, -9.974, 21.048), 5777, 346)
-    alife():create("burer_normal", vector():set(-39.660, -23.523, -8.594), 1343, 373)
-    alife():create("m_poltergeist_normal_tele", vector():set(-29.733, -21.838, 41.920), 2370, 410)
+    alife_create("elektro_chimera", "l10u_bunker", vector():set(-19.928, -9.549, -34.758))
+    alife_create("m_poltergeist_normal_tele", "l10u_bunker", vector():set(-0.845, -9.974, 21.048))
+    alife_create("burer_normal", "l10u_bunker", vector():set(-39.66, -23.523, -8.594))
+    alife_create("m_poltergeist_normal_tele", "l10u_bunker", vector():set(-29.733, -21.838, 41.92))
 end
 
 function x18_claw_spawn()
-    alife():create("deathclaw_strong", vector():set(-28.055, -10.815, -5.149), 627, 150)
+    alife_create("deathclaw_strong", "l04u_labx18", vector():set(-28.055, -10.815, -5.149))
 end
 
 function del_uchen_x18_01()
@@ -3553,8 +3491,6 @@ function del_metka_povodyr()
     end
 end
 
------------------------povodyr------------------------
-
 function valuta_net(first_speaker, second_speaker)
     return new_dialog.count_item("euro", 1) == false and new_dialog.count_item("dollar", 1) == false
 end
@@ -3594,8 +3530,6 @@ end
 function pda_pmc_aver_otdal(first_speaker, second_speaker)
     dialogs.relocate_item_section(first_speaker, "pda_pmc_aver", "out", 1)
 end
-
----------------------povodyr_end----------------------
 
 function brown_seven_dialog_nagrada(first_speaker, second_speaker)
     dialogs.relocate_money(first_speaker, 15000, "in")
@@ -3638,38 +3572,38 @@ function del_drozdov()
 end
 
 function killers1_dyshlo_spawn()
-    alife():create("killer_dyshlo_04", vector():set(-41.203, 29.788, -67.646), 247012, 0)
-    alife():create("killer_dyshlo_05", vector():set(-41.204, 29.788, -67.647), 247012, 0)
-    alife():create("killer_dyshlo_06", vector():set(-41.205, 29.788, -67.648), 247012, 0)
-    alife():create("killer_dyshlo_07", vector():set(-41.206, 29.788, -67.649), 247012, 0)
+    spawn_patrol("killer_dyshlo_04", "kamp_dyshlo_naem1_center")
+    spawn_patrol("killer_dyshlo_05", "kamp_dyshlo_naem1_center")
+    spawn_patrol("killer_dyshlo_06", "kamp_dyshlo_naem1_center")
+    spawn_patrol("killer_dyshlo_07", "kamp_dyshlo_naem1_center")
 end
 
 function killers2_dyshlo_spawn()
-    alife():create("killer_dyshlo_08", vector():set(-0.182, 29.999, -97.756), 292265, 0)
-    alife():create("killer_dyshlo_09", vector():set(-0.183, 29.999, -97.757), 292265, 0)
-    alife():create("killer_dyshlo_10", vector():set(-0.184, 29.999, -97.758), 292265, 0)
-    alife():create("killer_dyshlo_11", vector():set(-0.185, 29.999, -97.759), 292265, 0)
+    spawn_patrol("killer_dyshlo_08", "kamp_dyshlo_naem2_center")
+    spawn_patrol("killer_dyshlo_09", "kamp_dyshlo_naem2_center")
+    spawn_patrol("killer_dyshlo_10", "kamp_dyshlo_naem2_center")
+    spawn_patrol("killer_dyshlo_11", "kamp_dyshlo_naem2_center")
 end
 
 function killers3_dyshlo_spawn()
-    alife():create("killer_dyshlo_12", vector():set(31.316, 29.730, -70.412), 325721, 0)
-    alife():create("killer_dyshlo_13", vector():set(31.317, 29.730, -70.413), 325721, 0)
-    alife():create("killer_dyshlo_14", vector():set(31.318, 29.730, -70.414), 325721, 0)
-    alife():create("killer_dyshlo_15", vector():set(31.319, 29.730, -70.415), 325721, 0)
+    spawn_patrol("killer_dyshlo_12", "kamp_dyshlo_naem3_center")
+    spawn_patrol("killer_dyshlo_13", "kamp_dyshlo_naem3_center")
+    spawn_patrol("killer_dyshlo_14", "kamp_dyshlo_naem3_center")
+    spawn_patrol("killer_dyshlo_15", "kamp_dyshlo_naem3_center")
 end
 
 function killers4_dyshlo_spawn()
-    alife():create("killer_dyshlo_16", vector():set(-59.083, 29.882, -104.981), 227964, 0)
-    alife():create("killer_dyshlo_17", vector():set(-59.084, 29.882, -104.982), 227964, 0)
-    alife():create("killer_dyshlo_18", vector():set(-59.085, 29.882, -104.983), 227964, 0)
-    alife():create("killer_dyshlo_19", vector():set(-59.086, 29.882, -104.984), 227964, 0)
-    alife():create("killer_dyshlo_20", vector():set(-59.087, 29.882, -104.985), 227964, 0)
+    spawn_patrol("killer_dyshlo_16", "kamp_dyshlo_naem4_center")
+    spawn_patrol("killer_dyshlo_17", "kamp_dyshlo_naem4_center")
+    spawn_patrol("killer_dyshlo_18", "kamp_dyshlo_naem4_center")
+    spawn_patrol("killer_dyshlo_19", "kamp_dyshlo_naem4_center")
+    spawn_patrol("killer_dyshlo_20", "kamp_dyshlo_naem4_center")
 end
 
 function killers5_dyshlo_spawn()
-    alife():create("killer_dyshlo_01", vector():set(12.250, 29.999, -120.576), 305788, 0)
-    alife():create("killer_dyshlo_02", vector():set(-50.716, 30.012, -119.886), 237107, 0)
-    alife():create("killer_dyshlo_03", vector():set(-67.819, 30.353, -64.205), 218198, 0)
+    spawn_patrol("killer_dyshlo_01", "plichko_dolg1_walk")
+    spawn_patrol("killer_dyshlo_02", "voronin_dolg_walk")
+    spawn_patrol("killer_dyshlo_03", "drozdov_dyshlo1_walk")
 end
 
 function dolg_ataka_have(task, info)
@@ -3690,25 +3624,25 @@ function dolg_ataka_have(task, info)
 end
 
 function mamasha_spawn()
-    alife():create("mamasha", vector():set(83.162, -0.995, 85.644), 1074414, 747)
+    spawn_patrol("mamasha", "mama_walk")
 end
 
 function del_petrenko()
-    local sobj = alife():story_object(30248)
-    if sobj then
-        alife():release(sobj, true)
+    local obj = alife():story_object(story_ids.komandir_petrenko)
+    if obj then
+        alife():release(obj, true)
     end
 end
 
 function del_voronin()
-    local sobj = alife():story_object(30249)
-    if sobj then
-        alife():release(sobj, true)
+    local obj = alife():story_object(story_ids.komandir_voronin)
+    if obj then
+        alife():release(obj, true)
     end
 end
 
 function prom_flesh_winch()
-    local obj = alife():create("prom_flesh_winch", vector():set(-119.128, 37.219, -183.866), 13336, 818)
+    local obj = alife_create("prom_flesh_winch", "promzone", vector():set(-119.128, 37.219, -183.866))
     alife():assign_story_id(obj.id, story_ids.flesh_winch)
     obj:set_health(0)
 end
@@ -3737,14 +3671,14 @@ function del_brown_dva()
 end
 
 function brown_x10_spawn()
-    local obj = alife():create("brown_tri", vector():set(16.719, -8.989, 25.268), 8421, 351)
+    local obj = spawn_patrol("brown_tri", "brown3_walk")
     alife():assign_story_id(obj.id, story_ids.brown_tri)
     obj:set_health(0.089)
 end
 
 -- спавн Шубина в X10
 function shubin_x10_spawn()
-    local obj = alife_create("shubin_x10", "l10u_bunker", vector():set(18.103, -8.991, 26.314))
+    local obj = spawn_patrol("shubin_x10", "shubin_x10_walk")
     alife():assign_story_id(obj.id, story_ids.shubin_x10)
     if obj then
         level.add_pp_effector("blink.ppe", 9115, false)
@@ -3766,37 +3700,37 @@ function del_shubin_x10()
 end
 
 function trup1_x10_spawn()
-    local obj = alife():create("nato_x10_01", vector():set(17.301, -8.991, 20.317), 8457, 350)
+    local obj = alife_create("nato_x10_01", "l10u_bunker", vector():set(17.301, -8.991, 20.317))
     alife():assign_story_id(obj.id, story_ids.nato_x10_01)
     obj:set_health(0)
 end
 
 function trup2_x10_spawn()
-    local obj = alife():create("nato_x10_02", vector():set(20.132, -8.991, 23.920), 8669, 351)
+    local obj = alife_create("nato_x10_02", "l10u_bunker", vector():set(20.132, -8.991, 23.920))
     alife():assign_story_id(obj.id, story_ids.nato_x10_02)
     obj:set_health(0)
 end
 
 function trup3_x10_spawn()
-    local obj = alife():create("nato_x10_03", vector():set(20.941, -8.992, 15.619), 8704, 350)
+    local obj = alife_create("nato_x10_03", "l10u_bunker", vector():set(20.941, -8.992, 15.619))
     alife():assign_story_id(obj.id, story_ids.nato_x10_03)
     obj:set_health(0)
 end
 
 function trup_blood1_x10_spawn()
-    local obj = alife():create("bloodsucker_weak", vector():set(20.086, -8.902, 21.440), 8663, 351)
+    local obj = alife_create("bloodsucker_weak", "l10u_bunker", vector():set(20.086, -8.902, 21.440))
     alife():assign_story_id(obj.id, story_ids.trup_blood1_x10)
     obj:set_health(0)
 end
 
 function trup_blood2_x10_spawn()
-    local obj = alife():create("bloodsucker_normal", vector():set(20.086, -9.850, 21.440), 8663, 351)
+    local obj = alife_create("bloodsucker_normal", "l10u_bunker", vector():set(20.086, -9.850, 21.440))
     alife():assign_story_id(obj.id, story_ids.trup_blood2_x10)
     obj:set_health(0)
 end
 
 function trup_blood3_x10_spawn()
-    local obj = alife():create("bloodsucker_strong", vector():set(20.086, -10.850, 21.440), 8663, 351)
+    local obj = alife_create("bloodsucker_strong", "l10u_bunker", vector():set(20.086, -10.850, 21.44))
     alife():assign_story_id(obj.id, story_ids.trup_blood3_x10)
     obj:set_health(0)
 end
@@ -3817,9 +3751,9 @@ function actor_loshara_shubin()
 end
 
 function killers6_dyshlo_spawn()
-    alife():create("killer_dyshlo_21", vector():set(48.330, 15.368, 235.284), 343836, 1)
-    alife():create("killer_dyshlo_22", vector():set(52.984, 15.456, 221.473), 349097, 1)
-    alife():create("killer_dyshlo_23", vector():set(53.912, 15.357, 234.251), 349832, 1)
+    spawn_patrol("killer_dyshlo_21", "naem_dyshlo_21_walk")
+    spawn_patrol("killer_dyshlo_22", "naem_dyshlo_22_walk")
+    spawn_patrol("killer_dyshlo_23", "naem_dyshlo_23_walk")
 end
 
 function plichko_tri_dialog_have(first_speaker, second_speaker)
@@ -3868,7 +3802,7 @@ function del_brown_x10()
 end
 
 function brown_bunker_spawn()
-    local obj = alife():create("brown_x10", vector():set(21.117, -8.991, 7.522), 8694, 352)
+    local obj = spawn_patrol("brown_x10", "brown_bunker_walk")
     alife():assign_story_id(obj.id, story_ids.brown_second_x10)
 end
 
@@ -3882,7 +3816,7 @@ function del_brown_bunker()
 end
 
 function brown_x18_spawn()
-    local obj = alife():create("brown_four", vector():set(-8.081, 9.172, -0.069), 1790, 111)
+    local obj = spawn_patrol("brown_four", "brown4_walk")
     alife():assign_story_id(obj.id, story_ids.brown_four)
 end
 
@@ -3896,7 +3830,7 @@ function del_brown_x18()
 end
 
 function brown_five_spawn()
-    local obj = alife():create("brown_five", vector():set(261.723, -12.656, 120.976), 881904, 1671)
+    local obj = spawn_patrol("brown_five", "brown5_walk")
     alife():assign_story_id(obj.id, story_ids.brown_five)
 end
 
@@ -3919,42 +3853,42 @@ function create_escape_restr()
 end
 
 function spawn_x10_monstry_01()
-    alife():create("zombik_stalk10", vector():set(7.776, -23.696, -1.594), 7667, 354)
-    alife():create("zombik_stalk11", vector():set(7.776, -23.696, -1.594), 7667, 354)
-    alife():create("zombik_stalk12", vector():set(7.776, -23.696, -1.594), 7667, 354)
-    alife():create("zombik_stalk15", vector():set(7.776, -23.696, -1.594), 7667, 354)
-    alife():create("zombik_stalk17", vector():set(7.776, -23.696, -1.594), 7667, 354)
-    alife():create("zombik_stalk13", vector():set(-49.018, -23.589, -4.662), 946, 377)
-    alife():create("zombik_stalk14", vector():set(-49.018, -23.589, -4.662), 946, 377)
-    alife():create("zombik_stalk16", vector():set(-49.018, -23.589, -4.662), 946, 377)
-    alife():create("zombik_stalk18", vector():set(-49.018, -23.589, -4.662), 946, 377)
-    alife():create("zombik_stalk19", vector():set(-49.018, -23.589, -4.662), 946, 377)
+    alife_create("zombik_stalk10", "l10u_bunker", vector():set(7.776, -23.696, -1.594))
+    alife_create("zombik_stalk11", "l10u_bunker", vector():set(7.776, -23.696, -1.594))
+    alife_create("zombik_stalk12", "l10u_bunker", vector():set(7.776, -23.696, -1.594))
+    alife_create("zombik_stalk15", "l10u_bunker", vector():set(7.776, -23.696, -1.594))
+    alife_create("zombik_stalk17", "l10u_bunker", vector():set(7.776, -23.696, -1.594))
+    alife_create("zombik_stalk13", "l10u_bunker", vector():set(-49.018, -23.589, -4.662))
+    alife_create("zombik_stalk14", "l10u_bunker", vector():set(-49.018, -23.589, -4.662))
+    alife_create("zombik_stalk16", "l10u_bunker", vector():set(-49.018, -23.589, -4.662))
+    alife_create("zombik_stalk18", "l10u_bunker", vector():set(-49.018, -23.589, -4.662))
+    alife_create("zombik_stalk19", "l10u_bunker", vector():set(-49.018, -23.589, -4.662))
 end
 
 function spawn_x10_monstry_02()
-    alife():create("bloodsucker_normal", vector():set(-28.862, -21.838, 41.365), 2426, 411)
-    alife():create("bloodsucker_strong", vector():set(-28.862, -21.838, 41.365), 2426, 411)
+    alife_create("bloodsucker_normal", "l10u_bunker", vector():set(-28.862, -21.838, 41.365))
+    alife_create("bloodsucker_strong", "l10u_bunker", vector():set(-28.862, -21.838, 41.365))
 end
 
 function spawn_x10_monstry_03()
-    local obj = alife():create("fire_chimera", vector():set(5.978, -23.523, 22.967), 7448, 438)
+    alife_create("fire_chimera", "l10u_bunker", vector():set(5.978, -23.523, 22.967))
 end
 
 function spawn_x18_monstry_01()
-    alife():create("zombik_stalk4", vector():set(0.777, 4.186, -6.877), 2871, 114)
-    alife():create("zombik_stalk5", vector():set(0.777, 4.186, -6.877), 2871, 114)
-    alife():create("zombik_stalk6", vector():set(0.777, 4.186, -6.877), 2871, 114)
-    alife():create("zombik_stalk7", vector():set(0.777, 4.186, -6.877), 2871, 114)
-    alife():create("zombik_stalk8", vector():set(0.777, 4.186, -6.877), 2871, 114)
-    alife():create("zombik_stalk9", vector():set(0.777, 4.186, -6.877), 2871, 114)
+    alife_create("zombik_stalk4", "l04u_labx18", vector():set(0.777, 4.186, -6.877))
+    alife_create("zombik_stalk5", "l04u_labx18", vector():set(0.777, 4.186, -6.877))
+    alife_create("zombik_stalk6", "l04u_labx18", vector():set(0.777, 4.186, -6.877))
+    alife_create("zombik_stalk7", "l04u_labx18", vector():set(0.777, 4.186, -6.877))
+    alife_create("zombik_stalk8", "l04u_labx18", vector():set(0.777, 4.186, -6.877))
+    alife_create("zombik_stalk9", "l04u_labx18", vector():set(0.777, 4.186, -6.877))
 end
 
 function spawn_x18_monstry_02()
-    local obj = alife():create("elektro_chimera", vector():set(27.730, -10.815, -13.454), 6749, 138)
+    alife_create("elektro_chimera", "", vector():set(27.730, -10.815, -13.454))
 end
 
 function spawn_x18_monstry_03()
-    local obj = alife():create("deathclaw_weak", vector():set(1.596, -10.817, -3.955), 2981, 136)
+    alife_create("deathclaw_weak", "l04u_labx18", vector():set(1.596, -10.817, -3.955))
 end
 
 function del_ubers_x18()
@@ -3968,7 +3902,7 @@ function del_ubers_x18()
 end
 
 function shubin3_spawn()
-    local obj = alife():create("shubin3", vector():set(-367.064, 40.659, 379.527), 238194, 775)
+    local obj = spawn_patrol("shubin3", "shubin3_walk")
     alife():assign_story_id(obj.id, story_ids.shubin3)
 end
 
@@ -4016,9 +3950,9 @@ function del_brown_five()
 end
 
 function del_smith()
-    local sobj = alife():story_object(30185)
-    if sobj then
-        alife():release(sobj, true)
+    local obj = alife():story_object(story_ids.smith)
+    if obj then
+        alife():release(obj, true)
     end
 end
 
@@ -4061,13 +3995,13 @@ function taynik_shubin_spawn()
 end
 
 function pashka_spawn()
-    local obj = alife():create("pashka", vector():set(-3.535, -5.160, 189.842), 97946, 534)
+    local obj = spawn_patrol("pashka", "pashka_walk")
     alife():assign_story_id(obj.id, story_ids.pashka)
 end
 
 function spawn_peschera_tayniki()
-    alife():create("taynik_peschera1", vector():set(-259.261, 61.655, 197.622), 78377, 1458)
-    alife():create("taynik_peschera2", vector():set(-322.784, 62.235, 196.341), 32813, 1506)
+    alife_create("taynik_peschera1", "av_peshera", vector():set(-259.261, 61.655, 197.622))
+    alife_create("taynik_peschera2", "av_peshera", vector():set(-322.784, 62.235, 196.341))
 end
 
 function create_spynet2_restr()
@@ -4101,32 +4035,29 @@ function actor_rasklad()
 end
 
 function haron_peschera_spawn()
-    local obj = alife():create("haron_peschera", vector():set(-304.116, 60.579, 202.459), 45550, 1458)
+    local obj = alife_create("haron_peschera", "av_peshera", vector():set(-304.116, 60.579, 202.459))
+    alife():assign_story_id(obj.id, story_ids.haron_peschera)
 end
 
-local pos = vector():set(-304.116, 60.579, 202.459)
-local particle = particles_object([[static\zharka_static]])
-
+-- bstr: sdelat pos = obj
 function del_haron_peschera()
-    local sobj
-    for a = 1, 65535 do
-        sobj = alife():object(a)
-        if sobj and sobj:section_name() == "haron_peschera" then
-            alife():release(sobj, true)
-            level.add_pp_effector("blink.ppe", 9115, false)
-            particle:play_at_pos(pos)
-            local snd_obj = xr_sound.get_safe_sound_object([[anomaly\zharka]])
-            snd_obj:play(db.actor, 0, sound_object.s2d)
-            break
-        end
+    local pos = vector():set(-304.116, 60.579, 202.459)
+    local particle = particles_object([[static\zharka_static]])
+    local obj = alife():story_object(story_ids.haron_peschera)
+    if obj then
+        alife():release(obj, true)
+        level.add_pp_effector("blink.ppe", 9115, false)
+        particle:play_at_pos(pos)
+        local snd_obj = xr_sound.get_safe_sound_object([[anomaly\zharka]])
+        snd_obj:play(db.actor, 0, sound_object.s2d)
     end
 end
 
 function spawn_usa_sar()
-    local obj = alife():create("smith_sar", vector():set(52.968, 16.852, 28.488), 9064, 1423)
+    local obj = spawn_patrol("smith_sar", "smith_sar_walk")
     alife():assign_story_id(obj.id, story_ids.smith_sar)
 
-    local obj = alife():create("brown_sar", vector():set(49.600, 16.874, 29.251), 8680, 1423)
+    local obj = spawn_patrol("brown_sar", "brown_sar_walk")
     alife():assign_story_id(obj.id, story_ids.brown_sar)
 end
 
@@ -4159,8 +4090,6 @@ function del_shubin_sar()
     end
 end
 
-------------------------Телепортация от SPY.NET к кодовой двери------------------------
-
 function trans_actor_sar()
     local snd_obj = xr_sound.get_safe_sound_object([[forest\new\mandra]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
@@ -4191,6 +4120,7 @@ function kill_actor()
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
+-- bstr: а чё у шубина выстрел с дигла?
 function shubin_shoot()
     local snd_obj = xr_sound.get_safe_sound_object([[weapons\deagle\deagle_shot]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
@@ -4256,33 +4186,29 @@ function start_actor_bluetree()
     level.add_cam_effector("camera_effects\\hit_back_left.anm", 26, false, "")
 end
 
-------------------------------------------------------------
-
 function create_bluetree_restr()
-    local sobj = alife():create("space_restrictor", vector():set(-174.480, 0.870, 414.655), 12377, 247)
+    local obj = alife_create("space_restrictor", "l05_bar", vector():set(-174.480, 0.870, 414.655))
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\bluetree_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 5)
+    val_test.rewrite_restrictor(obj, custom, 5)
 end
 
 function create_bluetree1_restr()
-    local sobj = alife():create("space_restrictor", vector():set(-183.106, 1.047, 399.852), 12377, 247)
+    local obj = alife_create("space_restrictor", "l05_bar", vector():set(-183.106, 1.047, 399.852))
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\bluetree1_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 1)
+    val_test.rewrite_restrictor(obj, custom, 1)
 end
 
----------------------------Призраки----------------------------
-
 function spawn_inv_bluetree()
-    alife():create("shubin_tree", vector():set(-176.500, 0.838, 411.924), 12377, 247)
-    alife():create("bandit_tree", vector():set(-177.285, 1.206, 403.000), 12377, 247)
-    alife():create("zombi_tree", vector():set(-180.115, 0.943, 405.529), 12377, 247)
-    alife():create("barnie_tree", vector():set(-187.356, 0.557, 405.747), 12377, 247)
-    alife():create("kepka_tree", vector():set(-189.465, 0.570, 403.063), 12377, 247)
-    alife():create("shmel_tree", vector():set(-189.781, 0.893, 395.634), 12377, 247)
-    alife():create("stalker_tree", vector():set(-187.058, 1.151, 393.092), 12377, 247)
-    alife():create("matilda_tree", vector():set(-178.684, 1.651, 391.686), 12377, 247)
-    alife():create("snork_tree", vector():set(-176.192, 1.607, 395.472), 12377, 247)
-    alife():create("kontra_tree", vector():set(-180.356, 1.122, 401.332), 12377, 247)
+    alife_create("shubin_tree", "l05_bar", vector():set(-176.500, 0.838, 411.924))
+    alife_create("bandit_tree", "l05_bar", vector():set(-177.285, 1.206, 403.0))
+    alife_create("zombi_tree", "l05_bar", vector():set(-180.115, 0.943, 405.529))
+    alife_create("barnie_tree", "l05_bar", vector():set(-187.356, 0.557, 405.747))
+    alife_create("kepka_tree", "l05_bar", vector():set(-189.465, 0.570, 403.063))
+    alife_create("shmel_tree", "l05_bar", vector():set(-189.781, 0.893, 395.634))
+    alife_create("stalker_tree", "l05_bar", vector():set(-187.058, 1.151, 393.092))
+    alife_create("matilda_tree", "l05_bar", vector():set(-178.684, 1.651, 391.686))
+    alife_create("snork_tree", "l05_bar", vector():set(-176.192, 1.607, 395.472))
+    alife_create("kontra_tree", "l05_bar", vector():set(-180.356, 1.122, 401.332))
 end
 
 function del_inv_bluetree(first_speaker, second_speaker)
@@ -4436,6 +4362,157 @@ local function distance_check()
     if mk_agent and distance_between(mk_agent, db.actor) < 45 then
         db.actor:give_info_portion("agent_mk_vrag")
     end
+end
+
+function spawn_teleport12() -- телепорт, перебрасывающий к выходу из Пещеры
+    local obj = alife_create("m_teleport_12", "av_peshera", vector():set(139.032, 30.808, 427.500))
+    alife():assign_story_id(obj.id, story_ids.teleport_peschera)
+end
+
+function create_petrograf()
+    local obj = spawn_patrol("petrograf", "petrograf_walk")
+    alife():assign_story_id(obj.id, story_ids.petrograf)
+end
+
+-- активация Пердонита стадия 0
+function activate_0()
+    local obj = level_object_by_sid(story_ids.petrograf)
+    if obj then
+        local snd_obj = xr_sound.get_safe_sound_object([[new\petrograf_cheetky]])
+        snd_obj:play_at_pos(db.actor, obj:bone_position("bip01_head"))
+    end
+end
+
+local sound1, sound2, particle1, particle2
+-- активация Пердонита стадия 1
+function activate_1()
+    local obj = level_object_by_sid(story_ids.petrograf)
+    if obj then
+        -- играем слабый разряд в позиции спины
+        sound1 = sound_object("anomaly\\amk_electra")
+        if sound1 then
+            sound1:play_at_pos(db.actor, obj:bone_position("bip01_spine2"))
+        end
+        particle1 = particles_object("mauvais\\end\\perdonit_00")
+        if particle1 then
+            particle1:play_at_pos(obj:bone_position("bip01_spine2"))
+        end
+        -- выдаем реплику
+        local snd_obj = xr_sound.get_safe_sound_object([[new\petrograf_active]])
+        snd_obj:play_at_pos(db.actor, obj:bone_position("bip01_head"))
+    end
+end
+
+-- активация Пердонита стадия 2
+function activate_2()
+    local obj = level_object_by_sid(story_ids.petrograf)
+    if obj then
+        sound1 = sound_object("anomaly\\gravi_blowoutdist")
+        if sound1 then
+            sound1:play_at_pos(db.actor, obj:bone_position("bip01_head"))
+        end
+        particle1 = particles_object("anomaly2\\gravity_blast_final00_00")
+        if particle1 then
+            particle1:play_at_pos(obj:bone_position("bip01_head"))
+        end
+        sound2 = sound_object("anomaly\\pux_blast")
+        if sound2 then
+            sound2:play_at_pos(db.actor, obj:bone_position("bip01_head"))
+        end
+        particle2 = particles_object("mauvais\\end\\perdonit_00")
+        if particle2 then
+            particle2:play_at_pos(obj:bone_position("bip01_head"))
+        end
+    end
+end
+
+-- активация Пердонита стадия 3
+function activate_3()
+    local obj = level_object_by_sid(story_ids.petrograf)
+    if obj then
+        -- играем сильный разряд в позиции головы
+        sound1 = sound_object("anomaly\\electra_blast1")
+        if sound1 then
+            sound1:play_at_pos(db.actor, obj:bone_position("bip01_head"))
+        end
+        particle1 = particles_object("anomaly2\\electra2_blast_p")
+        if particle1 then
+            particle1:play_at_pos(obj:bone_position("bip01_head"))
+        end
+        -- играем сильный разряд в позиции Петрографа
+        sound2 = sound_object("anomaly\\electra_blast1")
+        if sound2 then
+            sound2:play_at_pos(db.actor, obj:position())
+        end
+        particle2 = particles_object("anomaly2\\electra2_blast_p")
+        if particle2 then
+            particle2:play_at_pos(obj:position())
+        end
+    end
+end
+
+function remove_petrograf()
+    local obj = alife():story_object(story_ids.petrograf)
+    if obj then
+        alife_create("af_perdonit_stable", "l05_bar", vector():set(154.014, 0.001, 38.76))
+        alife():release(obj, true)
+    end
+    local snd_obj = xr_sound.get_safe_sound_object([[new\petrograf_resume]])
+    snd_obj:play_at_pos(db.actor, db.actor:position())
+end
+
+function create_perdonit()
+    alife_create("af_perdonit", "aver", vector():set(324.49, -6.40, -15.24))
+end
+
+function has_perdonit(first_speaker, second_speaker)
+    return db.actor and db.actor:object("af_perdonit")
+end
+
+function transfer_perdonit(first_speaker, second_speaker)
+    dialogs.relocate_item_section(first_speaker, "af_perdonit", "out", 1)
+    local obj = alife():story_object(story_ids.petrograf)
+    if obj then
+        ogse.spawn_item_in_inv("af_perdonit", obj)
+    end
+end
+
+function collect_minerals(first_speaker, second_speaker)
+    if not db.actor then
+        return false
+    end
+    for a = 1, 12, 1 do
+        if a < 10 then
+            if not db.actor:object("ks_reagent_0" .. tostring(a)) or not db.actor:object("ks_active_0" .. tostring(a)) then
+                return false
+            end
+        else
+            if not db.actor:object("ks_reagent_" .. tostring(a)) or not db.actor:object("ks_active_" .. tostring(a)) then
+                return false
+            end
+        end
+    end
+    return true
+end
+
+function transfer_minerals(first_speaker, second_speaker)
+    if not db.actor then
+        return false
+    end
+    for a = 1, 12, 1 do
+        if a < 10 then
+            dialogs.relocate_item_section(first_speaker, "ks_reagent_0" .. tostring(a), "out", 1)
+            dialogs.relocate_item_section(first_speaker, "ks_active_0" .. tostring(a), "out", 1)
+        else
+            dialogs.relocate_item_section(first_speaker, "ks_reagent_" .. tostring(a), "out", 1)
+            dialogs.relocate_item_section(first_speaker, "ks_active_" .. tostring(a), "out", 1)
+        end
+    end
+    dialogs.relocate_money(first_speaker, 30000, "in")
+end
+
+function collect_priz(first_speaker, second_speaker)
+    dialogs.relocate_money(first_speaker, 30000, "in")
 end
 
 function attach(sm)

@@ -27,4 +27,5 @@ addons = {
 	"tunnel",
 	"treasure_manager",
 	"biodetector",
+	"monster_explosion",
 }

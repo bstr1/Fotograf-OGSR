@@ -432,6 +432,9 @@
     <texture id="ui_scroll_back" x="124" y="189" width="15" height="16"/>
     <texture id="ui_scroll_box" x="124" y="205" width="15" height="16"/>
     <texture id="ui_scroll_btn_down" x="124" y="221" width="15" height="16"/>
+    <texture id="ui_marks_scroll_arrow_up_e" x="172" y="240" width="96" height="48"/>
+    <texture id="ui_marks_scroll_arrow_down_e" x="172" y="290" width="96" height="48"/>
+    <texture id="ui_marks_scroll_box_back" x="918" y="259" width="15" height="26"/>
     <texture id="ui_scroll_PDA_back_hor" x="807" y="571" width="30" height="17"/>
     <texture id="ui_scroll_PDA_box_hor_e" x="837" y="571" width="30" height="17"/>
     <texture id="ui_scroll_PDA_box_hor_h" x="909" y="571" width="30" height="17"/>

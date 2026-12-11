@@ -1,7 +1,7 @@
 
 
 <window>
-	<back_video x="0" y="0" width="1024" height="430">
+	<back_video x="-9999" y="0" width="1024" height="430">
 		<texture x="0" y="0" width="1024" height="430">ui\ui_mm_window_back_crop</texture>
 	</back_video>
 
@@ -10,7 +10,7 @@
 	</_back_video>
 
 	<background x="0" y="0" width="1024" height="768">
-		<texture>ui\ui_static_mm_back_03</texture>
+		<texture x="0" y="0" width="1024" height="768">ui\ui_static_mm_back_04</texture>
 	</background>
 
 	<rug_video x="275" y="425" width="128" height="256">

@@ -9,9 +9,9 @@ end
 
 function del_restr(actor, obj, p)
     if obj then
-        local sobj = alife():object(obj:id())
-        if sobj then
-            alife():release(sobj, true)
+        local obj = alife():object(obj:id())
+        if obj then
+            alife():release(obj, true)
         end
     end
 end
@@ -2585,8 +2585,7 @@ function create_amblabx_restr()
     custom = "[logic]\ncfg = scripts\\ambient\\labx18\\amb19_restr.ltx"
     rewrite_restrictor(obj, custom, 2.5)
 
-    obj = alife_create("space_restrictor", "l04u_labx18", vector():set(111111111111))
-    obj = alife():create("space_restrictor", vector():set(13.424, -10.816, -13.550), 4749, 140)
+    obj = alife_create("space_restrictor", "l04u_labx18", vector():set(13.424, -10.816, -13.550))
     custom = "[logic]\ncfg = scripts\\ambient\\labx18\\amb20_restr.ltx"
     rewrite_restrictor(obj, custom, 1.5)
 

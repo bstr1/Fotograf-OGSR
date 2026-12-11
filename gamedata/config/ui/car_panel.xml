@@ -9,7 +9,7 @@
 	</car_health_static>
 
 	<!-- car health bar -->
-	<car_health_progress_bar x="3" y="3" width="197.5" height="6" horz="1" min="0" max="100" pos="0">
+	<car_health_progress_bar x="3" y="3" width="195" height="6" horz="1" min="0" max="100" pos="0">
 		<progress stretch="1">
 			<texture x="0" y="0" width="256" height="8">ui\car_health_bar</texture>
 		</progress>

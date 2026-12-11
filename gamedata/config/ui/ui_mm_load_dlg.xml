@@ -1,7 +1,7 @@
 
 
 <window>
-	<back_video x="0" y="0" width="1024" height="430">
+	<back_video x="-9999" y="0" width="1024" height="430">
 		<texture x="0" y="0" width="1024" height="430">ui\ui_mm_window_back_crop</texture>
 	</back_video>
 

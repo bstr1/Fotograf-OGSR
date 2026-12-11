@@ -51,7 +51,7 @@
 
 	<static_pda_online x="-5" y="155" width="35" height="30">
 		<texture></texture>
-		<text y="8" align="c" font="letterica16" color="ui_clr_1"/>
+		<text y="8" align="c" font="letterica18" color="ui_clr_1"/>
 	</static_pda_online>
 	
 	

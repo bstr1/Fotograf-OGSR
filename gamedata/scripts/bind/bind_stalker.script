@@ -246,7 +246,6 @@ function actor_binder:on_item_take(obj)
     end
 
     amk.on_item_take(obj)
-    amk_utils.actor_item_take(obj)
     inventory.on_item_take(item)
     foto.take_item(obj)
 
@@ -256,14 +255,11 @@ end
 function actor_binder:on_item_drop(obj)
     self.am:call("on_drop_before_all", obj)
     anom_remover.on_item_drop(obj)
-    repair.use_repair(obj)
     level_tasks.proceed(self.object)
 
     local item = obj
 
-    -- tunnel.on_item_drop(obj)
     amk.on_item_drop(obj)
-    amk_utils.actor_item_drop(obj)
     inventory.on_item_drop(item)
     pentagramm.on_item_drop(obj)
 

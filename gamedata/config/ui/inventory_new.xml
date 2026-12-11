@@ -45,10 +45,10 @@
         <texture />
     </bottom_static>
     <bag_static x="0" y="0" width="1024" height="768" complex_mode="1">
-        <text x="512" y="686" font="letterica16" r="238" g="153" b="26" align="l">ui_inv_bag</text>
+        <text x="512" y="686" font="letterica18" r="238" g="153" b="26" align="l">ui_inv_bag</text>
     </bag_static>
     <money_static x="857" y="676" width="104.6" height="37.4" stretch="1">
-        <text font="letterica16" r="238" g="153" b="26" align="r" vert_align="c" />
+        <text font="letterica18" r="238" g="153" b="26" align="r" vert_align="c" />
     </money_static>
     <descr_static x="999" y="999" width="0" height="0">
         <text x="25" y="3" font="letterica16" r="238" g="153" b="26">ui_inv_description</text>
@@ -155,58 +155,58 @@
             <texture />
         </progress>
     </progress_bar_radiation>
-    <auto_static x="73.4" y="651.5" width="24" height="24" stretch="1">
+    <auto_static x="76" y="651.5" width="24" height="24" stretch="1">
         <texture>ui_inv_state_health</texture>
     </auto_static>
-    <auto_static x="133.4" y="651.5" width="24" height="24" stretch="1">
+    <auto_static x="136" y="651.5" width="24" height="24" stretch="1">
         <texture>ui_inv_state_psy</texture>
     </auto_static>
-    <auto_static x="193.4" y="651.5" width="24" height="24" stretch="1">
+    <auto_static x="196" y="651.5" width="24" height="24" stretch="1">
         <texture>ui_inv_state_bleeding</texture>
     </auto_static>
-    <auto_static x="253.4" y="651.5" width="24" height="24" stretch="1">
+    <auto_static x="256" y="651.5" width="24" height="24" stretch="1">
         <texture>ui_inv_state_radiation</texture>
     </auto_static>
-    <auto_static x="313.4" y="651.5" width="24" height="24" stretch="1">
+    <auto_static x="316" y="651.5" width="24" height="24" stretch="1">
         <texture>ui_inv_state_power</texture>
     </auto_static>
-    <auto_static x="373.4" y="651.5" width="24" height="24" stretch="1">
+    <auto_static x="376" y="651.5" width="24" height="24" stretch="1">
         <texture>ui_inv_state_satiety</texture>
     </auto_static>
-    <auto_static x="433.4" y="651.5" width="24" height="24" stretch="1">
+    <auto_static x="436" y="651.5" width="24" height="24" stretch="1">
         <texture>ui_inv_state_thirst</texture>
     </auto_static>
-    <state_text_health x="100.9" y="648.5" width="28" height="30">
-        <text font="letterica16" r="255" g="255" b="255" align="l" vert_align="c"/>
+    <state_text_health x="103" y="648.5" width="28" height="30">
+        <text font="letterica18" r="255" g="255" b="255" align="l" vert_align="c"/>
     </state_text_health>
-    <state_text_psy x="160.9" y="648.5" width="28" height="30">
-        <text font="letterica16" r="255" g="255" b="255" align="l" vert_align="c"/>
+    <state_text_psy x="163" y="648.5" width="28" height="30">
+        <text font="letterica18" r="255" g="255" b="255" align="l" vert_align="c"/>
     </state_text_psy>
-    <state_text_bleeding x="220.9" y="648.5" width="28" height="30">
-        <text font="letterica16" r="255" g="255" b="255" align="l" vert_align="c"/>
+    <state_text_bleeding x="223" y="648.5" width="28" height="30">
+        <text font="letterica18" r="255" g="255" b="255" align="l" vert_align="c"/>
     </state_text_bleeding>
-    <state_text_radiation x="280.9" y="648.5" width="28" height="30">
-        <text font="letterica16" r="255" g="255" b="255" align="l" vert_align="c"/>
+    <state_text_radiation x="283" y="648.5" width="28" height="30">
+        <text font="letterica18" r="255" g="255" b="255" align="l" vert_align="c"/>
     </state_text_radiation>
-    <state_text_power x="340.9" y="648.5" width="28" height="30">
-        <text font="letterica16" r="255" g="255" b="255" align="l" vert_align="c"/>
+    <state_text_power x="343" y="648.5" width="28" height="30">
+        <text font="letterica18" r="255" g="255" b="255" align="l" vert_align="c"/>
     </state_text_power>
-    <state_text_satiety x="400.9" y="648.5" width="28" height="30">
-        <text font="letterica16" r="255" g="255" b="255" align="l" vert_align="c"/>
+    <state_text_satiety x="403" y="648.5" width="28" height="30">
+        <text font="letterica18" r="255" g="255" b="255" align="l" vert_align="c"/>
     </state_text_satiety>
-    <state_text_thirst x="460.9" y="648.5" width="28" height="30">
-        <text font="letterica16" r="255" g="255" b="255" align="l" vert_align="c"/>
+    <state_text_thirst x="463" y="648.5" width="28" height="30">
+        <text font="letterica18" r="255" g="255" b="255" align="l" vert_align="c"/>
     </state_text_thirst>
     <progress_bar_rank x="20" y="22" width="10" height="141" horz="0" min="0" max="100" pos="0">
         <progress>
             <texture />
         </progress>
     </progress_bar_rank>
-    <time_static x="999" y="999" width="107" height="30">
-        <text font="letterica16" r="238" g="153" b="26">ui_inv_time</text>
+    <time_static x="-600" y="700" width="107" height="30">
+        <text font="letterica18" r="238" g="153" b="26">ui_inv_time</text>
     </time_static>
-    <time_static_str x="999" y="999" width="107" height="30">
-        <text font="letterica16" r="238" g="153" b="26" />
+    <time_static_str x="1325" y="-13" width="107" height="30">
+        <text font="letterica18" r="238" g="153" b="26" />
     </time_static_str>
     <exit_button x="999" y="999" width="157" height="48">
         <texture />

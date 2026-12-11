@@ -607,8 +607,8 @@
     <crouch_type>0</crouch_type>
     <supplies>
             [spawn] \n
-            wpn_scarh \n
-            ammo_7.62x51_fmj = 3 \n
+            wpn_pkm \n
+            ammo_7.62x54r = 1 \n
 #include "gameplay\character_drugs.xml"
 #include "gameplay\character_items.xml" \n
     </supplies>

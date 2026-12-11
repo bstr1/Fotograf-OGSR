@@ -3106,7 +3106,7 @@
             <give_info>kruglov_anoms_dialog_done</give_info>
             <give_info>check_timer_kruglov</give_info>
             <action>fotograf.kruglov_pribor_otdal</action>
-            <action>fotograf.dell_GG_zond</action>
+            <action>fotograf.dell_zond</action>
         </phrase>
     </phrase_list>
 </dialog>

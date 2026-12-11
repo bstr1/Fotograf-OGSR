@@ -639,14 +639,15 @@ function surge_final()
     h.type = hit.strike
     h.power = 1000
     h.impulse = 1000
-    for a = 1, 65534 do
-        local cr = level.object_by_id(a)
-        if cr ~= nil and cr:section() == "m_crow" and math.random(0, 100) < 70 then
-            h.draftsman = cr
-            h.direction = cr:direction()
-            cr:hit(h)
-        end
-    end
+    -- bstr: на тест что бы не убивало ворон после выброса
+    -- for a = 1, 65534 do
+    --     local cr = level.object_by_id(a)
+    --     if cr ~= nil and cr:section() == "m_crow" and math.random(0, 100) < 70 then
+    --         h.draftsman = cr
+    --         h.direction = cr:direction()
+    --         cr:hit(h)
+    --     end
+    -- end
 end
 
 --------------------------------- Парсер единичного действия ---------------------------------------

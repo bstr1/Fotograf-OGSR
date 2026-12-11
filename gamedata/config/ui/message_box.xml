@@ -186,7 +186,7 @@
 		
 	</message_box_password>
 	
-	<message_box_quit_windows type="quit_windows" x="200" y="250" width="510" height="206">
+	<message_box_quit_windows type="quit_windows" x="250" y="250" width="510" height="206">
 		<texture>ui_frame_error</texture>
 		
 		<picture x="35" y="65" width="77" height="77">

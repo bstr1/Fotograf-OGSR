@@ -34,7 +34,6 @@ local keys = {
             end
         },
 
-        -- === Функции pokazometr ===
         [DIK_keys.DIK_P] = { -- P
             func = function()
                 if pokazometr and pokazometr.final_victory then
@@ -132,7 +131,6 @@ local keys = {
     }
 }
 
--- ==================== Обработчики клавиш ====================
 function handler_press(key, binded_action)
     handler(key, true)
 end
@@ -151,14 +149,7 @@ function handler(key, state)
     end
 end
 
--- ====================== ATTACH ======================
 function attach(sm)
-    sm:subscribe({
-        signal = "on_key_down",
-        fun = this.handler_press
-    })
-    sm:subscribe({
-        signal = "on_key_up",
-        fun = this.handler_release
-    })
+    sm:subscribe({signal = "on_key_down",   fun = this.handler_press})
+    sm:subscribe({signal = "on_key_up",     fun = this.handler_release})
 end

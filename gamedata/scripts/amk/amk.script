@@ -579,8 +579,6 @@ function on_item_drop(obj)
 
     mod_call("check_sleep_item", obj)
     mod_call("check_beacon_drop", obj)
-    -- !!! alcohol modification by Terrapack
-    amk_alcohol.drink_vodka(obj)
 end
 
 local prev_health = 0
@@ -723,7 +721,6 @@ function on_death(victim, who)
         news_main.on_death(victim, who)
     end
     amk_anoms.unreg_in_anom_manager(victim)
-    mod_call("zomby_blow", victim)
 end
 
 function on_npc_hit(obj, amount, local_direction, who, bone_index)
@@ -858,16 +855,6 @@ function decode(data)
         result1 = result1 .. string.char(sl)
     end
     return result1
-end
-
--- bstr: на удаление
-function bind_lc(obj)
-    if obj:name() == "exit_to_sarcofag_01" and level.name() == "l12_stancia" and amk.load_variable("freeplay", 0) > 0 then
-        local sobj = alife():object(obj:id())
-        if sobj then
-            alife():release(sobj, true)
-        end
-    end
 end
 
 function readvu32u8(packet)
