@@ -1,9 +1,21 @@
 [logic]
-active = ph_sound@mir1
+active = {+nato_mafon_off} ph_sound@off, {+smith_nachalo_start} ph_sound@mir2, ph_sound@mir1
 
 [ph_sound@mir1]
+tips = switcher_on
+nonscript_usable = false
+on_use = %+nato_mafon_off =play_snd(device\click10b)% ph_sound@off
 snd = not_music
-on_info = {+smith_nachalo_start} ph_sound@mir2
+on_info = {+nato_mafon_off} ph_sound@off, {+smith_nachalo_start} ph_sound@mir2
 
 [ph_sound@mir2]
+tips = switcher_on
+nonscript_usable = false
+on_use = %+nato_mafon_off =play_snd(device\click10b)% ph_sound@off
 snd = nato_music
+on_info = {+nato_mafon_off} ph_sound@off
+
+[ph_sound@off]
+tips = switcher_off
+nonscript_usable = false
+on_use = %-nato_mafon_off =play_snd(device\click10b)% {+smith_nachalo_start} ph_sound@mir2, ph_sound@mir1

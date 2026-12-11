@@ -1,5 +1,14 @@
 [logic]
-active = ph_sound@osvedom
+active = {+osvedom_mafon_off} ph_sound@off, ph_sound@on
 
-[ph_sound@osvedom]
+[ph_sound@on]
+tips = switcher_on
+nonscript_usable = false
+on_use = %+osvedom_mafon_off =play_snd(device\click10b)% ph_sound@off
 snd = osvedom_music
+on_info = {+osvedom_mafon_off} ph_sound@off
+
+[ph_sound@off]
+tips = switcher_off
+nonscript_usable = false
+on_use = %-osvedom_mafon_off =play_snd(device\click10b)% ph_sound@on

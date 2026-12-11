@@ -1,20 +1,45 @@
 [logic]
-active = {+amb_bar -radio_music_start} ph_sound1, {+radio_music_start -radio_start} ph_sound2, {+radio_start -radio_oblom} ph_sound3, {+radio_oblom -radio_end} ph_sound4, {+radio_end} ph_sound5     
+active = {+barman_mafon_off} ph_sound@off, {+amb_bar -radio_music_start} ph_sound1, {+radio_music_start -radio_start} ph_sound2, {+radio_start -radio_oblom} ph_sound3, {+radio_oblom -radio_end} ph_sound4, {+radio_end} ph_sound5
+
+[ph_sound@off]
+tips = switcher_off
+nonscript_usable = false
+on_use = %-barman_mafon_off =play_snd(device\click10b)% ph_sound@resume
+
+[ph_sound@resume]
+on_info = {+radio_end} ph_sound5, {+radio_oblom -radio_end} ph_sound4, {+radio_start -radio_oblom} ph_sound3, {+radio_music_start -radio_start} ph_sound2, {-radio_music_start} ph_sound1
+
 [ph_sound1]
+tips = switcher_on
+nonscript_usable = false
+on_use = %+barman_mafon_off =play_snd(device\click10b)% ph_sound@off
 snd = not_music
-on_info = {+radio_music_start} ph_sound2
+on_info = {+barman_mafon_off} ph_sound@off, {+radio_music_start} ph_sound2
 
 [ph_sound2]
+tips = switcher_on
+nonscript_usable = false
+on_use = %+barman_mafon_off =play_snd(device\click10b)% ph_sound@off
 snd = radio_music
-on_info = {+radio_start} ph_sound3
+on_info = {+barman_mafon_off} ph_sound@off, {+radio_start} ph_sound3
 
 [ph_sound3]
+tips = switcher_on
+nonscript_usable = false
+on_use = %+barman_mafon_off =play_snd(device\click10b)% ph_sound@off
 snd = radio_music2
-on_info = {+radio_oblom} ph_sound4
+on_info = {+barman_mafon_off} ph_sound@off, {+radio_oblom} ph_sound4
 
 [ph_sound4]
+tips = switcher_on
+nonscript_usable = false
+on_use = %+barman_mafon_off =play_snd(device\click10b)% ph_sound@off
 snd = radio_music3
-on_info = {+radio_end} ph_sound5
+on_info = {+barman_mafon_off} ph_sound@off, {+radio_end} ph_sound5
 
 [ph_sound5]
+tips = switcher_on
+nonscript_usable = false
+on_use = %+barman_mafon_off =play_snd(device\click10b)% ph_sound@off
 snd = radio_music4
+on_info = {+barman_mafon_off} ph_sound@off

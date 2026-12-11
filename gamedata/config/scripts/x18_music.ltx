@@ -1,5 +1,14 @@
 [logic]
-active = ph_sound@edik
+active = {+x18_mafon_off} ph_sound@off, ph_sound@on
 
-[ph_sound@edik]
+[ph_sound@on]
+tips = switcher_on
+nonscript_usable = false
+on_use = %+x18_mafon_off =play_snd(device\click10b)% ph_sound@off
 snd = x18_music
+on_info = {+x18_mafon_off} ph_sound@off
+
+[ph_sound@off]
+tips = switcher_off
+nonscript_usable = false
+on_use = %-x18_mafon_off =play_snd(device\click10b)% ph_sound@on

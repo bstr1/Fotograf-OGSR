@@ -13,6 +13,9 @@ function snd_source:reset_scheme(loading)
   self.first_sound = true
     self.st.pause_time = 0  
     self.st.sound_set = true
+    if self.st.nonscript_usable ~= nil then
+      self.object:set_nonscript_usable (self.st.nonscript_usable)
+    end
     if loading == false then
      self.destructed = false
   else
@@ -41,6 +44,14 @@ function snd_source:hit_callback(obj, amount, local_direction, who, bone_index)
        self.played_sound = nil
     end
     self.destructed = true
+end
+
+function snd_source:use_callback(obj, actor)
+  if self.st.on_use then
+    if xr_logic.switch_to_section (self.object, self.st, xr_logic.pick_section_from_condlist (db.actor, self.object, self.st.on_use.condlist)) then
+      return true
+    end
+  end
 end
 
 local is_siren={
@@ -91,7 +102,9 @@ function snd_source:update(delta)
       end
       self.played_sound = self.siren
     else
-      if self.st.random then
+      if self.st.theme == nil or self.st.theme == "" then
+        self.st.signals["theme_end"] = true
+      elseif self.st.random then
         self.played_sound = xr_sound.get_sound_object(self.st.theme, "random")
       elseif self.st.looped then
         self.played_sound = xr_sound.get_sound_object(self.st.theme, "looped")
@@ -145,6 +158,9 @@ function snd_source:deactivate ()
        self.played_sound:stop ()
        self.played_sound = nil
     end
+    if self.st.tips ~= nil and self.st.tips ~= "" then
+      self.object:set_tip_text("")
+    end
 end
 
 
@@ -160,6 +176,9 @@ function set_scheme(npc, ini, scheme, section, gulag_name)
   local st    = xr_logic.assign_storage_and_bind(npc, ini, scheme, section)
   st.logic    = xr_logic.cfg_get_switch_conditions(ini, section, npc)
   st.theme    = utils.cfg_get_string(ini, section, "snd", npc, false, "")
+  st.nonscript_usable = utils.cfg_get_bool (ini, section, "nonscript_usable", npc, false, true)
+  st.on_use   = xr_logic.cfg_get_condlist (ini, section, "on_use", npc)
+  st.tips     = utils.cfg_get_string (ini, section, "tips", npc, false, "", "")
   st.looped   = utils.cfg_get_bool (ini, section, "looped", npc, false, false)
   st.random   = utils.cfg_get_bool (ini, section, "random", npc, false, true)
   st.pause_min = utils.cfg_get_number (ini, section, "min_idle", npc, false, 0)
@@ -168,5 +187,8 @@ function set_scheme(npc, ini, scheme, section, gulag_name)
   if st.pause_max < st.pause_min then
      abort ("PH_SOUND - invalid time range !!!")
     end     
+  if st.tips ~= nil and st.tips ~= "" then
+    npc:set_tip_text (st.tips)
+  end
 end
     
