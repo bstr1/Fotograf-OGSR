@@ -1,4 +1,3 @@
-;;;;;;;;;;;;;;;;;;;;;;;; wpn_groza ;;;;;;;;;;;;;;;;;;;;;;;;
 [wpn_groza]:weapon_immunities,weapon_probability,default_weapon_params
 GroupControlSection                     = spawn_group
 cform                                   = skeleton
@@ -240,9 +239,9 @@ snd_reload                              = weapons\groza\groza762_reload
 snd_reload_empty                        = weapons\groza\groza762_reload_empty
 
 [wpn_groza_po4x34_hud]:wpn_groza_hud
-aim_hud_offset_pos                      = -0.061,0.044,0
+aim_hud_offset_pos                      = -0.0610001,0.0435,0
 aim_hud_offset_rot                      = 0.000000,0.000000,0.000000
-aim_hud_offset_pos_16x9                 = -0.061,0.044,0
+aim_hud_offset_pos_16x9                 = -0.0610001,0.0435,0
 aim_hud_offset_rot_16x9                 = 0.000000,0.000000,0.000000
 
 anm_show_g                              = groza_gl_draw, gl_idle_scope
@@ -314,29 +313,8 @@ grenade_launcher_x                      = 70
 grenade_launcher_y                      = 18
 
 [wpn_groza_nimble_hud]:wpn_groza_hud
-anm_show                                = groza_unik_draw
-anm_hide                                = groza_unik_holster
-anm_idle                                = groza_unik_idle
-anm_idle_aim                            = groza_unik_idle_aim
-anm_idle_aim_moving                     = groza_unik_moving_aim
-anm_idle_moving                         = groza_unik_moving
-anm_idle_moving_crouch                  = groza_unik_crouch
-anm_idle_moving_slow                    = groza_unik_moving_slow
-anm_idle_sprint                         = groza_unik_sprint
-anm_idle_sprint_end                     = groza_unik_sprint_end
-anm_idle_sprint_start                   = groza_unik_sprint_start
-anm_bore                                = groza_unik_idle_aim
-anm_shots                               = groza_unik_shoot, shoot
-anm_shoot_aim                           = groza_unik_shoot_aim, shoot
-anm_reload                              = groza_unik_reload, reload_unik
-anm_reload_empty                        = groza_unik_reload_empty, reload_empty_unik
-anm_reload_empty_w_gl                   = groza_unik_reload_empty_w_gl, reload_empty_unik
-anm_reload_jammed                       = groza_unik_misfire, misfire
-anm_reload_w_gl                         = groza_unik_reload_w_gl, reload_unik
-anm_firemode                            = groza_unik_firemode
-anm_headlamp_on                       = groza_unik_flash
-anm_gasmask                             = groza_unik_clear
-
+anm_reload                              = groza_reload, reload_unik
+anm_reload_empty                        = groza_reload_empty, reload_empty_unik
 item_visual                             = dynamics\weapons\wpn_groza\wpn_groza_nimble_hud.ogf
 
 [wpn_groza_nimble_po4x34]:wpn_groza_nimble

@@ -1,4 +1,3 @@
-;;;;;;;;;;;;;;;;;;;;;;;; wpn_taurus ;;;;;;;;;;;;;;;;;;;;;;;;
 [wpn_taurus]:weapon_immunities,weapon_probability,default_weapon_params
 GroupControlSection                   = spawn_group
 cform                                 = skeleton
@@ -97,13 +96,19 @@ orientation                           = 0, 0, 0
 
 snd_silncer_shot                      = weapons\draw_silent
 snd_shoot                             = weapons\taurus\muzzle_raging_mono
-snd_reload                            = weapons\taurus\taurus_reload_empty
 snd_reload_empty                      = weapons\taurus\taurus_reload_empty
 snd_reload_jammed                     = weapons\taurus\taurus_misfire
 snd_empty                             = weapons\taurus\taurus_click
 snd_draw                              = weapons\assault_draw
 snd_holster                           = weapons\pistol_holster
 snd_close                             = weapons\draw_silent
+
+snd_reload                            = weapons\taurus\taurus_reload_empty
+snd_reload_1                          = weapons\taurus\taurus_reload_empty
+snd_reload_2                          = weapons\taurus\taurus_reload_four
+snd_reload_3                          = weapons\taurus\taurus_reload_three
+snd_reload_4                          = weapons\taurus\taurus_reload_two
+snd_reload_5                          = weapons\taurus\taurus_reload_one
 
 silencer_light_color                  = 0.6,0.5,0.3
 silencer_light_range                  = 0.01
@@ -159,6 +164,13 @@ anm_headlamp_on                       = taurus_flash
 anm_headlamp_on_empty                 = taurus_flash
 anm_gasmask                           = taurus_clear
 anm_gasmask_empty                     = taurus_clear
+
+anm_fakeshoot                         = taurus_click, click
+anm_fakeshoot_aim                     = taurus_click, click
+anm_fakeshoot_empty                   = taurus_click, click
+anm_fakeshoot_aim_empty               = taurus_click, click
+anm_fakeshoot_jammed                  = taurus_click, click
+anm_fakeshoot_aim_jammed              = taurus_click, click
 
 attach_place_idx                      = 0
 fire_bone                             = muzzle

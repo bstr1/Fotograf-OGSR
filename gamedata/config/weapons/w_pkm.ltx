@@ -1,4 +1,3 @@
-;;;;;;;;;;;;;;;;;;;;;;;; wpn_pkm ;;;;;;;;;;;;;;;;;;;;;;;;
 [wpn_pkm]:weapon_immunities,weapon_probability,default_weapon_params
 GroupControlSection                   = spawn_group
 cform                                 = skeleton
@@ -199,10 +198,69 @@ rpm                                   = 700
 hud                                   = wpn_pkm_zulus_hud
 visual                                = dynamics\weapons\wpn_pkm\wpn_pkm_zulus.ogf
 
-scope_status                          = 0
+scope_status                          = 2
+scope_name                            = ac10632
+scope_names                           = ac10632, eot, microt1
+scope_respawn_ac10632                 = wpn_pkm_zulus_ac10632
+scope_respawn_eot                     = wpn_pkm_zulus_eot
+scope_respawn_microt1                 = wpn_pkm_zulus_microt1
 
 [wpn_pkm_zulus_hud]:wpn_pkm_hud
 anm_reload                            = pkm_zulus_reload, reload
 anm_reload_empty                      = pkm_zulus_reload_empty, reload_empty
 
 item_visual                           = dynamics\weapons\wpn_pkm\wpn_pkm_zulus_hud
+
+[wpn_pkm_zulus_ac10632]:wpn_pkm_zulus
+hud                                   = wpn_pkm_zulus_ac10632_hud
+visual                                = dynamics\weapons\wpn_pkm\wpn_pkm_zulus_ac10632.ogf
+
+scope_name                            = ac10632
+scope_respawn                         = wpn_pkm_zulus
+
+scope_x                               = 104
+scope_y                               = -4
+
+[wpn_pkm_zulus_ac10632_hud]:wpn_pkm_zulus_hud
+aim_hud_offset_pos                    = -0.0695,0.0131,-0.0913
+aim_hud_offset_rot                    = -0.005350,0.000985,-0.184200
+aim_hud_offset_pos_16x9               = -0.0695,0.0131,-0.0913
+aim_hud_offset_rot_16x9               = -0.005350,0.000985,-0.184200
+
+item_visual                           = dynamics\weapons\wpn_pkm\wpn_pkm_zulus_ac10632_hud.ogf
+
+[wpn_pkm_zulus_eot]:wpn_pkm_zulus
+hud                                   = wpn_pkm_zulus_eot_hud
+visual                                = dynamics\weapons\wpn_pkm\wpn_pkm_zulus_eot.ogf
+
+scope_name                            = eot
+scope_respawn                         = wpn_pkm_zulus
+
+scope_x                               = 105
+scope_y                               = -5
+
+[wpn_pkm_zulus_eot_hud]:wpn_pkm_zulus_hud
+aim_hud_offset_pos                    = -0.0696,0.0103,-0.1200
+aim_hud_offset_rot                    = -0.005350,0.000985,-0.184200
+aim_hud_offset_pos_16x9               = -0.0696,0.0103,-0.1200
+aim_hud_offset_rot_16x9               = -0.005350,0.000985,-0.184200
+
+item_visual                           = dynamics\weapons\wpn_pkm\wpn_pkm_zulus_eot_hud.ogf
+
+[wpn_pkm_zulus_microt1]:wpn_pkm_zulus
+hud                                   = wpn_pkm_zulus_microt1_hud
+visual                                = dynamics\weapons\wpn_pkm\wpn_pkm_zulus_micro-t1.ogf
+
+scope_name                            = microt1
+scope_respawn                         = wpn_pkm_zulus
+
+scope_x                               = 103
+scope_y                               = -7
+
+[wpn_pkm_zulus_microt1_hud]:wpn_pkm_zulus_hud
+aim_hud_offset_pos                    = -0.0692,0.0066,-0.0759
+aim_hud_offset_rot                    = -0.005350,0.000985,-0.184200
+aim_hud_offset_pos_16x9               = -0.0692,0.0066,-0.0759
+aim_hud_offset_rot_16x9               = -0.005350,0.000985,-0.184200
+
+item_visual                           = dynamics\weapons\wpn_pkm\wpn_pkm_zulus_micro-t1_hud.ogf
