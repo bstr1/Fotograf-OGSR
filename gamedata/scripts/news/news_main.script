@@ -2647,15 +2647,6 @@ function on_offline_trade(npc, item)
 	end
 end
 
-function create_treasurebox()
-	local obj
-	local pos = db.actor:position()
-	obj = alife():create("m_inventory_box", pos, db.actor:level_vertex_id(), db.actor:game_vertex_id())
-	if (obj) then
-		obj.custom_data = "[logic]\ncfg = scripts\\treasure_inventory_box.ltx"
-	end
-end
-
 function point_is_far(point, lv, gv, distance)
 	local result = true
 	if (db.actor and point and lv and gv and distance and game_graph():valid_vertex_id(gv)) then

@@ -1,10 +1,5 @@
-local nrg, med, cnt, gv, lv, w
-local sound_obj_right, sound_obj_left, snd_volume, snd_obj_eq
+local gv, lv, w
 local sync_done = false
-
-function attach(sm)
-    sm:subscribe({signal = "on_sleep_finished", fun = reset_need_sleep_nrg})
-end
 
 function first_run()
     if has_alife_info("x_first_run") then
@@ -137,49 +132,6 @@ function show_news()
         end
     end
     dsh.start_gtimerDHMS("show_news", 0, 0, math.random(40, 80), 0, "amk_mod.show_news")
-end
-
--- '*******************************************************************************
--- '   **   **   **   **   **    **   **   **      SLEEP_AMK          **   **   **   **   **    **   **   **   **
--- '*******************************************************************************
-function check_sleep_item(obj)
-    local section = obj:section()
-    local stype = nil
-
-    if section == "energy_drink" then
-        stype = "nrg"
-        -- 'elseif (section=="medkit" or section=="medkit_army" or section=="medkit_scientic") then
-        -- '    stype="med"
-    elseif section == "treasure_item" then
-        stype = "tr_item"
-    end
-
-    if stype ~= nil then
-        dsh.start_timer("sleep_" .. stype, 0.1, "amk_mod.test_for_need_sleep_" .. stype, obj:id())
-    end
-end
-
-function test_for_need_sleep_nrg(oid)
-    if alife():object(oid) == nil then
-        local n = ogse.load_variable("gg_need_sleep_nrg", 0)
-        if n < 3 then
-            ogse.save_variable("gg_need_sleep_nrg", n + 1)
-            dsh_sleep.add_gg_need_sleep(-30 + n * 10)
-            dsh_sleep.test_sleep_pp()
-        end
-    end
-end
-
-function test_for_need_sleep_tr_item(oid)
-    if alife():object(oid) == nil then
-        if news_main then
-            news_main.create_treasurebox()
-        end
-    end
-end
-
-function reset_need_sleep_nrg()
-    ogse.save_variable("gg_need_sleep_nrg", 0)
 end
 
 -- '*******************************************************************************
