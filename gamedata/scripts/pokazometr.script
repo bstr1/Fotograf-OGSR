@@ -145,7 +145,7 @@ function del_spots() -- Удаление меток вручную, чтобы �
         end
     end
     t_labels = {}
-    amk.send_tip("Метки удалены")
+    ogse.send_tip("Метки удалены")
     -- clear_bad_objects()
 end
 
@@ -431,7 +431,7 @@ function nuh_na_vse() -- метки на ВСЕ объекты на локаци
         end
     end
 
-    amk.send_tip("Нюх на все активирован")
+    ogse.send_tip("Нюх на все активирован")
     get_console():execute("flush")
 end
 
@@ -483,7 +483,7 @@ function show_mobs() -- метки на живое и дохлое, мутант
         end
     end
 
-    amk.send_tip("Метки на мобов установлены")
+    ogse.send_tip("Метки на мобов установлены")
 end
 
 ------------------------------------------------------------------ПОЛЕТ------------------------------------------------------------------
@@ -672,7 +672,7 @@ function zdoroviy()
     if actor.radiation >= 0.01 then
         actor.radiation = 0.01 - actor.radiation
     end
-    amk.send_tip("Вылечено")
+    ogse.send_tip("Вылечено")
     if show_pos_wnd ~= 1 then -- пробуем запустить динамический показ
 
         if show_pos_enable then -- только если разрешено
@@ -694,7 +694,7 @@ function zdoroviy()
     local s = string.format("%.02f %.02f %.02f lv: %d, gv: %d", p.x, p.y, p.z, actor:level_vertex_id(),
         actor:game_vertex_id())
     log(s)
-    amk.send_tip(s)
+    ogse.send_tip(s)
 end
 -----------------------------------------------------------КОРДИНАТЫ И ЛЕЧЕНИЕ-----------------------------------------------------------
 
@@ -799,7 +799,7 @@ function cleaner()
         message = message .. table.concat(skipped_details, "\\n")
     end
 
-    amk.send_tip(message, "Уборщик трупов", nil, 15)
+    ogse.send_tip(message, "Уборщик трупов", nil, 15)
 
     disable()
 end
@@ -811,7 +811,7 @@ function disable()
         return
     end
 
-    amk.send_tip("Глушим аномалии партиклями")
+    ogse.send_tip("Глушим аномалии партиклями")
 
     for i, v in ipairs({
         -- лагогенераторы
@@ -863,9 +863,9 @@ function bablo() -- Выдача бабла игроку без палева а�
     end
     if actor:money() < 2000000 then
         dialogs.relocate_money(actor, 50000, "in")
-        amk.send_tip("Бабло выдано")
+        ogse.send_tip("Бабло выдано")
     else
-        amk.send_tip("А не подавимся?")
+        ogse.send_tip("А не подавимся?")
     end
 end
 

@@ -53,9 +53,9 @@ function penta_spawn(num)
     local penta = tbl_pentagram[num] -- получили данные пентаграммы
     local sobj = sim:create(penta.sect, penta.pos, penta.lv, penta.gv) -- создаем пентаграмму
     if sobj then
-        amk.save_variable("PentaID", sobj.id) -- сохраняем ИД
-        amk.save_variable("PentaAct", num) -- сохраняем номер активной пентаграммы
-        amk.save_table("Reag_" .. tostring(sobj.id), penta.tbl) -- запомним реагенты
+        ogse.save_variable("PentaID", sobj.id) -- сохраняем ИД
+        ogse.save_variable("PentaAct", num) -- сохраняем номер активной пентаграммы
+        ogse.save_table("Reag_" .. tostring(sobj.id), penta.tbl) -- запомним реагенты
     end
     -- создадим рестриктор
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\penta_restr.ltx"
@@ -65,7 +65,7 @@ end
 
 -- произносим реплику
 function penta_speech()
-    local active = amk.load_variable("PentaAct", nil) -- читаем номер активной пентаграммы
+    local active = ogse.load_variable("PentaAct") -- читаем номер активной пентаграммы
     if active then
         local penta = tbl_pentagram[active] -- получили данные пентаграммы
         local sound = sound_object(penta.speech)
@@ -84,8 +84,8 @@ function on_item_drop(item)
     local sect = item:section() -- получили секцию предмета
     -- обрабатывать только, если это один из наших реагентов:
     if tbl_reagent[sect] then
-        local id = amk.load_variable("PentaID", nil) -- читаем ИД активной пентаграммы
-        local active = amk.load_variable("PentaAct", nil) -- читаем номер активной пентаграммы
+        local id = ogse.load_variable("PentaID") -- читаем ИД активной пентаграммы
+        local active = ogse.load_variable("PentaAct") -- читаем номер активной пентаграммы
         if not active or not id then
             return
         end
@@ -95,7 +95,7 @@ function on_item_drop(item)
             return
         end
         -- начнем проверку на конкретные предметы
-        local reagent = amk.load_table("Reag_" .. tostring(id), nil)
+        local reagent = ogse.load_table("Reag_" .. tostring(id))
         -- посчитаем количество реагентов
         local cnt = #reagent
         local sim = alife()
@@ -112,7 +112,7 @@ function on_item_drop(item)
                 if sobj then
                     sim:release(sobj, true) -- удаляем предмет
                     table.remove(reagent, k)
-                    amk.save_table("Reag_" .. tostring(id), reagent) -- запомним реагенты
+                    ogse.save_table("Reag_" .. tostring(id), reagent) -- запомним реагенты
                     -- закроем окно инвентаря если оно открыто
                     local inv_wnd = level.main_input_receiver()
                     if inv_wnd then
@@ -140,12 +140,12 @@ end
 
 -- обработчик таймера
 function penta_timer()
-    local active = amk.load_variable("PentaAct", nil) -- читаем номер активной пентаграммы
-    local id = amk.load_variable("PentaID", nil) -- читаем ИД активной пентаграммы
+    local active = ogse.load_variable("PentaAct") -- читаем номер активной пентаграммы
+    local id = ogse.load_variable("PentaID") -- читаем ИД активной пентаграммы
     if not active or not id then
         return
     end
-    local help_id = amk.load_variable("HelpID", nil) -- читаем ИД подсказки
+    local help_id = ogse.load_variable("HelpID") -- читаем ИД подсказки
     local sim = alife()
     local sobj, penta
     if help_id then -- время вышло, удалим подсказку
@@ -153,12 +153,12 @@ function penta_timer()
         if sobj then
             sim:release(sobj, true)
         end
-        amk.del_variable("HelpID")
+        ogse.del_variable("HelpID")
         -- удалим текущую пентаграмму
         sobj = sim:object(id)
         if sobj then
             sim:release(sobj, true)
-            amk.del_variable("Reag_" .. tostring(id))
+            ogse.del_variable("Reag_" .. tostring(id))
         end
         -- создадим новую если нужно
         active = active + 1 -- увеличим счетчик
@@ -174,7 +174,7 @@ function penta_timer()
             if sound then
                 sound:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0)
             end
-            amk.save_variable("HelpID", sobj.id) -- сохраняем ИД подсказки
+            ogse.save_variable("HelpID", sobj.id) -- сохраняем ИД подсказки
             dsh.start_timer("penta_timer", 17, "pentagramm.penta_timer") -- запуск таймера подсказки
         end
         return
@@ -186,8 +186,8 @@ function penta_timer()
     -- выдадим поршень окончания исследования пентаграмм
     db.actor:give_info_portion("shubin_pentagramm_dialog_have")
     -- удалим переменные
-    amk.del_variable("PentaID")
-    amk.del_variable("PentaAct")
+    ogse.del_variable("PentaID")
+    ogse.del_variable("PentaAct")
 end
 
 -- shubin_pentagramm_dialog_start; начало задания

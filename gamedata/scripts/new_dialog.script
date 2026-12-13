@@ -129,7 +129,7 @@ end
 
 function out_items_count(actor, item)
     if item.section and item:section() == reloc_params.itm_section and reloc_params.itm_cnt_found < reloc_params.itm_cnt then
-        amk.remove_item_from_inventory(item, actor)
+        ogse.remove_item_from_inventory(item, actor)
         reloc_params.itm_cnt_found = reloc_params.itm_cnt_found + 1
     end
 end

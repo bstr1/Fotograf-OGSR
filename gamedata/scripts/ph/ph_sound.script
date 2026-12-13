@@ -69,12 +69,12 @@ local is_siren={
 function snd_source:update(delta)
   if self.destructed == true then return end
 
-  if amk.load_variable("blowout",0)>0 and (not self.amk_override) and
+  if ogse.load_variable("blowout",0)>0 and (not self.amk_override) and
       (is_siren[self.object:name()]) then
     if self.played_sound then self.played_sound:stop() end
     self.amk_override=true
     self.st.pause_time=0
-  elseif amk.load_variable("blowout",0)==0 and self.amk_override then
+  elseif ogse.load_variable("blowout",0)==0 and self.amk_override then
     if self.played_sound then self.played_sound:stop() end
     self:reset_scheme(false)
     self.amk_override=false

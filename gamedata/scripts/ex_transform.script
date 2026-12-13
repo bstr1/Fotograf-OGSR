@@ -334,9 +334,9 @@ function zone_act(actor, zone, tab)
         local comp_id = 'comp' .. zone_id
         local revers_comp_id = 'revers_comp' .. zone_id
         -- Удалим ненужные таблицы:
-        amk.del_variable(comp_data_id)
-        amk.del_variable(comp_id)
-        amk.del_variable(revers_comp_id)
+        ogse.del_variable(comp_data_id)
+        ogse.del_variable(comp_id)
+        ogse.del_variable(revers_comp_id)
         -- Составим таблицу необходимых компонентов:
         local rand_act = math.random(1, act_count)
         local act_obj = act[rand_act]
@@ -361,7 +361,7 @@ function zone_act(actor, zone, tab)
             end
         end
         -- Сохраним таблицу компонентов и запустим таймер активации:
-        amk.save_table(comp_data_id, comp_data)
+        ogse.save_table(comp_data_id, comp_data)
         dsh.start_timer(act_zone_id, 60, "dsh.no_action")
     end
 end
@@ -373,9 +373,9 @@ function zone_trans(actor, zone, tab)
     local comp_id = 'comp' .. zone_id
     local revers_comp_id = 'revers_comp' .. zone_id
     -- Проверим готовность к преобразованию:
-    local id_comp = amk.load_table(comp_id)
-    local revers_comp = amk.load_table(revers_comp_id)
-    local trans_comp = amk.load_table(comp_data_id)
+    local id_comp = ogse.load_table(comp_id)
+    local revers_comp = ogse.load_table(revers_comp_id)
+    local trans_comp = ogse.load_table(comp_data_id)
     -- Если нет готовности:
     if not id_comp[1] then
         -- Проверим, нет ли объектов для трансмутации, и составим таблицу объектов по ИД:
@@ -401,8 +401,8 @@ function zone_trans(actor, zone, tab)
                     end
                 end
             else
-                amk.save_table(comp_id, id_comp)
-                amk.save_table(revers_comp_id, revers_comp)
+                ogse.save_table(comp_id, id_comp)
+                ogse.save_table(revers_comp_id, revers_comp)
                 do
                     break
                 end
@@ -472,9 +472,9 @@ function zone_trans(actor, zone, tab)
         -- Время отключения. Абсолюты - 1/1.5, Талисманы - 2/2.5, Обереги - 3/3.5 часа
         local timer = get_zone_off_time(num) + ((math.random() * 360) - 180)
         dsh.start_timer(off_zone_id, timer, "dsh.no_action")
-        amk.del_variable(comp_data_id)
-        amk.del_variable(comp_id)
-        amk.del_variable(revers_comp_id)
+        ogse.del_variable(comp_data_id)
+        ogse.del_variable(comp_id)
+        ogse.del_variable(revers_comp_id)
     end
 end
 --- Основные Функции ---------------------------------------------- end ---

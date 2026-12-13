@@ -200,13 +200,10 @@ local anti_spawn_zones = {}
 local xmin, xmax, ymin, ymax = 10000, -10000, 10000, -10000
 local dx, dy
 local initialized = false
-local prtime = 0
-local anoms_off_per_hour = 1
 
 -------------------------------------------
 
 function init()
-    amk.mylog("amk_anoms.init begin")
     local lname = level.name()
 
     local sini = ini_file("scripts\\amk\\anoms\\anoms.ltx")
@@ -215,8 +212,8 @@ function init()
         local result, id, value = nil, nil, nil
         for a = 0, sini:line_count(lname) - 1 do
             result, id, value = sini:r_line(lname, a, "", "")
-            if id ~= nil and amk.trim(id) ~= "" and amk.trim(id) ~= nil then
-                local s = amk.str_explode(",", id, true)
+            if id ~= nil and string.trim(id) ~= "" and string.trim(id) ~= nil then
+                local s = string.explode(",", id, true)
                 if s[1] == nil or s[2] == nil or s[3] == nil or s[4] == nil then
                     abort("amk_anoms:init() - error while parsing safe zones for " .. lname .. " at section's line #" ..
                               (a + 1))
@@ -230,7 +227,6 @@ function init()
     collect_info()
 
     initialized = true
-    amk.mylog("amk_anoms.init end")
 end
 
 function collect_info()
@@ -311,10 +307,10 @@ function check_coordinates(pos)
             if o.zone then
                 for j, v in ipairs(o.zone) do
                     if v.p3 then
-                        tmp = amk.check_npc_in_box(pos, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)),
+                        tmp = ogse.check_npc_in_box_amk(pos, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)),
                             vector():set(unpack(v.p3)))
                     else
-                        tmp = amk.check_npc_in_box(pos, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)))
+                        tmp = ogse.check_npc_in_box_amk(pos, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)))
                     end
                     if tmp == true then
                         return false
@@ -357,12 +353,26 @@ end
 
 function spawn_anomaly(section, pos, gv, lv, shape, status)
     local sobj
-    sobj = amk.spawn_item(section, pos, gv, lv)
+    sobj = alife():create(section, pos, lv, gv)
     if sobj then
-        local tbl = amk.get_anomaly_data(sobj)
-        tbl.shapes = shape
-        tbl.custom = modify_anomaly_custom_data(tbl.custom, status)
-        amk.set_anomaly_data(tbl, sobj)
+        local pk = get_netpk(sobj, 1)
+        ASSERT(pk and pk:isOk(), "can't read netpacket of %s", sobj:name())
+        local data = pk:get()
+        while data.shapes:count() > 0 do
+            data.shapes:remove(1)
+        end
+        for k, v in pairs(shape) do
+            if v.shtype == 0 then
+                data.shapes:addSphere(v.radius, v.center)
+            else
+                data.shapes:addBox(v.v1, v.v2, v.v3, v.offset)
+            end
+        end
+        pk:set(data)
+        local ini = sobj:spawn_ini()
+        ini.readonly = false
+        ini:w_string("dyn_anom", "status", status)
+        sobj:save_spawn_ini()
     end
     return sobj
 end
@@ -417,34 +427,17 @@ function spawn_rand_anom(pos, gv, lv, status)
 end
 
 function set_anomaly_status(sobj, status)
-    local anom_id = sobj.id
-    if status == "del" then
-        amk.mylog("Disabling " .. sobj:name())
-    end
-    local tbl = amk.get_anomaly_data(sobj)
-    tbl.custom = modify_anomaly_custom_data(tbl.custom, status)
-    amk.set_anomaly_data(tbl, sobj)
-    set_online_anomaly_status(anom_id, status)
-end
-
--- Возвражает изменённую cd, c установленным статусом status
-function modify_anomaly_custom_data(cd, status)
-    cd = amk.parse_custom_data(cd)
-    if not cd then
-        cd = {}
-    end
-    if not cd.dyn_anom then
-        cd.dyn_anom = {}
-    end
-    cd.dyn_anom.status = status
-    return amk.gen_custom_data(cd)
+    local ini = sobj:spawn_ini()
+    ini.readonly = false
+    ini:w_string("dyn_anom", "status", status)
+    sobj:save_spawn_ini()
+    set_online_anomaly_status(sobj.id, status)
 end
 
 function set_online_anomaly_status(obj_id, status)
     local obj = level.object_by_id(obj_id)
     if obj then
         if status == "off" or status == "del" then
-            amk.mylog("Disabling online " .. obj:name())
             obj:disable_anomaly()
             amk_anoms.remove_anomaly(obj_id)
             amk_anoms.restrictor_deleted(obj_id, obj:name())
@@ -457,52 +450,14 @@ function set_online_anomaly_status(obj_id, status)
 end
 
 function get_anomaly_status(sobj)
-    local tbl = amk.get_anomaly_data(sobj)
-    local cd = tbl.custom
-    cd = amk.parse_custom_data(cd)
-    if not cd.dyn_anom then
+    local ini = sobj:spawn_ini()
+    if not ini:section_exist("dyn_anom") or not ini:line_exist("dyn_anom", "status") then
         return ""
     end
-    if not cd.dyn_anom.status then
-        return ""
-    end
-    return cd.dyn_anom.status
+    return ini:r_string("dyn_anom", "status")
 end
 
 blow_out_turn_off_anomalies = false
-
-function update()
-    if initialized == false then
-        return
-    end
-
-    --[[
-	local hour = level.get_time_hours()
-	if prtime<hour or (hour==0 and prtime==23) then
-		if amk.load_variable("freeplay",0)~=2 then
-			for k,v in pairs(level_anoms) do
-				local new_anoms_cnt = math.random(v[1],v[1])
-				amk.save_variable("da"..k,amk.load_variable("da"..k,0)-anoms_off_per_hour)
-			end
-		end
-		prtime=hour
-	end
-
-	if table.getn(del_anoms)>0 then
-		del()
-		return
-	end
-	local anoms_delta = amk.load_variable("da"..lname,0)
-	if anoms_delta>0 then
-		if add()==true then
-			amk.save_variable("da"..lname,anoms_delta-1)
-		end
-	elseif anoms_delta<0 then
-		turn_off_rand()
-		amk.save_variable("da"..lname,anoms_delta+1)
-	end
-	]]
-end
 
 -- Включенные аномалии помечаются на удаление. На всех уровнях.
 function turn_off_all()
@@ -830,7 +785,6 @@ end
 -- 
 
 function bind(obj)
-    --	amk.mylog(obj:name().." bind")
     obj:bind_object(anom_binder(obj))
 end
 
@@ -848,10 +802,8 @@ function anom_binder:net_spawn(sobj)
     end
 
     local status = get_anomaly_status(sobj)
-    --	amk.mylog(self.object:name().." net_spawned. status: "..status)
     if status == "del" or status == "off" then
         if status == "del" then
-            amk.mylog("Warning! Anomaly " .. self.object:name() .. " is marked for deletion, but was spawned.")
         end
         self.object:disable_anomaly()
     else
@@ -862,7 +814,6 @@ function anom_binder:net_spawn(sobj)
 end
 
 function anom_binder:net_destroy()
-    --	amk.mylog(self.object:name().." net_destroyed")
     amk_anoms.remove_anomaly(self.object:id())
     object_binder.net_destroy(self)
 end
@@ -921,18 +872,14 @@ function get_anomaly_list_for_pos(posn, radius)
         for id, o in pairs(anom_list) do
             local obj = level.object_by_id(id)
             if obj then
-                -- amk.mylog("chkp2 "..type(o.pos))
                 local dist = posn:distance_to(o.pos) - o.radius
-                -- amk.mylog("chkp3 "..dist.." rad "..radius.." anom "..obj:name())
                 if dist < radius then
-                    -- amk.mylog("chkp4 "..dist.." "..o.radius.." "..id)
                     table.insert(ret, {
                         id = id,
                         name = obj:name(),
                         pos = o.pos,
                         radius = o.radius
                     })
-                    -- amk.mylog("chkp5 "..dist.." "..o.radius.." "..id)
                 end
             end
         end

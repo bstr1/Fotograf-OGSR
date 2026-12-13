@@ -139,13 +139,13 @@ function count(actor, npc)
         end
     end
 
-    if loc ~= nil and amk.load_variable("heli_done_" .. idx, nil) == nil then
-        amk.save_variable("heli_done_" .. idx, 1)
+    if loc ~= nil and ogse.load_variable("heli_done_" .. idx) == nil then
+        ogse.save_variable("heli_done_" .. idx, 1)
         local total, done = 0, 0
         for k = 1, table.getn(tbl_heli) do
             if tbl_heli_loc[k] == loc then
                 total = total + 1
-                if amk.load_variable("heli_done_" .. k, nil) ~= nil then
+                if ogse.load_variable("heli_done_" .. k) ~= nil then
                     done = done + 1
                 end
             end
@@ -155,18 +155,18 @@ function count(actor, npc)
         end
     end
 
-    local cnt = amk.load_variable("heli_count", nil)
+    local cnt = ogse.load_variable("heli_count")
     if not cnt then
         cnt = 1
     else
         cnt = cnt + 1
     end
     if cnt < table.getn(tbl_heli) then
-        amk.save_variable("heli_count", cnt)
+        ogse.save_variable("heli_count", cnt)
         news_manager.send_tip(db.actor, "Копирование данных завершено успешно.", nil,
             nil, 5000) -- выдаем сообщение
     else
-        amk.del_variable("heli_count")
+        ogse.del_variable("heli_count")
         db.actor:give_info_portion("heli_all")
         news_manager.send_tip(db.actor, "Карта памяти заполнена.", nil, nil, 5000) -- выдаем сообщение
     end
@@ -391,13 +391,13 @@ function speech_fake(actor, obj, p)
 end
 
 -- МГ параллельный мир
-local tbl_mg = amk.load_table("mg_tbl", nil) or {} -- таблица идов компонентов параллельного мира
+local tbl_mg = ogse.load_table("mg_tbl") -- таблица идов компонентов параллельного мира
 
 -- сохранение идов в таблицу
 function store_id(sobj)
     if sobj then
         table.insert(tbl_mg, sobj.id) -- сохраним ИД в таблицу
-        amk.save_table("mg_tbl", tbl_mg) -- сохраним таблицу
+        ogse.save_table("mg_tbl", tbl_mg) -- сохраним таблицу
     end
 end
 
@@ -772,7 +772,7 @@ function parallel_release(first_speaker, second_speaker)
         end
     end
     tbl_mg = {}
-    amk.del_variable("mg_tbl")
+    ogse.del_variable("mg_tbl")
 
     -- удаляем предметы параллельного мира
     for a = 1, 65535 do
@@ -967,7 +967,7 @@ end
 -- переключатель конфигураций
 function max_switch(actor, obj, params)
     local p = params[1]
-    amk.save_variable("MaxSwitch", p) -- запомним схему прохождения
+    ogse.save_variable("MaxSwitch", p) -- запомним схему прохождения
     -- создаем рюкзак Макса
     alife_create("max_ruk", "promzone", vector():set(-77.2018, -0.6892, 261.9612))
 end
@@ -984,9 +984,9 @@ function max_teleport(actor, obj, params)
     end
     -- стадия - выхода нет
     if has_alife_info("max_no_exit") then
-        local switch = amk.load_variable("MaxSwitch", 1)
-        local step = amk.load_variable("MaxStep", 1)
-        local tbl_zone_id = amk.load_table("MaxZoneID", nil) or {}
+        local switch = ogse.load_variable("MaxSwitch", 1)
+        local step = ogse.load_variable("MaxStep", 1)
+        local tbl_zone_id = ogse.load_table("MaxZoneID")
         -- правильный выход
         if p == tbl_exit[switch][step] then
             local pos, lv, gv = tbl_fuse[p][1], tbl_fuse[p][2], tbl_fuse[p][3]
@@ -997,7 +997,7 @@ function max_teleport(actor, obj, params)
             local sobj = an_spawn(zone, 1.5, pos, lv, gv, 0, 0001) -- создаем зону-индикатор 
             if sobj then
                 table.insert(tbl_zone_id, sobj.id) -- сохраняем ИД в таблице
-                amk.save_table("MaxZoneID", tbl_zone_id)
+                ogse.save_table("MaxZoneID", tbl_zone_id)
             end
             step = step + 1 -- следующий шаг
             if step > 5 then -- все, лабиринт пройден
@@ -1009,14 +1009,14 @@ function max_teleport(actor, obj, params)
                     end
                 end
                 -- удаляем переменные
-                amk.del_variable("MaxZoneID")
-                amk.del_variable("MaxStep")
-                amk.del_variable("MaxSwitch")
+                ogse.del_variable("MaxZoneID")
+                ogse.del_variable("MaxStep")
+                ogse.del_variable("MaxSwitch")
                 -- устанавливаем признаки завершения блокирования выхода
                 actor:disable_info_portion("max_no_exit")
                 actor:give_info_portion("max_block_end")
             else -- еще не все, сохраним параметры
-                amk.save_variable("MaxStep", step) -- сохраним шаг
+                ogse.save_variable("MaxStep", step) -- сохраним шаг
                 local pos = tbl_out[p] -- получаем координаты точки
                 actor:set_actor_position(pos) -- отправляем туда актера
             end
@@ -1025,7 +1025,7 @@ function max_teleport(actor, obj, params)
         else
             local pos = tbl_out[p] -- получаем координаты точки
             actor:set_actor_position(pos) -- отправляем туда актера
-            amk.save_variable("MaxStep", 1) -- сбросим и сохраним шаг
+            ogse.save_variable("MaxStep", 1) -- сбросим и сохраним шаг
             -- чистим зоны-индикаторы
             for a = 1, table.getn(tbl_zone_id) do
                 local sobj = alife():object(tbl_zone_id[a])
@@ -1033,7 +1033,7 @@ function max_teleport(actor, obj, params)
                     alife():release(sobj, true)
                 end
             end
-            amk.del_variable("MaxZoneID")
+            ogse.del_variable("MaxZoneID")
             -- Шубин смеется
             if snd_shubin and not snd_shubin:playing() then
                 snd_shubin:play(db.actor, 0, sound_object.s2d)

@@ -71,7 +71,6 @@ function CRandomTask:__init()
         end
         hash_to_id[hash] = id
         id_to_hash[id] = hash
-        -- amk.mylog("id:"..id.." hash:"..hash)
 
         if not self.task_ini:section_exist(id) then
             abort("There is no section [%s] in task_manager.ltx", id)
@@ -128,7 +127,6 @@ function CRandomTask:__init()
         self.task_info[id].reward_money = utils.cfg_get_number(self.task_ini, id, "reward_money", nil, false)
 
         -- Награда информацией
-        --    amk.mylog("reward info read")
         local reward_info = utils.cfg_get_string(self.task_ini, id, "reward_info", nil, false, "")
         if reward_info == "" then
             reward_info = nil
@@ -137,7 +135,6 @@ function CRandomTask:__init()
         if reward_info then
             self:read_info_reward_section(self.task_ini, reward_info, self.task_info[id])
         end
-        --    amk.mylog("reward info read done")
 
         local start_info = utils.cfg_get_string(self.task_ini, id, "start_info", nil, false, "")
         if start_info == "" then
@@ -212,7 +209,6 @@ function CRandomTask:__init()
         self.task_id_by_yes_phrase_id[v.yes_phrase_id] = k
         self.task_id_by_completed_phrase_id[v.completed_phrase_id] = k
         self.task_id_by_desc_phrase_id[v.desc_phrase_id] = k
-        --    amk.mylog("task "..v.complex_type .. " id " .. v.completed_phrase_id)
         -- ' По id фразы выдачи квеста.
         self.task_id_by_init_phrase_id[v.init_phrase_id] = k
         -- ' По самовыдаваемости
@@ -224,13 +220,11 @@ end
 
 --------- Награда информацией --------
 function CRandomTask:read_info_reward_section(ini, sect, container)
-    --  amk.mylog("reading section "..sect)
     container.reward_info_portion = utils.cfg_get_string(ini, sect, "info_portion", nil, true, "")
     container.reward_info_dialog = {}
     local phr = 1
     while true do
         local phrase_id = utils.cfg_get_string(ini, sect, "phrase_" .. phr, nil, false, "")
-        --    amk.mylog("phrase_"..phr.." is "..phrase_id)
         phr = phr + 1
         if phrase_id == nil or phrase_id == "" then
             break
@@ -355,7 +349,6 @@ function CRandomTask:load(p)
     -- ' Считаем количество записей
     local rt0 = p:r_tell()
     local i = p:r_u8()
-    amk.mylog("tasks " .. i)
     if i ~= 255 then
         for k = 1, i do
             local id = p:r_stringZ()
@@ -371,7 +364,6 @@ function CRandomTask:load(p)
         end
         -- ' Та же самая процедура с активными тасками
         local i = p:r_u8()
-        amk.mylog("active " .. i)
         for k = 1, i do
             local id = p:r_stringZ()
             self.active_task_by_type[id] = p:r_stringZ()
@@ -396,7 +388,6 @@ function CRandomTask:load(p)
         end
         -- ' Та же самая процедура с активными тасками
         i = p:r_u8()
-        amk.mylog("active " .. i)
         for k = 1, i do
             local cthash = p:r_u16()
             local id = hash_to_ct[cthash]
@@ -409,9 +400,7 @@ function CRandomTask:load(p)
                 abort("Cannot find task id for hash %d!", hash)
             end
         end
-        amk.mylog("Feel the difference.")
     end
-    amk.mylog("size " .. p:r_tell() - rt0)
 end
 -- ' Генератор уникальных ID для фраз
 function CRandomTask:get_id()
@@ -917,23 +906,17 @@ end
 
 -- Проверяется наличие квестовых предметов
 function CRandomTask:completed_task(actor, npc, p1, p2, p3)
-    --  amk.mylog("Checking quest items p1 "..tostring(p1).." p2 "..tostring(p2).." p3 "..tostring(p3))
     if not p3 then
         return false
     end
-    --  amk.mylog("chp1")
     local tid = self.task_id_by_desc_phrase_id[tonumber(p2)]
-    --  amk.mylog("chp2")
     if not tid then
         return false
     end
-    --  amk.mylog("chp3")
     local task_desc = self.task_info[tid]
-    --  amk.mylog("chp4")
     if task_desc.status ~= "completed" then
         return false
     end
-    --  amk.mylog("chp5")
     local can_finish = true
     if task_desc.type == "artefact" then
         if db.actor:object(task_desc.target) == nil then
@@ -948,7 +931,6 @@ function CRandomTask:completed_task(actor, npc, p1, p2, p3)
             can_finish = false
         end
     end
-    --  amk.mylog("can finish " .. tostring(can_finish))
     return can_finish
 end
 
@@ -988,10 +970,8 @@ function CRandomTask:init_task_dialog(dlg, parent)
 end
 -- ' Функция, в которой будет выдаваться вещевая награда за выполненные квесты
 function CRandomTask:task_reward(npc, actor, p1, p2)
-    --  amk.mylog("Rewarding p1 "..tostring(p1).." p2 "..tostring(p2))
     local parent = self:get_parent(npc)
     local v = self.task_id_by_completed_phrase_id[tonumber(p2)]
-    --  amk.mylog("Rewarding ")
 
     --  for k,v in pairs(self.active_task_by_type) do 
     if true then
@@ -1084,7 +1064,6 @@ end
 function CRandomTask:init_reward_dialog(dlg, parent)
     local phr = dlg:AddPhrase("tm_reward_job", 0, -1, -10000)
     local phrase_script = phr:GetPhraseScript()
-    --  amk.mylog("Creating reward dialog")
 
     --[[
   phr = dlg:AddPhrase("tm_"..parent.."_job_complete", 1, 0, -10000)
@@ -1150,7 +1129,6 @@ function CRandomTask:init_reward_dialog(dlg, parent)
             end
         end
     end
-    --  amk.mylog("Done")
 end
 -- ' Регистрация целей для квестов.
 function CRandomTask:register_target(obj)
@@ -1352,28 +1330,28 @@ function clear_task_manager()
 end
 
 function amk_add_target_id_to_kill_targets(id, dialog, task_id)
-    local targets = amk.unpack_array_from_string(amk.load_variable("kill_targets", ""))
+    local targets = ogse.load_table("kill_targets")
     table.insert(targets, {
         id = id,
         dialog = dialog,
         task_id = task_id
     })
-    amk.save_variable("kill_targets", amk.pack_array_to_string(targets))
+    	ogse.save_table("kill_targets", targets)
 end
 
 function amk_remove_target_id_from_kill_targets(id)
-    local targets = amk.unpack_array_from_string(amk.load_variable("kill_targets", ""))
+    local targets = ogse.load_table("kill_targets")
     for n, v in pairs(targets) do
         if v.id == id then
             table.remove(targets, n)
             break
         end
     end
-    amk.save_variable("kill_targets", amk.pack_array_to_string(targets))
+    	ogse.save_table("kill_targets", targets)
 end
 
 function amk_kill_targets()
-    return amk.unpack_array_from_string(amk.load_variable("kill_targets", ""))
+    return ogse.load_table("kill_targets")
 end
 
 function make_task_failed(task_id)

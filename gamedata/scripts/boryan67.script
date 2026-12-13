@@ -554,7 +554,7 @@ function InfectUpdate()
     end
     -- Все! Утонул в соплях...
     if InfectCount > 20000 then
-        amk.make_suicide(db.actor)
+        ogse.make_suicide(db.actor)
     end
 
     FirstRun = false

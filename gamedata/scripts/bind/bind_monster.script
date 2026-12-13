@@ -137,16 +137,13 @@ function generic_object_binder:update(delta)
     if IsMonster(self.object) and time_global() - self.last_update > 1000 and not is_fake then
         if self.object:alive() and self.object.health > 0.03 then
             if self.object:see(db.actor) and db.actor:position():distance_to(self.object:position()) < 40 then
-                amk.enemy_see_actor(self.object, "monster")
-            end
-            if db.actor:see(self.object) and db.actor:position():distance_to(self.object:position()) < 80 then
-                amk.actor_see_enemy(self.object, "monster")
+                xr_motivator.enemy_see_actor(self.object, "monster")
             end
         end
         self.last_update = time_global()
     end
 
-    local blowout = amk.load_variable("blowout", 0)
+    local blowout = ogse.load_variable("blowout", 0)
     if blowout == 3 and (not self.control_override) then
         if not self.object:action() then
             -- Захватываем зверушку
@@ -247,10 +244,9 @@ function generic_object_binder:death_callback(victim, who)
         end
     end
 
-    -- AMK UTILS--
-    amk.on_death(victim, who)
+    news_main.on_death(victim, who)
+    amk_anoms.unreg_in_anom_manager(victim)
     amk_utils.monster_death(victim, who)
-    -- AMK UTILS--
 	self.am:call("on_monster_death", self.object, who)
 end
 
@@ -271,7 +267,6 @@ function generic_object_binder:hit_callback(obj, amount, local_direction, who, b
         h.direction = vector():set(0, -1, 0)
         obj:hit(h)
     end
-    amk.on_monster_hit(obj, amount, local_direction, who, bone_index)
     amk_utils.monster_hit(obj, amount, local_direction, who, bone_index)
 end
 
@@ -282,15 +277,15 @@ function generic_object_binder:net_spawn(sobject)
 
     db.add_obj(self.object)
     xr_gulag.setup_gulag_and_logic_on_spawn(self.object, self.st, sobject, modules.stype_mobile, self.loaded)
-    amk.on_net_spawn(self.object)
+    amk_mod.build_btrs_table(self.object)
     dsh_anomaly_detector.on_monster_spawn(self.object)
 
     local particle_param = utils.cfg_get_string(system_ini(), self.object:section(), "bones_particles", null, false,
         false, nil)
     if particle_param and system_ini():section_exist(particle_param) then
-        local tmp = amk.parse_ini_section_to_array(system_ini(), particle_param)
+        local tmp = ogse.parse_ini_section_to_array(system_ini(), particle_param)
         for k, v in pairs(tmp) do
-            local t = amk.parse_ini_section_to_array(system_ini(), v)
+            local t = ogse.parse_ini_section_to_array(system_ini(), v)
             t.obj = self.object
             if not t.stop_on_death or self.object:alive() then
                 play_particle(self.object, t)
@@ -309,7 +304,6 @@ function generic_object_binder:net_destroy()
             end
         end
     end
-    amk.on_monster_go_offline(self.object)
     self.object:set_callback(callback.use_object, nil)
     dsh_anomaly_detector.on_death(self.object)
     self.object:set_callback(callback.death, nil)
@@ -329,11 +323,7 @@ function generic_object_binder:net_destroy()
     object_binder.net_destroy(self)
     local sobj = alife():object(id)
     if sobj and IsMonster(sobj) then
-        local tbl = amk.read_monster_params(sobj)
-        tbl.crvu32u16u2 = {}
-        amk.write_monster_params(tbl, sobj)
-    else
-        -- Выход из игры.
+        alife():remove_in_restrictions(sobj)
     end
 
 end

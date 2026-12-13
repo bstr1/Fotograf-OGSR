@@ -3,6 +3,7 @@ swamp={
    -- Туннель
   [1]={
   aviable=true,
+     name="Туннель",
      center=448774,
      entrances={490548}, 
      zone={
@@ -15,6 +16,7 @@ swamp={
    -- Дом справа от туннеля
   [2]={
   aviable=true,
+     name="Дом справа от туннеля",
      center=569599,
      entrances={569599}, 
      zone={
@@ -27,6 +29,7 @@ swamp={
          -- Дом Доктора
   [3]={
   aviable=true,
+     name="Дом Доктора",
      center=1577981,
      entrances={1568898}, 
      zone={
@@ -39,6 +42,7 @@ swamp={
          -- Дом с бабками и ганджем :)
   [4]={
   aviable=true,
+     name="Дом с бабками и ганджем",
      center=997547,
      entrances={999082}, 
      zone={
@@ -54,6 +58,7 @@ swamp={
    -- Вагончик
   [1]={
   aviable=true,
+     name="Вагончик",
      center=1132536,
      entrances={1126422}, 
      zone={
@@ -66,6 +71,7 @@ swamp={
       -- Домик Лесника
   [2]={
   aviable=true,
+     name="Домик Лесника",
      center=272501,
      entrances={270079}, 
      zone={
@@ -78,6 +84,7 @@ swamp={
       -- Грот на севере между камнями
   [3]={
   aviable=true,
+     name="Грот на севере между камнями",
      center=235822,
      entrances={233421}, 
      zone={
@@ -93,6 +100,7 @@ swamp={
    -- Подземный ангар
   [1]={
   aviable=true,
+     name="Подземный ангар",
      center=898375,
      entrances={908674}, 
      zone={
@@ -105,6 +113,7 @@ swamp={
 -- НИИ
    [2]={
   aviable=true,
+      name="НИИ",
      center=798430,
      entrances={817173}, 
      zone={
@@ -117,6 +126,7 @@ swamp={
  -- Дом
   [3]={
   aviable=true,
+     name="Дом",
      center=371207,
      entrances={371199}, 
      zone={
@@ -129,6 +139,7 @@ swamp={
  -- Дом2 
   [4]={
   aviable=true,
+     name="Дом 2",
      center=319417,
      entrances={324693}, 
      zone={
@@ -141,6 +152,7 @@ swamp={
  -- Дом3
   [5]={
   aviable=true,
+     name="Дом 3",
      center=311895,
      entrances={325763}, 
      zone={
@@ -153,6 +165,7 @@ swamp={
  -- Дом4
   [6]={
   aviable=true,
+     name="Дом 4",
      center=353281,
      entrances={372373}, 
      zone={
@@ -165,6 +178,7 @@ swamp={
  -- Дом5
   [7]={
   aviable=true,
+     name="Дом 5",
      center=392824,
      entrances={401410}, 
      zone={
@@ -177,6 +191,7 @@ swamp={
  --Дом6
   [8]={
   aviable=true,
+     name="Дом 6",
      center=406727,
      entrances={408980}, 
      zone={
@@ -189,6 +204,7 @@ swamp={
  -- Дом7
   [9]={
   aviable=true,
+     name="Дом 7",
      center=373350,
      entrances={366127}, 
      zone={
@@ -201,6 +217,7 @@ swamp={
  -- ЖД Туннель
   [10]={
   aviable=true,
+     name="ЖД Туннель",
      center=73426,
      entrances={125207}, 
      zone={
@@ -213,6 +230,7 @@ swamp={
  -- Здание на заброшенной Базе
   [11]={
   aviable=true,
+     name="Здание на заброшенной Базе",
      center=397558,
      entrances={422580}, 
      zone={
@@ -225,6 +243,7 @@ swamp={
  -- ЖД Туннель2
   [12]={
   aviable=true,
+     name="ЖД Туннель 2",
      center=1060229,
      entrances={1029291}, 
      zone={
@@ -240,6 +259,7 @@ dyshlo={
    -- Ангар
   [1]={
   aviable=true,
+     name="Ангар",
      center=319100,
      entrances={328574}, 
      zone={
@@ -252,6 +272,7 @@ dyshlo={
 -- Гараж
  [2]={
   aviable=true,
+     name="Гараж",
      center=272904,
      entrances={281410}, 
      zone={
@@ -264,6 +285,7 @@ dyshlo={
 -- Здание 
  [3]={
   aviable=true,
+     name="Здание",
      center=231792,
      entrances={217392}, 
      zone={
@@ -276,6 +298,7 @@ dyshlo={
 -- Дом1 
  [4]={
   aviable=true,
+     name="Дом 1",
      center=354275,
      entrances={361185}, 
      zone={
@@ -288,6 +311,7 @@ dyshlo={
 -- Дом2 :) 
  [5]={
   aviable=true,
+     name="Дом 2",
      center=318041,
      entrances={314408}, 
      zone={
@@ -300,6 +324,7 @@ dyshlo={
 -- Склад ГСМ, будка :) 
  [6]={
   aviable=true,
+     name="Склад ГСМ, будка",
      center=407867,
      entrances={407862}, 
      zone={
@@ -315,6 +340,7 @@ dyshlo={
    -- Подземный ангар
   [1]={
   aviable=true,
+     name="Подземный ангар",
      center=11195,
      entrances={27098}, 
      zone={
@@ -327,6 +353,7 @@ dyshlo={
 -- жд1
   [2]={
   aviable=true,
+     name="ЖД 1",
      center=509792,
      entrances={475691}, 
      zone={
@@ -339,6 +366,7 @@ dyshlo={
 -- Домик
   [3]={
   aviable=true,
+     name="Домик",
      center=308216,
      entrances={294591}, 
      zone={
@@ -351,6 +379,7 @@ dyshlo={
 -- жд2
   [4]={
   aviable=true,
+     name="ЖД 2",
      center=59225,
      entrances={114353}, 
      zone={
@@ -366,6 +395,7 @@ dyshlo={
   --Пожарка
   [1]={
   aviable=true,
+     name="Пожарка",
      center=259658,
      entrances={240545}, 
      zone={
@@ -378,6 +408,7 @@ dyshlo={
   --Блокпост
   [2]={
   aviable=true,
+     name="Блокпост",
      center=85306,
      entrances={88372}, 
      zone={
@@ -390,6 +421,7 @@ dyshlo={
   --Пещера
   [3]={
   aviable=true,
+     name="Пещера",
      center=595859,
      entrances={525572}, 
      zone={
@@ -402,6 +434,7 @@ dyshlo={
   --Сидор
   [4]={
   aviable=true,
+     name="Сидор",
      center=906618,
      entrances={906645}, 
      zone={
@@ -414,7 +447,8 @@ dyshlo={
   --Бар
     [5]={
   aviable=true,
-     center=10602150,
+       name="Бар",
+     center=1060215,
      entrances={1021310}, 
      zone={
      {
@@ -426,6 +460,7 @@ dyshlo={
   --Фабрика
     [6]={
   aviable=true,
+       name="Фабрика",
      center=902443,
      entrances={881183}, 
      zone={
@@ -438,6 +473,7 @@ dyshlo={
     --Аэродром
     [7]={
   aviable=true,
+       name="Аэродром",
      center=525031,
      entrances={540549}, 
      zone={
@@ -453,6 +489,7 @@ dyshlo={
    -- Коопторг
   [1]={
   aviable=true,
+     name="Коопторг",
      center=211366,
      entrances={212141}, 
      zone={
@@ -465,6 +502,7 @@ dyshlo={
       -- Слава КПСС(Григ)
   [2]={
   aviable=true,
+     name="Слава КПСС (Григ)",
      center=211923,
      entrances={242498}, 
      zone={
@@ -477,6 +515,7 @@ dyshlo={
 --Школа
  [3]={
   aviable=true,
+     name="Школа",
      center=289969,
      entrances={279260}, 
      zone={
@@ -1236,19 +1275,19 @@ blowout_sounds={
 blowout_types={
 	l03u_agr_underground=1,
 	l04u_labx18=1,
-  l05_bar=0,
+	l05_bar=0,
 	l08u_brainlab=1,
 	l10u_bunker=1,
-  l11_pripyat=0,
+	l11_pripyat=0,
 	l12u_sarcofag=1,
-                aver=0,
-                predbannik=0,
-                swamp=0,
-                dyshlo = 0,
-                promzone=0,
-                deadcity=0,
-                av_peshera=2,
-                hiding_road=0
+	aver=0,
+	predbannik=0,
+	swamp=0,
+	dyshlo = 0,
+	promzone=0,
+	deadcity=0,
+	av_peshera=2,
+	hiding_road=0
 }
 
 anom_count=409 -- общее количество

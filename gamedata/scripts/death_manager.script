@@ -205,10 +205,10 @@ function drop_manager:create_release_item()
 		local otf_4
 		local otf_5
 		local sect	
-		local t = amk.read_stalker_params(se_obj)
+		local t = se_obj:get_visual()
 		if t ~= nil then
-			local vis = t.visual
-			vis = amk.str_explode("\\",vis)
+			local vis = t and t.visual_name
+			vis = string.explode("\\",vis)
 			vis = vis[3]
 		  if vis then
 	-- bandit

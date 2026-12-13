@@ -5,7 +5,7 @@
 --- 2007-2008 (c) xStream, DEXXX
 --- 2009-2013 (c) OGS Evolution Team
 -----------------------------------------------------------------------
-game_time_factor = get_float("alife", "time_factor")
+game_time_factor = system_ini():r_float("alife", "time_factor")
 save_var = ogse_unist.set_value
 load_var = ogse_unist.get_value
 load_var_safe = ogse_unist.get_value_safe
@@ -39,7 +39,8 @@ tips_icons = {
     death = {0, 752},
     gen_info = {0, 658},
     trade = {0, 0},
-    uniq = {498, 47}
+    uniq = {498, 47},
+    monster = {0, 564}
 }
 
 function kill_living_npc(npc_id)
@@ -392,6 +393,20 @@ function check_game()
     return level.present() and db.actor and db.actor:alive() and device().precache_frame < 1
 end
 
+function parse_ini_section_to_array(ini, section)
+    local tmp = {}
+    if ini:section_exist(section) then
+        local result, id, value = nil, nil, nil
+        for a = 0, ini:line_count(section) - 1 do
+            result, id, value = ini:r_line(section, a, "", "")
+            if id ~= nil and string.trim(id) ~= "" and string.trim(id) ~= nil then
+                tmp[string.trim(id)] = string.trim(value)
+            end
+        end
+    end
+    return tmp
+end
+
 function check_dev()
     return DEV_MODE
 end
@@ -415,6 +430,14 @@ end
 
 function del_variable(variable_name)
     delete_var("ogse." .. variable_name)
+end
+
+function save_table(name, tbl)
+    save_var("ogse." .. name, tbl)
+end
+
+function load_table(name)
+    return load_var_safe("ogse." .. name) or {}
 end
 -- ***********************************************************************************************************
 

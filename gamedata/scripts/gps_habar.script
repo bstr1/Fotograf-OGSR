@@ -88,11 +88,19 @@ function objinfo(obj)
 end
 
 function tableinfo(tbl)
-    if is_gps_debug and tbl then
-        return amk.pack_array_to_string(tbl)
-    end
-
     return ""
+end
+
+function add_spot_on_map(obj_id, type, text)
+    if obj_id then
+        level.map_add_object_spot_ser(obj_id, type, text or " ")
+    end
+end
+
+function remove_spot_from_map(obj_id, type)
+    if obj_id and level.map_has_object_spot(obj_id, type) ~= 0 then
+        level.map_remove_object_spot(obj_id, type)
+    end
 end
 
 -- выводим сообщение и играем звук. Аргументы sender  и sound не учитываем, т.к. функция используется только для вывода сообщений от gps. Аргументы оставлены для совместимости.
@@ -342,11 +350,11 @@ end
 -- снимаем метки относящиеся к списку хабара с ящика
 function remove_all_spots(boxId)
     if boxId then
-        amk.remove_spot_from_map(boxId, "habar_location")
-        amk.remove_spot_from_map(boxId, "habar_clear_location")
-        amk.remove_spot_from_map(boxId, "habar_location_w")
-        amk.remove_spot_from_map(boxId, "habar_clear_location_w")
-        amk.remove_spot_from_map(boxId, "gps_stalker")
+        remove_spot_from_map(boxId, "habar_location")
+        remove_spot_from_map(boxId, "habar_clear_location")
+        remove_spot_from_map(boxId, "habar_location_w")
+        remove_spot_from_map(boxId, "habar_clear_location_w")
+        remove_spot_from_map(boxId, "gps_stalker")
     end
 end
 
@@ -422,7 +430,7 @@ function recharge_gps(item, box)
     labels[boxId].upd = game_minutes()
     labels[boxId].wh = 0 -- не предупреждали о гибели npc
 
-    amk.save_table("gps_labels", labels)
+    ogse.save_table("gps_labels", labels)
     mylog("RECHARGE_GPS: перезарядили маячок в тайнике [" .. tostring(boxId) .. "]")
 end
 
@@ -535,7 +543,7 @@ function update_gps_stalker(box, boxId, is_new_metka)
 
         -- апдейтим список
         remove_all_spots(boxId)
-        amk.add_spot_on_map(boxId, location, text_metki)
+        add_spot_on_map(boxId, location, text_metki)
     else
         remove_all_spots(boxId)
         remove_label(boxId)
@@ -543,7 +551,7 @@ function update_gps_stalker(box, boxId, is_new_metka)
     end
 
     if is_save_table then
-        amk.save_table("gps_labels", labels)
+        ogse.save_table("gps_labels", labels)
     end
 end
 
@@ -599,7 +607,7 @@ function spawn_m_inv()
     for i = 1, 65534 do
         aobj = alife():object(i)
         if aobj and aobj.section_name and aobj:section_name() == "m_inventory_box" then
-            amk.add_spot_on_map(aobj.id, "red_location", "рюкзак")
+            add_spot_on_map(aobj.id, "red_location", "рюкзак")
         end
     end
 end
@@ -627,7 +635,7 @@ function update_gps_habar(boxId)
                 upd = gm,
                 wh = 0
             }
-            amk.save_table("gps_labels", labels)
+            ogse.save_table("gps_labels", labels)
             mylog("UPDATE_GPS_HABAR: уст. новая метка с хабаром на тайник. " ..
                       tableinfo(labels[boxId]))
         end
@@ -772,11 +780,11 @@ function update_gps_habar(boxId)
 
         -- апдейтим список
         remove_all_spots(boxId)
-        amk.add_spot_on_map(boxId, location, text_metki)
+        add_spot_on_map(boxId, location, text_metki)
     else
         remove_all_spots(boxId)
         remove_label(boxId)
-        amk.save_table("gps_labels", labels)
+        ogse.save_table("gps_labels", labels)
     end
 end
 
@@ -839,7 +847,7 @@ function update_gps_state()
     end
 
     if is_save_table then
-        amk.save_table("gps_labels", labels)
+        ogse.save_table("gps_labels", labels)
     end
 end
 
@@ -868,7 +876,7 @@ function show_dlg_dots_npc(obj)
     level.start_stop_menu(spwn, true)
 end
 
--- вызываем из amk.script
+-- вызываем из bind_stalker.script
 -- при загрузке игры
 function on_game_load()
     mylog("Инициализация переменных модуля gps_habar.")
@@ -890,12 +898,12 @@ function on_game_load()
     is_warning_on_death = toboolean(gps_ini:r_string("amk_metka", "warning_on_death"))
 
     -- загружаем таблицу привязки ящиков к меткам.
-    labels = amk.load_table("gps_labels")
+    labels = ogse.load_table("gps_labels")
     mylog("Загрузили таблицу меток: " .. tableinfo(labels))
 end
 
 -- колбэк на взятие предмета в инвентарь ГГ
--- вызываем из amk.script
+-- вызываем из bind_stalker.script
 function on_item_take(item)
     -- если взяли метку, проверяем всех помеченных. вдруг метку купили у одного из них.
     if item and item:section() and item:section() == "amk_metka" then
@@ -907,7 +915,7 @@ function on_item_take(item)
 end
 
 -- колбэк на потерю предмета из инвентаря ГГ
--- вызываем из amk.script
+-- вызываем из bind_stalker.script
 function on_item_drop(obj)
     mylog("ON_ITEM_DROP: потерян предмет: " .. objinfo(obj))
     if obj and obj:id() then
@@ -920,7 +928,7 @@ function on_item_drop(obj)
 end
 
 -- колбэк на апдейт ГГ (удобно для проверки условий, так как вызывается постоянно, нельзя перегружать, а то будут лаги)
--- вызываем из amk.script
+-- вызываем из bind_stalker.script
 function on_actor_upade(delta)
     update_gps_state()
 end

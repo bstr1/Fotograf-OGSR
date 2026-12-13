@@ -6,13 +6,21 @@ local hit_ignore = {
     ["spy_aes"] = true
 }
 
+function enemy_see_actor(obj, typ)
+    if string.find(obj:name(), "agent_prom") then
+        db.actor:give_info_portion("agent_prom_see")
+    end
+    if string.find(obj:name(), "agent_aver") then
+        db.actor:give_info_portion("agent_aver_see")
+    end
+end
+
 class "motivator_binder"(object_binder)
 
 function motivator_binder:__init(obj)
     super(obj)
     self.loaded = false
     self.last_update = 0
-    self.prev_ammo = -1
     self.npc_name = obj:name()
     self.first_update = false
     self.treasure_processed = false
@@ -96,21 +104,19 @@ function motivator_binder:net_spawn(sobject)
 
     xr_gulag.setup_gulag_and_logic_on_spawn(self.object, self.st, sobject, modules.stype_stalker, self.loaded)
 
-    -- added by xStream for AMK miniSDK
-    amk.on_npc_spawn(self.object)
+    news_main.on_spawn(self.object)
     dsh_anomaly_detector.on_npc_spawn(self.object)
 
-    amk.on_net_spawn(self.object)
-    -- end of addition
+    amk_mod.build_btrs_table(self.object)
 
     local particle_param = utils.cfg_get_string(system_ini(), self.object:section(), "bones_particles", null, false,
         false, nil)
 
     if particle_param and system_ini():section_exist(particle_param) then
-        local tmp = amk.parse_ini_section_to_array(system_ini(), particle_param)
+        local tmp = ogse.parse_ini_section_to_array(system_ini(), particle_param)
 
         for k, v in pairs(tmp) do
-            local t = amk.parse_ini_section_to_array(system_ini(), v)
+            local t = ogse.parse_ini_section_to_array(system_ini(), v)
             t.obj = self.object
             if not t.stop_on_death or self.object:alive() then
                 play_particle(self.object, t)
@@ -136,10 +142,14 @@ function motivator_binder:net_destroy()
         end
     end
 
-    -- added by xStream for AMK miniSDK
-    amk.on_npc_go_offline(self.object)
+    amk_anoms.unreg_in_anom_manager(self.object)
+    if ogse.check_game() then
+        local sobj = alife():object(self.object:id())
+        if sobj then
+            amk_offline_alife.process_trade(sobj)
+        end
+    end
     dsh_anomaly_detector.on_death(self.object)
-    -- end of addition
 
     if self.object == nil then
         return
@@ -164,11 +174,7 @@ function motivator_binder:net_destroy()
 
     local sobj = alife():object(id)
     if sobj then
-        local tbl = amk.read_stalker_params(sobj)
-        tbl.crvu32u16u2 = {}
-        amk.write_stalker_params(tbl, sobj)
-    else
-        -- Выход из игры.
+        alife():remove_in_restrictions(sobj)
     end
 end
 
@@ -210,10 +216,6 @@ function motivator_binder:hit_callback(obj, amount, local_direction, who, bone_i
             blowout_scheme.hit_callback(obj)
         end
     end
-
-    -- added by xStream for AMK miniSDK
-    amk.on_npc_hit(obj, amount, local_direction, who, bone_index)
-    -- end of addition
 
 end
 
@@ -274,9 +276,8 @@ function motivator_binder:death_callback(victim, who)
 
     smart_terrain.on_death(self.object:id())
 
-    -- added by xStream for AMK miniSDK
-    amk.on_death(victim, who)
-    -- end of addition
+    news_main.on_death(victim, who)
+    amk_anoms.unreg_in_anom_manager(victim)
 
     death_manager.drop_manager(self.object):create_release_item()
 
@@ -324,16 +325,9 @@ function motivator_binder:use_callback(obj, who)
         end
     end
 
-    -- added by xStream for AMK miniSDK
-    amk.on_use(obj, who)
-    -- end of addition
-
 end
 
 function motivator_binder:update(delta)
-    if amk.oau_watchdog ~= 0 then
-        abort("Watchdog " .. amk.oau_watchdog .. ".Reason " .. amk.oau_reason)
-    end
     if self.object == nil then
         return
     end
@@ -364,12 +358,9 @@ function motivator_binder:update(delta)
     end
 
     if time_global() - self.last_update > 1000 then
-        if amk.get_npc_relation(self.object, db.actor) == "enemy" and self.object:alive() and self.object.health > 0.01 then
+        if ogse.get_npc_relation(self.object, db.actor) == "enemy" and self.object:alive() and self.object.health > 0.01 then
             if self.object:see(db.actor) then
-                amk.enemy_see_actor(self.object, "npc")
-            end
-            if db.actor:see(self.object) then
-                amk.actor_see_enemy(self.object, "npc")
+                enemy_see_actor(self.object, "npc")
             end
         end
         sr_light.check_light(self.object)
@@ -377,15 +368,6 @@ function motivator_binder:update(delta)
         self.last_update = time_global()
     end
 
-    local wpn = utils.wpn_info_get(self.object)
-    if wpn["ammo"] ~= nil then
-        local enemy = self.object:best_enemy()
-        if enemy and enemy:id() == db.actor:id() and self.object:see(db.actor) and self.prev_ammo > wpn["ammo"] then
-            amk.npc_shot_actor(self.object)
-        end
-    end
-
-    self.prev_ammo = wpn["ammo"] or 0
 
     -- Апдейт менеджера состояний тела
     if self.st.state_mgr then

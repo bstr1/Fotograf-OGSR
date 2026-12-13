@@ -1377,9 +1377,9 @@ end
 
 -- проверка активации артефакта Душа Сталкера
 function soul_active(actor, npc, p)
-    local id = amk.load_variable("SoulID", nil)
+    local id = ogse.load_variable("SoulID")
     if id ~= nil and level.object_by_id(id) == nil then -- объект был, но исчез
-        amk.save_variable("SoulID", nil) -- чистим переменную
+        ogse.del_variable("SoulID") -- чистим переменную
         return true
     end
     return false

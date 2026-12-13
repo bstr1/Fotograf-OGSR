@@ -204,10 +204,10 @@ function main_menu:OnKeyboard(dik, keyboard_action)
 			-- pokazometr.bablo()
 			
         elseif dik == DIK_keys.DIK_Z then -- personal_test
-            xyz_teleportation.teleport_test()
+            chetkiu.spawn_rifle()
             get_console():execute("main_menu off")
         elseif dik == DIK_keys.DIK_X then -- personal_test
-            foto.mg_start_spawn()
+            chetkiu.spawn_mg()
             get_console():execute("main_menu off")
         elseif dik == DIK_keys.DIK_C then -- personal_test
             chetkiu.spawn_smg()

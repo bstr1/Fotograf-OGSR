@@ -1191,7 +1191,7 @@ function metka_foto(sect, type, text)
         sobj = alife():object(a)
         id = sobj and sobj:section_name() == sect and sobj.id
         if id then
-            amk.add_spot_on_map(id, "crlc_foto", text)
+            level.map_add_object_spot_ser(id, "crlc_foto", text)
             return
         end
     end
@@ -1443,62 +1443,12 @@ function max_nagrada(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "ammo_12x76_zhekan", "in", 2)
 end
 
-local tbl_decoder = {{
-    position = {
-        x = 187.73112487793,
-        y = -0.00099077820777893,
-        z = 114.03004455566
-    },
-    lv = 45702,
-    gv = 191
-}, {
-    position = {
-        x = 197.84199523926,
-        y = 0.089169532060623,
-        z = 72.846618652344
-    },
-    lv = 45474,
-    gv = 189
-}, {
-    position = {
-        x = 195.41952514648,
-        y = 0.27471354603767,
-        z = 42.556606292725
-    },
-    lv = 47551,
-    gv = 178
-}, {
-    position = {
-        x = 149.16360473633,
-        y = 14.993003845215,
-        z = 114.77688598633
-    },
-    lv = 40233,
-    gv = 210
-}, {
-    position = {
-        x = 146.15942382813,
-        y = -0.0015209913253784,
-        z = 141.33567810059
-    },
-    lv = 39470,
-    gv = 205
-}, {
-    position = {
-        x = 136.86936950684,
-        y = -1.7001425027847,
-        z = 85.692657470703
-    },
-    lv = 36947,
-    gv = 230
-}}
 function spawn_levsha_decoder()
-    local a = tbl_decoder[math.random(table.getn(tbl_decoder))]
-    alife():create("levsha_decoder", vector():set(a.position.x, a.position.y, a.position.z), a.lv, a.gv)
-    local sobj = alife():create("space_restrictor", vector():set(a.position.x, a.position.y, a.position.z), a.lv, a.gv)
-    if sobj then
+    alife_create("levsha_decoder", "l05_bar", vector():set(193.32, 0, 126.91))
+    local obj = alife_create("space_restrictor", "l05_bar", vector():set(193.32, 0, 126.91))
+    if obj then
         local custom = "[logic]\ncfg = scripts\\foto\\bar\\detector_restr.ltx"
-        val_test.rewrite_restrictor(sobj, custom, 10.0)
+        val_test.rewrite_restrictor(obj, custom, 10.0)
     end
 end
 
@@ -1560,14 +1510,14 @@ end
 function spawn_pda_boom()
 	local sobj = alife():create("bomba",vector():set(-50.112,3.540,261.312),108130,905)
 	if sobj then
-		amk.save_variable("bomb",sobj.id)
+		ogse.save_variable("bomb",sobj.id)
 	end
 end
 
 function lukash_boom()
 	local sim = alife()
 	local bpos,dist,bobj,obj,sobj
-	local bomb = amk.load_variable("bomb")
+	local bomb = ogse.load_variable("bomb")
 	if bomb == nil then return end
 	local k = type(bomb) == "number" and bomb or next(bomb)
 	bobj = level.object_by_id(k)
@@ -1579,7 +1529,7 @@ function lukash_boom()
 	end
 	if bpos == nil then return end
 	if sobj then sim:release(sobj) end
-	amk.del_variable("bomb")
+	ogse.del_variable("bomb")
 
 	particles_object([[explosions\explosion_fuelcan]]):play_at_pos(bpos)
 	xr_sound.get_safe_sound_object([[weapons\f1_explode]]):play_at_pos(db.actor,bpos,0)
@@ -2518,11 +2468,11 @@ function spawn_osvedom_new()
 end
 
 function spawn_lesnik_mafon()
-    spawn_patrol("lesnik_mafon", "lesnik_walk")
+    alife_create("lesnik_mafon", "aver", vector():set(-349.330, -8.497, -7.734))
 end
 
 function spawn_les_hunters()
-    spawn_patrol("hunter_mafon", "1111111111111")
+    alife_create("hunter_mafon", "aver", vector():set(140.487, -2.529, -311.208))
     spawn_patrol("hunter1", "hunter1_walk")
     spawn_patrol("hunter2", "hunter2_walk")
     spawn_patrol("hunter_patrul", "hunter_patrul_walk")
@@ -2550,7 +2500,7 @@ function x10_uchen_spawn()
 end
 
 function x10_fire_spawn()
-    spawn_patrol("fire_chimera", "x16_controller_home_1")
+    spawn_patrol("fire_chimera", "bun_krovosos_nest_h2")
 end
 
 function x10_krovososy_spawn()

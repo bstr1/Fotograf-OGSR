@@ -967,38 +967,52 @@ local way_files = {
 
 function debug_zone()
 	local fname = way_files[level.name()]
-	if not fname then
-		return
-	end
-
-	local sphere_radius = 0.5
-	local file = io.open(getFS():update_path("$game_spawn$", "all\\waypoints\\" .. fname), "r")
-	if not file then
-		return
-	end
-
-	local sphere_color = fcolor():set(0, 1, 0, 1)
 	local id = 0
-	local section = nil
-	for line in file:lines() do
-		local sec = line:match("^%[(.+)%]%s*$")
-		if sec then
-			section = sec
-		else
-			local x, y, z = line:match("^%s*p%d+:position%s*=%s*([%w%+%.%-]+)%s*,%s*([%w%+%.%-]+)%s*,%s*([%w%+%.%-]+)")
-			x, y, z = tonumber(x), tonumber(y), tonumber(z)
-			if x and y and z and section then
+	if fname then
+		local file = io.open(getFS():update_path("$game_spawn$", "all\\waypoints\\" .. fname), "r")
+		if file then
+			local sphere_radius = 0.5
+			local sphere_color = fcolor():set(0, 1, 0, 1)
+			local section = nil
+			for line in file:lines() do
+				local sec = line:match("^%[(.+)%]%s*$")
+				if sec then
+					section = sec
+				else
+					local x, y, z = line:match("^%s*p%d+:position%s*=%s*([%w%+%.%-]+)%s*,%s*([%w%+%.%-]+)%s*,%s*([%w%+%.%-]+)")
+					x, y, z = tonumber(x), tonumber(y), tonumber(z)
+					if x and y and z and section then
+						id = id + 1
+						local point = line:match("^%s*(p%d+):position%s*=")
+						local sphere = debug_render.add_object(id, DBG_ScriptObject.sphere):cast_dbg_sphere()
+						local sphere_matrix = matrix()
+						sphere_matrix:scale(sphere_radius, sphere_radius, sphere_radius)
+						sphere_matrix:translate_over(x, y, z)
+						sphere.matrix = sphere_matrix
+						sphere.color = sphere_color
+						sphere.text = section .. " " .. point
+					end
+				end
+			end
+			file:close()
+		end
+	end
+
+	local hides = amk_hideouts.hide[level.name()]
+	if hides then
+		local hide_color = fcolor():set(1, 0.4, 0, 1)
+		for i, hide in ipairs(hides) do
+			if hide.aviable and hide.center and level.valid_vertex_id(hide.center) then
 				id = id + 1
-				local point = line:match("^%s*(p%d+):position%s*=")
+				local pos = level.vertex_position(hide.center)
 				local sphere = debug_render.add_object(id, DBG_ScriptObject.sphere):cast_dbg_sphere()
 				local sphere_matrix = matrix()
-				sphere_matrix:scale(sphere_radius, sphere_radius, sphere_radius)
-				sphere_matrix:translate_over(x, y, z)
+				sphere_matrix:scale(0.35, 0.35, 0.35)
+				sphere_matrix:translate_over(pos.x, pos.y, pos.z)
 				sphere.matrix = sphere_matrix
-				sphere.color = sphere_color
-				sphere.text = section .. " " .. point
+				sphere.color = hide_color
+				sphere.text = hide.name or ("Убежище #" .. i)
 			end
 		end
 	end
-	file:close()
 end

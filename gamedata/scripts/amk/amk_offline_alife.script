@@ -82,7 +82,6 @@ function update()
 			off_npcs={}	
 			items={}
 			iCounter = 1
-			amk.mylog("Updating offline-ALife started")
 		end
 	end
 	if (bFlag == true) then
@@ -90,7 +89,6 @@ function update()
 			bFlag = false
 			iTime = game_minutes()
 			iCounter = 1
-			amk.mylog("Updating offline-ALife finished")
 		else
 			local obj
 			obj = alife():object(iCounter)
@@ -196,7 +194,7 @@ function build_tables()
 	rel_enemy,rel_friend = utils.cfg_get_number(system_ini(), "game_relations", "goodwill_enemy", nil, false, -1000), utils.cfg_get_number(system_ini(), "game_relations", "goodwill_friend", nil, false, 1000)
 	local s_comm_list = utils.cfg_get_string(system_ini(), "game_relations", "communities", nil, false, "", "")
 	local comm_list = {}
-	local s_value = amk.str_explode(",", amk.trim(s_comm_list), true)
+	local s_value = string.explode(",", string.trim(s_comm_list), true)
 	for a=1, table.getn(s_value), 2 do
 		local s_comm = s_value[a]
 		table.insert(comm_list, s_comm)
@@ -215,12 +213,12 @@ function build_tables()
 	for a=1,table.getn(tmp) do
 		local value = utils.cfg_get_string(system_ini(), "communities_relations", tmp[a], nil, false, "", "")
 		local idx = tmp[a]
-		local m_value = amk.str_explode(",", amk.trim(value), true)
+		local m_value = string.explode(",", string.trim(value), true)
 		for i=1, table.getn(m_value) do
 			local idx2 = comm_list[i]
 			local v = m_value[i]
 			if relation_matrix[idx] and idx2~=nil and v ~= nil then
-				relation_matrix[idx][idx2]=tonumber(amk.trim(v))
+				relation_matrix[idx][idx2]=tonumber(string.trim(v))
 			end
 		end
 	end
@@ -232,7 +230,7 @@ function build_tables()
 		local result, id, value = nil, nil, nil
 		for a=0,sini:line_count(cfg_sell)-1 do
 			result, id, value = sini:r_line(cfg_sell,a,"","")
-			if id~=nil and amk.trim(id)~="" and amk.trim(id)~=nil and amk.trim(value)~="" and amk.trim(value)~=nil then
+			if id~=nil and string.trim(id)~="" and string.trim(id)~=nil and string.trim(value)~="" and string.trim(value)~=nil then
 				-- Добавим в таблицу, что можно продавать.
 				sell_table[id] = true
 			end
@@ -320,70 +318,49 @@ function offline_alife()
 	
 	local lname = maps[math.random(table.getn(maps))]
 --	update_tables(lname)
-	-- amk.mylog("Offline_alife - "..lname)
 	local st = 0
-	amk.oau_reason="cn offline_alife chp1"
 	if off_npcs[lname] then st = table.getn(off_npcs[lname].stalkers) end
 	if st>0 then
-	amk.oau_reason="cn offline_alife chp2"
 		for search = 1,search_intensivity do
-	amk.oau_reason="cn offline_alife chp3"
 			local rnd = math.random(st)
-	amk.oau_reason="cn offline_alife chp4"
 			if off_npcs[lname].stalkers[rnd] then 
-	amk.oau_reason="cn offline_alife chp5"
 				local victim = alife():object(off_npcs[lname].stalkers[rnd].id)
-	amk.oau_reason="cn offline_alife chp6"
 				if victim and not victim.online and victim.health and victim.can_switch_online and victim:health()>0 and victim:can_switch_online() and victim:name() == off_npcs[lname].stalkers[rnd].name then
-	amk.oau_reason="cn offline_alife chp7 "..tostring(victim and victim:name())
 					local vdata = collect_info(victim,lname)
-	amk.oau_reason="cn offline_alife chp8 "..tostring(victim and victim:name())
 					if table.getn(vdata.enemies)>0 then
 					--есть вражина - воюем нах!
-	amk.oau_reason="cn offline_alife chp9 "..tostring(victim and victim:name())
 						on_enemies_found(victim, vdata)
 						break	--прерываем цикл - событие отработано
 					elseif table.getn(vdata.monsters)>0 then
 					--есть монстрятина - видели, слышали, убили, сдохли...
-	amk.oau_reason="cn offline_alife chp10 "..tostring(victim and victim:name())
 						on_monsters_found(victim, vdata)
 						break	--прерываем цикл - событие отработано
 					elseif table.getn(vdata.corpses.stalkers)>0 then
 					--есть труп сталкера
-	amk.oau_reason="cn offline_alife chp11 "..tostring(victim and victim:name())
 						on_npc_corpses_found(victim, vdata)
 						break	--прерываем цикл - событие отработано
 					elseif table.getn(vdata.corpses.monsters)>0 then
 					--есть труп монстра
-	amk.oau_reason="cn offline_alife chp12 "..tostring(victim and victim:name())
 						on_monster_corpses_found(victim, vdata)
 						break	--прерываем цикл - событие отработано
 					elseif table.getn(vdata.weapons.seen)>0 then
 					--есть бесхозное оружие
-	amk.oau_reason="cn offline_alife chp13 "..tostring(victim and victim:name())
 						on_weapons_found(victim, vdata)
 						break	--прерываем цикл - событие отработано
 					elseif table.getn(vdata.artefacts)>0 then
 					--есть арты
-	amk.oau_reason="cn offline_alife chp14 "..tostring(victim and victim:name())
 						on_artifacts_found(victim, vdata)
 						break	--прерываем цикл - событие отработано
 					elseif items[victim.id] and table.getn(items[victim.id]) > 0 then
 					--попробуем продать всякого
-	amk.oau_reason="cn offline_alife chp15 "..tostring(victim and victim:name())
-						-- amk.mylog("Offline: lets trade")
-	amk.oau_reason="cn offline_alife chp17 "..tostring(victim and victim:name())
 						process_trade(victim)
-						-- amk.mylog("Offline: trade done")
 						break
 					else
-						--amk.mylog("__")
 					end
 				end
 			end
 		end
 	end
-	amk.oau_reason="cn offline_alife end"
 end
 
 --собираем инфу о неписе
@@ -508,11 +485,6 @@ end
 -- Вокруг враги! Что же делать..
 function on_enemies_found(victim, vdata)
 	if (victim == nil or vdata == nil) then return end
-	if (amk.is_debug == true) then
-		local lname = news_main.get_object_levelname(victim)
-		local s = "found enemy ("..table.getn(vdata.enemies)..") for "..victim.id.." ["..victim:community().."] on map "..lname
-		amk.mylog(s)
-	end
 	local obj, v_obj
 	local team_A = {}
 	local team_B = {}
@@ -594,7 +566,6 @@ function on_enemies_found(victim, vdata)
 				attacker = team_A[j]
 				defender = team_B[math.random(table.getn(team_B))]
 				if (attacker and defender and attacker.player and defender.player and attacker.health>0 and defender.health>0 and distances[attacker.player.id][defender.player.id]) then
-					--amk.mylog(attacker.player:name().." [team_A] нападает на "..defender.player:name().." [team_B] ("..defender.health..")")
 					attack_info = distances[attacker.player.id][defender.player.id]
 					-- Попал или нет? Зависит от: расстояния, рангов
 					-- master to novice - 30% max
@@ -626,13 +597,11 @@ function on_enemies_found(victim, vdata)
 										attacker.player:set_rank(attacker.player:rank() + math.floor(rate_kill_base * coeff))
 									end
 								end
-								-- amk.mylog("on_offline_death - "..defender.player:name()..", "..attacker.player:name()..", "..attacker.weapon:name())
 								news_main.on_offline_death(defender.player, attacker.player, attacker.weapon)
 								-- Заберем вещички с трупа
 								local itA, v_itA
 								local l_objA
 								if (items[defender.player.id] and table.getn(items[defender.player.id]) > 0) then
-									-- amk.mylog("В трупе "..defender.player:name().." "..table.getn(items[defender.player.id]).." вещичек.")
 									for a=1,table.getn(items[defender.player.id]) do
 										v_itA = items[defender.player.id][a]
 										if (v_itA) then
@@ -643,7 +612,6 @@ function on_enemies_found(victim, vdata)
 												if(itA) then
 													local mm = itA.parent_id
 													if mm == nil then mm = "nil" end
-													-- amk.mylog("В трупе "..defender.player:name().." странная вещичка - "..itA:name().." parent_id="..mm)
 												end
 											end	
 										end
@@ -652,9 +620,7 @@ function on_enemies_found(victim, vdata)
 								process_trade(attacker.player)
 							end
 						end
-						--amk.mylog(attacker.player:name().." [team_A] попал в "..defender.player:name().." [team_B] ("..defender.health..")")
 					else
-						--amk.mylog(attacker.player:name().." [team_A] промазал в "..defender.player:name().." [team_B] ("..defender.health..")")
 					end
 				end
 				-- team_B - защищается
@@ -662,7 +628,6 @@ function on_enemies_found(victim, vdata)
 					attacker = team_B[j]
 					defender = team_A[math.random(table.getn(team_A))]
 					if (attacker and defender and attacker.player and defender.player and attacker.health>0 and defender.health>0 and distances[attacker.player.id][defender.player.id]) then
-						--amk.mylog(attacker.player:name().." [team_B] нападает на "..defender.player:name().." [team_A] ("..defender.health..")")
 						attack_info = distances[attacker.player.id][defender.player.id]
 						-- Попал или нет? Зависит от: расстояния, рангов
 						-- master to novice - 30% max
@@ -694,13 +659,11 @@ function on_enemies_found(victim, vdata)
 											attacker.player:set_rank(attacker.player:rank() + math.floor(rate_kill_base * coeff))							
 										end
 									end
-									amk.mylog("on_offline_death - "..defender.player:name()..", "..attacker.player:name()..", "..attacker.weapon:name())
 									news_main.on_offline_death(defender.player, attacker.player, attacker.weapon)
 									-- Заберем вещички с трупа
 									local itB, v_itB
 									local l_objB
 									if (items[defender.player.id] and table.getn(items[defender.player.id]) > 0) then
-										-- amk.mylog("В трупе "..defender.player:name().." "..table.getn(items[defender.player.id]).." вещичек.")
 										for a=1,table.getn(items[defender.player.id]) do
 											v_itB = items[defender.player.id][a]
 											if (v_itB) then
@@ -711,7 +674,6 @@ function on_enemies_found(victim, vdata)
 													if(itB) then
 														local mm = itB.parent_id
 														if mm == nil then mm = "nil" end
-														-- amk.mylog("В трупе "..defender.player:name().." странная вещичка - "..itB:name().." parent_id="..mm)													
 													end
 												end
 											end
@@ -720,9 +682,7 @@ function on_enemies_found(victim, vdata)
 									process_trade(attacker.player)
 								end
 							end
-							--amk.mylog(attacker.player:name().." [team_B] попал в "..defender.player:name().." [team_A] ("..defender.health..")")
 						else
-							--amk.mylog(attacker.player:name().." [team_B] промазал в "..defender.player:name().." [team_A] ("..defender.health..")")
 						end
 					end
 				end
@@ -734,12 +694,10 @@ function on_enemies_found(victim, vdata)
 		-- Почистим таблицы от трупов
 		for kk, vv in pairs(team_A) do
 			if (vv.health <=0) then
-				-- amk.mylog("Участник команды А погиб. "..vv.player:name())			
 				set_npc_health(vv.player, 0)
 				table.remove(team_A, kk)
 				died_A = died_A + 1
 			elseif (vv.health <= health_wound and vv.health > 0) then
-				-- amk.mylog("Участник команды А ранен. "..vv.player:name())
 				set_npc_health(vv.player, health_wound_set)
 				news_main.on_offline_wound(vv.player)
 				table.remove(team_A, kk)
@@ -747,31 +705,21 @@ function on_enemies_found(victim, vdata)
 		end
 		for kk, vv in pairs(team_B) do
 			if (vv.health <=0) then
-				-- amk.mylog("Участник команды B погиб. "..vv.player:name())
 				set_npc_health(vv.player, 0)
 				table.remove(team_B, kk)
 				died_B = died_B + 1
 			elseif (vv.health <= health_wound and vv.health > 0) then
-				-- amk.mylog("Участник команды B ранен. "..vv.player:name())
 				set_npc_health(vv.player, health_wound_set)
 				news_main.on_offline_wound(vv.player)
 				table.remove(team_B, kk)
 			end
 		end		
 	end
-	-- amk.mylog("Бой закончен. Команда А - было "..size_A.." осталось "..size_A-died_A..". Команда Б - было "..size_B.." осталось "..size_B-died_B..".")
 end
 
 -- Вокруг монстры! Что же делать..
 function on_monsters_found(victim, vdata)
-  amk.oau_reason="on_monsters_found begin"
 	if (victim == nil or vdata == nil) then return end
-	if (amk.is_debug == true) then
-		local lname = news_main.get_object_levelname(victim)
-		local s = "found monsters ("..table.getn(vdata.monsters)..") for "..victim.id.." ["..victim:community().."] on map "..lname
-		amk.mylog(s)
-		--amk.add_spot_on_map(victim.id,"red_location", s)
-	end
 	-- Собираем комманды.
 	local obj, v_obj
 	local team_A = {}
@@ -782,7 +730,6 @@ function on_monsters_found(victim, vdata)
 	local firepower = get_weapon_firepower(wpn)
 	local player = {player = victim, weapon = wpn, rank = rank, health = health, firepower = firepower, flags = get_flags(victim.id)}
 	table.insert(team_A, player)
-  amk.oau_reason="on_monsters_found chp1"
 	if (vdata.friends and table.getn(vdata.friends) > 0) then
 		for i=1, table.getn(vdata.friends) do
 			v_obj = vdata.friends[i]
@@ -797,37 +744,22 @@ function on_monsters_found(victim, vdata)
 			end
 		end
 	end
-  amk.oau_reason="on_monsters_found chp2"
 	local params
 	for i=1, table.getn(vdata.monsters) do
-  amk.oau_reason="on_monsters_found chp2.1"
 		v_obj = vdata.monsters[i]
 		obj = alife():object(v_obj.id)
-  amk.oau_reason="on_monsters_found chp2.2"
 		if (obj and obj:name() == v_obj.name) then
-  amk.oau_reason="on_monsters_found chp2.3"
 			params = get_monster_params(obj)
-  amk.oau_reason="on_monsters_found chp2.4"
 			if (params) then
-  amk.oau_reason="on_monsters_found chp2.5"
 				rank = obj:rank()
-  amk.oau_reason="on_monsters_found chp2.6"
 				health = obj:health()
-  amk.oau_reason="on_monsters_found chp2.7"
 				firepower = params.attack * base_fp
-  amk.oau_reason="on_monsters_found chp2.8"
 				player = {player = obj, speed = params.speed, attack_dist = params.dist, immunity = params.immunity, rank = rank, health = health, firepower = firepower, flags = get_flags(obj.id) }
-  amk.oau_reason="on_monsters_found chp2.9"
 				table.insert(team_B, player)
-  amk.oau_reason="on_monsters_found chp2.10"
 			else
-  amk.oau_reason="on_monsters_found chp2.11"
-				-- amk.mylog("get_monster_params returns nil for "..obj:name())
-  amk.oau_reason="on_monsters_found chp2.12"
 		end
 	end
 	end
-  amk.oau_reason="on_monsters_found chp3"
 	local distances = {}
 	for a=1, table.getn(team_A) do
 		local from = team_A[a].player
@@ -845,7 +777,6 @@ function on_monsters_found(victim, vdata)
 			end
 		end
 	end
-  amk.oau_reason="on_monsters_found chp4"
 	-- Берем тех, у кого самый высокий rank и мин. distance
 	table.sort(team_A, function(a,b) return a.rank > b.rank end)
 	table.sort(team_B, function(a,b) return a.rank > b.rank end)
@@ -854,7 +785,6 @@ function on_monsters_found(victim, vdata)
 	local size_B = table.getn(team_B)
 	local died_A = 0
 	local died_B = 0
-  amk.oau_reason="on_monsters_found chp5"
 	for i=1, max_rounds do
 		if (table.getn(team_A) >0 and table.getn(team_B) > 0) then
 			local index = table.getn(team_A)
@@ -869,7 +799,6 @@ function on_monsters_found(victim, vdata)
 				attacker = team_A[j]
 				defender = team_B[math.random(table.getn(team_B))]
 				if (attacker and defender and attacker.player and defender.player and attacker.health>0 and defender.health>0 and distances[attacker.player.id][defender.player.id]) then
-					-- amk.mylog(attacker.player:name().." [team_A] нападает на "..defender.player:name().." [team_B] ("..defender.health..")")
 					attack_info = distances[attacker.player.id][defender.player.id]
 					-- Попал или нет? Зависит от: расстояния, рангов
 					rank_hit_chance = math.floor((attacker.rank - defender.rank) / 50)
@@ -901,13 +830,11 @@ function on_monsters_found(victim, vdata)
 										attacker.player:set_rank(attacker.player:rank() + math.floor(rate_kill_base * coeff))
 									end
 								end
-								-- amk.mylog("on_offline_death - "..defender.player:name()..", "..attacker.player:name()..", "..attacker.weapon:name())
 								news_main.on_offline_death(defender.player, attacker.player, attacker.weapon)
 								-- Заберем вещички с трупа
 								local itA, v_itA
 								local l_objA
 								if (items[defender.player.id] and table.getn(items[defender.player.id]) > 0) then
-									-- amk.mylog("В трупе "..defender.player:name().." "..table.getn(items[defender.player.id]).." вещичек.")
 									for a=1,table.getn(items[defender.player.id]) do
 										v_itA = items[defender.player.id][a]
 										if (v_itA) then
@@ -918,7 +845,6 @@ function on_monsters_found(victim, vdata)
 												if(itA) then
 													local mm = itA.parent_id
 													if mm == nil then mm = "nil" end
-													-- amk.mylog("В трупе "..defender.player:name().." странная вещичка - "..itA:name().." parent_id="..mm)
 												end											
 											end			
 										end
@@ -927,9 +853,7 @@ function on_monsters_found(victim, vdata)
 								process_trade(attacker.player)
 							end
 						end
-						--amk.mylog(attacker.player:name().." [team_A] попал в "..defender.player:name().." [team_B] ("..defender.health..")")
 					else
-						--amk.mylog(attacker.player:name().." [team_A] промазал в "..defender.player:name().." [team_B] ("..defender.health..")")
 					end
 				end
 				-- team_B - защищается
@@ -937,7 +861,6 @@ function on_monsters_found(victim, vdata)
 					attacker = team_B[j]
 					defender = team_A[math.random(table.getn(team_A))]
 					if (attacker and defender and attacker.player and defender.player and attacker.health>0 and defender.health>0 and distances[attacker.player.id][defender.player.id]) then
-						-- amk.mylog(attacker.player:name().." [team_B] нападает на "..defender.player:name().." [team_A] ("..defender.health..")")
 						attack_info = distances[attacker.player.id][defender.player.id]
 						-- Для начала неплохо бы узнать, добежал ли монстрик до дистанции атаки.
 						if (attack_info.distance - attacker.speed * i * 5 < attacker.attack_dist) then
@@ -960,18 +883,14 @@ function on_monsters_found(victim, vdata)
 										local coeff = 1
 										if (defender.rank < attacker.rank) then coeff = 0.5 end
 										if (defender.rank > attacker.rank) then coeff = 2 end
-										-- amk.mylog("on_offline_death - "..defender.player:name()..", "..attacker.player:name()..", nil")
 										news_main.on_offline_death(defender.player, attacker.player, nil)
 										-- Забитрать вещички с трупа не будем. Хотя, может некоторые клептоманы...
 										-- А вот труп грохнуть... Надо подумать :)
 									end
 								end
-								--amk.mylog(attacker.player:name().." [team_B] попал в "..defender.player:name().." [team_A] ("..defender.health..")")
 							else
-								--amk.mylog(attacker.player:name().." [team_B] промазал в "..defender.player:name().." [team_A] ("..defender.health..")")
 							end
 						else
-							-- amk.mylog(attacker.player:name().." [team_B] еще не добежал "..(attack_info.distance - attacker.speed * i * 5).." метров до "..defender.player:name().." [team_A] ("..defender.health..")")
 						end
 					end
 				end
@@ -983,12 +902,10 @@ function on_monsters_found(victim, vdata)
 		-- Почистим таблицы от трупов
 		for kk, vv in pairs(team_A) do
 			if (vv.health <=0) then
-				-- amk.mylog("Участник команды А погиб. "..vv.player:name())			
 				set_npc_health(vv.player, 0)
 				table.remove(team_A, kk)
 				died_A = died_A + 1
 			elseif (vv.health <= health_wound and vv.health > 0) then
-				-- amk.mylog("Участник команды А ранен. "..vv.player:name())
 				set_npc_health(vv.player, health_wound_set)
 				news_main.on_offline_wound(vv.player)
 				table.remove(team_A, kk)
@@ -996,20 +913,16 @@ function on_monsters_found(victim, vdata)
 		end
 		for kk, vv in pairs(team_B) do
 			if (vv.health <=0) then
-				-- amk.mylog("Участник команды B погиб. "..vv.player:name())
 				set_npc_health(vv.player, 0)
 				table.remove(team_B, kk)
 				died_B = died_B + 1
 			elseif (vv.health <= health_wound and vv.health > 0) then
-				-- amk.mylog("Участник команды B ранен. "..vv.player:name())
 				set_npc_health(vv.player, health_wound_set)
 				news_main.on_offline_wound(vv.player)
 				table.remove(team_B, kk)
 			end
 		end		
 	end	
-  amk.oau_reason="on_monsters_found end"
-	-- amk.mylog("Бой с монстрами закончен. Команда А - было "..size_A.." осталось "..size_A-died_A..". Команда Б - было "..size_B.." осталось "..size_B-died_B..".")
 end
 
 -- О, трупик. Щас шмонать будем.
@@ -1017,11 +930,6 @@ function on_npc_corpses_found(victim, vdata)
 	if (victim == nil or vdata == nil) then return end
 	if (vdata.corpses == nil) then return end
 	if (vdata.corpses.stalkers == nil) then return end
-	if (amk.is_debug == true) then
-		local lname = news_main.get_object_levelname(victim)
-		local s = "found stalker's corpse ("..table.getn(vdata.corpses.stalkers)..") for "..victim.id.." ["..victim:community().."] on map "..lname
-		amk.mylog(s)
-	end
 	local obj, v_obj
 	local id
 	local v_id = victim.id
@@ -1052,11 +960,6 @@ function on_monster_corpses_found(victim, vdata)
 	if (victim == nil or vdata == nil) then return end
 	if (vdata.corpses == nil) then return end
 	if (vdata.corpses.monsters == nil) then return end
-	if (amk.is_debug == true) then
-		local lname = news_main.get_object_levelname(victim)
-		local s = "found monster's corpse ("..table.getn(vdata.corpses.monsters)..") for "..victim.id.." ["..victim:community().."] on map "..lname
-		amk.mylog(s)
-	end
 	local obj, v_obj
 	local object
 	local id
@@ -1086,11 +989,6 @@ end
 -- Хорошая пушка - не помешает.
 function on_weapons_found(victim, vdata)
 	if (victim == nil or vdata == nil) then return end
-	if (amk.is_debug == true) then
-		local lname = news_main.get_object_levelname(victim)
-		local s = "found weapons ("..table.getn(vdata.weapons.seen)..") for "..victim.id.." on map "..lname
-		amk.mylog(s)
-	end
 	local obj, v_obj
 	local object
 	local v_id = victim.id
@@ -1252,18 +1150,8 @@ function get_item_cost(item)
 end
 
 function set_npc_health(obj, health)
-	if (obj and health >=0 and health <=2) then
-		if (_G.IsMonster(obj)) then
-			local tbl = amk.read_monster_params(obj)
-			tbl.health = health
-			tbl.updhealth = health
-			amk.write_monster_params(tbl, obj)
-		elseif (_G.IsStalker(obj)) then
-			local tbl = amk.read_stalker_params(obj)
-			tbl.health = health
-			tbl.updhealth = health
-			amk.write_stalker_params(tbl, obj)																			
-		end
+	if (obj and health >= 0 and health <= 2 and (_G.IsMonster(obj) or _G.IsStalker(obj))) then
+		obj:get_creature():set_health(health)
 		if health == 0 then
 			on_death(obj.id)
 		end
@@ -1273,7 +1161,6 @@ end
 function list_npc_items(obj)
 	local sim = alife()
 	if (obj) then
-		-- amk.mylog("list_npc_items - "..obj:name()..":")
 		get_console():execute("load ~~~ list_npc_items - "..obj:name()..":")
 
 		local it
@@ -1281,7 +1168,6 @@ function list_npc_items(obj)
 		for a=1,65534 do
 			it = sim:object(a)
 			if (it and it.parent_id == obj.id) then
-				-- amk.mylog("list_npc_items - "..it:name().." "..it:section_name())
 				get_console():execute("load ~~~ list_npc_items - "..it:name().." "..it:section_name())
                 if (_G.isWeapon(it)) then
 					find = it.id
@@ -1387,7 +1273,7 @@ function process_trade(npc)
 					if bOk == true then
 						local ac = utils.cfg_get_string(system_ini(), sect, "ammo_class", v, false, "")
 						if ac and ac ~= "" then
-							local vvv = amk.str_explode(",", ac, true)
+							local vvv = string.explode(",", ac, true)
 							local ammo_classes = {}
 							for ak,av in pairs(vvv) do
 								table.insert(ammo_classes, av)
@@ -1547,7 +1433,6 @@ function process_trade(npc)
 				if zz and b_stalker == true and (get_item_cost(zz) >= sell_limit) then
 					-- Продадим через новости.
 					--news_main.trace("Offline: "..npc:name().." собирается продать через новости "..zz:name())
-					--amk.mylog("Offline: "..npc:name().." собирается продать через новости "..vv:name())
 					news_main.on_offline_trade(npc, zz)
 					table.remove(sell_list, 1)
 				end
@@ -1563,7 +1448,6 @@ function process_trade(npc)
 					local price = math.floor(cost * coeff)
 					money = money + price
 					--news_main.trace("Offline: "..npc:name().." продает "..s_name.." ["..vv:name().."] торговцу за "..price)
-					--amk.mylog("Offline: "..npc:name().." продает "..s_name.." ["..vv:name().."] торговцу за "..price)
 					-- Почистим items
 					if (items[npc.id] and table.getn(items[npc.id])>0) then
 						for z=1, table.getn(items[npc.id]) do
@@ -1578,13 +1462,8 @@ function process_trade(npc)
 				end				
 			end
 			if (money > 0) then
-				local tbl = amk.read_stalker_params(npc)
-				local old_money = tbl.money
-				if (old_money == nil) then old_money = 0 end
-				tbl.money = old_money + money
-				amk.write_stalker_params(tbl, npc)
-				--amk.mylog("Offline: "..npc:name().." было денег - "..old_money..", стало - "..old_money + money)
-				--news_main.trace("Offline: "..npc:name().." было денег - "..old_money..", стало - "..old_money + money)
+				local trader = npc:get_trader()
+				trader.money = (trader.money or 0) + money
 			end
 		end
 		--news_main.flushlog()
@@ -1597,54 +1476,33 @@ end
 -- Поучаем immunities_sect
 -- В immunities_sect читаем fire_wound_immunity. Все повреждения множим на него.
 function get_monster_params(obj)
-  amk.oau_reason="get_monster_params chp1"
 	if (obj and IsMonster(obj)) or (obj and obj.community and obj:community()=="zombied") then
-  amk.oau_reason="get_monster_params chp2"
 		if (monster_params and monster_params[obj:section_name()]) then
-  amk.oau_reason="get_monster_params chp3"
 			return monster_params[obj:section_name()]
 		else
-  amk.oau_reason="get_monster_params chp4"
 			local speed 	= utils.cfg_get_number(system_ini(), obj:section_name(), "MaxSpeed", obj, false, 5)
-  amk.oau_reason="get_monster_params chp5"
 			local dist 		= utils.cfg_get_number(system_ini(), obj:section_name(), "MaxAttackDist", obj, false, 3)
-  amk.oau_reason="get_monster_params chp6"
 			local imm_sect 	= utils.cfg_get_string(system_ini(), obj:section_name(), "immunities_sect", obj, false, "", "")
-  amk.oau_reason="get_monster_params chp7"
 			local immunity 	= utils.cfg_get_number(system_ini(), imm_sect, "fire_wound_immunity", obj, false, 1)
-  amk.oau_reason="get_monster_params chp8"
 			local att_sect 	= utils.cfg_get_string(system_ini(), obj:section_name(), "attack_params", obj, false, "", "") 
-  amk.oau_reason="get_monster_params chp9"
 			local attack	= 0
-  amk.oau_reason="get_monster_params chp10 "..tostring(att_sect)
 			if (system_ini():section_exist(att_sect)) then
-  amk.oau_reason="get_monster_params chp11"
 				local result, id, value = nil, nil, nil
 				local max_attack = 0
-  amk.oau_reason="get_monster_params chp12"
 				for a=0, system_ini():line_count(att_sect)-1 do
-  amk.oau_reason="get_monster_params chp13"
 					result, id, value = system_ini():r_line(att_sect,a,"","")
-  amk.oau_reason="get_monster_params chp14"
 					if id~=nil and trim(id)~="" and trim(id)~=nil and value~=nil then
-  amk.oau_reason="get_monster_params chp15"
-						local m_value = amk.str_explode(",", amk.trim(value), true)
-  amk.oau_reason="get_monster_params chp16"
+						local m_value = string.explode(",", string.trim(value), true)
 						if (m_value and table.getn(m_value)>2) then
-  amk.oau_reason="get_monster_params chp17"
 							local v = tonumber(m_value[2])
-  amk.oau_reason="get_monster_params chp18"
 							if (v and v > max_attack) then					
-  amk.oau_reason="get_monster_params chp19"
 								max_attack = v
 							end
 						end
 					end
 				end
-  amk.oau_reason="get_monster_params chp20"
 				attack = max_attack
 			end
-      -- amk.mylog("speed for "..obj:section_name().." is "..tostring(speed))
 			monster_params[obj:section_name()] = {speed = speed, dist = dist, immunity = immunity, attack = attack}
 			return monster_params[obj:section_name()]			
 		end

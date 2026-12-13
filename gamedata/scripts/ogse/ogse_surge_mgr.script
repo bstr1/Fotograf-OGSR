@@ -103,6 +103,43 @@ function send_disconnect_news()
     db.actor:give_game_news(game.translate_string("surge_news_disconnect"), "ui\\ui_iconsTotal", Frect():set(0, 658, 83, 47), 0, 15000)
 end
 
+local surge_spot_ids = {}
+local function surge_spot_level_id(lname, hide)
+    local tbl = cross_table(lname)
+    if not tbl then
+        return nil
+    end
+    local gv = tbl:vertex(hide.center):game_vertex_id()
+    if not game_graph():valid_vertex_id(gv) then
+        return nil
+    end
+    local v = game_graph():vertex(gv)
+    return v:level_id(), v:level_point()
+end
+
+local function surge_spots_add()
+    if surge_spot_ids[1] then
+        return
+    end
+    for lname, list in pairs(amk_hideouts.hide) do
+        for _, h in ipairs(list) do
+            if h.aviable and h.center then
+                local lid, pos = surge_spot_level_id(lname, h)
+                if lid then
+                    table.insert(surge_spot_ids, level.map_add_user_spot(lid, pos, "surge_spot", "Убежище"))
+                end
+            end
+        end
+    end
+end
+
+local function surge_spots_remove()
+    for _, id in ipairs(surge_spot_ids) do
+        level.map_remove_object_spot(id, "surge_spot")
+    end
+    surge_spot_ids = {}
+end
+
 --[[ конфигурация стадий выброса
 local surge_db = {
 <имя инфопорции стадии> = {
@@ -183,8 +220,9 @@ function surge_db_init()
         on_info = {
             call1 = function()
                 start_pda_distortion(1, 100)
-                set_info_preblow()  --Инфо предвыброса             
+                set_info_preblow()  --Инфо предвыброса
                 send_surge_news()
+                surge_spots_add()
             end
         },
         on_info_deferred = {if_surface = {call1 = soundtrack.preblow}}, -- глухой звук ветра
@@ -197,7 +235,7 @@ function surge_db_init()
     surge_db.surge_process_stage_02 = {
         on_info = {
             call1 = this.set_info_preblow_to_blow,
-            call2 = function() amk.save_variable("blowout", 2) end,
+            call2 = function() ogse.save_variable("blowout", 2) end,
             if_surface = {
                 call2 = function()
                     start_pda_distortion(100, 150)
@@ -222,6 +260,9 @@ function surge_db_init()
     surge_db.surge_process_stage_03 = {
         on_info = {
             call1 = this.set_info_blow,
+            call2 = function()
+                surge_spots_add()
+            end,
             if_surface = {
                 call1 = function()
                     start_pda_distortion(150, 200)
@@ -367,7 +408,7 @@ function surge_db_init()
             call1 = function()
                 pda_off()
                 deadly_blowout() -- addon by KamikaZze
-                amk.save_variable("blowout", 3)
+                ogse.save_variable("blowout", 3)
             end,
             if_surface = {
                 call2 = function()
@@ -551,7 +592,7 @@ function surge_db_init()
             on_info = {
                 call1 = function() --!!!KRodin: НЕ ИЗМЕНЯТЬ ОЧЕРЁДНОСТЬ!!!
                     set_first_blow()
-                    amk.save_variable("blowout", 4)
+                    ogse.save_variable("blowout", 4)
                     on_surge_end() --Cюда скинул всё, что неудобно вызывать в простой форме
                     dsh_timeout(dsh_anomaly_detector.get_freq() * 5, function()
                             --log3("--[%s] Surge end!", script_name())
@@ -587,6 +628,7 @@ function surge_db_init()
 end
 
 function on_surge_end()
+    surge_spots_remove()
     actor_was_hit = false
     db.actor:disable_info_portion("blowout")
     db.actor:disable_info_portion("pre_blowout2")
@@ -626,6 +668,7 @@ local all_infos = {
 }
 
 function surge_final()
+    surge_spots_remove()
     for _, k in ipairs(all_infos) do
         db.actor:disable_info_portion(k)
     end
@@ -634,7 +677,7 @@ function surge_final()
     -- время следующего выброса назначает погодный менеджер, он же
     -- восстановит обычную погоду после кадров выброса
     dsh_cop_weather.get_weather_mgr():prepare_new_surge()
-    amk.del_variable("blowout")
+    ogse.del_variable("blowout")
     local h = hit()
     h.type = hit.strike
     h.power = 1000
@@ -777,6 +820,9 @@ end
 -- выполняем реинициализацию фазы выброса при перезагрузке
 function on_first_update() -- выполняем восстановление временных эффектов, флагов и т.п.
     set_pda_params(vector():set(0, 0, 0))
+    if db.actor:has_info("blowout") then
+        surge_spots_add()
+    end
     if db.actor:has_info("pre_blowout") then
         -- ищем текущую стадию выброса
         for stage_infoportion, stage_actions in pairs(surge_db) do
@@ -792,6 +838,7 @@ function on_first_update() -- выполняем восстановление в
         end
     end
 end
+
 -- выполняем действия, которые должны выполниться строго один раз в момент наступления фазы выброса
 function on_get_info(npc, info_id)
     local action_item = surge_db[info_id]

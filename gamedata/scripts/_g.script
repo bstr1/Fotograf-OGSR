@@ -6,7 +6,7 @@ level_object = level.object_by_id
 
 voice = xr_sound.get_safe_sound_object
 sms = news_manager.send_tip
-sms2 = amk.send_tip
+sms2 = ogse.send_tip
 translate = game.translate_string
 g_inv_name = news_manager.get_inv_name
 gt_inv_name = news_manager.gett_inv_name

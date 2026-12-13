@@ -12,8 +12,6 @@ function first_run()
     end
 
 	dsh.start_gtimerDHMS("show_news", 0, 0, 10, 0, "amk_mod.show_news")
-    -- amk.g_start_timer("gg_need_sleep", 0, 0, 6)
-    -- amk.g_start_timer("show_news", 0, 0, 10)
     ogse.spawn_item_in_inv("matras")
     amk_anoms.pre_blow_off()
     amk_anoms.after_blow_on()
@@ -39,13 +37,13 @@ function check_spawn()
         amk_objects.init()
     end
 
-    if amk.load_variable("freeplay", 0) == 1 then
-        amk.save_variable("freeplay", 0)
+    if ogse.load_variable("freeplay", 0) == 1 then
+        ogse.save_variable("freeplay", 0)
     end
 
     -- level_changers section
     local lname = level.name()
-    local sname = amk.load_variable("level_on_save", "")
+    local sname = ogse.load_variable("level_on_save", "")
 
     if (amk_offline_alife) then
         amk_offline_alife.update_npc_tables()
@@ -83,8 +81,8 @@ function restore_sun()
     -- update_anoms()
     -- amk_anoms.init()
     local lname = level.name()
-    local sname = amk.load_variable("level_on_save", "")
-    amk.save_variable("level_on_save", lname)
+    local sname = ogse.load_variable("level_on_save", "")
+    ogse.save_variable("level_on_save", lname)
     if w and w ~= "" then
         level.set_weather(w, true)
     end
@@ -95,7 +93,7 @@ end
 -- '   **   **   **   **   **    **   **   **         FREEPLAY           **   **   **   **   **    **   **   **   **
 -- '*******************************************************************************
 function freeplay()
-    amk.save_variable("freeplay", 1)
+    ogse.save_variable("freeplay", 1)
 end
 
 -- '*******************************************************************************
@@ -131,7 +129,7 @@ function show_news()
             if amk_uniq_news_lists and math.random() > 0.5 then
                 local uniq = amk_uniq_news_lists.get_strings()
                 local name, sname = amk_names_lists.get_strings()
-                amk.send_tip(uniq, name .. " " .. sname, nil, 15, "uniq")
+                ogse.send_tip(uniq, name .. " " .. sname, nil, 15, "uniq")
             elseif amk_modders then
                 local mod_news = amk_modders.get_strings()
                 db.actor:give_game_news(mod_news, "ui\\ui_iconsTotal", Frect():set(498, 47, 83, 47), 0, 15000)
@@ -163,9 +161,9 @@ end
 
 function test_for_need_sleep_nrg(oid)
     if alife():object(oid) == nil then
-        local n = amk.load_variable("gg_need_sleep_nrg", 0)
+        local n = ogse.load_variable("gg_need_sleep_nrg", 0)
         if n < 3 then
-            amk.save_variable("gg_need_sleep_nrg", n + 1)
+            ogse.save_variable("gg_need_sleep_nrg", n + 1)
             dsh_sleep.add_gg_need_sleep(-30 + n * 10)
             dsh_sleep.test_sleep_pp()
         end
@@ -181,7 +179,7 @@ function test_for_need_sleep_tr_item(oid)
 end
 
 function reset_need_sleep_nrg()
-    amk.save_variable("gg_need_sleep_nrg", 0)
+    ogse.save_variable("gg_need_sleep_nrg", 0)
 end
 
 -- '*******************************************************************************
@@ -213,7 +211,7 @@ end
 
 function on_blowout_hit(npc, hide)
     local bt = blowout_type()
-    if bt > 0 or amk.load_variable("blowout", -1) ~= 3 then
+    if bt > 0 or ogse.load_variable("blowout", -1) ~= 3 then
         return false
     end
 
@@ -238,10 +236,10 @@ function on_blowout_hit(npc, hide)
                 if o.zone then
                     for j, v in ipairs(o.zone) do
                         if v.p3 then
-                            tmp = amk.check_npc_in_box(npc, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)),
+                            tmp = ogse.check_npc_in_box_amk(npc, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)),
                                 vector():set(unpack(v.p3)))
                         else
-                            tmp = amk.check_npc_in_box(npc, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)))
+                            tmp = ogse.check_npc_in_box_amk(npc, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)))
                         end
                         need_hit = need_hit and not tmp
                         if tmp then
@@ -257,7 +255,7 @@ function on_blowout_hit(npc, hide)
         end
     end
 
-    if (need_hit or khit > 0) and amk.load_variable("blowout", -1) == 3 then
+    if (need_hit or khit > 0) and ogse.load_variable("blowout", -1) == 3 then
         local h = hit()
         h.power = (amk_hideouts.blowout_damages[lname] or 0.01) * khit
         h.impulse = 0
@@ -280,11 +278,11 @@ function check_npc_in_hideout(npc, hide)
         for k, v in pairs(hide.zone) do
             if v.p3 then
                 not_in_zone = not_in_zone and
-                                  not amk.check_npc_in_box(npc, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)),
+                                  not ogse.check_npc_in_box_amk(npc, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)),
                         vector():set(unpack(v.p3)))
             else
                 not_in_zone = not_in_zone and
-                                  not amk.check_npc_in_box(npc, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)))
+                                  not ogse.check_npc_in_box_amk(npc, vector():set(unpack(v.p1)), vector():set(unpack(v.p2)))
             end
         end
     end
@@ -311,7 +309,7 @@ end
 anomalies_state = {}
 
 function remove_anoms()
-    amk.save_variable("blowout_anoms", string.rep(string.char(128), math.ceil(amk_hideouts.anom_count / 7)))
+    ogse.save_variable("blowout_anoms", string.rep(string.char(128), math.ceil(amk_hideouts.anom_count / 7)))
     update_anoms()
 end
 
@@ -321,12 +319,12 @@ function create_anoms()
         anomalies_state[i] = math.random(0, 1) == 1
     end
     local str = pack_anoms(anomalies_state)
-    amk.save_variable("blowout_anoms", str)
+    ogse.save_variable("blowout_anoms", str)
     update_anoms()
 end
 
 function update_anoms()
-    local anoms = amk.load_variable("blowout_anoms",
+    local anoms = ogse.load_variable("blowout_anoms",
         string.rep(string.char(128), math.ceil(amk_hideouts.anom_count / 7)))
     anomalies_state = unpack_anoms(anoms)
     for i = amk_hideouts.anom_sid0, amk_hideouts.anom_sid0 + amk_hideouts.anom_count - 1, 1 do
@@ -377,7 +375,7 @@ end
 function blowout_type()
     local lname = level.name()
     local t = amk_hideouts.blowout_types[lname]
-    if t > 1 and amk.load_variable("freeplay", 0) == 2 then
+    if t > 1 and ogse.load_variable("freeplay", 0) == 2 then
         t = 0
     end
     return t or 0
@@ -424,7 +422,7 @@ function af_transform_universal_end(params)
             -- else
             -- obj = amk.spawn_item(k, vector():set(params.pos.x, params.pos.y + 10, params.pos.z), params.gv, params.lv)
             -- end
-            obj = amk.spawn_item(k, vector():set(params.pos.x, params.pos.y + 1, params.pos.z), params.gv, params.lv)
+            obj = alife():create(k, vector():set(params.pos.x, params.pos.y + 1, params.pos.z), params.lv, params.gv)
             other_spawn(obj, from_komp)
             if archievements and params.udacha and string.find(k, "^af_") then
                 archievements.acv_count_event("acv_art", 100, "Сварщик")
@@ -454,7 +452,6 @@ function af_transform_universal_end(params)
     end
 end
 
-local lhup = 0
 function check_hud()
     local actor
     if db and db.actor then
@@ -463,54 +460,9 @@ function check_hud()
         return false
     end
 
-    if amk.is_debug then
-        if lhup < time_global() then
-            lhup = time_global() + 1000
-            local wnd
-            while true do
-                wnd = get_hud():GetCustomStatic("hud_coord") and get_hud():GetCustomStatic("hud_coord"):wnd()
-                if wnd then
-                    break
-                end
-                get_hud():AddCustomStatic("hud_coord")
-            end
-
-            local dir = device().cam_dir
-            local a = vector()
-
-            a.x = math.atan2(-dir.y, dir.z)
-            a.y = math.atan2(-dir.x, dir.z)
-            a.z = math.atan2(-dir.y, dir.x)
-
-            local pos = device().cam_pos
-            local act_pos = actor:position()
-            local lvid = actor:level_vertex_id()
-            local gvid = actor:game_vertex_id()
-            local vdist = level.vertex_position(lvid):distance_to(actor:position())
-            local aid, apos, arad, adist = amk_anoms.get_nearest_anomaly(db.actor)
-            local msg
-            if aid then
-                local an = level.object_by_id(aid)
-                if an then
-                    local anname = an:name()
-                    local sid = an:story_id()
-                    msg = string.format(
-                        "actor: x %.2f y %.2f z %.2f lvid %d gvid %d lv_dist %.1f\\ncam pos: x %.2f y %.2f z %.2f\\ncam angles: %.2f %.2f %.2f\\nanom %s sid %d dist %.1f",
-                        act_pos.x, act_pos.y, act_pos.z, lvid, gvid, vdist, pos.x, pos.y, pos.z, a.x, a.y, a.z, anname,
-                        sid, adist)
-                end
-            else
-                msg = string.format(
-                    "actor: x %.2f y %.2f z %.2f lvid %d gvid %d lv_dist %.1f\\ncam pos: x %.2f y %.2f z %.2f\\ncam angles: %.2f %.2f %.2f",
-                    act_pos.x, act_pos.y, act_pos.z, lvid, gvid, vdist, pos.x, pos.y, pos.z, a.x, a.y, a.z)
-            end
-            wnd:SetTextST(msg)
-        end
-    end
-
     local act_it = db.actor:active_item()
 
-    if (ui_rad and db.actor.health > 0 and amk.load_variable("option_rad", 1) ~= 0) then
+    if (ui_rad and db.actor.health > 0 and ogse.load_variable("option_rad", 1) ~= 0) then
         if act_it and act_it:section() == "wpn_binoc" then
             local zoom = 67.5 / device().fov
             zoom = (zoom - 1) * 1.5 + 1
@@ -566,25 +518,16 @@ function spawn_fuel()
     for k, v in pairs(ballons) do
         if table.getn(v) == 5 then
             local obj = alife():create("amk_ballon", vector():set(v[1], v[2], v[3]), v[4], v[5])
-            if obj and is_debug == true then
-                amk.add_spot_on_map(obj.id, "red_location", "ballon")
-            end
         end
     end
     for k, v in pairs(kanisters) do
         if table.getn(v) == 5 then
             local obj = alife():create("amk_kanistra", vector():set(v[1], v[2], v[3]), v[4], v[5])
-            if obj and is_debug == true then
-                amk.add_spot_on_map(obj.id, "red_location", "kanistra")
-            end
         end
     end
     for k, v in pairs(kanistors) do
         if table.getn(v) == 5 then
             local obj = alife():create("amk_kanistro", vector():set(v[1], v[2], v[3]), v[4], v[5])
-            if obj and is_debug == true then
-                amk.add_spot_on_map(obj.id, "red_location", "kanistra")
-            end
         end
     end
 end
@@ -610,111 +553,28 @@ function spawn_heli_prom()
 end
 
 function spawn_military_tech_pack(obj, spawn_item)
-    local packet = net_packet()
-    obj:STATE_Write(packet)
-
-    -- свойства cse_alife_object
-    local game_vertex_id = packet:r_u16()
-    local cse_alife_object__unk1_f32 = packet:r_float()
-    local cse_alife_object__unk2_s32 = packet:r_s32()
-    local level_vertex_id = packet:r_s32()
-    local object_flags = packet:r_s32()
-    local custom_data = packet:r_stringZ()
-    local story_id = packet:r_s32()
-    local cse_alife_object__unk3_s32 = packet:r_s32()
-
-    -- свойства cse_visual
-    local model_visual = packet:r_stringZ()
-    local cse_visual__unk1_u8 = packet:r_u8()
-    local motion_name
+    local pk = get_netpk(obj, 1)
+    ASSERT(pk and pk:isOk(), "can't read netpacket of %s", obj:name())
+    local data = pk:get()
+    data.object_flags = bit_not(5)
+    data.story_id = -1
+    data.skeleton_name = "idle"
     if spawn_item == "helicopter" then
-        -- свойства cse_motion
-        motion_name = packet:r_stringZ()
+        data.custom_data:setString("[logic]\ncfg = scripts\\esc\\esc_blockpost_heli.ltx")
+        data.startup_animation = "idle"
+        data.engine_sound = "alexmx\\helicopter"
     elseif spawn_item == "helicopter_prom" then
-        -- свойства cse_motion
-        motion_name = packet:r_stringZ()
-    end
-
-    -- свойства cse_ph_skeleton
-    local skeleton_name = packet:r_stringZ()
-    local cse_ph_skeleton__unk1_u8 = packet:r_u8()
-    local cse_ph_skeleton__unk2_u16 = packet:r_u16()
-    local health
-    local cse_alife_helicopter__unk1_sz
-    local engine_sound
-
-    if spawn_item == "helicopter" then
-        -- свойства cse_alife_helicopter
-        cse_alife_helicopter__unk1_sz = packet:r_stringZ()
-        engine_sound = packet:r_stringZ()
-    elseif spawn_item == "helicopter_prom" then
-        -- свойства cse_alife_helicopter
-        cse_alife_helicopter__unk1_sz = packet:r_stringZ()
-        engine_sound = packet:r_stringZ()
+        data.custom_data:setString("[logic]\ncfg = scripts\\foto\\promzone\\helicopter_prom.ltx")
+        data.startup_animation = "idle"
+        data.engine_sound = "alexmx\\helicopter"
     elseif spawn_item == "vehicle_btr" then
-        health = packet:r_float()
+        data.custom_data:setString("[logic]\ncfg = scripts\\esc\\esc_blockpost_btr.ltx")
+        data.health = 1
     elseif spawn_item == "vehicle_btr_rus" then
-        health = packet:r_float()
+        data.custom_data:setString("[logic]\ncfg = scripts\\esc\\rus_blockpost_btr.ltx")
+        data.health = 1
     end
-
-    -- теперь заполняем нужные параметры
-    -- свойства cse_alife_object
-    packet:w_begin(game_vertex_id)
-    packet:w_float(cse_alife_object__unk1_f32)
-    packet:w_s32(cse_alife_object__unk2_s32)
-    packet:w_s32(level_vertex_id)
-    object_flags = bit_not(5) -- ~5 = 0xfffffffa
-    packet:w_s32(object_flags)
-    if spawn_item == "helicopter" then
-        packet:w_stringZ("[logic]\ncfg = scripts\\esc\\esc_blockpost_heli.ltx")
-    elseif spawn_item == "helicopter_prom" then
-        packet:w_stringZ("[logic]\ncfg = scripts\\foto\\promzone\\helicopter_prom.ltx")
-    elseif spawn_item == "vehicle_btr" then
-        packet:w_stringZ("[logic]\ncfg = scripts\\esc\\esc_blockpost_btr.ltx")
-    elseif spawn_item == "vehicle_btr_rus" then
-        packet:w_stringZ("[logic]\ncfg = scripts\\esc\\rus_blockpost_btr.ltx")
-    end
-    packet:w_s32(-1)
-    packet:w_s32(cse_alife_object__unk3_s32)
-
-    -- свойства cse_visual
-    packet:w_stringZ(model_visual)
-    packet:w_u8(cse_visual__unk1_u8)
-
-    if spawn_item == "helicopter" then
-        packet:w_stringZ(motion_name)
-    elseif spawn_item == "helicopter_prom" then
-        packet:w_stringZ(motion_name)
-    end
-
-    -- свойства cse_ph_skeleton
-    skeleton_name = "idle"
-    packet:w_stringZ(skeleton_name)
-    packet:w_u8(cse_ph_skeleton__unk1_u8)
-    packet:w_u16(cse_ph_skeleton__unk2_u16)
-
-    if spawn_item == "helicopter" then
-        -- свойства cse_alife_helicopter
-        cse_alife_helicopter__unk1_sz = "idle"
-        engine_sound = "alexmx\\helicopter"
-        packet:w_stringZ(cse_alife_helicopter__unk1_sz)
-        packet:w_stringZ(engine_sound)
-    elseif spawn_item == "helicopter_prom" then
-        -- свойства cse_alife_helicopter
-        cse_alife_helicopter__unk1_sz = "idle"
-        engine_sound = "alexmx\\helicopter"
-        packet:w_stringZ(cse_alife_helicopter__unk1_sz)
-        packet:w_stringZ(engine_sound)
-    elseif spawn_item == "vehicle_btr" then
-        health = 1
-        packet:w_float(health)
-    elseif spawn_item == "vehicle_btr_rus" then
-        health = 1
-        packet:w_float(health)
-    end
-    -- считываем скорректированные параметры
-    packet:r_seek(0)
-    obj:STATE_Read(packet, packet:w_tell())
+    pk:set(data)
 end
 
 function weather_manager()
@@ -745,21 +605,11 @@ function switch_monster_offline(obj)
 end
 
 function respawned(obj, respawner)
-    if IsMonster(obj) then
+    if IsMonster(obj) or IsStalker(obj) then
         local sini = respawner:spawn_ini()
         if sini:line_exist("respawn", "creature_binded_logic") == true then
             local cfg_name = utils.cfg_get_string(sini, "respawn", "creature_binded_logic", false, false, false, "")
-            local t = amk.read_monster_params(obj)
-            t.custom = "[logic]\ncfg = scripts\\amk\\" .. cfg_name .. ".ltx"
-            amk.write_monster_params(t, obj)
-        end
-    elseif IsStalker(obj) then
-        local sini = respawner:spawn_ini()
-        if sini:line_exist("respawn", "creature_binded_logic") == true then
-            local cfg_name = utils.cfg_get_string(sini, "respawn", "creature_binded_logic", false, false, false, "")
-            local t = amk.read_stalker_params(obj)
-            t.custom = "[logic]\ncfg = scripts\\amk\\" .. cfg_name .. ".ltx"
-            amk.write_stalker_params(t, obj)
+            obj.custom_data = "[logic]\ncfg = scripts\\amk\\" .. cfg_name .. ".ltx"
         end
     end
 end
@@ -788,8 +638,8 @@ function spawn_unspawned_respawners()
         local result, id, value = nil, nil, nil
         for a = 0, sini:line_count("default_values") - 1 do
             result, id, value = sini:r_line("default_values", a, "", "")
-            if id ~= nil and amk.trim(id) ~= "" and amk.trim(id) ~= nil then
-                dv[amk.trim(id)] = amk.trim(value)
+            if id ~= nil and string.trim(id) ~= "" and string.trim(id) ~= nil then
+                dv[string.trim(id)] = string.trim(value)
             end
         end
     end
@@ -799,19 +649,18 @@ function spawn_unspawned_respawners()
         local result, id, value = nil, nil, nil
         for a = 0, sini:line_count("amk_respawns") - 1 do
             result, id, value = sini:r_line("amk_respawns", a, "", "")
-            if id ~= nil and amk.trim(id) ~= "" and amk.trim(id) ~= nil then
-                table.insert(tmp, amk.trim(id))
+            if id ~= nil and string.trim(id) ~= "" and string.trim(id) ~= nil then
+                table.insert(tmp, string.trim(id))
             end
         end
 
         for k, v in pairs(tmp) do
             local flag = utils.cfg_get_bool(sini, "amk_respawns", v, true, false, false)
             if not respawners[v] and flag == true then
-                local t = amk.parse_ini_section_to_array(sini, v)
-                local xyzlg = amk.str_explode(",", t.xyzlg, true)
+                local t = ogse.parse_ini_section_to_array(sini, v)
+                local xyzlg = string.explode(",", t.xyzlg, true)
                 local pos = vector():set(tonumber(xyzlg[1]), tonumber(xyzlg[2]), tonumber(xyzlg[3]))
-                local respawner = amk.spawn_item("respawn", pos, tonumber(xyzlg[5]), tonumber(xyzlg[4]))
-                local tbl = amk.get_spawner_data(respawner)
+                local respawner = alife():create("respawn", pos, tonumber(xyzlg[4]), tonumber(xyzlg[5]))
                 t.xyzlg = nil
                 t.amk_name = v
 
@@ -821,14 +670,12 @@ function spawn_unspawned_respawners()
                     end
                 end
 
-                tbl.custom = amk.gen_custom_data({
-                    respawn = t
-                })
-                -- amk.mylog(tbl.custom)
-                amk.set_spawner_data(tbl, respawner)
+                local cd = "[respawn]"
+                for kkk, vvv in pairs(t) do
+                    cd = cd .. "\n" .. kkk .. " = " .. vvv
+                end
+                respawner.custom_data = cd
                 se_respawn.reinit_spawner_params(respawner:name())
-                -- amk.add_spot_on_map(respawner.id,"red_location", v)
-                -- amk.mylog("spawned respawn "..respawner.id)
             end
             if flag == false then
                 local o = se_respawn.get_respawner_by_name(v)
@@ -852,80 +699,6 @@ function build_btrs_table(obj)
         "vehicle_btr" then
         btrs_friends[obj:id()] = obj:section()
     end
-end
-
-local zombi_skeletons = {"physics\\dead_body\\skelet_combine_pose_03", "physics\\dead_body\\skelet_combine_pose_04",
-                         "physics\\dead_body\\skelet_combine_pose_05", "physics\\dead_body\\skelet_torso"}
-function zomby_blow(obj)
-    if obj:section() == "zombie_blow" then
-        amk_particle.amk_particle({
-            particle = "amk\\zomb_explode",
-            pos = obj:position(),
-            sound = [[anomaly\anomaly_body_tear_1]]
-        })
-        local dist = db.actor:position():distance_to(obj:position())
-        if dist < 30 and db.actor:see(obj) then
-            local h = hit()
-            h.impulse = 0
-            h.draftsman = db.actor
-            h.direction = vector():set(0, 0, 0)
-            h:bone("bip01_spine") -- чтобы учитывалась броня
-            h.power = 1 / dist
-            h.type = hit.strike -- chemical_burn
-            db.actor:hit(h)
-            h.power = 15 / dist
-            h.type = hit.chemical_burn
-            db.actor:hit(h)
-        end
-        local skel = amk.spawn_item("breakable_object", obj:position(), obj:game_vertex_id(), obj:level_vertex_id())
-        local t = amk.get_breakable_data(skel)
-        t.visual = zombi_skeletons[math.random(table.getn(zombi_skeletons))]
-        t.mass = 1.0
-        t.physic_type = 3
-        t.skeleton_flags = 1
-        amk.set_breakable_data(t, skel)
-        alife():release(alife():object(obj:id()))
-    end
-end
-
-function get_state(se_obj)
-    local packet = net_packet()
-    se_obj:STATE_Write(packet)
-    local st = {}
-    st.game_vertex_id = packet:r_u16()
-    st.distance = packet:r_float()
-    st.direct_control = packet:r_s32()
-    st.level_vertex_id = packet:r_s32()
-    st.object_flags = packet:r_s32()
-    st.custom_data = packet:r_stringZ()
-    st.story_id = packet:r_s32()
-    st.spawn_story_id = packet:r_s32()
-    st.visual_name = packet:r_stringZ()
-    st.visual_flags = packet:r_u8()
-    st.condition = packet:r_float()
-    st.ammo_current = packet:r_u16()
-    st.ammo_elapsed = packet:r_u16()
-    st.weapon_state = packet:r_u8()
-    st.addon_flags = packet:r_u8()
-    st.ammo_type = packet:r_u8()
-    return st
-end
-
-function get_update(se_obj)
-    local packet = net_packet()
-    se_obj:UPDATE_Write(packet)
-    local st = {}
-    st.grenade_mode = packet:r_u8()
-    st.num_items = packet:r_u8() -- !!! warning !!!
-    st.condition = packet:r_u8()
-    st.weapon_flags = packet:r_u8()
-    st.ammo_elapsed = packet:r_u16()
-    st.addon_flags = packet:r_u8()
-    st.ammo_type = packet:r_u8()
-    st.weapon_state = packet:r_u8()
-    st.weapon_zoom = packet:r_u8()
-    st.current_fire_mode = packet:r_u8()
-    return st
 end
 
 function read_if_exist_num(ltx, section, value, default)

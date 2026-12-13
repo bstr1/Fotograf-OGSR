@@ -325,7 +325,17 @@ function se_respawn:create(prob)
             parent_id)
     end
 
-	amk.on_REspawn(obj,self)
+	if obj then
+		amk_mod.respawned(obj, self)
+		if IsMonster(obj) then
+			if self.spawned_goes_online == true then
+				amk_mod.switch_monster_online(obj)
+			elseif self.spawned_goes_online == false then
+				amk_mod.switch_monster_offline(obj)
+			end
+		end
+		news_main.on_spawn(obj)
+	end
     local tt = self.sectSpawnProps[spawn_section]
 
 --    printf("SPAWN [%s] -> [%s]", tostring(self:name()), obj:name())

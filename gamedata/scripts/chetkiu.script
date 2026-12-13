@@ -128,7 +128,7 @@ function mg_group_del()
             db.actor:set_actor_position(actor_pos)
             db.actor:set_actor_direction(-look_dir:getH())
             mg_group_release()
-            sms2("Похоже переход стал закрытым, нужно поискать что-нибудь или кого-нибудь в этом городе...", nil, nil, 10)
+            sms2("Похоже переход больше недоступен...", nil, nil, 10)
         end)
     end)
 end

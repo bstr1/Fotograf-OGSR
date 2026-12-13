@@ -164,7 +164,6 @@ end
 function check_blood()
     --   if belt_status == true then
     if belt["af_blood"] ~= nil and belt["af_blood"] > 0 then -- то есть когда параметр пояса[af_blood] равен 1, 2, 3.. Сколько навесишь Камней.
-        --             amk.send_tip("Кровь Камня на поясе")
     end
     --   end
 end

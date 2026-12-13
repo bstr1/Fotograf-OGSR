@@ -53,11 +53,6 @@ function se_stalker:get_job_online()
 end
 --------------------
 function se_stalker:can_switch_offline ()
-  if amk.convert_npc[self.id]==true then 
-    return true 
-  elseif amk.convert_npc[self.id]==false then
-  --  return false
-  end
   if self:get_job_online() ~= nil then
     return not self:get_job_online()
   else
@@ -66,13 +61,6 @@ function se_stalker:can_switch_offline ()
 end
 --------------------
 function se_stalker:can_switch_online ()
-  -- local ecolog=string.find(self:name(),"bar_ecolog")
-  -- if ecolog then amk.mylog("chp1 "..self:name()) end
-  if amk.convert_npc[self.id]==true then 
-    return false
-  elseif amk.convert_npc[self.id]==false then 
-   -- return true
-  end
   if self.dont_spawn_online == true then
     return false
   end
@@ -90,10 +78,8 @@ function se_stalker:can_switch_online ()
     end    
     
   if self.online == false then
-    -- if ecolog then amk.dump_table(self.spawner) end
     return (xr_logic.pick_section_from_condlist(db.actor, self, self.spawner) ~= nil) and cse_alife_human_stalker.can_switch_online(self)
   else
-    -- if ecolog then amk.dump_table(self.spawner) end
     if xr_logic.pick_section_from_condlist(db.actor, self, self.spawner) ~= nil then 
       return true
     end
@@ -159,9 +145,7 @@ end
 --------------------
 function se_stalker:on_register()
 	-- Чистим рестрикторы
-	local tbl=amk.read_stalker_params(self)
-	tbl.crvu32u16u2={}
-	amk.write_stalker_params(tbl,self)
+  alife():remove_in_restrictions(self)
 	
   cse_alife_human_stalker.on_register( self )
 

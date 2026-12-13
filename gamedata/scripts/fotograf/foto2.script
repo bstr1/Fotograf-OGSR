@@ -1422,8 +1422,8 @@ function mk_zasada_del()
 end
 
 function mk_zasada_change()
-    alife_create("controller_babka", "predbannik", vector():set(-27.519, 8.952, -236.388))
-    alife_create("m_controller_old_fat", "predbannik", vector():set(-27.876, 8.951, -234.617))
+    -- alife_create("controller_babka", "predbannik", vector():set(-27.519, 8.952, -236.388))
+    -- alife_create("m_controller_old_fat", "predbannik", vector():set(-27.876, 8.951, -234.617))
     alife_create("m_controller_old", "predbannik", vector():set(-19.818, 8.953, -235.628))
     alife_create("outfit_stalker_m2", "predbannik", vector():set(-23.08, 8.95, -235.36))
 end

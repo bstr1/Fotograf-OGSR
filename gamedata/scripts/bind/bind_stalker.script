@@ -51,7 +51,10 @@ function actor_binder:net_spawn(data)
         xrs_ai.actor_net_spawn(self)
     end
 
-    amk.on_game_load(obj)
+    amk_mod.first_run()
+    dsh_sleep.test_sleep_pp()
+    amk_mod.check_spawn()
+    gps_habar.on_game_load()
     boryan67.set_scan_timer()
 
     self.am:call("on_spawn", data)
@@ -245,7 +248,7 @@ function actor_binder:on_item_take(obj)
         xrs_ai.actor_item_take(obj)
     end
 
-    amk.on_item_take(obj)
+    gps_habar.on_item_take(obj)
     inventory.on_item_take(item)
     foto.take_item(obj)
 
@@ -259,7 +262,9 @@ function actor_binder:on_item_drop(obj)
 
     local item = obj
 
-    amk.on_item_drop(obj)
+    gps_habar.on_item_drop(obj)
+    amk_mod.check_sleep_item(obj)
+    amk_mod.check_beacon_drop(obj)
     inventory.on_item_drop(item)
     pentagramm.on_item_drop(obj)
 
@@ -384,8 +389,11 @@ function actor_binder:update(delta)
         self.bCheckStart = false
     end
 
-    -- AMK UTILS--
-    amk.on_actor_upade(delta)
+    amk_mod.check_metka()
+    amk_mod.check_hud()
+    amk_mod.weather_manager()
+    amk_offline_alife.update()
+    gps_habar.on_actor_upade(delta)
     amk_utils.actor_update(delta)
 
     -- AMK UTILS--

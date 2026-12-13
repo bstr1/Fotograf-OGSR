@@ -1070,10 +1070,10 @@ function ui_rukzak:move_from_other( ui_item, quiet )
     self.index_other[ item.key ] = nil
     self.ui_list_other:RemoveItem( pos )
     if     item.section == "amk_metka" then
-      amk.send_tip( "Убрана метка со списком вещей.", nil, nil, 5 )
+      ogse.send_tip( "Убрана метка со списком вещей.", nil, nil, 5 )
     elseif item.section == "zamok" then
       if not ( self:is_rukzak_empty() or quiet ) then
-        amk.send_tip( "С тайника убрали замок.", nil, nil, 5 )
+        ogse.send_tip( "С тайника убрали замок.", nil, nil, 5 )
       end
     end
     size = 0

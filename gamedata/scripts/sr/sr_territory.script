@@ -31,7 +31,6 @@ function action_territory:death_callback(victim, who)
 		return
 	end
   if xr_logic.pstor_retrieve(victim,"wasenemy",true) then
-    amk.mylog("preventing reaction to territory kill for "..victim:name())
     return -- ГГ убил врага. Не будем обижаться
   end
 --	if victim:relation(db.actor) == game_object.enemy then

@@ -51,7 +51,7 @@ end
 function dots:dots1()
 	local edit_box		= self:GetEditBox("edit_box")
 	gps_habar.mylog("устанавливаем метку с текстом")
-	amk.add_spot_on_map(self.targt, "red_location", edit_box:GetText())
+	level.map_add_object_spot_ser(self.targt, "red_location", edit_box:GetText())
 	self:on_quit()
 end
 

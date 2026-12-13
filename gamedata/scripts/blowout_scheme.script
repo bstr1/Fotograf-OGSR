@@ -24,7 +24,6 @@ end
 function evaluator_regen:evaluate()
   local npc=self.object
   if not npc:alive() then
-    amk.mylog("regen nonalive")
     return false
   end
   if not self.prevtime then
@@ -33,10 +32,8 @@ function evaluator_regen:evaluate()
   local delta=time_global()-self.prevtime
   self.prevtime=time_global()
   local healthinc=npc:max_health()/self.fhtime*delta
-  amk.mylog("regen for "..npc:character_name().." "..healthinc.." "..npc.health)
   if npc.health>0 and npc.health<npc:max_health() then
     npc.health=npc.health+healthinc
-  amk.mylog("postregen for "..npc:character_name().." "..healthinc.." "..npc.health)
   end
   return false
 end
@@ -84,7 +81,7 @@ function evaluator_blowout:evaluate()
     if amk_mod.blowout_type() > 0 or xr_wounded.is_wounded(npc) then
         return false
     end
-    local blowout = amk.load_variable("blowout", 0)
+    local blowout = ogse.load_variable("blowout", 0)
     if self.prevblow == 3 and blowout ~= 3 then
         self.prevblow = blowout
         npc.health = 1
@@ -125,7 +122,7 @@ function evaluator_monolith_blowout:evaluate()
     if amk_mod.blowout_type() > 0 then
         return false
     end
-    local blowout = amk.load_variable("blowout", 0)
+    local blowout = ogse.load_variable("blowout", 0)
     return blowout == 3
 end
 
@@ -141,7 +138,7 @@ function evaluator_preblowout:evaluate()
         return false
     end
     local npc = self.object
-    local blowout = amk.load_variable("blowout", 0)
+    local blowout = ogse.load_variable("blowout", 0)
     return blowout == 1
 end
 
@@ -167,7 +164,7 @@ function evaluator_outside:evaluate()
     if amk_mod.blowout_type() > 0 then
         return false
     end
-    local blowout = amk.load_variable("blowout", 0)
+    local blowout = ogse.load_variable("blowout", 0)
     if blowout >= 2 then
         if self.st.nohide then
             -- Если укрытие невозможно найти, то игнорируем выброс
@@ -199,14 +196,12 @@ function evaluator_outside:evaluate()
         -- Если непись зашёл в укрытие, то дадим ему ещё 1 сек чтобы зайти глубже
         if inhide and self.uptime and self.uptime > time_global() then
             -- Уже в укрытии, но секунда ещё не прошла
-            --      if npc:character_name()=="Волк" then amk.mylog(npc:character_name().." outside1") end
             return true
         elseif inhide and self.uptime and self.uptime <= time_global() then
             -- В укрытии. Секунда только что прошла
         elseif inhide and (not self.uptime) then
             -- Только что зашёл в укрытие
             self.uptime = time_global() + 1000
-            --      if npc:character_name()=="Волк" then amk.mylog(npc:character_name().." outside2") end
             return true
         elseif not inhide then
             -- Не в укрытии
@@ -246,14 +241,6 @@ function action_anomaly:execute()
     action_base.execute(self)
     local npc = self.object
 
-    --[[  amk.mylog("now he has...")
-  local inr=npc:in_restrictions()
-  for r in string.gmatch(inr, "[^,]+") do
-    amk.mylog(r)
-  end
-  get_console():execute("load ~~~actexec anomaly end "..npc:character_name())
-  get_console():execute("flush")
-  ]]
 end
 
 class "action_runtohide"(action_base)
@@ -284,14 +271,12 @@ function action_runtohide:initialize()
         end
         if hide == nil then
             self.st.nohide = true
-            amk.mylog(npc:character_name() .. " has no hide")
             return
         end
         self.st.hidefound = true
         self.st.hide = hide
         self.st.lvid = lvid
         -- if npc:name()=="mil_freedom_member0021" then
-        -- amk.mylog(npc:character_name().." hc "..hide.center.." lvid "..lvid)
         -- end
     end
     if level.vertex_position(self.st.lvid):distance_to(npc:position()) > 30 then
@@ -303,7 +288,6 @@ function action_runtohide:initialize()
         state_mgr.set_state(npc, "assault")
         self.nosprint = true
     end
-    -- amk.mylog(npc:name().." to "..self.st.lvid.." center "..self.st.hide.center)
     utils.send_to_nearest_accessible_vertex(npc, self.st.lvid)
     self.kicktime = time_global()
     self.ttchst = 0
@@ -730,7 +714,6 @@ function ecall(p1, obj, enemy)
     end
     if near and db.storage[obj:id()] and db.storage[obj:id()].combat_ignore and
         db.storage[obj:id()].combat_ignore.action and db.storage[obj:id()].combat_ignore.action.enemy_callback then
-        -- amk.mylog("Calling combat ignore handler for "..obj:name())
         return db.storage[obj:id()].combat_ignore.action:enemy_callback(obj, enemy)
     end
     return near
