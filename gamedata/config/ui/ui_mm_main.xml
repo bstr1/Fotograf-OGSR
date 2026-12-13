@@ -6,7 +6,7 @@
 	</background>
 
     <back_movie x="-9999" y="174" width="320" height="240">
-        <texture x="-2" y="0" width="320" height="240">ui\rad_pulse</texture>
+        <texture></texture>
     </back_movie>
 
     <!-- <_back_movie x="0" y="0" width="1024" height="512" stretch="1"> -->

@@ -228,18 +228,19 @@
     <texture>controller\controller_blood_01</texture>
   </monster_claws>
 
-  <main_task x="206.67" y="115" width="560" height="120" complex_mode="1">
-    <text align="l" font="letterica25" r="195" g="204" b="198" a="255" />
+  <main_task x="205" y="25" width="560" height="120" complex_mode="1">
+    <text align="l" font="letterica25" r="240" g="217" b="182" a="255" />
   </main_task>
 
   <cs_psy_danger x="200" y="10" width="600" height="50" complex_mode="1">
     <text font="graffiti22" r="240" g="217" b="182" a="255" align="c" />
   </cs_psy_danger>
+
   <cs_radiation_danger x="200" y="60" width="600" height="50" complex_mode="1">
     <text font="graffiti22" r="240" g="217" b="182" a="255" align="c" />
   </cs_radiation_danger>
 
-  <game_saved x="300" y="640" width="424" height="28" ttl="5" complex_mode="1">
+  <game_saved x="300" y="700" width="424" height="28" ttl="5" complex_mode="1">
     <text font="letterica18" r="240" g="217" b="182" a="255" align="c" />
   </game_saved>
 
@@ -282,10 +283,6 @@
   <cs_demo_play x="165" y="735" width="600" height="50" complex_mode="1" stretch="1" light_anim="" la_cyclic="1" la_texture="1" la_alpha="1">
     <text font="letterica18" r="240" g="217" b="182" a="255" align="l" />
   </cs_demo_play>
-
-  <hud_show_time x="9999" y="9999" width="800" height="30" complex_mode="1">
-    <text font="graffiti22" r="238" g="155" b="23" a="255" align="l" />
-  </hud_show_time>
 
   <infect_green x="5" y="400" width="50" height="50" complex_mode="1">
     <texture x="352" y="224" width="64" height="64" r="0" g="255" b="0" a="255">ui\ui_hud</texture>

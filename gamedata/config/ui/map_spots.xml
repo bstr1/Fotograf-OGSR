@@ -71,9 +71,16 @@
 	<crlc_foto>
 		<level_map spot="crlc_foto_spot"	pointer="quest_pointer"/>
 	</crlc_foto>
-	<crlc_foto_spot  x="0" y="0" width="4" height="4" alignment="c" scale="1" stretch = "1">
-		<texture x="582" y="789" width="32" height="31">ui\ui_common</texture>
+	<crlc_foto_spot  x="0" y="0" width="33" height="32" stretch="1" alignment="c" xform_anim="map_spot_new_xform" xform_anim_cyclic="0">
+		<texture x="321" y="440" width="110" height="113">ui\ui_common</texture>
 	</crlc_foto_spot>
+
+	<surge_spot>
+		<level_map spot="surge_spot_icon" pointer="quest_pointer"/>
+	</surge_spot>
+	<surge_spot_icon x="0" y="0" width="39" height="36" heading="1" alignment="c">
+		<texture x="1119" y="870" width="160" height="140">ui\ui_la_mapspots</texture>
+	</surge_spot_icon>
 
 	<trans_zone1>
 		<level_map spot="trans_zone1_spot"	pointer="quest_pointer"/>

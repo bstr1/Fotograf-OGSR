@@ -28,7 +28,7 @@
 
 	<!-- OUR BAG -->
 	<our_bag_static x="20" y="270" width="290" height="450">
-		<texture>ui\ui_dg_inventory_exchange_trade</texture>
+		<texture></texture>
 		<text x="30" y="8" font="graffiti22" r="255" g="255" b="255">Items List</text>
 	</our_bag_static>
 
@@ -39,7 +39,7 @@
 
 	<!-- OTHERS BAG -->
 	<others_bag_static x="705" y="270" width="290" height="450">
-		<texture>ui\ui_dg_inventory_exchange_trade</texture>
+		<texture></texture>
 		<text x="30" y="8" font="graffiti22" r="255" g="255" b="255">Items List</text>
 	</others_bag_static>
 

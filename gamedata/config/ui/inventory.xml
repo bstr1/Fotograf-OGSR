@@ -12,7 +12,7 @@
     
     <!-- BAG FRAME WINDOW -->
     <bag_static x="10" y="260" width="350" height="480">
-		<texture>ui\ui_dg_inventory</texture>
+		<texture></texture>
         <text x="30" y="8" font="header" r="255" g="255" b="255" a="128">ui_inv_bag</text>
     </bag_static>
 
@@ -39,7 +39,7 @@
     
     <!-- DESCRIPTION WINDOW -->
     <descr_static x="370" y="260" width="335" height="455">
-        <texture> ui\ui_dg_info</texture>
+        <texture></texture>
         <text x="25" y="6" font="header" r="255" g="255" b="255" a="130">ui_inv_description</text>
     </descr_static>
 
@@ -145,7 +145,7 @@
     </progress_bar>
 
     <time_static x="15" y="730" width="200" height="30">
-        <texture> ui\ui_dg_time</texture>
+        <texture></texture>
         <text x="20" y="8" font="medium" r="240" g="217" b="182" a="255">ui_inv_time</text>
 	</time_static>
 
