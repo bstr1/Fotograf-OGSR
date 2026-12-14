@@ -31,6 +31,7 @@ local forbidden_ammo = {
 	["ammo_vog-25p"]	= true,
 	["ammo_m209"]		= true,
 	["ammo_og-7b"]	    = true,
+	["ammo_sd"]	    	= true,
 }
 
 -- Параметры актёра, по которым считаются некоторые параметры артефактов или костюмов
