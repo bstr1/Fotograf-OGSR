@@ -1254,7 +1254,8 @@ function spawn_mk_bratki()
     local obj = spawn_patrol("krysolov", "krysolov_walk")
     alife():assign_story_id(obj.id, story_ids.krysolov)
 
-    alife():create("koster_gorit", vector():set(90.281, 4.113, -30.083), 1085323, 761)
+    alife_create("koster_gorit", "predbannik", vector():set(90.281, 4.113, -30.083))
+    alife_create("maloy_mafon", "predbannik", vector():set(90.527, 4.0844, -25.617))
 
     spawn_patrol("bratok_kamp_01", "kamp_kosterok_center")
     spawn_patrol("bratok_kamp_02", "kamp_kosterok_center")
@@ -2490,7 +2491,7 @@ function x16_claw_spawn()
 end
 
 function x16_burer_spawn()
-    spawn_patrol("burer_strong", "x162_st_burer_home_1")
+    spawn_patrol("burer_strong", "x-16_zombi04")
 end
 
 function x10_uchen_spawn()
@@ -2500,7 +2501,7 @@ function x10_uchen_spawn()
 end
 
 function x10_fire_spawn()
-    spawn_patrol("fire_chimera", "bun_krovosos_nest_h2")
+    spawn_patrol("fire_chimera", "x-10_izlom")
 end
 
 function x10_krovososy_spawn()
@@ -3048,7 +3049,7 @@ function spawn_brown_dva()
 end
 
 function brown_shoot()
-    local snd_obj = xr_sound.get_safe_sound_object([[new\m16_shoot]])
+    local snd_obj = xr_sound.get_safe_sound_object([[weapons\m249\m249_shoot]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
@@ -3483,7 +3484,11 @@ end
 
 function brown_seven_dialog_nagrada(first_speaker, second_speaker)
     dialogs.relocate_money(first_speaker, 15000, "in")
-    dialogs.relocate_item_section(second_speaker, "grenade_f1", "in", 5)
+    dialogs.relocate_item_section(second_speaker, "grenade_rgn", "in", 2)
+    dialogs.relocate_item_section(second_speaker, "grenade_rgo", "in", 2)
+    dialogs.relocate_item_section(second_speaker, "wpn_mdr_drum", "in", 1)
+    dialogs.relocate_item_section(second_speaker, "sil_nato_762", "in", 1)
+    dialogs.relocate_item_section(second_speaker, "ammo_7.62x51_fmj", "in", 3)
 end
 
 -- Таймер отложенного диалога
@@ -4070,9 +4075,8 @@ function kill_actor()
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
--- bstr: а чё у шубина выстрел с дигла?
 function shubin_shoot()
-    local snd_obj = xr_sound.get_safe_sound_object([[weapons\deagle\deagle_shot]])
+    local snd_obj = xr_sound.get_safe_sound_object([[weapons\m249\m249_shoot]])
     snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 

@@ -1642,22 +1642,8 @@ function island_skala()
     val_test.rewrite_restrictor(obj, custom, 3)
 end
 
--- bstr: чек монстров в округе для смски Сахарова, нафига это нужно?
 function scan_monster()
-    -- local dist = 30 -- дистанция в метрах
-    -- local obj, sobj
-    if not db.actor or not db.actor:alive() then
-        return
-    end
-    -- for a = 1, 65535 do
-    --     obj = level.object_by_id(a) -- ищем на уровне
-    --     sobj = alife():object(a)
-    --     if sobj and obj and IsMonster(sobj) and obj:alive() and obj:position():distance_to(db.actor:position()) < dist then
-    --         return -- есть хоть один живой в радиусе
-    --     end
-    -- end
-    -- нет живых монстров в радиусе
-    if not has_alife_info("enable_voice") then
+    if db.actor:dont_has_info("enable_voice") then
         db.actor:give_info_portion("enable_voice")
     end
 end

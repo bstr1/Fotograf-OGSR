@@ -176,7 +176,6 @@ function torch_and_nvg_switch(nvg)
             nvg_switch = nvg
             anm_time = play_hud_animation(itm, anim, "snd_device_switch")
             snd_torch:play(db.actor, 0, sound_object.s2d)
-            -- IWP animations in FOTOGRAF have no device_switch motion mark, so toggle by timer
             local device_delay = anm_time > 0 and math.min(400, math.floor(anm_time * 0.5)) or action_time
             dsh.timeout(device_delay, nvg and ogsr_night_vision.call_pnv or ogse_torch.on_switch)
             return

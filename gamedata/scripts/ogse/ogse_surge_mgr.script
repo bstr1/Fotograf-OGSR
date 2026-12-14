@@ -678,19 +678,6 @@ function surge_final()
     -- восстановит обычную погоду после кадров выброса
     dsh_cop_weather.get_weather_mgr():prepare_new_surge()
     ogse.del_variable("blowout")
-    local h = hit()
-    h.type = hit.strike
-    h.power = 1000
-    h.impulse = 1000
-    -- bstr: на тест что бы не убивало ворон после выброса
-    -- for a = 1, 65534 do
-    --     local cr = level.object_by_id(a)
-    --     if cr ~= nil and cr:section() == "m_crow" and math.random(0, 100) < 70 then
-    --         h.draftsman = cr
-    --         h.direction = cr:direction()
-    --         cr:hit(h)
-    --     end
-    -- end
 end
 
 --------------------------------- Парсер единичного действия ---------------------------------------
