@@ -300,20 +300,20 @@ function sahar_af_dummy_pellicle_dal(first_speaker, second_speaker)
 end
 
 function sahar_tri_af_soul_have()
-    return count_item("tarakan_lich2", 20)
+    return count_item("mutant_tarakan_lich2", 20)
 end
 
 function sahar_tri_af_soul_dal(first_speaker, second_speaker)
-    dialogs.relocate_item_section(second_speaker, "tarakan_lich2", "out", 20)
+    dialogs.relocate_item_section(second_speaker, "mutant_tarakan_lich2", "out", 20)
     dialogs.relocate_item_section(first_speaker, "wpn_mosin", "in", 1)
 end
 
 function sahar_tri_af_cristall_have()
-    return count_item("vypolzen_hrebet", 10)
+    return count_item("mutant_vypolzen_hrebet", 10)
 end
 
 function sahar_tri_af_cristall_dal(first_speaker, second_speaker)
-    dialogs.relocate_item_section(second_speaker, "vypolzen_hrebet", "out", 10)
+    dialogs.relocate_item_section(second_speaker, "mutant_vypolzen_hrebet", "out", 10)
     dialogs.relocate_item_section(first_speaker, "wpn_mosin", "in", 1)
 end
 
@@ -345,11 +345,11 @@ function sahar_ten_mutant_tail_cat_dal(first_speaker, second_speaker)
 end
 
 function sahar_ten_mutant_burer_hand_have()
-    return count_item("izlom_hand", 5)
+    return count_item("mutant_izlom_hand", 5)
 end
 
 function sahar_ten_mutant_burer_hand_dal(first_speaker, second_speaker)
-    dialogs.relocate_item_section(second_speaker, "izlom_hand", "out", 5)
+    dialogs.relocate_item_section(second_speaker, "mutant_izlom_hand", "out", 5)
     dialogs.relocate_item_section(first_speaker, "antirad", "in", 3)
 end
 

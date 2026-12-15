@@ -66,21 +66,21 @@ local function on_take(obj, sobj)
         db.actor:give_info_portion("zombie_story")
     elseif obj:section() == "mutant_snork_leg" and db.actor:dont_has_info("snork_story") then
         db.actor:give_info_portion("snork_story")
-    elseif obj:section() == "vypolzen_hrebet" and db.actor:dont_has_info("vypolzen_story") then
+    elseif obj:section() == "mutant_vypolzen_hrebet" and db.actor:dont_has_info("vypolzen_story") then
         db.actor:give_info_portion("vypolzen_story")
-    elseif obj:section() == "vypolzen_hribet" and db.actor:dont_has_info("vypolzin_story") then
+    elseif obj:section() == "mutant_vypolzen_hribet" and db.actor:dont_has_info("vypolzin_story") then
         db.actor:give_info_portion("vypolzin_story")
-    elseif obj:section() == "izlom_hand" and db.actor:dont_has_info("izlom_story") then
+    elseif obj:section() == "mutant_izlom_hand" and db.actor:dont_has_info("izlom_story") then
         db.actor:give_info_portion("izlom_story")
-    elseif obj:section() == "spider_leg" and db.actor:dont_has_info("spider_story") then
+    elseif obj:section() == "mutant_spider_leg" and db.actor:dont_has_info("spider_story") then
         db.actor:give_info_portion("spider_story")
-    elseif obj:section() == "kostolom_hand" and db.actor:dont_has_info("kostolom_story") then
+    elseif obj:section() == "mutant_kostolom_hand" and db.actor:dont_has_info("kostolom_story") then
         db.actor:give_info_portion("kostolom_story")
-    elseif obj:section() == "tarakan_lich1" and db.actor:dont_has_info("tarakan1_story") then
+    elseif obj:section() == "mutant_tarakan_lich1" and db.actor:dont_has_info("tarakan1_story") then
         db.actor:give_info_portion("tarakan1_story")
-    elseif obj:section() == "tarakan_lich2" and db.actor:dont_has_info("tarakan2_story") then
+    elseif obj:section() == "mutant_tarakan_lich2" and db.actor:dont_has_info("tarakan2_story") then
         db.actor:give_info_portion("tarakan2_story")
-    elseif obj:section() == "deathclaw_rog" and db.actor:dont_has_info("deathclaw_story") then
+    elseif obj:section() == "mutant_deathclaw_rog" and db.actor:dont_has_info("deathclaw_story") then
         db.actor:give_info_portion("deathclaw_story")
     elseif obj:section() == "mutant_face_tushkano" and db.actor:dont_has_info("tushkano_story") then
         db.actor:give_info_portion("tushkano_story")
@@ -94,9 +94,9 @@ local function on_take(obj, sobj)
         db.actor:give_info_portion("cat_story")
     elseif obj:section() == "mutant_chimera_kogot" and db.actor:dont_has_info("chimera_story") then
         db.actor:give_info_portion("chimera_story")
-    elseif obj:section() == "el_chimera_kogot" and db.actor:dont_has_info("el_chimera_story") then
+    elseif obj:section() == "mutant_el_chimera_kogot" and db.actor:dont_has_info("el_chimera_story") then
         db.actor:give_info_portion("el_chimera_story")
-    elseif obj:section() == "fire_chimera_kogot" and db.actor:dont_has_info("fire_chimera_story") then
+    elseif obj:section() == "mutant_fire_chimera_kogot" and db.actor:dont_has_info("fire_chimera_story") then
         db.actor:give_info_portion("fire_chimera_story")
     elseif obj:section() == "mutant_crow" and db.actor:dont_has_info("crow_story") then
         db.actor:give_info_portion("crow_story")

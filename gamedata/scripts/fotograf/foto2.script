@@ -436,7 +436,7 @@ function letter_have(task, objective)
 end
 
 function tarakan_est(task, objective)
-    return new_dialog.count_item("tarakan_lich1", 2)
+    return new_dialog.count_item("mutant_tarakan_lich1", 2)
 end
 
 function korona_have(task, objective)
@@ -486,7 +486,7 @@ function letter_otdal(first_speaker, second_speaker)
 end
 
 function otdal_tarakanov(first_speaker, second_speaker)
-    dialogs.relocate_item_section(second_speaker, "tarakan_lich1", "out", 2)
+    dialogs.relocate_item_section(second_speaker, "mutant_tarakan_lich1", "out", 2)
 end
 
 function radio_otdal(first_speaker, second_speaker)

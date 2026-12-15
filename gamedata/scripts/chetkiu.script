@@ -1,6 +1,6 @@
 function give_govno(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "mutant_flesh_eye", "in", 1)
-    dialogs.relocate_item_section(second_speaker, "vypolzen_hrebet", "in", 1)
+    dialogs.relocate_item_section(second_speaker, "mutant_vypolzen_hrebet", "in", 1)
     dialogs.relocate_item_section(second_speaker, "ks_talisman_06", "in", 1)
 end
 

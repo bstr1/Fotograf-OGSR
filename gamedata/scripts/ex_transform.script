@@ -75,8 +75,8 @@ local cam_effect = {
     [8] = "camera_effects\\fatigue.anm"
 }
 local inv_reagent = {
-    [7] = {'el_chimera_kogot', 'izlom_hand', 'mutant_hand_kontroler'},
-    [8] = {'deathclaw_rog', 'fire_chimera_kogot', 'vypolzen_hribet'}
+    [7] = {'mutant_el_chimera_kogot', 'mutant_izlom_hand', 'mutant_hand_kontroler'},
+    [8] = {'mutant_deathclaw_rog', 'mutant_fire_chimera_kogot', 'mutant_vypolzen_hribet'}
 }
 local pp_effect = {
     [0] = "dead_zone.ppe",
@@ -127,14 +127,14 @@ local reagent_agent = {
         ['ks_absolut_12'] = 'ks_absolut_09'
     },
     [7] = {
-        ['el_chimera_kogot'] = 'ks_talisman_01',
-        ['izlom_hand'] = 'ks_talisman_06',
+        ['mutant_el_chimera_kogot'] = 'ks_talisman_01',
+        ['mutant_izlom_hand'] = 'ks_talisman_06',
         ['mutant_hand_kontroler'] = 'ks_talisman_05'
     },
     [8] = {
-        ['deathclaw_rog'] = 'ks_talisman_04',
-        ['fire_chimera_kogot'] = 'ks_talisman_03',
-        ['vypolzen_hribet'] = 'ks_talisman_02'
+        ['mutant_deathclaw_rog'] = 'ks_talisman_04',
+        ['mutant_fire_chimera_kogot'] = 'ks_talisman_03',
+        ['mutant_vypolzen_hribet'] = 'ks_talisman_02'
     }
 }
 local sound_zone = {
@@ -167,10 +167,10 @@ local transform_data = {
            {'ks_absolut_10', 'ks_absolut_06', 'ks_talisman_03'}},
     [6] = {{'ks_absolut_03', 'ks_absolut_11', 'ks_talisman_04'}, {'ks_absolut_08', 'ks_absolut_07', 'ks_talisman_06'},
            {'ks_absolut_09', 'ks_absolut_12', 'ks_talisman_05'}},
-    [7] = {{'ks_talisman_01', 'el_chimera_kogot', 'ks_obereg_01'},
-           {'ks_talisman_05', 'mutant_hand_kontroler', 'ks_obereg_03'}, {'ks_talisman_06', 'izlom_hand', 'ks_obereg_02'}},
-    [8] = {{'ks_talisman_02', 'vypolzen_hribet', 'ks_obereg_05'},
-           {'ks_talisman_03', 'fire_chimera_kogot', 'ks_obereg_04'}, {'ks_talisman_04', 'deathclaw_rog', 'ks_obereg_06'}}
+    [7] = {{'ks_talisman_01', 'mutant_el_chimera_kogot', 'ks_obereg_01'},
+           {'ks_talisman_05', 'mutant_hand_kontroler', 'ks_obereg_03'}, {'ks_talisman_06', 'mutant_izlom_hand', 'ks_obereg_02'}},
+    [8] = {{'ks_talisman_02', 'mutant_vypolzen_hribet', 'ks_obereg_05'},
+           {'ks_talisman_03', 'mutant_fire_chimera_kogot', 'ks_obereg_04'}, {'ks_talisman_04', 'mutant_deathclaw_rog', 'ks_obereg_06'}}
 }
 local transform_koef = {
     [0] = 1.0,

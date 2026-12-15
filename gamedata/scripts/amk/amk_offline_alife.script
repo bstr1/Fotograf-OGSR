@@ -1375,7 +1375,7 @@ function process_trade(npc)
 					if cnt_addons > 2 then
 						table.insert(sell_list, v)
 					end
-				elseif sect =="mutant_flesh_eye" or sect == "mutant_boar_leg" or sect =="mutant_dog_tail" or sect == "mutant_psevdodog_tail" or sect =="mutant_krovosos_jaw" or sect == "mutant_burer_hand" or sect =="mutant_zombie_hand" or sect == "mutant_snork_leg" or sect == "mutant_face_tushkano" or sect == "tarakan_lich1" or sect == "tarakan_lich2" or sect == "vypolzen_hrebet" or sect == "mutant_hand_kontroler" or sect == "izlom_hand" or sect == "kostolom_hand" or sect == "mutant_poltergeist_glas" or sect == "mutant_psevdogigant_hand" or sect == "mutant_tail_cat" or sect == "spider_leg" or sect == "mutant_chimera_kogot" then
+				elseif sect =="mutant_flesh_eye" or sect == "mutant_boar_leg" or sect =="mutant_dog_tail" or sect == "mutant_psevdodog_tail" or sect =="mutant_krovosos_jaw" or sect == "mutant_burer_hand" or sect =="mutant_zombie_hand" or sect == "mutant_snork_leg" or sect == "mutant_face_tushkano" or sect == "mutant_tarakan_lich1" or sect == "mutant_tarakan_lich2" or sect == "mutant_vypolzen_hrebet" or sect == "mutant_hand_kontroler" or sect == "mutant_izlom_hand" or sect == "mutant_kostolom_hand" or sect == "mutant_poltergeist_glas" or sect == "mutant_psevdogigant_hand" or sect == "mutant_tail_cat" or sect == "mutant_spider_leg" or sect == "mutant_chimera_kogot" then
 					cnt_mparts = cnt_mparts + 1
 					if cnt_mparts > 2 then
 						table.insert(sell_list, v)

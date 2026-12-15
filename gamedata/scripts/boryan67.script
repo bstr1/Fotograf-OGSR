@@ -1353,11 +1353,11 @@ function check_mutant()
     return new_dialog.count_item("mutant_boar_leg", 1) and new_dialog.count_item("mutant_dog_tail", 1) and
                new_dialog.count_item("mutant_psevdodog_tail", 1) and new_dialog.count_item("mutant_tail_cat", 1) and
                new_dialog.count_item("mutant_psevdogigant_hand", 1) and new_dialog.count_item("mutant_chimera_kogot", 1) and
-               new_dialog.count_item("mutant_flesh_eye", 1) and new_dialog.count_item("vypolzen_hrebet", 1) and
-               new_dialog.count_item("tarakan_lich1", 1) and new_dialog.count_item("mutant_krovosos_jaw", 1) and
+               new_dialog.count_item("mutant_flesh_eye", 1) and new_dialog.count_item("mutant_vypolzen_hrebet", 1) and
+               new_dialog.count_item("mutant_tarakan_lich1", 1) and new_dialog.count_item("mutant_krovosos_jaw", 1) and
                new_dialog.count_item("mutant_snork_leg", 1) and new_dialog.count_item("mutant_face_tushkano", 1) and
                new_dialog.count_item("mutant_hand_kontroler", 1) and new_dialog.count_item("mutant_burer_hand", 1) and
-               new_dialog.count_item("izlom_hand", 1)
+               new_dialog.count_item("mutant_izlom_hand", 1)
 end
 
 -- проверка монпансье
@@ -1374,14 +1374,14 @@ function dunya_transfer_1(first_speaker, second_speaker)
     dialogs.relocate_item_section(first_speaker, "mutant_psevdogigant_hand", "out", 1)
     dialogs.relocate_item_section(first_speaker, "mutant_chimera_kogot", "out", 1)
     dialogs.relocate_item_section(first_speaker, "mutant_flesh_eye", "out", 1)
-    dialogs.relocate_item_section(first_speaker, "vypolzen_hrebet", "out", 1)
-    dialogs.relocate_item_section(first_speaker, "tarakan_lich1", "out", 1)
+    dialogs.relocate_item_section(first_speaker, "mutant_vypolzen_hrebet", "out", 1)
+    dialogs.relocate_item_section(first_speaker, "mutant_tarakan_lich1", "out", 1)
     dialogs.relocate_item_section(first_speaker, "mutant_krovosos_jaw", "out", 1)
     dialogs.relocate_item_section(first_speaker, "mutant_snork_leg", "out", 1)
     dialogs.relocate_item_section(first_speaker, "mutant_face_tushkano", "out", 1)
     dialogs.relocate_item_section(first_speaker, "mutant_hand_kontroler", "out", 1)
     dialogs.relocate_item_section(first_speaker, "mutant_burer_hand", "out", 1)
-    dialogs.relocate_item_section(first_speaker, "izlom_hand", "out", 1)
+    dialogs.relocate_item_section(first_speaker, "mutant_izlom_hand", "out", 1)
     dialogs.relocate_money(db.actor, 10000, "out")
 end
 

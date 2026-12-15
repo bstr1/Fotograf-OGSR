@@ -18,7 +18,7 @@ local tbl_pentagram = {
         speech = "ambient\\new\\actor_penta1",
         help = "help_blue",
         snd_help = "characters_voice\\scenario\\backup\\help_blue",
-        tbl = {"mutant_flesh_eye", "vypolzen_hrebet", "ks_talisman_06"},
+        tbl = {"mutant_flesh_eye", "mutant_vypolzen_hrebet", "ks_talisman_06"},
         part = {"mauvais\\penta_blue_active2", "mauvais\\penta_blue_active1", "mauvais\\penta_blue_active"},
         sound = {"anomaly\\penta_blue_act2", "anomaly\\penta_blue_act1", "anomaly\\penta_blue_act"},
         info = "pentagramm_04"
@@ -27,7 +27,7 @@ local tbl_pentagram = {
 
 -- таблица всех реагентов
 local tbl_reagent = {
-    ["izlom_hand"] = true,
+    ["mutant_izlom_hand"] = true,
     ["ks_talisman_02"] = true,
     ["ks_talisman_03"] = true,
     ["ks_talisman_05"] = true,
@@ -38,7 +38,7 @@ local tbl_reagent = {
     ["mutant_flesh_eye"] = true,
     ["mutant_psevdodog_tail"] = true,
     ["mutant_tail_cat"] = true,
-    ["vypolzen_hrebet"] = true
+    ["mutant_vypolzen_hrebet"] = true
 }
 
 local posX10, lvX10, gvX10 = vector():set(20.913, -8.990, 5.826), 8691, 352 -- позиция Шубина в Х-10
