@@ -389,7 +389,6 @@ function actor_binder:update(delta)
     end
 
     amk_mod.check_metka()
-    amk_mod.check_hud()
     amk_mod.weather_manager()
     amk_offline_alife.update()
     gps_habar.on_actor_upade(delta)

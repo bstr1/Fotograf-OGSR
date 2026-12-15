@@ -893,9 +893,6 @@ end
 
 -- установить npc работу, к ней рестрикторы, настроить логику, поменять squad, group
 function gulag:setJob(obj_id, job)
-  --amk.mylog("set job for "..obj_id.." in "..self.name)
-	printf( "[smart_terrain %s] gulag: setJob: obj=%s job=%d %s", self.name, self.npc_info[obj_id].name, job.num, job.section )
-
 	job.object = obj_id
 
 	job.idle_after_death_end = nil

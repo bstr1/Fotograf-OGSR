@@ -1,4 +1,3 @@
--- 4etkiu
 function log(s)
     if s then
         -- Пишет напрямую в лог без мусора в консоли и фризов
@@ -36,6 +35,7 @@ local t_exclusive = {"controller_mini", "zat_ohotnik_dog1", "zat_ohotnik_dog2", 
                      "zombied_experiment", "war_kostolom_dead", "esc_buddy1", "pes_buddy", "chees2_trup_vzruv_beter1",
                      "chees2_trup_vzruv_beter2", "chees2_trup_vzruv_beter3", "zombied_experiment_1", "zombik_exper",
                      "chees2_trup_vzruv_beter4", "zat_elza_sos1", "zat_elza_sos2"}
+
 local string_sub = string.sub
 local lobj_by_id, add_spot
 local sim, gg
@@ -69,8 +69,7 @@ local info_static1, info_static2
 local test_w, test_c
 local t_disabled_anoms = {}
 
-function reinit() -- делаем все красиво и "идеологически правильно"
-    -- чтобы можно было подключать в любом месте и не получить при этом странное
+function reinit() -- делаем все красиво и "идеологически правильно" чтобы можно было подключать в любом месте и не получить при этом странное
 
     if not db.actor then
         return false
@@ -84,16 +83,15 @@ function reinit() -- делаем все красиво и "идеологиче
 
         level_id = sim:level_id()
 
-        for _, v in ipairs({"propusk", "propusk1", "flyer",
-                            "doctor_pismo", "pismo_brown",
-                            "foto_news", "foto_01", "foto_02", "levsha_decoder", "anom_zond", "anom_pribor",
-                            "pda_lukash", "objectiv", "maloy_pda", "lavrov_pda", "bloknot_foto",
-                            "info_actor", "pda_agent_mk", "pda_agent_prom", "pda_agent_aver", "plan_baza", "haron_case",
-                            "hunter_case", "koran", "microscope", "pechat_mashinka", "raciya_new", "chess",
-                            "planshetka", "memory_module", "kolba", "tiski", "plata", "vidik", "icona", "koloda",
-                            "samopisec", "table_lampa", "fonarik", "yaschik_freedom", "filin_pribor", "filin_priemnik",
-                            "wulf_case", "shema_labs", "coder_x18", "instrument_case", "pda_pmc_aver", "manuscript",
-                            "kastrula", "pda_pmc_dyshlo", "razuvaev_pda", "codes_pda", "karta_peschery"}) do
+        for _, v in ipairs({"propusk", "propusk1", "flyer", "doctor_pismo", "pismo_brown", "foto_news", "foto_01",
+                            "foto_02", "levsha_decoder", "anom_zond", "anom_pribor", "pda_lukash", "objectiv",
+                            "maloy_pda", "lavrov_pda", "bloknot_foto", "info_actor", "pda_agent_mk", "pda_agent_prom",
+                            "pda_agent_aver", "plan_baza", "haron_case", "hunter_case", "koran", "microscope",
+                            "pechat_mashinka", "raciya_new", "chess", "planshetka", "memory_module", "kolba", "tiski",
+                            "plata", "vidik", "icona", "koloda", "samopisec", "table_lampa", "fonarik",
+                            "yaschik_freedom", "filin_pribor", "filin_priemnik", "wulf_case", "shema_labs", "coder_x18",
+                            "instrument_case", "pda_pmc_aver", "manuscript", "kastrula", "pda_pmc_dyshlo",
+                            "razuvaev_pda", "codes_pda", "karta_peschery"}) do
             t_sect[v] = true
         end
 
@@ -145,7 +143,7 @@ function del_spots() -- Удаление меток вручную, чтобы �
         end
     end
     t_labels = {}
-    ogse.send_tip("Метки удалены")
+    ogse.send_tip("%c[green]Метки удалены")
     -- clear_bad_objects()
 end
 
@@ -173,7 +171,7 @@ function show_items()
     local obj, item, gvid, cls_id
     local t, c
 
-    for i = 1, 65534 do -- Ищем вообще все существующие объекты в игре
+    for i = 1, 65535 do -- Ищем вообще все существующие объекты в игре
         obj = sim:object(i)
         if obj then
             if obj.parent_id == 65535 then -- лежат на земле
@@ -204,7 +202,7 @@ function show_items()
             log(string.format("sect: %s, n: %s", k, v[2]))
         end
     end
-    -- amk.send_tip( "Показываем подбираемое" )
+    ogse.send_tip("%c[green]Показываем подбираемое")
 end
 
 -- Вывод меток на арты, разбиваемые ящики, тайники и прочее, что вписали в таблички в reinit
@@ -226,7 +224,7 @@ function set_spots()
 
     local obj, gvid, cls_id
 
-    for i = 1, 65534 do -- Ищем вообще все существующие объекты в игре
+    for i = 1, 65535 do -- Ищем вообще все существующие объекты в игре
         obj = sim:object(i)
         if obj then
             cls_id = obj:clsid()
@@ -316,7 +314,7 @@ function show_restrictors() -- Показ рестрикторов с логик
 
     if r_off then -- переключатель для "включить/выключить"
         r_off = false
-        -- amk.send_tip( "%c[255,1,255,1]Показ рестрикторов отключен" )
+        ogse.send_tip("%c[green]Показ рестрикторов отключен")
         return
     end
 
@@ -324,7 +322,7 @@ function show_restrictors() -- Показ рестрикторов с логик
 
     local obj, gvid, p, sect, cls_id
 
-    for i = 1, 65534 do -- Ищем вообще все существующие объекты в игре
+    for i = 1, 65535 do -- Ищем вообще все существующие объекты в игре
         obj = sim:object(i)
         if obj then
             cls_id = obj:clsid()
@@ -342,27 +340,6 @@ function show_restrictors() -- Показ рестрикторов с логик
                         t_pp[i] = p -- сохраняем, чтоб работала,
                         -- и чтобы было можно потом удалить
                         p:play_at_pos(obj.position) -- запуск
-
-                        -- Отлов и вывод логики в лог. Не трогать!
-                        -- нужно, если придется что-то странное разребать
-                        -- log( "space_restr: " .. obj:name()
-                        --    .. " lvid: " .. obj.m_level_vertex_id )
-                        -- if string.find( obj:name(), "art_bul" ) then
-                        --    log( "space_restr: " .. obj:name()
-                        --        .. " lvid: " .. obj.m_level_vertex_id )
-                        --    log( "lines:" .. tostring( ini:line_count( "logic" ) ) )
-                        --    local r, k, v
-                        --    for ii = 0, ini:line_count( "logic" ) - 1 do
-                        --        r, k, v = ini:r_line( "logic", ii, "", "" )
-                        --        log( tostring( ii ) .. ": ", k )
-                        --        get_console():execute( string.format(
-                        --            "load ~%s~: [%s]", k or "",
-                        --            -- обрезка слишком длинных строк,
-                        --            -- иначе вылет
-                        --            string.sub( ( v or "" ), 1, 150 ) ) )
-                        --    end
-                        --    get_console():execute( "flush" )
-                        -- end
                     end
                 end
 
@@ -391,7 +368,7 @@ function show_restrictors() -- Показ рестрикторов с логик
         end
     end
 
-    -- amk.send_tip( "%c[255,1,255,1]Отображение рестрикторов и телепортов включено" )
+    ogse.send_tip("%c[green]Отображение рестрикторов и телепортов включено")
 end
 
 function nuh_na_vse() -- метки на ВСЕ объекты на локации
@@ -401,7 +378,7 @@ function nuh_na_vse() -- метки на ВСЕ объекты на локаци
 
     local pos = actor:position()
     local obj, gvid, ini, s
-    for i = 1, 65534 do -- Поиск обьекта по ИД и далее вывод
+    for i = 1, 65535 do -- Поиск обьекта по ИД и далее вывод
         obj = sim:object(i)
         if obj then
             if obj.parent_id == 65535 then
@@ -431,8 +408,7 @@ function nuh_na_vse() -- метки на ВСЕ объекты на локаци
         end
     end
 
-    ogse.send_tip("Нюх на все активирован")
-    get_console():execute("flush")
+    ogse.send_tip("%c[green]Нюх на все активирован")
 end
 
 function show_mobs() -- метки на живое и дохлое, мутантов и нпс
@@ -440,7 +416,7 @@ function show_mobs() -- метки на живое и дохлое, мутант
         return
     end
 
-    for i = 1, 65534 do -- поиск по всем ID
+    for i = 1, 65535 do -- поиск по всем ID
         local se_obj = sim:object(i)
         if se_obj then
             local cls_id = se_obj:clsid()
@@ -483,12 +459,12 @@ function show_mobs() -- метки на живое и дохлое, мутант
         end
     end
 
-    ogse.send_tip("Метки на мобов установлены")
+    ogse.send_tip("%c[green]Метки на мобов установлены")
 end
 
-------------------------------------------------------------------ПОЛЕТ------------------------------------------------------------------
 function dummy()
 end
+
 function fly()
     if not (actor or reinit()) then
         return false
@@ -516,9 +492,10 @@ function fly()
     end
 
     fly_vel = false
-    -- amk.send_tip( "Полет остановлен." )
+    ogse.send_tip("%c[green]Полет остановлен.")
     return true
 end
+
 function pokaz_stalkerov() -- замена камеры
     if not (actor or reinit()) then
         return
@@ -534,9 +511,9 @@ function pokaz_stalkerov() -- замена камеры
     -- fly_pos.y = fly_pos.y + 0.1
     level.add_call(fly, dummy)
 
-    -- amk.send_tip( "Полет включен." )
-    -- amk.send_tip( string.format( "%.02f %.02f %.02f", fly_pos.x, fly_pos.y, fly_pos.z ) )
+    ogse.send_tip("%c[green]Полет включен.")
 end
+
 class "test_tools_wnd"(CUIScriptWnd) -- CUIWindow    -- CUIStatic
 function test_tools_wnd:__init()
     super()
@@ -563,9 +540,7 @@ function test_tools_wnd:__init()
     info_static2:SetAutoDelete(true)
     test_w:AttachChild(info_static2)
 end
-------------------------------------------------------------------ПОЛЕТ------------------------------------------------------------------
 
------------------------------------------------------------КОРДИНАТЫ И ЛЕЧЕНИЕ-----------------------------------------------------------
 function show_pos_stop()
     if test_w then
         local hud = get_hud()
@@ -655,6 +630,7 @@ function show_pos()
 
     return false
 end
+
 function zdoroviy()
     actor = db.actor
     if not actor then
@@ -672,7 +648,7 @@ function zdoroviy()
     if actor.radiation >= 0.01 then
         actor.radiation = 0.01 - actor.radiation
     end
-    ogse.send_tip("Вылечено")
+    ogse.send_tip("%c[green]Вылечено")
     if show_pos_wnd ~= 1 then -- пробуем запустить динамический показ
 
         if show_pos_enable then -- только если разрешено
@@ -696,9 +672,7 @@ function zdoroviy()
     log(s)
     ogse.send_tip(s)
 end
------------------------------------------------------------КОРДИНАТЫ И ЛЕЧЕНИЕ-----------------------------------------------------------
 
------------------------------------------------------------УБОРЩИК И ТУШЕНИЕ АНОМАЛИЙ-----------------------------------------------------------
 function cleaner()
     if not db.actor then
         return
@@ -712,7 +686,7 @@ function cleaner()
     local skipped_details = {} -- Таблица для хранения инфы о защищенных
     local skipped_count = 0
 
-    for i = 1, 65534 do
+    for i = 1, 65535 do
         local se_obj = sim:object(i)
 
         if se_obj and (IsStalker(se_obj) or IsMonster(se_obj)) then
@@ -786,15 +760,15 @@ function cleaner()
     local message = ""
 
     if #removed_names > 0 then
-        message = message .. "УДАЛЕНО (" .. #removed_names .. " шт.):\\n"
+        message = message .. "%c[green]УДАЛЕНО (" .. #removed_names .. " шт.):\\n"
         -- Убрано ограничение (было 10), теперь выводит всех через запятую
         message = message .. table.concat(removed_names, ", ") .. "\\n\\n"
     else
-        message = message .. "Трупов для удаления не найдено.\\n\\n"
+        message = message .. "%c[green]Трупов для удаления не найдено.\\n\\n"
     end
 
     if skipped_count > 0 then
-        message = message .. "ЗАЩИЩЕНЫ (квестовые): " .. skipped_count .. " шт.\\n"
+        message = message .. "%c[green]ЗАЩИЩЕНЫ (квестовые): " .. skipped_count .. " шт.\\n"
         -- Для защищенных тоже убрал ограничение, но выводим списком
         message = message .. table.concat(skipped_details, "\\n")
     end
@@ -811,7 +785,7 @@ function disable()
         return
     end
 
-    ogse.send_tip("Глушим аномалии партиклями")
+    ogse.send_tip("%c[green]Глушим аномалии партиклями")
 
     for i, v in ipairs({
         -- лагогенераторы
@@ -826,7 +800,7 @@ function disable()
     local obj, p, gvid, anom, cls_id
     local pos = db.actor:position()
 
-    for i = 1, 65534 do -- Ищем вообще все существующие объекты в игре
+    for i = 1, 65535 do -- Ищем вообще все существующие объекты в игре
         obj = sim:object(i)
         if obj then
             cls_id = obj:clsid()
@@ -851,9 +825,8 @@ function disable()
         end
     end
 end
------------------------------------------------------------УБОРЩИК И ТУШЕНИЕ АНОМАЛИЙ-----------------------------------------------------------
 
-function bablo() -- Выдача бабла игроку без палева античита не работает в ТТ2!
+function bablo() -- Выдача бабла игроку
     local actor = db.actor
     if not actor then
         return
@@ -863,9 +836,9 @@ function bablo() -- Выдача бабла игроку без палева а�
     end
     if actor:money() < 2000000 then
         dialogs.relocate_money(actor, 50000, "in")
-        ogse.send_tip("Бабло выдано")
+        ogse.send_tip("%c[green]Бабло выдано")
     else
-        ogse.send_tip("А не подавимся?")
+        ogse.send_tip("%c[green]А не подавимся?")
     end
 end
 
@@ -890,7 +863,7 @@ function final_victory(r)
     -- Перебор по id: у серверных объектов в OGSR нет метода alive(),
     -- поэтому живость проверяем у клиентского объекта (level.object_by_id)
     local actor_id = actor:id()
-    for id = 1, 65534 do
+    for id = 1, 65535 do
         local se_obj = sim:object(id)
         -- Проверяем, что это сталкер или монстр
         if se_obj and (IsStalker(se_obj) or IsMonster(se_obj)) then

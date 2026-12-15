@@ -1365,7 +1365,7 @@ function process_trade(npc)
 					if cnt_drink > 3 then
 						table.insert(sell_list, v)
 					end
-				elseif sect == "detector_simple" or sect =="detector_advances" or sect == "detector_elite" then
+				elseif sect == "detector_simple" or sect =="detector_advances" then
 					cnt_detector = cnt_detector + 1
 					if cnt_detector > 1 then
 						table.insert(sell_list, v)

@@ -2315,7 +2315,6 @@ function on_news()
 		end
 		-- Отсортируем.
 		table.sort(news_stack, news_sort)
-		--amk.dump_table(news_stack)
 		for k,v in pairs(news_stack) do
 			if v.activated == nil then
 				if (v.lifetime > game_minutes()) then

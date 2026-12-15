@@ -115,9 +115,9 @@ function show_news()
                 end
             else
                 if math.random() > 0.57 then
-                    -- amk.send_tip(when.." "..where.." "..text.." "..mat,name.." "..sname,nil,15,"gen_info")
+                    -- ogse.send_tip(when.." "..where.." "..text.." "..mat,name.." "..sname,nil,15,"gen_info")
                 else
-                    -- amk.send_tip(name.." "..sname..". "..dead..". "..reason,game.translate_string("stalker_died"),nil,10,"death")
+                    -- ogse.send_tip(name.." "..sname..". "..dead..". "..reason,game.translate_string("stalker_died"),nil,10,"death")
                 end
             end
         else
@@ -333,16 +333,9 @@ function blowout_type()
     return t or 0
 end
 
--- '*******************************************************************************
--- '   **   **   **   **   **    **   **   **    **      RECEPTS       **   **   **   **   **    **   **   **   ** 
--- '*******************************************************************************
-function check_usable_item(obj)
-end
-
 -- завершаем варку/мутации
 -- может быть много результатов
 function af_transform_universal_end(params)
-    -- get_console():execute("load ~#I#:"..string.format(" af_transform_universal_end "))
     -- если есть результаты
     local count = 0
     for k, v in pairs(params.result) do
@@ -366,32 +359,17 @@ function af_transform_universal_end(params)
         -- спавним результат(v)
         for k, v in pairs(params.result) do
             local obj
-            -- спавн поднят на 10 метров, чтоб победить проваливание под текстуры
-            -- op2ogsr: некоторые арты в некторых местах нельзя поднимать так высоко
-            -- op2ogsr: а вообще, лучше оставить, как есть, иначе, в некоторых местах арты будут спавниться на крышах
-            -- if ai_sections[k] then
-            -- obj = amk.spawn_item(k, vector():set(params.pos.x, params.pos.y + 1, params.pos.z), params.gv, params.lv)
-            -- else
-            -- obj = amk.spawn_item(k, vector():set(params.pos.x, params.pos.y + 10, params.pos.z), params.gv, params.lv)
-            -- end
             obj = alife():create(k, vector():set(params.pos.x, params.pos.y + 1, params.pos.z), params.lv, params.gv)
             other_spawn(obj, from_komp)
-            if archievements and params.udacha and string.find(k, "^af_") then
-                archievements.acv_count_event("acv_art", 100, "Сварщик")
-            end
         end
     end
 
-    -- даїм инфопорциі, если есть
+    -- даём инфопоршни, если есть
     if params.info_portion and db.actor:dont_has_info(params.info_portion) then
-        -- get_console():execute("load ~#I#: params.info_portion: "..params.info_portion)
         give_info(params.info_portion)
-        --[[if has_info(params.info_portion) then
-            get_console():execute("load ~#I#: params.info_portion: "..params.info_portion.." і+TL++=")
-        end]]
     end
 
-    -- удаляем аномалии, если нужно и она не в исклічениях
+    -- удаляем аномалии, если нужно и она не в исключениях
     -- код взят из amk_anoms.turn_off_all()
     if params.remove_anomaly then
         local sobj = alife():object(params.remove_anomaly_id)
@@ -404,39 +382,6 @@ function af_transform_universal_end(params)
     end
 end
 
-function check_hud()
-    local actor
-    if db and db.actor then
-        actor = db.actor
-    else
-        return false
-    end
-
-    local act_it = db.actor:active_item()
-
-    if (ui_rad and db.actor.health > 0 and ogse.load_variable("option_rad", 1) ~= 0) then
-        if act_it and act_it:section() == "wpn_binoc" then
-            local zoom = 67.5 / device().fov
-            zoom = (zoom - 1) * 1.5 + 1
-            if zoom < 1.001 then
-                zoom = 1.001
-            end
-            if zoom > 1.3 then
-                ui_rad.update(false)
-            else
-                ui_rad.update(true)
-            end
-        else
-            ui_rad.update(true)
-        end
-    elseif (ui_rad) then
-        ui_rad.update(false)
-    end
-end
-
--- '*******************************************************************************
--- '   **   **   **   **   **    **   **   **     SPAWN_OBJ        **   **   **   **   **    **   **   **   **   
--- '*******************************************************************************
 function spawn_fuel()
     local ballons = {{-10.800, 4.520, 336.141, 440412, 1585}, {69.226, 0.199, -270.234, 582161, 1615},
                      {-109.548, -16.462, -15.919, 530, 9}, {-72.852, 29.762, -61.148, 213059, 0},
@@ -486,60 +431,44 @@ end
 
 -- БТР на Полигоне
 function spawn_military_btr()
-    spawn_military_tech_pack(alife():create("vehicle_btr", vector():set(264.675, 0.093, -81.742), 886226, 1668),
-        "vehicle_btr")
-    spawn_military_tech_pack(alife():create("vehicle_btr", vector():set(163.397, -0.222, -40.210), 733180, 1639),
-        "vehicle_btr")
-    spawn_military_tech_pack(alife():create("vehicle_btr", vector():set(66.441, 3.001, 323.556), 574666, 1602),
-        "vehicle_btr_rus")
+    spawn_military_tech_pack(alife_create("vehicle_btr", "hiding_road", vector():set(264.675, 0.093, -81.742)), "vehicle_btr", "scripts\\esc\\esc_blockpost_btr.ltx")
+    spawn_military_tech_pack(alife_create("vehicle_btr", "hiding_road", vector():set(163.397, -0.222, -40.21)), "vehicle_btr", "scripts\\esc\\esc_blockpost_btr.ltx")
+    spawn_military_tech_pack(alife_create("vehicle_btr", "hiding_road", vector():set(66.4410, 3.001, 323.556)), "vehicle_btr", "scripts\\esc\\rus_blockpost_btr.ltx")
 end
 
 function spawn_vertushka()
-    spawn_military_tech_pack(alife():create("helicopter", vector():set(-76.414, 100.125, 318.931), 343752, 1565),
-        "helicopter")
+    spawn_military_tech_pack(alife_create("helicopter", "hiding_road", vector():set(264.675, 0.093, -81.742)), "helicopter", "scripts\\esc\\esc_blockpost_heli.ltx")
 end
 
 function spawn_heli_prom()
-    spawn_military_tech_pack(alife():create("helicopter", vector():set(-20.507, 230.024, 341.823), 154505, 938),
-        "helicopter_prom")
+    spawn_military_tech_pack(alife_create("helicopter", "promzone", vector():set(264.675, 0.093, -81.742)), "helicopter", "scripts\\foto\\promzone\\helicopter_prom.ltx")
 end
 
-function spawn_military_tech_pack(obj, spawn_item)
+function spawn_military_tech_pack(obj, spawn_item, spawn_item_logic)
     local pk = get_netpk(obj, 1)
-    ASSERT(pk and pk:isOk(), "can't read netpacket of %s", obj:name())
+    ASSERT((pk and pk:isOk()), "can't read netpacket of %s", obj:name())
     local data = pk:get()
-    data.object_flags = bit_not(5)
-    data.story_id = -1
-    data.skeleton_name = "idle"
+    data.custom_data:setString("[logic]\ncfg = " .. spawn_item_logic)
     if spawn_item == "helicopter" then
-        data.custom_data:setString("[logic]\ncfg = scripts\\esc\\esc_blockpost_heli.ltx")
-        data.startup_animation = "idle"
-        data.engine_sound = "alexmx\\helicopter"
-    elseif spawn_item == "helicopter_prom" then
-        data.custom_data:setString("[logic]\ncfg = scripts\\foto\\promzone\\helicopter_prom.ltx")
-        data.startup_animation = "idle"
         data.engine_sound = "alexmx\\helicopter"
     elseif spawn_item == "vehicle_btr" then
-        data.custom_data:setString("[logic]\ncfg = scripts\\esc\\esc_blockpost_btr.ltx")
-        data.health = 1
-    elseif spawn_item == "vehicle_btr_rus" then
-        data.custom_data:setString("[logic]\ncfg = scripts\\esc\\rus_blockpost_btr.ltx")
         data.health = 1
     end
     pk:set(data)
+    return obj
 end
 
 function weather_manager()
     if sync_done == false then
         return
     end
-    if has_alife_info("parallel_mg") then -- мы в параллельном мире
-        if level.get_weather() ~= "w_deadcity" then -- меняем погоду
+    if has_alife_info("parallel_mg") then
+        if level.get_weather() ~= "w_deadcity" then
             level.set_weather("w_deadcity", true)
         end
     else
         if level.get_weather() == "w_deadcity" then
-            dsh_cop_weather.get_weather_mgr():force_update() -- restore standard level weather -- восстановим погоду
+            dsh_cop_weather.get_weather_mgr():force_update()
         end
     end
     -- закончим проверку
@@ -567,10 +496,8 @@ function respawned(obj, respawner)
 end
 
 local respawners = {}
-
 function spawn_unspawned_respawners()
-
-    for a = 1, 65534 do
+    for a = 1, 65535 do
         local obj = alife():object(a)
         if obj then
             local oini = obj:spawn_ini()
@@ -632,7 +559,6 @@ function spawn_unspawned_respawners()
             if flag == false then
                 local o = se_respawn.get_respawner_by_name(v)
                 if o then
-                    -- amk.mylog("released respawn "..o.id)
                     alife():release(o)
                 end
             end
@@ -640,46 +566,15 @@ function spawn_unspawned_respawners()
     end
 end
 
--- '*******************************************************************************
--- '   **   **   **   **   **    **   **   **   **          OTHER        **   **   **   **   **    **   **   **   **   
--- '*******************************************************************************
-
 btrs_friends = {}
-
 function build_btrs_table(obj)
-    if obj and (IsStalker(obj) and obj:character_community() == "military" and obj:alive()) or obj:section() ==
-        "vehicle_btr" then
+    if obj and (obj:is_stalker() and obj:character_community() == "military" and obj:alive()) or obj:section() == "vehicle_btr" then
         btrs_friends[obj:id()] = obj:section()
     end
-end
-
-function read_if_exist_num(ltx, section, value, default)
-    if ltx:line_exist(section, value) then
-        return ltx:r_u32(section, value)
-    else
-        return default
-    end
-end
-
-function read_if_exist_str(ltx, section, value, default)
-    if ltx:line_exist(section, value) then
-        return ltx:r_string(section, value)
-    else
-        return default
-    end
-end
-
-function dbglog(fmt, ...)
-    local msg = string.format(fmt, ...)
-    local msg_no_ws = string.gsub(msg, "%s", "_")
-    get_console():execute("dbg:" .. msg_no_ws)
 end
 
 -- op2ogsr: более расширенная версия спавна
 function other_spawn(obj, from_komp)
     local sobj = alife():object(obj.id)
-    alife():use_ai_locations(sobj, false) -- Чтобы не проваливался под карту
-    -- if bind_det_arts and bind_det_arts.add_art then
-    --     bind_det_arts.add_art(sobj)
-    -- end
+    alife():use_ai_locations(sobj, false)
 end

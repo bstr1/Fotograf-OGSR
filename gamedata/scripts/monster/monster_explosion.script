@@ -1,5 +1,5 @@
-function attach( sm )
-    sm:subscribe({ signal = "on_monster_death", fun = this.zombi_blow })
+function attach(sm)
+    sm:subscribe({signal = "on_monster_death",        fun = this.zombi_blow})
 end
 
 local blow_monster = {
@@ -27,9 +27,9 @@ function zombi_blow(obj)
         level.add_pp_effector("rename.ppe", 1001, false)
         level.add_cam_effector("water_blow.anm", 1002, false, "")
     end
-	alife():create("zombi_corpse_blow", pos, lvid, gvid)
-	local sobj = alife():object(id)
-	if sobj then
-		alife():release(sobj)
-	end
+    alife():create("zombi_corpse_blow", pos, lvid, gvid)
+    local sobj = alife():object(id)
+    if sobj then
+        alife():release(sobj)
+    end
 end
