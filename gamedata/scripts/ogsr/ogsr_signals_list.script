@@ -9,7 +9,6 @@ addons = {
 	"dsh_anomaly_detector",
 	-- "dsh",
 	"dsh_cop_weather",
-	"dsh_fixes",
 	"dsh_sleep",
 	"fotograf",
 	"key_handlers",
