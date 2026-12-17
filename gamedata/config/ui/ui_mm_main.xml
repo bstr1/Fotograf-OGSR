@@ -28,7 +28,7 @@
             <texture></texture>
 			
             <magnifire x="30" y="0" width="232" height="30" stretch="1">
-                <texture>ui_magnifier</texture>
+                <texture>null</texture>
             </magnifire>
 			
             <left_anim x="40" y="15" width="55" height="55" stretch="1" heading="1" alignment="c">

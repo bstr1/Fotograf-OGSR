@@ -150,7 +150,7 @@ local function check_section(sect)
 			
 			if not get_bool(sect, "can_take", true)	-- can't take it
 				or sect:find("^mp_") 
-				or (get_string(sect, "scope_name") and get_string(sect, "scope_name") ~= "wpn_addon_scope")
+				or get_string(sect, "scope_respawn")
 				or get_bool(sect, "can_spawner", false) then
 				return false
 			end

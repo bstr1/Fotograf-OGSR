@@ -1,0 +1,5 @@
+<w>
+    <file name="ui\ui_mg_progress_full">
+        <texture id="ui_mg_progress_full" x="0" y="0" width="120" height="17" />
+    </file>
+</w>

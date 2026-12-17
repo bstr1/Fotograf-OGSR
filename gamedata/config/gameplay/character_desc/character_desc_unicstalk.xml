@@ -2699,7 +2699,7 @@
     <snd_config>characters_voice\human_01\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\bandit_inv</visual>
+    <visual>actors\bandit_inv</visual>
     <supplies>
             [spawn] \n
             #include "gameplay\character_items.xml" \n
@@ -2729,7 +2729,7 @@
     <snd_config>characters_voice\human_01\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\barnie_inv</visual>
+    <visual>actors\barnie_inv</visual>
     <supplies>
             [spawn] \n
             #include "gameplay\character_items.xml" \n
@@ -2759,7 +2759,7 @@
     <snd_config>characters_voice\human_01\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\kepka_inv</visual>
+    <visual>actors\kepka_inv</visual>
     <supplies>
             [spawn] \n
             #include "gameplay\character_items.xml" \n
@@ -2789,7 +2789,7 @@
     <snd_config>characters_voice\human_01\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\kontra_inv</visual>
+    <visual>actors\kontra_inv</visual>
     <supplies>
             [spawn] \n
             #include "gameplay\character_items.xml" \n
@@ -2819,7 +2819,7 @@
     <snd_config>characters_voice\human_01\woman\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\matilda_inv</visual>
+    <visual>actors\matilda_inv</visual>
     <supplies>
             [spawn] \n
             #include "gameplay\character_items.xml" \n
@@ -2849,7 +2849,7 @@
     <snd_config>characters_voice\human_01\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\shmel_inv</visual>
+    <visual>actors\shmel_inv</visual>
     <supplies>
             [spawn] \n
             #include "gameplay\character_items.xml" \n
@@ -2879,7 +2879,7 @@
     <snd_config>characters_voice\human_01\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\snork_inv</visual>
+    <visual>actors\snork_inv</visual>
     <supplies>
             [spawn] \n
             #include "gameplay\character_items.xml" \n
@@ -2909,7 +2909,7 @@
     <snd_config>characters_voice\human_01\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\stalk_tunnel</visual>
+    <visual>actors\stalk_tunnel</visual>
     <supplies>
             [spawn] \n
             #include "gameplay\character_items.xml" \n
@@ -2939,7 +2939,7 @@
     <snd_config>characters_voice\human_01\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\zombi_inv</visual>
+    <visual>actors\zombi_inv</visual>
     <supplies>
             [spawn] \n
             #include "gameplay\character_items.xml" \n

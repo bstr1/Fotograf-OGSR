@@ -582,7 +582,7 @@
     <rank>574</rank>
     <reputation>-20</reputation>
 
-    <visual>rus_soldat\rus_petrenko</visual>
+    <visual>actors\soldier\rus_petrenko</visual>
     <snd_config>characters_voice\human_01\military\</snd_config>
     <crouch_type>0</crouch_type>
 
@@ -706,7 +706,7 @@
     <rank>545</rank>
     <reputation>-30</reputation>
 
-    <visual>rus_soldat\rus_voronin</visual>
+    <visual>actors\soldier\rus_voronin</visual>
     <snd_config>characters_voice\human_01\military\</snd_config>
     <crouch_type>0</crouch_type>
 
@@ -3931,7 +3931,7 @@
     <rank>235</rank>
     <reputation>15</reputation>
 
-    <visual>rus_soldat\rus_mask</visual>
+    <visual>actors\soldier\rus_mask</visual>
     <snd_config>characters_voice\human_01\military\</snd_config>
     <crouch_type>0</crouch_type>
     <supplies>
@@ -3966,7 +3966,7 @@
     <rank>270</rank>
     <reputation>10</reputation>
 
-    <visual>rus_soldat\rus_sergant</visual>
+    <visual>actors\soldier\rus_sergant</visual>
     <snd_config>characters_voice\human_02\military\</snd_config>
     <crouch_type>0</crouch_type>
     <supplies>
@@ -4003,7 +4003,7 @@
     <rank>355</rank>
     <reputation>25</reputation>
 
-    <visual>rus_soldat\rus_prapor</visual>
+    <visual>actors\soldier\rus_prapor</visual>
     <snd_config>characters_voice\human_03\military\</snd_config>
     <crouch_type>0</crouch_type>
     <supplies>
@@ -4040,7 +4040,7 @@
     <rank>275</rank>
     <reputation>20</reputation>
 
-    <visual>rus_soldat\rus_mask</visual>
+    <visual>actors\soldier\rus_mask</visual>
     <snd_config>characters_voice\human_01\military\</snd_config>
     <crouch_type>0</crouch_type>
     <supplies>
@@ -4075,7 +4075,7 @@
     <rank>310</rank>
     <reputation>15</reputation>
 
-    <visual>rus_soldat\rus_bandana</visual>
+    <visual>actors\soldier\rus_bandana</visual>
     <snd_config>characters_voice\human_01\military\</snd_config>
     <crouch_type>0</crouch_type>
     <supplies>
@@ -4110,7 +4110,7 @@
     <rank>235</rank>
     <reputation>25</reputation>
 
-    <visual>rus_soldat\rus_bandana_1</visual>
+    <visual>actors\soldier\rus_bandana_1</visual>
     <snd_config>characters_voice\human_02\military\</snd_config>
     <crouch_type>0</crouch_type>
     <supplies>
@@ -4145,7 +4145,7 @@
     <rank>225</rank>
     <reputation>23</reputation>
 
-    <visual>rus_soldat\rus_bandana_2</visual>
+    <visual>actors\soldier\rus_bandana_2</visual>
     <snd_config>characters_voice\human_03\military\</snd_config>
     <crouch_type>0</crouch_type>
     <supplies>
@@ -4180,7 +4180,7 @@
     <rank>243</rank>
     <reputation>17</reputation>
 
-    <visual>rus_soldat\rus_bandana_3</visual>
+    <visual>actors\soldier\rus_bandana_3</visual>
     <snd_config>characters_voice\human_01\military\</snd_config>
     <crouch_type>0</crouch_type>
     <supplies>
@@ -4215,7 +4215,7 @@
     <rank>185</rank>
     <reputation>23</reputation>
 
-    <visual>rus_soldat\rus_bandana_4</visual>
+    <visual>actors\soldier\rus_bandana_4</visual>
     <snd_config>characters_voice\human_03\military\</snd_config>
     <crouch_type>0</crouch_type>
     <supplies>
@@ -4976,7 +4976,7 @@
     <reputation>50</reputation>
     <money min="1000" max="1300" infinitive="0"/>
 
-    <visual>inv\greta_inv</visual>
+    <visual>actors\greta_inv</visual>
     <snd_config>\characters_voice\human_01\woman\</snd_config>
     <crouch_type>1</crouch_type>
     <supplies>
@@ -5040,7 +5040,7 @@
     <snd_config>characters_voice\human_02\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\inv_stalk</visual>
+    <visual>actors\inv_stalk</visual>
     <supplies>
             [spawn] \n
 #include "gameplay\character_items.xml" \n
@@ -5071,7 +5071,7 @@
     <snd_config>characters_voice\human_02\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\inv_stalk</visual>
+    <visual>actors\inv_stalk</visual>
     <supplies>
             [spawn] \n
 #include "gameplay\character_items.xml" \n
@@ -5102,7 +5102,7 @@
     <snd_config>characters_voice\human_02\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
 
-    <visual>inv\inv_stalk</visual>
+    <visual>actors\inv_stalk</visual>
     <supplies>
             [spawn] \n
 #include "gameplay\character_items.xml" \n
@@ -5322,7 +5322,7 @@
     <reputation>-40</reputation>
     <money min="300" max="500" infinitive="0"/>
 
-    <visual>new\contruch</visual>
+    <visual>equipments\contruch</visual>
     <snd_config>monsters\controller\</snd_config>
     <crouch_type>-1</crouch_type>
 
@@ -5349,7 +5349,7 @@
     <reputation>-40</reputation>
     <money min="300" max="500" infinitive="0"/>
 
-    <visual>new\contruch</visual>
+    <visual>equipments\contruch</visual>
     <snd_config>monsters\controller\</snd_config>
     <crouch_type>-1</crouch_type>
 
@@ -5376,7 +5376,7 @@
     <reputation>-40</reputation>
     <money min="300" max="500" infinitive="0"/>
 
-    <visual>new\contruch</visual>
+    <visual>equipments\contruch</visual>
     <snd_config>monsters\controller\</snd_config>
     <crouch_type>-1</crouch_type>
 
@@ -5403,7 +5403,7 @@
     <reputation>-40</reputation>
     <money min="300" max="500" infinitive="0"/>
 
-    <visual>new\contruch</visual>
+    <visual>equipments\contruch</visual>
     <snd_config>monsters\controller\</snd_config>
     <crouch_type>-1</crouch_type>
 
@@ -5430,7 +5430,7 @@
     <reputation>-40</reputation>
     <money min="300" max="500" infinitive="0"/>
 
-    <visual>new\contruch</visual>
+    <visual>equipments\contruch</visual>
     <snd_config>monsters\controller\</snd_config>
     <crouch_type>-1</crouch_type>
 
@@ -5457,7 +5457,7 @@
     <reputation>-40</reputation>
     <money min="300" max="500" infinitive="0"/>
 
-    <visual>new\contruch</visual>
+    <visual>equipments\contruch</visual>
     <snd_config>monsters\controller\</snd_config>
     <crouch_type>-1</crouch_type>
 
@@ -5515,7 +5515,7 @@
     <rank>385</rank>
     <reputation>58</reputation>
 
-    <visual>inv\stalk_tunnel</visual>
+    <visual>actors\stalk_tunnel</visual>
     <snd_config>characters_voice\human_01\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
     <supplies>
@@ -5545,7 +5545,7 @@
     <rank>385</rank>
     <reputation>58</reputation>
 
-    <visual>inv\stalk_tunnel</visual>
+    <visual>actors\stalk_tunnel</visual>
     <snd_config>characters_voice\human_01\stalker\</snd_config>
     <crouch_type>-1</crouch_type>
     <supplies>

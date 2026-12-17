@@ -13,6 +13,11 @@ local function on_take(obj, sobj)
         db.actor:give_info_portion("korona_est")
 		local snd_obj = xr_sound.get_safe_sound_object([[zwuk\mandra]])
 		snd_obj:play(db.actor, 0, sound_object.s2d)
+
+	elseif obj:name() == "predbannik_wpn_bm16_0002" then
+        ogse.make_suicide(db.actor)
+		local snd_obj = xr_sound.get_safe_sound_object([[zwuk\walther]])
+		snd_obj:play(db.actor, 0, sound_object.s2d)
 		
     elseif obj:section() == "wpn_coltm45a1" and db.actor:dont_has_info("smith_razgovor_start") then
         db.actor:give_info_portion("smith_razgovor_start")

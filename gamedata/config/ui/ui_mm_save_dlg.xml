@@ -17,10 +17,10 @@
 		<texture>ui\ui_mm_newspaper</texture>
 	</newspaper_video>
 	
-	<form x="415" y="168" width="560" height="460">
+	<form x="415" y="168" width="540" height="470">
 		<_texture>ui\ui_options_menu_static</_texture>
 		<_texture_offset x="-29" y="-19"/>
-		<texture>ui_menu_options_dlg</texture>
+		<texture>ui\ui_menu_options</texture>
 		
 		<caption x="65" y="10" width="500" height="25" complex_mode="0">
 			<text font="graffiti22" r="184" g="168" b="131">ui_mm_save_game</text>
