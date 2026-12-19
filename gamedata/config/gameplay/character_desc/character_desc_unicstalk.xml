@@ -1636,6 +1636,8 @@
     <actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
     <actor_dialog>max_dialog_labirint1</actor_dialog>
     <actor_dialog>max_dialog_labirint2</actor_dialog>    
+    <actor_dialog>shurup_dezertir_dialog_est</actor_dialog>
+    <actor_dialog>shurup_dezertir_dialog</actor_dialog>
 #include "gameplay\character_criticals.xml"
 #include "gameplay\character_dialogs.xml"        
 </specific_character>
@@ -1780,6 +1782,8 @@
     <actor_dialog>dezertir_car_dialog</actor_dialog>
     <actor_dialog>mil_trader_repair</actor_dialog>
     <actor_dialog>shurup_change</actor_dialog>
+    <actor_dialog>shurup_raciya_dialog_est</actor_dialog>
+    <actor_dialog>shurup_raciya_dialog</actor_dialog>
     <start_dialog>hello_dialog</start_dialog>
     <actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
         #include "gameplay\character_criticals.xml"

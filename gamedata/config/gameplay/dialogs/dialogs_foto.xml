@@ -7045,3 +7045,107 @@
         </phrase>
     </phrase_list>
 </dialog>
+<dialog id="shurup_raciya_dialog">
+    <has_info>prom_desant_done</has_info>
+    <dont_has_info>shurup_raciya_start</dont_has_info>
+    <phrase_list>
+        <phrase id="0">
+            <text>shurup_raciya_dialog_0</text>
+            <next>1</next>
+        </phrase>
+        <phrase id="1">
+            <text>shurup_raciya_dialog_1</text>
+            <next>2</next>
+            <next>3</next>
+        </phrase>
+        <phrase id="2">
+            <text>shurup_raciya_dialog_2</text>
+            <give_info>shurup_raciya_start</give_info>
+        </phrase>
+        <phrase id="3">
+            <text>shurup_raciya_dialog_3</text>
+        </phrase>
+    </phrase_list>
+</dialog>
+
+<dialog id="shurup_raciya_dialog_est">
+    <precondition>fotograf.check_shurup_raciya</precondition>
+    <has_info>shurup_raciya_start</has_info>
+    <dont_has_info>shurup_raciya_done</dont_has_info>
+    <phrase_list>
+        <phrase id="0">
+            <text>shurup_raciya_dialog_est_0</text>
+            <next>1</next>
+        </phrase>
+        <phrase id="1">
+            <text>shurup_raciya_dialog_est_1</text>
+            <give_info>shurup_raciya_done</give_info>
+            <action>fotograf.shurup_raciya_nagrada</action>
+        </phrase>
+    </phrase_list>
+</dialog>
+
+<dialog id="shurup_dezertir_dialog">
+    <has_info>shurup_raciya_done</has_info>
+    <dont_has_info>shurup_dezertir_start</dont_has_info>
+    <phrase_list>
+        <phrase id="0">
+            <text>shurup_dezertir_dialog_0</text>
+            <next>1</next>
+        </phrase>
+        <phrase id="1">
+            <text>shurup_dezertir_dialog_1</text>
+            <next>2</next>
+            <next>3</next>
+        </phrase>
+        <phrase id="2">
+            <text>shurup_dezertir_dialog_2</text>
+            <give_info>shurup_dezertir_start</give_info>
+        </phrase>
+        <phrase id="3">
+            <text>shurup_dezertir_dialog_3</text>
+        </phrase>
+    </phrase_list>
+</dialog>
+
+<dialog id="shurup_dezertir_dialog_est">
+    <has_info>shurup_dezertir_start</has_info>
+    <has_info>shurup_dezertir_escort</has_info>
+    <dont_has_info>shurup_dezertir_done</dont_has_info>
+    <phrase_list>
+        <phrase id="0">
+            <text>shurup_dezertir_dialog_est_0</text>
+            <next>1</next>
+        </phrase>
+        <phrase id="1">
+            <text>shurup_dezertir_dialog_est_1</text>
+            <give_info>shurup_dezertir_done</give_info>
+            <action>fotograf.shurup_dezertir_nagrada</action>
+        </phrase>
+    </phrase_list>
+</dialog>
+
+<dialog id="shurup_dezertir_dez_dialog">
+    <has_info>shurup_dezertir_start</has_info>
+    <dont_has_info>shurup_dezertir_talk</dont_has_info>
+    <phrase_list>
+        <phrase id="0">
+            <text>shurup_dezertir_dez_dialog_0</text>
+            <next>1</next>
+        </phrase>
+        <phrase id="1">
+            <text>shurup_dezertir_dez_dialog_1</text>
+            <next>2</next>
+            <next>3</next>
+        </phrase>
+        <phrase id="2">
+            <text>shurup_dezertir_dez_dialog_2</text>
+            <give_info>shurup_dezertir_talk</give_info>
+            <give_info>shurup_dezertir_escort</give_info>
+            <action>chetkiu.dez_mask_teleport_promzone</action>
+        </phrase>
+        <phrase id="3">
+            <text>shurup_dezertir_dez_dialog_3</text>
+        </phrase>
+    </phrase_list>
+</dialog>

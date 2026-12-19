@@ -1978,3 +1978,34 @@
 <string id="zapadlo_case_obj_06">
     <text>Встретиться с Дедом Западло</text>
 </string>
+<string id="shurup_raciya_task">
+    <text>Найти военную рацию</text>
+</string>
+
+<string id="shurup_raciya_obj_01">
+    <text>Найти военного связиста</text>
+</string>
+
+<string id="shurup_raciya_obj_02">
+    <text>Принести рацию Шурупу</text>
+</string>
+
+<string id="shurup_dezertir_task">
+    <text>Проводить дезертира до базы</text>
+</string>
+
+<string id="shurup_dezertir_obj_01">
+    <text>Поговорить с дезертиром в деревне</text>
+</string>
+
+<string id="shurup_dezertir_obj_02">
+    <text>Сопроводить дезертира до базы</text>
+</string>
+
+<string id="shurup_dezertir_obj_03">
+    <text>Доложить Максу</text>
+</string>
+
+<string id="max_sms">
+    <text>Это Макс. Дело появилось, жду тебя.</text>
+</string>

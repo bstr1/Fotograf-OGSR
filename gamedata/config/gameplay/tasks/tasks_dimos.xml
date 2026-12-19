@@ -1532,6 +1532,55 @@
      </objective>
 </game_task>
 
+<game_task id="shurup_raciya">
+     <title>shurup_raciya_task</title>
+     <objective>
+          <text>shurup_raciya_task</text>
+          <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <infoportion_complete>shurup_raciya_done</infoportion_complete>
+     </objective>
+     <objective>
+          <text>shurup_raciya_obj_01</text>
+          <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <map_location_type hint="Военный-связист">blue_location</map_location_type>
+          <object_story_id>svyazist_trup</object_story_id>
+          <infoportion_complete>shurup_raciya_have</infoportion_complete>
+     </objective>
+     <objective>
+          <text>shurup_raciya_obj_02</text>
+          <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <map_location_type hint="Шуруп">blue_location</map_location_type>
+          <object_story_id>shurup</object_story_id>
+          <infoportion_complete>shurup_raciya_done</infoportion_complete>
+     </objective>
+</game_task>
+
+<game_task id="shurup_dezertir">
+     <title>shurup_dezertir_task</title>
+     <objective>
+          <text>shurup_dezertir_task</text>
+          <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <infoportion_complete>shurup_dezertir_done</infoportion_complete>
+     </objective>
+     <objective>
+          <text>shurup_dezertir_obj_01</text>
+          <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <infoportion_complete>shurup_dezertir_talk</infoportion_complete>
+     </objective>
+     <objective>
+          <text>shurup_dezertir_obj_02</text>
+          <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <infoportion_complete>shurup_dezertir_escort</infoportion_complete>
+     </objective>
+     <objective>
+          <text>shurup_dezertir_obj_03</text>
+          <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <map_location_type hint="Макс">blue_location</map_location_type>
+          <object_story_id>max</object_story_id>
+          <infoportion_complete>shurup_dezertir_done</infoportion_complete>
+     </objective>
+</game_task>
+
 <game_task id="voronin_car">
      <title>voronin_car_task</title>
      <objective>

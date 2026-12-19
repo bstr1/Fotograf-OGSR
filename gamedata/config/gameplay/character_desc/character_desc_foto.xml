@@ -1068,6 +1068,35 @@
     <actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
 </specific_character>
 
+<!--svyazist_trup-->
+<specific_character id="svyazist_trup" team_default = "1">
+    <name>GENERATE_NAME_sergeant</name>
+    <icon>ui_npc_u_soldier_spetsnaz</icon>
+    <map_icon x="2" y="2"></map_icon>
+    <bio>sim_soldier_specnaz_bio</bio>
+
+    <class>svyazist_trup</class>
+    <community>military</community>
+    <terrain_sect>stalker_military_terrain</terrain_sect>
+
+    <rank>490</rank>
+    <reputation>-70</reputation>
+
+    <visual>actors\soldier\soldier_spetsnaz</visual>
+    <snd_config>characters_voice\human_01\military\</snd_config>
+    <crouch_type>0</crouch_type>
+
+    <supplies>
+            [spawn] \n
+            wpn_ak74u \n
+            ammo_5.45x39_fmj \n
+            raciya_shurup \n
+            medkit_army
+    </supplies>
+
+    <start_dialog>hello_dialog</start_dialog>
+</specific_character>
+
 <!--haron_new-->
 <specific_character id="haron_new" team_default = "1">
     <name>Харон</name>
@@ -3530,7 +3559,7 @@
 <!--dezertir_05-->
 <specific_character id="dezertir_05" team_default = "1">
     <name>GENERATE_NAME_stalker</name>
-    <icon>ui_npc_u_stalker_sv_rukzak_3_1</icon>
+    <icon>ui_npc_u_stalker_sv_nauchniy</icon>
     <map_icon x="5" y="0"></map_icon>
     <bio>mil_Svoboda_sniper_bio</bio>
 
@@ -3542,7 +3571,7 @@
     <reputation>75</reputation>
     <money min="6900" max="7200" infinitive="0"/>
 
-    <visual>actors\svoboda\stalker_sv_rukzak_3_1</visual>
+    <visual>actors\svoboda\stalker_sv_nauchniy</visual>
     <snd_config>characters_voice\human_02\freedom\</snd_config>
     <crouch_type>-1</crouch_type>
 
@@ -3771,6 +3800,7 @@
     <actor_dialog>dezertir_plan_dialog_est</actor_dialog>
     <actor_dialog>dezertir_plan_dialog</actor_dialog>
     <actor_dialog>dezertir_oblom_dialog</actor_dialog>
+    <actor_dialog>shurup_dezertir_dez_dialog</actor_dialog>
     <start_dialog>hello_dialog</start_dialog>
     <actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>        
 #include "gameplay\character_criticals.xml"    

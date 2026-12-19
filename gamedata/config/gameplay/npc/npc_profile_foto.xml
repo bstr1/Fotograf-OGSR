@@ -310,6 +310,10 @@
     <class>wulf_trup</class>
 </character>
 
+<character id="svyazist_trup">
+    <class>svyazist_trup</class>
+</character>
+
 <character id="trup_x16">
     <class>trup_x16</class>
 </character>

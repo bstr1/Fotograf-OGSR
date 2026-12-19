@@ -20,9 +20,9 @@ function off_corpses()
             if ((IsStalker(obj) or IsMonster(obj)) and not obj:alive() and npc_name ~= "cat_trup1" and npc_name ~=
                 "cat_trup2" and npc_name ~= "cat_trup3" and npc_name ~= "maroder_trup" and npc_name ~= "lavrov_trup" and
                 npc_name ~= "hunter_trup" and npc_name ~= "ivanov_trup" and npc_name ~= "trup_x18" and npc_name ~=
-                "trup_x16" and npc_name ~= "trup_x10" and npc_name ~= "wulf_trup") then
+                "trup_x16" and npc_name ~= "trup_x10" and npc_name ~= "wulf_trup" and npc_name ~= "svyazist_trup") then
                 if posobj:distance_to(actorpos) > dist_to_corpses then
-                    if obj.m_story_id > 9716 then
+                    if obj.m_story_id > 9717 then
                         table.insert(tabl_corpses, obj)
                     else
                         table.insert(tabl_corpses_9510, obj)
@@ -164,6 +164,7 @@ function item_found(corps)
                     string.find(item_name, "_m1") or
                     string.find(item_name, "_m2") or string.find(item_name, "mutant_") or string.find(item_name, "af_") or
                     string.find(item_name, "diplomat") or string.find(item_name, "sak_") or
+                    string.find(item_name, "raciya_shurup") or
                     string.find(item_name, "_book") then
                     return true
                 end

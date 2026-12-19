@@ -108,6 +108,15 @@
 <info_portion id="dezertir_flesh_dialog_have"></info_portion>
 <info_portion id="dezertir_flesh_dialog_done"></info_portion>
 
+<info_portion id="shurup_raciya_start">
+    <task>shurup_raciya</task>
+    <action>fotograf.shurup_raciya_spawn</action>
+</info_portion>
+<info_portion id="shurup_raciya_have"></info_portion>
+<info_portion id="shurup_raciya_done">
+	<action>fotograf.max_sms</action>
+</info_portion>
+
 <info_portion id="main_task_info">
     <task>main_task</task>
 </info_portion>
@@ -986,7 +995,6 @@
 <info_portion id="peshera_code_door_unlocked4"></info_portion>
 
 <info_portion id="saharov_speech1"></info_portion>
-<info_portion id="saharov_speech2"></info_portion>
 
 <info_portion id="swamp_road"></info_portion>
 <info_portion id="road_swamp"></info_portion>
@@ -1007,6 +1015,7 @@
 
 <info_portion id="doctor_nach_dialog_start">
     <task>lavrov_iskat</task>
+    <action>fotograf.lavrov_spawn_monsters</action>
 </info_portion>
 
 <info_portion id="lavrov_pda_have">
@@ -2062,3 +2071,10 @@
 <info_portion id="krysolov_dogovoril"></info_portion>
 <info_portion id="kaimanov_dogovoril"></info_portion>
 <info_portion id="lazarev_dogovoril"></info_portion>
+
+<info_portion id="shurup_dezertir_start">
+    <task>shurup_dezertir</task>
+</info_portion>
+<info_portion id="shurup_dezertir_talk"></info_portion>
+<info_portion id="shurup_dezertir_escort"></info_portion>
+<info_portion id="shurup_dezertir_done"></info_portion>
