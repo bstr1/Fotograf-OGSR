@@ -69,7 +69,6 @@ local sect_alias = {
         m_controller_old_fat = "controller_weak",
         controller_babka = "controller_weak",
         controller_tubeman = "controller_weak",
-        electro_chimera = "controller_weak",
         elektro_chimera = "controller_weak",
         vypolzen = "controller_weak",
         zombie_z = "zombie_weak",

@@ -39,7 +39,7 @@ local simMaxCount = {
   boar_weak = 52, boar_normal = 38, boar_strong = 27,
   dog_weak = 53, dog_normal = 126, dog_strong = 130, dog_black = 80, dog_new = 62, 
   cat_weak = 52, cat_normal = 64, cat_strong = 48, cat_blood = 58, cat_black = 48,  
-  chimera_weak = 16, chimera_normal = 40, chimera_strong = 32, electro_chimera = 38,
+  chimera_weak = 16, chimera_normal = 40, chimera_strong = 32, elektro_chimera = 38,
   pseudodog_weak = 59, pseudodog_normal = 80, pseudodog_strong = 60,
   psy_dog_weak = 15, psy_dog_normal = 15, psy_dog_strong = 15,
   zombie_weak = 61, zombie_normal = 50, zombie_strong = 35, zombie_z = 120, 
