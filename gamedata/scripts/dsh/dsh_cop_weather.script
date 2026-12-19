@@ -1352,6 +1352,9 @@ function WeatherManager:on_update()
     if ogse_sleep_mgr.is_sleep_active() then
         return
     end
+    if db.actor and db.actor:has_info("parallel_mg") then
+        return
+    end
     self:update()
     local dt = self.next_update:diffSec(game.get_game_time())
     local sleep = math.floor(dt / level.get_time_factor() * 1000)

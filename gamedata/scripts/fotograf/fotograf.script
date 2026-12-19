@@ -192,8 +192,6 @@ local function on_first_update()
     end
 end
 
-local next_shurup_dezertir_check = 0
-
 function start_fotograf()
     if db.actor then
 
@@ -1483,26 +1481,26 @@ function pda_lukash_otdal(first_speaker, second_speaker)
 end
 
 function spawn_shurup_boyci()
-    spawn_patrol("dezertir_ataka01", "dezertir_ataka01_walk")
-    spawn_patrol("dezertir_ataka02", "dezertir_ataka02_walk")
-    spawn_patrol("dezertir_ataka03", "dezertir_ataka03_walk")
-    spawn_patrol("dezertir_ataka04", "dezertir_ataka04_walk")
-    spawn_patrol("dezertir_ataka05", "dezertir_ataka05_walk")
-    spawn_patrol("dezertir_ataka06", "dezertir_ataka06_walk")
+    spawn_patrol("dezertir_ataka01", "prom_pazuhavyhod")
+    spawn_patrol("dezertir_ataka02", "prom_pazuhavyhod")
+    spawn_patrol("dezertir_ataka03", "prom_pazuhavyhod")
+    spawn_patrol("dezertir_ataka04", "prom_pazuhavyhod")
+    spawn_patrol("dezertir_ataka05", "prom_poslekuchi3")
+    spawn_patrol("dezertir_ataka06", "prom_poslekuchi3")
 end
 
 function spawn_shurup_boyci2()
-    spawn_patrol("dezertir_ataka07", "dezertir_ataka07_walk")
-    spawn_patrol("dezertir_ataka08", "dezertir_ataka08_walk")
+    spawn_patrol("dezertir_ataka07", "prom_poslekuchi3")
+    spawn_patrol("dezertir_ataka08", "prom_poslekuchi3")
 end
 
 function spawn_prom_desant1()
-    spawn_patrol("prom_desant1", "promz_angar_stalker_smart_guard_1_walk")
-    spawn_patrol("prom_desant2", "promz_angar_stalker_smart_guard_1_walk")
-    spawn_patrol("prom_desant3", "promz_angar_stalker_smart_guard_1_walk")
-    spawn_patrol("prom_desant4", "promz_angar_stalker_smart_guard_1_walk")
-    spawn_patrol("prom_desant5", "promz_angar_stalker_smart_guard_1_walk")
-    spawn_patrol("prom_desant6", "promz_angar_stalker_smart_guard_1_walk")
+    spawn_patrol("prom_desant1", "promz_angar_stalker_smart_guard_2_look")
+    spawn_patrol("prom_desant2", "promz_angar_stalker_smart_guard_2_look")
+    spawn_patrol("prom_desant3", "promz_angar_stalker_smart_guard_2_look")
+    spawn_patrol("prom_desant4", "promz_angar_stalker_smart_guard_2_look")
+    spawn_patrol("prom_desant5", "promz_angar_stalker_smart_guard_2_look")
+    spawn_patrol("prom_desant6", "promz_angar_stalker_smart_guard_2_look")
 end
 
 function spawn_prom_desant2()
@@ -2797,7 +2795,7 @@ function wulf_case_have()
 end
 
 function wulf_case_otdal(first_speaker, second_speaker)
-    dialogs.relocate_item_section(first_speaker, "wulf_case", "out", 2)
+    dialogs.relocate_item_section(first_speaker, "wulf_case", "out", 1)
     dialogs.relocate_item_section(second_speaker, "filin_pribor", "in", 1)
 end
 

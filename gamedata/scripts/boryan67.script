@@ -1309,6 +1309,18 @@ end
 
 -- второй обмен
 function shpak_transfer_2(first_speaker, second_speaker)
+    local sobj = alife():story_object(story_ids.shpak)
+    if sobj then
+        local obj = level.object_by_id(sobj.id)
+        if obj then
+            ogse.spawn_item_in_inv("wpn_vintorez", obj)
+            ogse.spawn_item_in_inv("ammo_9x39_pab9", obj)
+            local item = obj:object("wpn_vpo101")
+            if item then
+                alife():release(alife():object(item:id()), true)
+            end
+        end
+    end
     dialogs.relocate_item_section(second_speaker, "wpn_vintorez", "out", 1)
     dialogs.relocate_item_section(second_speaker, "wpn_rpg7", "in")
     dialogs.relocate_item_section(second_speaker, "ammo_og-7b", "in", 5)
