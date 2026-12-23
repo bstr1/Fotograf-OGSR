@@ -3658,6 +3658,18 @@ function shurup_dezertir_nagrada(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "wpn_usp_nimble", "in", 1)
 end
 
+-- Лесная тварь квест Лесник
+function lesnik_tvar_spawn()
+    local obj = alife_create("lesnik_tvar_krovosos", "aver", vector():set(61.256, -44.177, 241.773))
+    if obj then
+        alife():assign_story_id(obj.id, story_ids.bloodsucker_shape)
+    end
+end
+
+function lesnik_tvar_nagrada(first_speaker, second_speaker)
+    dialogs.relocate_item_section(second_speaker, "nebo_scientific_outfit", "in", 1)
+end
+
 function create_spynet_restr()
     local sobj = alife():create("space_restrictor", vector():set(21.637, 42.499, 7.597), 5031, 1378)
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\spynet_restr.ltx"
@@ -4517,6 +4529,36 @@ end
 
 function info_received()
     ogse.send_tip("", game.translate_string("st_found_new_pda"), 0, 10, "gen_info")
+end
+
+function shurup_nabeg_spawn()
+    for i = 1, 6 do
+        spawn_patrol("shurup_nabeg_exo_" .. i, "dezertir_ataka08_look")
+        spawn_patrol("shurup_nabeg_master_" .. i, "prom_boloto")
+        spawn_patrol("shurup_nabeg_veteran_" .. i, "shurup_nabeg_spawn_3")
+    end
+end
+
+function shurup_nabeg_have(task, info)
+    if db.actor and db.actor:has_info("shurup_nabeg_dead_01") and
+        db.actor:has_info("shurup_nabeg_dead_02") and db.actor:has_info("shurup_nabeg_dead_03") and
+        db.actor:has_info("shurup_nabeg_dead_04") and db.actor:has_info("shurup_nabeg_dead_05") and
+        db.actor:has_info("shurup_nabeg_dead_06") and db.actor:has_info("shurup_nabeg_dead_07") and
+        db.actor:has_info("shurup_nabeg_dead_08") and db.actor:has_info("shurup_nabeg_dead_09") and
+        db.actor:has_info("shurup_nabeg_dead_10") and db.actor:has_info("shurup_nabeg_dead_11") and
+        db.actor:has_info("shurup_nabeg_dead_12") and db.actor:has_info("shurup_nabeg_dead_13") and
+        db.actor:has_info("shurup_nabeg_dead_14") and db.actor:has_info("shurup_nabeg_dead_15") and
+        db.actor:has_info("shurup_nabeg_dead_16") and db.actor:has_info("shurup_nabeg_dead_17") and
+        db.actor:has_info("shurup_nabeg_dead_18") then
+        return db.actor:give_info_portion("shurup_nabeg_have")
+    end
+    return false
+end
+
+function shurup_nabeg_nagrada(first_speaker, second_speaker)
+    dialogs.relocate_item_section(second_speaker, "wpn_fn2000", "in", 1)
+    dialogs.relocate_item_section(second_speaker, "vodka", "in", 5)
+    dialogs.relocate_item_section(second_speaker, "medkit_army", "in", 3)
 end
 
 function attach(sm)

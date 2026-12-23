@@ -352,3 +352,25 @@
           <infoportion_complete>utug_sdal</infoportion_complete>
      </objective>
 </game_task>
+
+<game_task id="lesnik_tvar">
+     <title>lesnik_tvar_task</title>
+     <objective>
+          <text>lesnik_tvar_task</text>
+          <icon>ui_iconsTotal_lesn</icon>
+          <article>lesnik_tvar_poisk</article>
+          <infoportion_complete>lesnik_tvar_done</infoportion_complete>
+     </objective>
+     <objective>
+          <text>lesnik_tvar_obj_01</text>
+          <map_location_type hint="Лесная тварь">red_location</map_location_type>
+          <object_story_id>bloodsucker_shape</object_story_id>
+          <infoportion_complete>lesnik_tvar_have</infoportion_complete>
+     </objective>
+     <objective>
+          <text>lesnik_tvar_obj_02</text>
+          <map_location_type hint="Лесник">blue_location</map_location_type>
+          <object_story_id>lesnik</object_story_id>
+          <infoportion_complete>lesnik_tvar_done</infoportion_complete>
+     </objective>
+</game_task>

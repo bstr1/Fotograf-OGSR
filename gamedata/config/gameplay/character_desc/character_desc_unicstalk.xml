@@ -1784,6 +1784,8 @@
     <actor_dialog>shurup_change</actor_dialog>
     <actor_dialog>shurup_raciya_dialog_est</actor_dialog>
     <actor_dialog>shurup_raciya_dialog</actor_dialog>
+    <actor_dialog>shurup_nabeg_dialog_est</actor_dialog>
+    <actor_dialog>shurup_nabeg_dialog</actor_dialog>
     <start_dialog>hello_dialog</start_dialog>
     <actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
         #include "gameplay\character_criticals.xml"
@@ -2954,4 +2956,109 @@
     <start_dialog>hello_dialog</start_dialog>
     <actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
 
+</specific_character>
+
+<!--shurup_nabeg_exo-->
+<specific_character id="shurup_nabeg_exo" team_default = "1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_npc_u_stalker_bandit_exoskeleton</icon>
+    <map_icon x="3" y="2"></map_icon>
+    <bio>val_bandit_general_bio</bio>
+
+    <class>shurup_nabeg_exo</class>
+    <community>killer</community>
+    <terrain_sect>stalker_terrain</terrain_sect>
+
+    <rank>583</rank>
+    <reputation>-135</reputation>
+    <money min="2800" max="3500" infinitive="0"/>
+
+    <visual>actors\maroder_exo</visual>
+    <snd_config>characters_voice\human_02\bandit\</snd_config>
+    <crouch_type>1</crouch_type>
+    <supplies>
+            [spawn] \n
+            wpn_groza \n
+            ammo_9x39_pab9 = 2 \n
+            medkit_army = 1 \n
+            device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+    </supplies>
+
+    <start_dialog>hello_dialog</start_dialog>
+    <actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
+#include "gameplay\character_criticals.xml"
+#include "gameplay\character_dialogs.xml"
+</specific_character>
+
+<!--shurup_nabeg_master-->
+<specific_character id="shurup_nabeg_master" team_default = "1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_npc_u_stalker_bandit_master</icon>
+    <map_icon x="3" y="2"></map_icon>
+    <bio>val_bandit_general_bio</bio>
+
+    <class>shurup_nabeg_master</class>
+    <community>killer</community>
+    <terrain_sect>stalker_terrain</terrain_sect>
+
+    <rank>583</rank>
+    <reputation>-135</reputation>
+    <money min="2800" max="3500" infinitive="0"/>
+
+    <visual>actors\bandit\stalker_bandit_master</visual>
+    <snd_config>characters_voice\human_03\bandit\</snd_config>
+    <crouch_type>1</crouch_type>
+    <supplies>
+            [spawn] \n
+            wpn_val \n
+            ammo_9x39_pab9 = 2 \n
+            medkit_army = 1 \n
+            device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+    </supplies>
+
+    <start_dialog>hello_dialog</start_dialog>
+    <actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
+#include "gameplay\character_criticals.xml"
+#include "gameplay\character_dialogs.xml"
+</specific_character>
+
+<!--shurup_nabeg_veteran-->
+<specific_character id="shurup_nabeg_veteran" team_default = "1">
+    <name>GENERATE_NAME_bandit</name>
+    <icon>ui_npc_u_stalker_bandit_veteran</icon>
+    <map_icon x="3" y="2"></map_icon>
+    <bio>val_bandit_general_bio</bio>
+
+    <class>shurup_nabeg_veteran</class>
+    <community>killer</community>
+    <terrain_sect>stalker_terrain</terrain_sect>
+
+    <rank>483</rank>
+    <reputation>-135</reputation>
+    <money min="2500" max="2800" infinitive="0"/>
+
+    <visual>actors\bandit\stalker_bandit_veteran</visual>
+    <snd_config>characters_voice\human_02\bandit\</snd_config>
+    <crouch_type>1</crouch_type>
+    <supplies>
+            [spawn] \n
+            wpn_vihr \n
+            ammo_9x39_pab9 = 2 \n
+            medkit_army = 1 \n
+            device_torch \n
+#include "gameplay\character_items.xml" \n
+#include "gameplay\character_drugs.xml" \n
+#include "gameplay\character_food.xml"
+    </supplies>
+
+    <start_dialog>hello_dialog</start_dialog>
+    <actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
+#include "gameplay\character_criticals.xml"
+#include "gameplay\character_dialogs.xml"
 </specific_character>

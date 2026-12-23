@@ -7149,3 +7149,100 @@
         </phrase>
     </phrase_list>
 </dialog>
+
+<dialog id="shurup_nabeg_dialog">
+    <has_info>dezertir_car_dialog_done</has_info>
+    <dont_has_info>shurup_nabeg_start</dont_has_info>
+    <phrase_list>
+        <phrase id="0">
+            <text>shurup_nabeg_dialog_0</text>
+            <next>1</next>
+        </phrase>
+        <phrase id="1">
+            <text>shurup_nabeg_dialog_1</text>
+            <next>2</next>
+        </phrase>
+        <phrase id="2">
+            <text>shurup_nabeg_dialog_2</text>
+            <next>3</next>
+        </phrase>
+        <phrase id="3">
+            <text>shurup_nabeg_dialog_3</text>
+            <next>4</next>
+            <next>5</next>
+        </phrase>
+        <phrase id="4">
+            <text>shurup_nabeg_dialog_4</text>
+            <give_info>shurup_nabeg_start</give_info>
+        </phrase>
+        <phrase id="5">
+            <text>shurup_nabeg_dialog_5</text>
+        </phrase>
+    </phrase_list>
+</dialog>
+
+<dialog id="shurup_nabeg_dialog_est">
+    <has_info>shurup_nabeg_start</has_info>
+    <has_info>shurup_nabeg_have</has_info>
+    <dont_has_info>shurup_nabeg_done</dont_has_info>
+    <phrase_list>
+        <phrase id="0">
+            <text>shurup_nabeg_dialog_est_0</text>
+            <next>1</next>
+        </phrase>
+        <phrase id="1">
+            <text>shurup_nabeg_dialog_est_1</text>
+            <give_info>shurup_nabeg_done</give_info>
+            <action>fotograf.shurup_nabeg_nagrada</action>
+        </phrase>
+    </phrase_list>
+</dialog>
+
+<dialog id="ded_tvar_dialog">
+    <has_info>ded_start_dialog_start</has_info>
+    <has_info>ded_dialog_2_done</has_info>
+    <dont_has_info>lesnik_tvar_start</dont_has_info>
+    <phrase_list>
+        <phrase id="0">
+            <text>ded_tvar_dialog_0</text>
+            <next>1</next>
+        </phrase>
+        <phrase id="1">
+            <text>ded_tvar_dialog_1</text>
+            <next>2</next>
+        </phrase>
+        <phrase id="2">
+            <text>ded_tvar_dialog_2</text>
+            <next>3</next>
+        </phrase>
+        <phrase id="3">
+            <text>ded_tvar_dialog_3</text>
+            <next>4</next>
+            <next>5</next>
+        </phrase>
+        <phrase id="4">
+            <text>ded_tvar_dialog_4</text>
+            <give_info>lesnik_tvar_start</give_info>
+        </phrase>
+        <phrase id="5">
+            <text>ded_tvar_dialog_5</text>
+        </phrase>
+    </phrase_list>
+</dialog>
+
+<dialog id="ded_tvar_dialog_est">
+    <has_info>lesnik_tvar_start</has_info>
+    <has_info>lesnik_tvar_have</has_info>
+    <dont_has_info>lesnik_tvar_done</dont_has_info>
+    <phrase_list>
+        <phrase id="0">
+            <text>ded_tvar_dialog_est_0</text>
+            <next>1</next>
+        </phrase>
+        <phrase id="1">
+            <text>ded_tvar_dialog_est_1</text>
+            <give_info>lesnik_tvar_done</give_info>
+            <action>fotograf.lesnik_tvar_nagrada</action>
+        </phrase>
+    </phrase_list>
+</dialog>

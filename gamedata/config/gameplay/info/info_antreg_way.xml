@@ -2054,6 +2054,12 @@
 <info_portion id="ded_nastoyka">
     <task>nastoyka_les</task>
 </info_portion>
+<info_portion id="lesnik_tvar_start">
+    <task>lesnik_tvar</task>
+    <action>fotograf.lesnik_tvar_spawn</action>
+</info_portion>
+<info_portion id="lesnik_tvar_have"></info_portion>
+<info_portion id="lesnik_tvar_done"></info_portion>
 <!-- Лабиринт Макса -->
 <info_portion id="max_no_entrance"></info_portion>
 <info_portion id="max_no_exit"></info_portion>
@@ -2078,3 +2084,31 @@
 <info_portion id="shurup_dezertir_talk"></info_portion>
 <info_portion id="shurup_dezertir_escort"></info_portion>
 <info_portion id="shurup_dezertir_done"></info_portion>
+
+<info_portion id="pentagramm_04"></info_portion>
+
+<info_portion id="shurup_nabeg_start">
+    <task>shurup_nabeg</task>
+    <action>fotograf.shurup_nabeg_spawn</action>
+</info_portion>
+<info_portion id="shurup_nabeg_have"></info_portion>
+<info_portion id="shurup_nabeg_done"></info_portion>
+
+<info_portion id="shurup_nabeg_dead_01"></info_portion>
+<info_portion id="shurup_nabeg_dead_02"></info_portion>
+<info_portion id="shurup_nabeg_dead_03"></info_portion>
+<info_portion id="shurup_nabeg_dead_04"></info_portion>
+<info_portion id="shurup_nabeg_dead_05"></info_portion>
+<info_portion id="shurup_nabeg_dead_06"></info_portion>
+<info_portion id="shurup_nabeg_dead_07"></info_portion>
+<info_portion id="shurup_nabeg_dead_08"></info_portion>
+<info_portion id="shurup_nabeg_dead_09"></info_portion>
+<info_portion id="shurup_nabeg_dead_10"></info_portion>
+<info_portion id="shurup_nabeg_dead_11"></info_portion>
+<info_portion id="shurup_nabeg_dead_12"></info_portion>
+<info_portion id="shurup_nabeg_dead_13"></info_portion>
+<info_portion id="shurup_nabeg_dead_14"></info_portion>
+<info_portion id="shurup_nabeg_dead_15"></info_portion>
+<info_portion id="shurup_nabeg_dead_16"></info_portion>
+<info_portion id="shurup_nabeg_dead_17"></info_portion>
+<info_portion id="shurup_nabeg_dead_18"></info_portion>

@@ -1613,16 +1613,28 @@
      </objective>
      <objective>
           <text>perehod_dyshlo_obj_02</text>
+          <map_location_type hint="Генерал Воронин">blue_location</map_location_type>
+          <object_story_id>komandir_voronin</object_story_id>
+          <infoportion_complete>voronin_dyshlo_dialog_start</infoportion_complete>
+     </objective>
+     <objective>
+          <text>perehod_dyshlo_obj_03</text>
+          <map_location_type hint="Профессор Сахаров">blue_location</map_location_type>
+          <object_story_id>uchen_saharov</object_story_id>
+          <infoportion_complete>saharov_dyshlo_dialog_start</infoportion_complete>
+     </objective>
+     <objective>
+          <text>perehod_dyshlo_obj_04</text>
           <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
           <infoportion_complete>lch_aver_dyshlo</infoportion_complete>
      </objective>
      <objective>
-          <text>perehod_dyshlo_obj_03</text>
+          <text>perehod_dyshlo_obj_05</text>
           <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
           <infoportion_complete>lch_dyshlo_aver</infoportion_complete>
      </objective>
      <objective>
-          <text>perehod_dyshlo_obj_04</text>
+          <text>perehod_dyshlo_obj_06</text>
           <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
           <map_location_type hint="Полковник Браун">blue_location</map_location_type>
           <object_story_id>brown_dva</object_story_id>
@@ -1770,5 +1782,27 @@
           <infoportion_complete>pashka_one_dialog_done</infoportion_complete>
           <map_location_type hint="Пашка">blue_location</map_location_type>
           <object_story_id>pashka</object_story_id>
+     </objective>
+</game_task>
+
+<game_task id="shurup_nabeg">
+     <title>shurup_nabeg_task</title>
+     <objective>
+          <text>shurup_nabeg_task</text>
+          <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <infoportion_complete>shurup_nabeg_done</infoportion_complete>
+     </objective>
+     <objective>
+          <text>shurup_nabeg_obj_01</text>
+          <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <function_complete>fotograf.shurup_nabeg_have</function_complete>
+          <infoportion_set_complete>shurup_nabeg_have</infoportion_set_complete>
+     </objective>
+     <objective>
+          <text>shurup_nabeg_obj_02</text>
+          <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <map_location_type hint="Шуруп">blue_location</map_location_type>
+          <object_story_id>shurup</object_story_id>
+          <infoportion_complete>shurup_nabeg_done</infoportion_complete>
      </objective>
 </game_task>

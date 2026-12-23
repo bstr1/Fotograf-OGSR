@@ -322,10 +322,6 @@
     <class>trup_x10</class>
 </character>
 
-<character id="aver_ecolog">
-    <class>aver_ecolog</class>
-</character>
-
 <character id="feldsher">
     <class>feldsher</class>
 </character>
@@ -1324,4 +1320,16 @@
 
 <character id="zombi_tree">
     <class>zombi_tree</class>
+</character>
+
+<character id="shurup_nabeg_exo">
+    <class>shurup_nabeg_exo</class>
+</character>
+
+<character id="shurup_nabeg_master">
+    <class>shurup_nabeg_master</class>
+</character>
+
+<character id="shurup_nabeg_veteran">
+    <class>shurup_nabeg_veteran</class>
 </character>

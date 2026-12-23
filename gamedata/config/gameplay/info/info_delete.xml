@@ -36,11 +36,6 @@
     <action>pentagramm.sms_pentagramm</action> -->
 </info_portion>
 
-<info_portion id="pentagramm_04">
-    <!-- <article>pentagramm_04</article>
-    <action>pentagramm.sms_pentagramm</action> -->
-</info_portion>
-
 <!--level_changer-->
 <info_portion id="level_newtwo"></info_portion>
 <info_portion id="level_newtri"></info_portion>

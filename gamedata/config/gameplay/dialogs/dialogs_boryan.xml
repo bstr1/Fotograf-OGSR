@@ -2406,7 +2406,6 @@
 <dialog id="ded_dialog_1">
     <dont_has_info>ded_dialog_1_done</dont_has_info>
     <has_info>ded_start_dialog_start</has_info>
-    <has_info>krisalov_dudka</has_info>
     <phrase_list>
         <phrase id="0">
             <text>ded_0_0</text>

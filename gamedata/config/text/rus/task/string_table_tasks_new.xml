@@ -1408,14 +1408,22 @@
 </string>
 
 <string id="perehod_dyshlo_obj_02">
-    <text>Найти переход из Леса в колхоз "Червоне Дышло"</text>
+    <text>Поговорить с Ворониным</text>
 </string>
 
 <string id="perehod_dyshlo_obj_03">
-    <text>Найти переход из колхоза "Червоне Дышло" в Лес</text>
+    <text>Поговорить с Сахаровым</text>
 </string>
 
 <string id="perehod_dyshlo_obj_04">
+    <text>Найти переход из Леса в колхоз "Червоне Дышло"</text>
+</string>
+
+<string id="perehod_dyshlo_obj_05">
+    <text>Найти переход из колхоза "Червоне Дышло" в Лес</text>
+</string>
+
+<string id="perehod_dyshlo_obj_06">
     <text>Вернуться к полковнику Брауну</text>
 </string>
 
@@ -2008,4 +2016,28 @@
 
 <string id="max_sms">
     <text>Это Макс. Дело появилось, жду тебя.</text>
+</string>
+
+<string id="shurup_nabeg_task">
+    <text>Защитить ангар от мародёров</text>
+</string>
+
+<string id="shurup_nabeg_obj_01">
+    <text>Защитить ангар от мародёров</text>
+</string>
+
+<string id="shurup_nabeg_obj_02">
+    <text>Вернуться к Шурупу</text>
+</string>
+
+<string id="lesnik_tvar_task">
+    <text>Лесная тварь</text>
+</string>
+
+<string id="lesnik_tvar_obj_01">
+    <text>Уничтожить лесную тварь</text>
+</string>
+
+<string id="lesnik_tvar_obj_02">
+    <text>Вернуться к Леснику</text>
 </string>
