@@ -317,10 +317,12 @@ function add_lchanger_location()
         if obj then
             level.map_add_object_spot(obj.id, "level_changer", "На Испытательный Полигон")
         end
-        obj = sim:story_object(30242)
-        if obj then
-            level.map_add_object_spot(obj.id, "level_changer", "В Лес")
-        end
+        -- bstr: стори ид haron_dva, который был удалён что бы не плодить профиля
+        -- а вот это тогда зачем было сделано?
+        -- obj = sim:story_object(30242)
+        -- if obj then
+        --     level.map_add_object_spot(obj.id, "level_changer", "В Лес")
+        -- end
         obj = sim:story_object(30243)
         if obj then
             level.map_add_object_spot(obj.id, "level_changer", "В Лес")

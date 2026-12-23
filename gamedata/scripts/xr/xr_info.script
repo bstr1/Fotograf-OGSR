@@ -3,36 +3,32 @@
 --	TODO: 
 
 local info_by_community = {
-    stalker = {"stalker_story_10", "stalker_story_14"},
+    stalker = {},
 
-    monolith = {"stalker_story_16", "stalker_story_17", "stalker_story_18", "stalker_story_19", "stalker_story_20"},
+    monolith = {},
 
-    military = {"stalker_story_10"},
+    military = {},
 
-    killer = {"stalker_story_7"},
+    killer = {},
 
     ecolog = {},
 
-    dolg = {"stalker_story_2", "stalker_story_6", "stalker_story_10", "stalker_story_13"},
+    dolg = {},
 
-    freedom = {"stalker_story_3", "stalker_story_9", "stalker_story_10"},
+    freedom = {},
 
-    bandit = {"stalker_story_11"}
+    bandit = {}
 
 }
 
 local info_by_rank = {
     novice = {},
 
-    stalker = {"stalker_story_2", "stalker_story_3", "stalker_story_7", "stalker_story_11", "stalker_story_12",
-               "stalker_story_16", "stalker_story_17", "stalker_story_18", "stalker_story_19", "stalker_story_20"},
+    stalker = {},
 
-    veteran = {"stalker_story_2", "stalker_story_3", "stalker_story_7", "stalker_story_10", "stalker_story_11",
-               "stalker_story_12", "stalker_story_13", "stalker_story_14", "stalker_story_16", "stalker_story_17",
-               "stalker_story_18", "stalker_story_19", "stalker_story_20"},
+    veteran = {},
 
-    master = {"stalker_story_6", "stalker_story_9", "stalker_story_10", "stalker_story_13", "stalker_story_14",
-              "stalker_story_16", "stalker_story_17", "stalker_story_18", "stalker_story_19", "stalker_story_20"}
+    master = {}
 }
 
 function loadInfo(npc, char_ini)
