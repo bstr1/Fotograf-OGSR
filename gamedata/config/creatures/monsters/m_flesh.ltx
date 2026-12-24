@@ -369,8 +369,8 @@ stand_attack_3                           = 0.40, 0.40, 150, 0.0, 0.5, 1.0, -1.0,
 ;*********************************************************************************
 
 [flesh_strong]:m_flesh_e
-visual                                   = monsters\flesh\flesh_strong
-corpse_visual                            = monsters\flesh\flesh_dead
+visual                                   = monsters\flesh\flesh2
+corpse_visual                            = monsters\flesh\flesh2_dead
 icon                                     = ui_npc_monster_flesh_strong
 panic_threshold                          = 0.05
 rank                                     = 801
@@ -445,8 +445,8 @@ bip01_r_finger01
 bip01_l_thigh
 
 [flesh_weak]:m_flesh_e
-visual                                   = monsters\flesh\flesh
-corpse_visual                            = monsters\flesh\flesh_dead
+visual                                   = monsters\flesh\flesh_small
+corpse_visual                            = monsters\flesh\flesh_small_dead
 icon                                     = ui_npc_monster_flesh
 panic_threshold                          = 0.2
 rank                                     = 0
@@ -477,3 +477,20 @@ community                                = flesh
 
 Spawn_Inventory_Item_Section             = mutant_flesh_winch
 Spawn_Inventory_Item_Probability         = 1.0
+
+[flesh_big]:flesh_strong
+visual                                   = monsters\flesh\flesh_big
+corpse_visual                            = monsters\flesh\flesh_big_dead
+
+immunities_sect                          = flesh_immunities_big
+
+[flesh_immunities_big]
+burn_immunity                            = 0.1
+strike_immunity                          = 0.1
+shock_immunity                           = 0.1
+wound_immunity                           = 0.01
+radiation_immunity                       = 0.0
+telepatic_immunity                       = 0.1
+chemical_burn_immunity                   = 0.1
+explosion_immunity                       = 0.06
+fire_wound_immunity                      = 0.06

@@ -12,7 +12,9 @@ local invisible_npc = {
     ["stalker_zub"] = true,
     ["stalker_sniper"] = true,
     ["stalker_new"] = true,
-    ["brityi"] = true
+    ["brityi"] = true,
+    ["strange_killer"] = true,
+    ["irokez_kombez"] = true
 }
 
 local excluded_comms = {

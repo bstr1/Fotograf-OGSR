@@ -85,13 +85,11 @@ local sect_alias = {
         vodyanoy3 = "zombie_strong",
         vodyanoy4 = "zombie_strong",
         vodyanoy5 = "zombie_strong",
-        vodyanoy6 = "zombie_strong",
+        vodyanoy6 = "zombie_strong"
 	--[[ -- алиасы не нужны
 	psy_dog_weak = "psy_dog",
 	psy_dog_normal = "psy_dog",
 	psy_dog_strong = "psy_dog", ]]
-	zombie_trup = "zombie_weak",
-	zombie_trup2 = "zombie_weak"
 }
 
 monster_classes = {

@@ -5914,7 +5914,7 @@
 </specific_character>
 
 <!--dead city family-->
-<specific_character id="petrovige"team_default = "1">
+<specific_character id="petrovige" team_default = "1">
     <name>Сергей Андреевич</name>
     <icon>ui_npc_uchen_11</icon>
     <bio>sim_stalker_general_bio</bio>
@@ -5938,7 +5938,7 @@
     <actor_dialog>dm_help_wounded_medkit_dialog</actor_dialog>
 </specific_character>
 
-<specific_character id="varvara"team_default = "1">
+<specific_character id="varvara" team_default = "1">
     <name>Лидочка</name>
     <icon>ui_npc_uchen_12</icon>
     <bio>sim_stalker_general_bio</bio>

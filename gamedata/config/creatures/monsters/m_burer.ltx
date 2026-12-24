@@ -5,7 +5,7 @@
 [m_burer_e]:monster_base
 SpaceRestrictionSection                  = space_restrictor, zone_mosquito_bald, zone_radioactive
 visual                                   = monsters\burer\burer
-corpse_visual                            = monsters\burer\burer
+corpse_visual                            = monsters\burer\burer_dead
 keep_visual                              = true
 icon                                     = ui_npc_monster_burer
 MaxHealthValue                           = 150 ;range [0..200]
@@ -444,6 +444,8 @@ tele_weapon_mode                         = 1
 ;=================================================================================
 
 [burer_weak]:m_burer_e
+visual                                   = monsters\burer\burer
+corpse_visual                            = monsters\burer\burer_dead
 monster_type                             = indoor
 rank                                     = 0
 spec_rank                                = weak
@@ -451,6 +453,8 @@ community                                = burer
 Tele_Time_To_Hold                        = 200
 
 [burer_normal]:m_burer_e
+visual                                   = monsters\burer\burer2
+corpse_visual                            = monsters\burer\burer2_dead
 monster_type                             = indoor
 rank                                     = 0
 spec_rank                                = normal
@@ -458,6 +462,8 @@ community                                = burer
 Tele_Time_To_Hold                        = 200
 
 [burer_strong]:m_burer_e
+visual                                   = monsters\burer\burer4
+corpse_visual                            = monsters\burer\burer4_dead
 monster_type                             = indoor
 rank                                     = 0
 spec_rank                                = strong

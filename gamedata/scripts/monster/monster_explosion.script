@@ -1,5 +1,6 @@
 function attach(sm)
     sm:subscribe({signal = "on_monster_death",        fun = this.zombi_blow})
+	sm:subscribe({signal = "on_update",        		  fun = this.shape_attack})
 end
 
 local blow_monster = {
@@ -31,5 +32,40 @@ function zombi_blow(obj)
     local sobj = alife():object(id)
     if sobj then
         alife():release(sobj)
+    end
+end
+
+local shape_next, shape_cd = 0, 0
+function shape_attack()
+    local actor = db.actor
+    if not actor or not actor:alive() then return end
+    local now = time_global()
+    if now < shape_next then return end
+    shape_next = now + 700
+    local dist, target = 15, false
+    level.iterate_nearest(actor:position(), dist, function(o)
+        local sec = o:section()
+        if IsMonster(o) and o:alive() and (sec == "bloodsucker_shape" or sec == "lesnik_tvar_krovosos") then
+            target = o
+            return true
+        end
+        return false
+    end)
+    if not target or shape_cd > now then return end
+    local npc = target:get_enemy()
+    if npc and npc:id() == actor:id() and target:see(npc)
+        and actor:position():distance_to(target:position()) < dist
+        and math.random() < 0.5 then
+        shape_cd = now + 30000
+        xr_sound.get_safe_sound_object("monsters\\bloodsucker\\bloodsucker_attack"):play_no_feedback(npc, sound_object.s2d, 0, vector(), 5.0)
+        local h = hit()
+        h.direction = vector():set(0, 0, 0)
+        h.power = 0.035 + (0.02 * level.get_game_difficulty())
+        h.impulse = 0
+        h.draftsman = npc
+        h.type = hit.explosion
+        npc:hit(h)
+        h.type = hit.wound
+        npc:hit(h)
     end
 end

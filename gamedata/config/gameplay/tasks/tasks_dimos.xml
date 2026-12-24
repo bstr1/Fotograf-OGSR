@@ -1055,6 +1055,8 @@
      <objective>
           <text>german_spasenie_obj_07</text>
           <icon height="50" width="50" x="100" y="50">ui\ui_icons_task</icon>
+          <map_location_type hint="Связной">blue_location</map_location_type>
+          <object_story_id>osvedom_dva</object_story_id>
           <infoportion_complete>german_spasenie_finish</infoportion_complete>
      </objective>
 </game_task>

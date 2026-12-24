@@ -1910,7 +1910,6 @@
         </phrase>
         <phrase id="21">
             <text>krisalov_1_21</text>
-            <give_info>krisalov_dialog_1_done</give_info>
         </phrase>
     </phrase_list>
 </dialog>
@@ -2431,7 +2430,6 @@
         </phrase>
         <phrase id="5">
             <text>ded_0_5</text>
-            <give_info>ded_dialog_1_done</give_info>
         </phrase>
     </phrase_list>
 </dialog>

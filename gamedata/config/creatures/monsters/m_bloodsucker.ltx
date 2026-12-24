@@ -6,6 +6,7 @@
 SpaceRestrictionSection                   = space_restrictor, zone_mosquito_bald, zone_witches_galantine, zone_burning_fuzz1, zone_mincer, zone_gravi_zone
 visual                                    = monsters\krovosos\krovosos
 corpse_visual                             = monsters\krovosos\krovosos_dead
+Predator_Visual                           = monsters\krovosos\krovosos_xray
 keep_visual                               = true
 icon                                      = ui_npc_monster_krovosos
 MaxHealthValue                            = 2.0 ;range [0..200]
@@ -336,15 +337,6 @@ Vampire_Sufficient_Hits                   = 5
 ; минимальнаЯ дистанциЯ длЯ атаки
 Vampire_Distance                          = 1 ;may artifact when < 1
 
-;-------------------------------------------------------------------------
-; Predator Ability
-;-------------------------------------------------------------------------
-Predator_Visual                           = monsters\krovosos\krovosos_xray
-
-;=================================================================================
-; Bloodsucker Damage
-;=================================================================================
-
 [m_bloodsucker_damage]
 
 ;bone_name                                = <hit_scale>,-1,<wound_scale>
@@ -536,6 +528,8 @@ hit_fraction_monster                      = 0.3
 
 [bloodsucker_weak]:m_bloodsucker_e
 visual                                    = monsters\krovosos\krovosos
+corpse_visual                             = monsters\krovosos\krovosos_dead
+Predator_Visual                           = monsters\krovosos\krovosos_xray
 icon                                      = ui_npc_monster_krovosos
 panic_threshold                           = 0.5
 rank                                      = 14
@@ -634,8 +628,8 @@ stand_run_attack_right_0                  = 0.30, 0.8, 50, 3.5, 2.0, 0.5, -1.0, 
 [bloodsucker_strong]:m_bloodsucker_e
 visual                                    = monsters\krovosos\krovosos_strong
 corpse_visual                             = monsters\krovosos\krovosos_dead
-icon                                      = ui_npc_monster_krovosos_strong
 Predator_Visual                           = monsters\krovosos\krovosos_strong_xray
+icon                                      = ui_npc_monster_krovosos_strong
 panic_threshold                           = 0.05
 rank                                      = 16
 immunities_sect                           = bloodsucker_immunities_strong
@@ -684,19 +678,10 @@ stand_run_attack_right_0                  = 0.30, 0.9, 50, 3.5, 2.0, 0.5, -1.0, 
 ;   - use custom immunities section to set custom immunity params
 ;-------------------------------------------------------------------------------------------
 
-[bloodsucker_arena]:bloodsucker_strong
-visual                                    = monsters\krovosos\krovosos
-icon                                      = ui_npc_monster_krovosos
-panic_threshold                           = 0.05
-species                                   = arena_monstr
-
-[bloodsucker_mil]:bloodsucker_strong
-visual                                    = monsters\krovosos\krovosos
-icon                                      = ui_npc_monster_krovosos
-panic_threshold                           = 0.05
-
 [bloodsucker_super_strong]:bloodsucker_strong
-visual                                    = monsters\krovosos\krovosos
+visual                                    = monsters\krovosos\krovosos_dark_big
+corpse_visual                             = monsters\krovosos\krovosos_dark_big_dead
+Predator_Visual                           = monsters\krovosos\krovosos_dark_big_xray
 icon                                      = ui_npc_monster_krovosos
 panic_threshold                           = 0.05
 immunities_sect                           = bloodsucker_immunities_super_strong
@@ -713,10 +698,8 @@ explosion_immunity                        = 0.12
 fire_wound_immunity                       = 0.003
 
 [bloodsucker_shape]:bloodsucker_super_strong
-visual                                    = monsters\krovosos\krovosos_shape
-corpse_visual                             = monsters\krovosos\krovosos_shape
-Predator_Visual                           = monsters\krovosos\krovosos_shape_xray
-
+visual                                    = monsters\krovosos\krovosos_strong_big
+Predator_Visual                           = monsters\krovosos\krovosos_strong_big_xray
 sound_idle                                = monsters\shape\idle
 sound_eat                                 = monsters\shape\eat
 sound_aggressive                          = monsters\shape\sucker_breath_mix

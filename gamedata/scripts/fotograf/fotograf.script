@@ -3,8 +3,8 @@ local function on_take(obj, sobj)
         db.actor:give_info_portion("perdonit_taken")
 
         alife():create("controller_babka", vector():set(340.53, -6.32, -14.55), 1474965, 790)
-        alife():create("m_controller_old_fat", vector():set(335.71, -2.08, 10.23), 1467098, 790)
-        alife():create("m_controller_old", vector():set(291.31, -3.62, -36.31), 1385034, 790)
+        alife():create("controller_senator_black", vector():set(335.71, -2.08, 10.23), 1467098, 790)
+        alife():create("controller_senator_brown", vector():set(291.31, -3.62, -36.31), 1385034, 790)
         level.add_pp_effector("black.ppe", 2006, false)
         local snd_obj = xr_sound.get_safe_sound_object([[zwuk\controller_evil]])
         snd_obj:play(db.actor, 0, sound_object.s2d)
@@ -2300,12 +2300,12 @@ local tbl_pashalky = {{
     item = "mg_1_ruk"
 }, {
     position = {
-        x = -275.25033569336,
-        y = 2.3871519565582,
-        z = -314.80935668945
+        x = -109.98,
+        y = 13.70,
+        z = -49.73
     },
-    lv = 50203,
-    gv = 1184,
+    lv = 200761,
+    gv = 1269,
     item = "mg_2_ruk"
 }}
 function pashalky_spawn()
@@ -2522,7 +2522,7 @@ function x10_uchen_spawn()
 end
 
 function x10_fire_spawn()
-    spawn_patrol("fire_chimera", "x-10_izlom")
+    spawn_patrol("fire_chimera", "x_10_fire_chimera")
 end
 
 function x10_krovososy_spawn()
@@ -3638,7 +3638,7 @@ function shurup_raciya_spawn()
         alife():assign_story_id(obj.id, story_ids.svyazist_trup)
         obj:set_health(0)
     end
-	alife_create("bloodsucker_super_strong", "promzone", vector():set(-37.14, 19.64, -35.80))
+	alife():create("shurup_krovosos", vector():set(-36.47, 19.78, -36.86), 129339, 913)
 end
 
 function check_shurup_raciya()
@@ -4470,7 +4470,7 @@ function remove_petrograf()
         alife():release(obj, true)
     end
     local snd_obj = xr_sound.get_safe_sound_object([[new\petrograf_resume]])
-    snd_obj:play_at_pos(db.actor, db.actor:position())
+    snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
 function create_perdonit()

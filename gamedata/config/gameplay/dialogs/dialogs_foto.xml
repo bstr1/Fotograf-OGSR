@@ -1507,6 +1507,7 @@
             <text>dusha_dialog_7</text>
             <give_info>dusha_dialog_start</give_info>
             <give_info>dusha_dialog_nachalo</give_info>
+            <action>dialogs.break_dialog</action>
         </phrase>
         <phrase id="8">
             <text>dusha_dialog_8</text>
