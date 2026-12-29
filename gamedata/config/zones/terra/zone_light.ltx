@@ -1,0 +1,423 @@
+
+;*********** Основной конфиг для зон освещения ******************
+[mauv_zone_lights]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_lights"
+$prefetch 		= 16
+class			= Z_MBALD
+hit_impulse_scale	= 0.3;0.5 ;0.1
+effective_radius	= 0.85 ;размер радиуса в процентах от оригинального, где действует зона
+actor_blowout_radius_percent	= 0.85
+
+ef_anomaly_type			= 1
+ef_weapon_type			= 13
+sound			= zone_mosquito_bald
+postprocess		= postprocess_empt
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;рождение артефактов 
+artefacts		= ;
+BirthProbability	= 0.0
+spawn_blowout_artefacts = off
+
+hit_type			= strike
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.05
+max_start_power		= 1.06
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ;terra\gravitate\voronk_idle
+blowout_particles	= ;terra\gravitate\voronk_blast
+
+idle_sound			= $no_sound
+blowout_sound		= $no_sound
+
+awaking_time		= 10;100
+blowout_time		= 500	
+accamulate_time		= 1000 ;10;200
+
+blowout_light_time		= 200
+
+disable_time		= 10000		;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 1000		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= 100		;время отключения idle партиклов
+
+ignore_nonalive		= true
+ignore_small		= true
+ignore_artefacts	= true
+
+blowout_light		= off
+light_color		    = 2.5,0.3,0.2
+light_range		    = 15.0
+light_time 		    = 0.9;0.35
+light_height		= 1.7			;подъем источника света на высоту
+
+idle_light			= on
+idle_light_range = 10.0
+idle_light_range_delta = 0.2
+idle_light_anim = kontra_cave;kogot_id;lava_id
+idle_light_height = 1.2	
+
+visible_by_detector = off
+spawn_blowout_artefacts = off
+blowout_wind		= off
+
+;****** Дочерние конфиги. Только свет.***************
+;kogot_id  (13,72,0) (0.051,0.282,0)(15,84,0) (0.059,0.329,0)зеленый теплый
+;kontra_cave (226,0,0) (0.886,0.0,0)(143,0,0) (0.561,0.0,0) красный
+;svet_00 (244,217,159) (0.957,0.851,0.624)(232,207,152) (0.910,0.812,0.596) бледно-бежевый
+;svet_01 (255,292,102) (1.0,0.753,0.4)(252,202,132) (0.988,0.792,0.518) бледно-бежевый
+;
+;
+;
+;
+;
+;
+;
+[mauv_zone_ligh_red15]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_red15"
+$prefetch 		= 16
+blowout_light		= on
+light_color		    = 0.122,0.882,0.078
+light_range		    = 15.0
+light_time 		    = 0.9;0.35
+light_height		= 1.7			;подъем источника света на высоту
+
+idle_light			= on
+idle_light_range = 15.0
+idle_light_range_delta = 0.2
+idle_light_anim = kontra_cave;
+idle_light_height = 1.2	
+
+[mauv_zone_ligh_green15]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_green15"
+$prefetch 		= 16
+blowout_light		= on
+light_color		    = 0.122,0.882,0.078
+light_range		    = 15.0
+light_time 		    = 0.9;0.35
+light_height		= 1.7			;подъем источника света на высоту
+
+idle_light			= on
+idle_light_range = 15.0
+idle_light_range_delta = 0.2
+idle_light_anim = kogot_id;
+idle_light_height = 1.2	
+
+[mauv_zone_ligh_yell30]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_yell30"
+$prefetch 		= 16
+ignore_nonalive		= true
+ignore_small		= true
+blowout_light		= off
+idle_light			= on
+idle_light_range = 30.0
+idle_light_range_delta = 0.2
+idle_light_anim = svet_00;
+idle_light_height = 3.0	
+;;-------------------- Свет в комнатке Зоны ----------------------
+[mauv_zone_ligh_yell20]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_yell20"
+$prefetch 		= 16
+ignore_nonalive		= true
+ignore_small		= true
+blowout_light		= off
+idle_light			= on
+idle_light_range = 20.0
+idle_light_range_delta = 0.2
+idle_light_anim = svet_00;
+idle_light_height = 0.1	
+
+;----Фонари в МГ-----
+[mauv_zone_ligh_mg]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_mg"
+$prefetch 		= 16
+class			= Z_AMEBA
+visual			= physics\light\light_yellow
+max_velocity_in_zone= 0.5
+
+ef_anomaly_type			= 1
+ef_weapon_type			= 13
+
+ignore_nonalive		= true
+ignore_small		= true
+
+blowout_light		= off
+
+
+attack_animation_start	= 0
+attack_animation_end	= 5000
+
+;---- Фонари Йохансена в Баре-----
+[mauv_zone_ligh_bar]:mauv_zone_ligh_mg
+$spawn 			= "zones\mauv_ligh_bar"
+$prefetch 		= 16
+class			= Z_AMEBA
+visual			= physics\light\light_yellow
+
+idle_light			= on
+idle_light_range = 15.0
+idle_light_range_delta = 0.2
+idle_light_anim = svet_00;
+idle_light_height = 0.15	
+
+;--------Red_Forest_Cave---------------------------
+
+[mauv_zone_ligh_blue7]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_blue7"
+$prefetch 		= 16
+
+idle_light			= on
+idle_light_range = 7.0
+idle_light_range_delta = 0.2
+idle_light_anim = ameba_blue;cyan_01
+idle_light_height = 0.1	
+
+[mauv_zone_ligh_blue10]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_blue10"
+$prefetch 		= 16
+
+idle_light			= on
+idle_light_range = 10.0
+idle_light_range_delta = 0.2
+idle_light_anim = ameba_blue;cyan_01
+idle_light_height = 0.1	
+
+[mauv_zone_ligh_blue13]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_blue13"
+$prefetch 		= 16
+
+idle_light			= on
+idle_light_range = 13.0
+idle_light_range_delta = 0.2
+idle_light_anim = kolba_id_new;cyan_01
+idle_light_height = 0.1	
+
+[mauv_zone_ligh_blue17]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_blue17"
+$prefetch 		= 16
+
+idle_light			= on
+idle_light_range = 17.0
+idle_light_range_delta = 0.2
+idle_light_anim = kolba_id_new;ameba_blue
+idle_light_height = 0.1	
+
+[mauv_zone_ligh_cyan7]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_cyan7"
+$prefetch 		= 16
+
+idle_light			= on
+idle_light_range = 7.0
+idle_light_range_delta = 0.2
+idle_light_anim = ameba_blue;green_cold
+idle_light_height = 0.1	
+
+[mauv_zone_ligh_cyan10]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_cyan10"
+$prefetch 		= 16
+
+idle_light			= on
+idle_light_range = 10.0
+idle_light_range_delta = 0.2
+idle_light_anim = ameba_blue;green_cold
+idle_light_height = 0.1	
+
+[mauv_zone_ligh_cyan17]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_cyan17"
+$prefetch 		= 16
+
+idle_light			= on
+idle_light_range = 17.0
+idle_light_range_delta = 0.2
+idle_light_anim = ameba_blue;green_cold
+idle_light_height = 0.1	
+
+[mauv_zone_ligh_gkr7]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_gkr7"
+$prefetch 		= 16
+
+idle_light			= on
+idle_light_range = 7.0
+idle_light_range_delta = 0.2
+idle_light_anim = green_cold;ameba_blue;
+idle_light_height = 0.1	
+
+[mauv_zone_ligh_gkr10]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_gkr10"
+$prefetch 		= 16
+
+idle_light			= on
+idle_light_range = 10.0
+idle_light_range_delta = 0.2
+idle_light_anim = green_cold;ameba_blue;
+idle_light_height = 0.1	
+
+[mauv_zone_ligh_gkr17]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_gkr17"
+$prefetch 		= 16
+
+idle_light			= on
+idle_light_range = 17.0
+idle_light_range_delta = 0.2
+idle_light_anim = green_cold;ameba_blue;
+idle_light_height = 0.1	
+
+;------- Свет в баре Алхимиков -----------
+
+[mauv_zone_ligh_alh1]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_alh1"
+$prefetch 		= 16
+
+idle_particles		= terra\ironforest\group_items\alhimik_light;terra\gravitate\voronk_idle;
+idle_sound			= $no_sound
+
+idle_light			= on
+idle_light_range = 5.0
+idle_light_range_delta = 0.2
+idle_light_anim = cyan_01;green_cold
+idle_light_height = 0.0	
+
+[mauv_zone_ligh_alh2]:mauv_zone_lights
+$spawn 			= "zones\mauv_ligh_alh2"
+$prefetch 		= 16
+
+idle_particles		= terra\ironforest\group_items\alhimik_light;terra\gravitate\voronk_idle;
+idle_sound			= $no_sound
+
+idle_light			= on
+idle_light_range = 5.0
+idle_light_range_delta = 0.2
+idle_light_anim = cyan_02;green_cold
+idle_light_height = 0.0	
+
+[mauv_zone_gaz_alh]:mauv_zone_lights
+$spawn 			= "zones\mauv_gaz_alh"
+$prefetch 		= 16
+
+idle_particles		= explosions\gas_light_alh;terra\gravitate\voronk_idle;
+idle_sound			= $no_sound
+
+idle_light					= on
+idle_light_range			= 4.5
+idle_light_range_delta 		= 0.15
+idle_light_anim				= gaz_red
+idle_light_height			= 0.26			;подъем источника света на высоту
+
+;------- Печка-буржуйка -----------
+
+[mauv_zone_pechka]:mauv_zone_lights
+$spawn 			= "zones\mauv_pechka"
+$prefetch 		= 16
+
+idle_particles		= ;terra\gravitate\voronk_idle
+idle_sound			= $no_sound
+
+idle_light			= on
+idle_light_range = 2.0
+idle_light_range_delta = 0.2
+idle_light_anim = pechka;
+idle_light_height = 0.2	
+
+[mauv_zone_pechka1]:mauv_zone_lights
+$spawn 			= "zones\mauv_pechka1"
+$prefetch 		= 16
+
+idle_particles		= explosions\pechka_vozd;terra\
+idle_sound			= $no_sound
+
+idle_light			= on
+idle_light_range = 2.0
+idle_light_range_delta = 0.2
+idle_light_anim = pechka;
+idle_light_height = 0.2	
+;-----------------------------------
+
+[mauv_zone_ligh_sliz]:mauv_zone_lights;[mauv_zone_ligh_sliz]
+$spawn 			= "zones\mauv_ligh_sliz"
+$prefetch 		= 16
+blowout_light		= off
+idle_light			= on
+idle_light_range = 3.7
+idle_light_range_delta = 0.2
+idle_light_anim = light_green_03;
+idle_light_height = 0.2	
+ignore_nonalive		= true
+ignore_small		= true
+ignore_artefacts	= true
+
+[mauv_zone_sliz_cave]:mauv_zone_lights;[mauv_zone_ligh_sliz_cave]
+$spawn 			= "zones\mauv_sliz_cave"
+$prefetch 		= 16
+blowout_light		= off
+idle_light			= on
+idle_light_range = 17.7
+idle_light_range_delta = 0.2
+idle_light_anim = light_green_03;
+idle_light_height = 0.5	
+ignore_nonalive		= true
+ignore_small		= true
+ignore_artefacts	= true
+
+[mauv_zone_sliz_cave1]:mauv_zone_lights;[mauv_zone_ligh_sliz_cave1]
+$spawn 			= "zones\mauv_sliz_cave1"
+$prefetch 		= 16
+blowout_light		= off
+idle_light			= on
+idle_light_range = 5.0
+idle_light_range_delta = 0.2
+idle_light_anim = light_green_03;
+idle_light_height = 0.0	
+ignore_nonalive		= true
+ignore_small		= true
+ignore_artefacts	= true
+
+[mauv_zone_sliz_cave7]:mauv_zone_lights;[mauv_zone_ligh_sliz_cave1]
+$spawn 			= "zones\mauv_sliz_cave7"
+$prefetch 		= 16
+blowout_light		= off
+idle_light			= on
+idle_light_range = 7.0
+idle_light_range_delta = 0.2
+idle_light_anim = light_green_04;
+idle_light_height = 0.0	
+ignore_nonalive		= true
+ignore_small		= true
+ignore_artefacts	= true
+
+;+++++++++++++++++++++++++++++++++++++++++++++
+;++++++++++++++  X16 EFFECTS  ++++++++++++++++
+;+++++++++++++++++++++++++++++++++++++++++++++
+[mauv_zone_kolba1]:mauv_zone_lights
+$spawn 			= "zones\mauv_kolba1"
+$prefetch 		= 16
+idle_particles		= terra\x_16\kolba_idle;
+
+ignore_nonalive		= true
+ignore_small		= true
+
+blowout_light		= off
+
+idle_light			= on
+idle_light_range = 4.0
+idle_light_range_delta = 0.2
+idle_light_anim = kolba_id;
+idle_light_height = 1.2;1.0
+
+;******** Зоны для х16 только **************
+;*******************************************
+;******** Стартовая зона колбы с мозгом **************
+[mauv_zone_brain1]:mauv_zone_kolba1
+$spawn 			= "zones\mauv_brain1"
+$prefetch 		= 16
+
+idle_particles		= terra\x_16\main_brain_id_after_00;
+
+idle_light_range = 25.0
+idle_light_anim = ameba_red;kolba_id1;
+idle_light_height = 1.6;1.2
+

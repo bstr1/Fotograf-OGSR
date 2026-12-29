@@ -1,0 +1,237 @@
+
+;------------ Уазик, из Милитари  ------------
+[mauv_zone_uaz]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_uaz"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_obj\uaz_yanold;
+hit_impulse_scale	= 0.29
+effective_radius	= 0.75 
+ef_anomaly_type			= 7
+ef_weapon_type			= 19
+
+hit_impulse_scale	= 0.2
+effective_radius	= 0.95 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.5
+min_speed_to_react = 3.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+ef_anomaly_type			= 1;7
+ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.35
+max_start_power		= 0.85
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ; 
+blowout_particles	= ;terra\sphere\stone_blow_new;
+hit_big_particles	= ;terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= strike
+
+idle_sound			= $no_sound;;	
+blowout_sound		= $no_sound;anomaly\terra\stone_tremor_blow;$no_sound; 
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+awaking_time		= 10
+blowout_time		= 3300	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 3300
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+ignore_light		= true
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= off
+blowout_wind		= off
+spawn_blowout_artefacts = off
+
+blowout_light				= off
+light_color		    		= 0.368,0.432,0.0;0.184,0.216,0.0
+;light_animation             = light_green_01
+light_range		    		= 7
+light_time 		    		= 3.0
+light_height				= 1.75			;подъем источника света на высоту
+
+;------------ Стол  ------------
+[mauv_zone_stol]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_stol"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_obj\mad_stol;
+hit_impulse_scale	= 0.29
+effective_radius	= 0.75 
+ef_anomaly_type			= 7
+ef_weapon_type			= 19
+
+hit_impulse_scale	= 0.2
+effective_radius	= 0.95 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.5
+min_speed_to_react = 3.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+ef_anomaly_type			= 1;7
+ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.35
+max_start_power		= 0.85
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ; 
+blowout_particles	= ;terra\sphere\stone_blow_new;
+hit_big_particles	= ;terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= strike
+
+idle_sound			= $no_sound;;	
+blowout_sound		= $no_sound;anomaly\terra\stone_tremor_blow;$no_sound; 
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+awaking_time		= 10
+blowout_time		= 11030;8030	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 11030;8030
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+ignore_light		= true
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= off
+blowout_wind		= off
+spawn_blowout_artefacts = off
+
+blowout_light				= off
+light_color		    		= 0.368,0.432,0.0;0.184,0.216,0.0
+;light_animation             = light_green_01
+light_range		    		= 7
+light_time 		    		= 3.0
+light_height				= 1.75			;подъем источника света на высоту
+
+;;;;;;;;;;;;;;Газ сверху;;;;;;;;;;;;;;
+[mauv_zone_deadgaz_up]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_deadgaz_up"
+$prefetch 		= 16
+class			= Z_MBALD
+
+hit_impulse_scale			= 0.0
+effective_radius			= 3.0 ;размер радиуса в процентах от оригинального, где действует зона
+
+ef_anomaly_type			= 1
+ef_weapon_type			= 13
+
+sound			= $no_sound
+postprocess		= postprocess_new	
+
+artefacts			= 
+BirthProbability	= ;0.9
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.99
+max_start_power		= 1.00
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= terra\yant\oy_gaz_up_idle;; 
+blowout_particles	= ;terra\yant\oy_gaz_up_idle;terra\redfire\fire_red_1_blow;;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+tearing_particles	= 
+torn_particles      = 
+idle_particles_dont_stop	= true;
+
+hit_small_particles			= ;terra\redfire\group_items\fire_hit_small;terra\lava\group_items\shleif_lava  ;эффект малого удара аномалии
+hit_big_particles			= ;terra\redfire\group_items\fire_hit_big;terra\lava\group_items\shleif_lava_02;получение хита - эффект полного удара аномалии
+idle_small_particles		= ;terra\redfire\group_items\fire_hit_small; подсветка болта
+idle_big_particles			= ;terra\lava\group_items\shleif_lava_02
+entrance_small_particles	= 
+entrance_big_particles		= 
+
+idle_sound			= $no_sound;anomaly\terra\lava_i_idle1;  	;постоянный звук
+blowout_sound		= $no_sound;$no_sound;;во время выброса(удара) в центре аномалии	
+hit_sound			= $no_sound;anomaly\terra\lava_zhar;$no_sound		;на персонаже, когда тот получает хит
+entrance_sound		= $no_sound;						;при попадании объекта в аномалию
+
+hit_type		    = chemical_burn
+hit_impulse_scale	= 0.1;0.1;0.1			;соотношение физического импульса и силы хита
+effective_radius	= 0.99 ;размер радиуса в процентах от оригинального, где действует зона
+
+disable_time		= 10000	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 1000		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= 4000	;время отключения idle партиклов
+
+ignore_nonalive		= false
+ignore_small		= false
+ignore_artefacts	= true
+
+blowout_light		= off
+light_color		    = 1.7,0.3,0.0;1.0,0.58,0.0
+light_animation     = lava_blow
+light_range		    = 10.0
+light_time 		    = 4.35;5.5;
+light_height		= 2.00			;подъем источника света на высоту
+
+idle_light = off
+idle_light_range = 3.0
+idle_light_range_delta = 0.2
+idle_light_anim = lava_id
+idle_light_height = 1.2			;подъем источника света на высоту
+
+awaking_time		= 10;1000
+blowout_time		= 4000	; время выброса энергии аномалии
+accamulate_time		= 10;1000
+
+;blowout_light_time		= 800 ; свет при выбросе энергии аномалии
+;blowout_explosion_time	= 800 ; время взрыва энергии аномалии
+;actor_blowout_radius_percent=		0.05
+
+ignore_light		= true
+visible_by_detector = true
+blowout_wind		= off
+spawn_blowout_artefacts = off   ;offspawn_blowout_artefacts = off   ;off
+
+;;;;;;;;;;;;;;Газ снизу;;;;;;;;;;;;;;
+[mauv_zone_deadgaz_down]:mauv_zone_deadgaz_up
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_deadgaz_down"
+$prefetch 		= 16
+class			= Z_MBALD
+
+idle_particles		= terra\yant\oy_gaz_down_idle;; 
+blowout_particles	= ;terra\yant\oy_gaz_down_idle;

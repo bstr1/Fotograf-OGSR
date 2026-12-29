@@ -1,0 +1,647 @@
+;------------ Луна1 чёрная selflightl------------
+[mauv_zone_sphere_1]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_sphere_1"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\an_moon_1;
+
+hit_impulse_scale	= 0.2
+effective_radius	= 0.85 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.5
+min_speed_to_react = 1.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_empt
+
+ef_anomaly_type			= 1;7
+ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7,af_rusty_kristall,0.25,af_rusty_sea-urchin,0.05
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.35
+max_start_power		= 1.05
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+blowout_particles	= terra\sphere\group_items\sphere_blow1;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+;hit_big_particles	= terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= shock
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+awaking_time		= 10
+blowout_time		= 2000	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 2200
+
+idle_light = off
+;idle_light_range = 6.0
+;idle_light_range_delta = 0.2
+;idle_light_anim = ameba_w_00
+;idle_light_height = 4.0
+
+ignore_light		= false
+visible_by_detector = off
+
+blowout_light		= off
+light_color		    = 4.0,0.1,0.1
+light_range		    = 5.0
+light_time 		    = 2.0;2.8;2.35
+light_height		= 1.0			;подъем источника света на высоту
+
+idle_sound			= $no_sound;anomaly\gravi_idle00							;постоянный звук
+blowout_sound		= anomaly\terra\stone_blow;$no_sound;	;во время выброса(удара) в центре аномалии	
+hit_sound			= $no_sound;anomaly\fear_1  ;anomaly\anomaly_gravy_hit1	;на персонаже, когда тот получает хит
+body_tearing_sound	= $no_sound;anomaly\anomaly_body_tear_1						;звук разрывания трупа
+entrance_sound		= $no_sound;anomaly\swamp_appear_1						;при попадании объекта в аномалию
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; ветер
+blowout_wind		= off
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;рождение артефактов во время срабатывания
+spawn_blowout_artefacts = off
+
+;------------ Луна2 прозрачная------------
+[mauv_zone_sphere_2]:mauv_zone_sphere_1
+$spawn 			= "zones\mauv_sphere_2"
+
+;class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\an_moon_3;
+;hit_impulse_scale	= 0.29
+;effective_radius	= 0.75 
+;ef_anomaly_type			= 7
+;ef_weapon_type			= 19
+;min_start_power		= 0.35
+;max_start_power		= 0.55
+
+idle_particles		= terra\sphere\group_items\ozero_light; 
+blowout_particles	= terra\sphere\group_items\sphere_blow1;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+
+idle_sound			= anomaly\terra\ameba_fly_idle_z;							;постоянный звук
+blowout_sound		= anomaly\terra\stone_blow;$no_sound;;во время выброса(удара) в центре аномалии	
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+blowout_light		= on
+light_color		    = 0.447,0.729,0.725
+light_range		    = 5.0
+light_time 		    = 1.5;2.8;2.35
+light_height		= 0.50			;подъем источника света на высоту
+
+;------------ Дрожь камней  ------------
+[mauv_zone_sphere_trem3]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\trem3"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\tremor_3a1;
+hit_impulse_scale	= 0.29
+effective_radius	= 0.75 
+ef_anomaly_type			= 7
+ef_weapon_type			= 19
+
+hit_impulse_scale	= 0.2
+effective_radius	= 0.95 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.5
+min_speed_to_react = 3.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+ef_anomaly_type			= 1;7
+ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.35
+max_start_power		= 0.55
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ; 
+blowout_particles	= terra\sphere\stone_blow_new;
+hit_big_particles	= terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= strike
+
+idle_sound			= $no_sound;;	
+blowout_sound		= anomaly\terra\stone_tremor_blow;$no_sound; 
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+awaking_time		= 10
+blowout_time		= 3000	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 3000
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+ignore_light		= true
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= off
+blowout_wind		= off
+spawn_blowout_artefacts = off
+
+;===========================================================================
+[mauv_zone_sphere_trem4]:mauv_zone_sphere_trem3
+$spawn 			= "zones\trem4"
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\tremor_4a1;
+
+awaking_time		= 10
+blowout_time		= 3000	
+accamulate_time		= 1000
+;===========================================================================
+[mauv_zone_sphere_trem5]:mauv_zone_sphere_trem3
+$spawn 			= "zones\trem5"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\tremor_5a1;
+
+awaking_time		= 10
+blowout_time		= 3000	
+accamulate_time		= 1000
+;===========================================================================
+[mauv_zone_ston_1]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_ston_1"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\ston01;
+hit_impulse_scale	= 0.29
+effective_radius	= 0.75 
+ef_anomaly_type			= 7
+ef_weapon_type			= 19
+
+hit_impulse_scale	= 0.2
+effective_radius	= 0.95 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.5
+min_speed_to_react = 3.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+ef_anomaly_type			= 1;7
+ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.35
+max_start_power		= 0.55
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ; 
+blowout_particles	= terra\sphere\stone_blow_new;
+hit_big_particles	= terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= strike
+
+idle_sound			= $no_sound;;	
+blowout_sound		= anomaly\terra\stone_tremor_blow;$no_sound; 
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+awaking_time		= 10
+blowout_time		= 3300	
+accamulate_time		= 100
+
+attack_animation_start	= 0
+attack_animation_end	= 3300
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+ignore_light		= true
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= off
+blowout_wind		= off
+spawn_blowout_artefacts = off
+;===========================================================================
+[mauv_zone_ston_2]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_ston_2"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston02;
+
+;===========================================================================
+[mauv_zone_ston_3]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_ston_3"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston03;
+
+;===========================================================================
+[mauv_zone_ston_4]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_ston_4"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston04;
+
+;===========================================================================
+[mauv_zone_ston_5]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_ston_5"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston05;
+
+;===========================================================================
+[mauv_zone_ston_6]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_ston_6"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston06;
+
+;===========================================================================
+[mauv_zone_ston_7]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_ston_7"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston07;
+
+;===========================================================================
+[mauv_zone_ston_8]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_ston_8"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston08;
+
+;===========================================================================
+[mauv_zone_ston_9]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_ston_9"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston09;
+
+;===========================================================================
+[mauv_zone_ston_10]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_ston_10"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston10;
+
+;===========================================================================
+[mauv_zone_ston_11]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_ston_11"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston11;
+
+;================ Камни на Болотах в воде ==================================
+[mauv_zone_stow_1]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_stow_1"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston01;
+;===========================================================================
+[mauv_zone_stow_2]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_stow_2"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston02;
+
+;===========================================================================
+[mauv_zone_stow_3]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_stow_3"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston03;
+
+;===========================================================================
+[mauv_zone_stow_4]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_stow_4"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston04;
+
+;===========================================================================
+[mauv_zone_stow_5]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_stow_5"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston05;
+
+;===========================================================================
+[mauv_zone_stow_6]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_stow_6"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston06;
+
+;===========================================================================
+[mauv_zone_stow_7]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_stow_7"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston07;
+
+;===========================================================================
+[mauv_zone_stow_8]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_stow_8"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston08;
+
+;===========================================================================
+[mauv_zone_stow_9]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_stow_9"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston09;
+
+;===========================================================================
+[mauv_zone_stow_10]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_stow_10"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston10;
+
+;===========================================================================
+[mauv_zone_stow_11]:mauv_zone_ston_1
+$spawn 			= "zones\mauv_stow_11"
+class			= Z_AMEBA;
+visual			= physics\anomaly\an_ston\ston11;
+;===========================================================================
+[mauv_zone_crazy_rock1]:mauv_zone_sphere_trem3
+$spawn 			= "zones\crazy_rock"
+class			= Z_AMEBA;
+visual			= physics\fly_things\crazy_rock_1;
+
+awaking_time		= 10
+blowout_time		= 3000	
+accamulate_time		= 1000
+
+ignore_light		= false
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= on
+light_color		    = 4.0,1.1,1.1
+light_range		    = 8.0
+light_time 		    = 2.0;2.8;2.35
+light_height		= 1.0
+
+;------------ Куски бетона в х18  ------------
+[mauv_zone_5beton_lom]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\5beton_lom"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\5beton_lom;
+;hit_impulse_scale	= 0.29
+;effective_radius	= 0.75 
+ef_anomaly_type			= 7
+ef_weapon_type			= 19
+
+hit_impulse_scale	= 0.2
+effective_radius	= 0.95 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.5
+min_speed_to_react = 3.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+;ef_anomaly_type			= 1;7
+;ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.35
+max_start_power		= 0.55
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ; 
+blowout_particles	= ;terra\sphere\stone_blow_new;
+hit_big_particles	= ;terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= strike
+
+idle_sound			= $no_sound;;	
+blowout_sound		= $no_sound;anomaly\terra\stone_tremor_blow;$no_sound; 
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+awaking_time		= 10
+blowout_time		= 3770	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 3770
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+ignore_light		= false
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= on
+light_color		    = 0.447,0.729,0.725
+light_range		    = 3.0
+light_time 		    = 2.5;2.8;2.35
+light_height		= 0.50			;подъем источника света на высоту
+blowout_wind		= off
+spawn_blowout_artefacts = off
+;===========================================================================
+[mauv_zone_beton_lom_1]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_1"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_1;
+
+attack_animation_start	= 0
+attack_animation_end	= 3400
+
+;===========================================================================
+[mauv_zone_beton_lom_2]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_2"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_2;
+
+attack_animation_start	= 0
+attack_animation_end	= 3400
+;===========================================================================
+[mauv_zone_beton_lom_3]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_3"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_3;
+
+attack_animation_start	= 0
+attack_animation_end	= 3400
+;===========================================================================
+[mauv_zone_beton_lom_4]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_4"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_4;
+
+attack_animation_start	= 0
+attack_animation_end	= 3400
+;===========================================================================
+[mauv_zone_beton_lom_5]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_5"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_5;
+
+attack_animation_start	= 0
+attack_animation_end	= 3400
+;===========================================================================
+[mauv_zone_beton_lom_6]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_6"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_6;
+
+attack_animation_start	= 0
+attack_animation_end	= 3400
+;===========================================================================
+[mauv_zone_beton_lom_7]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_7"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_7;
+
+attack_animation_start	= 0
+attack_animation_end	= 3400
+;===========================================================================
+[mauv_zone_beton_lom_1w]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_1w"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_1;
+
+awaking_time		= 10
+blowout_time		= 1770	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 1770
+;===========================================================================
+[mauv_zone_beton_lom_2w]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_2w"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_2;
+
+awaking_time		= 10
+blowout_time		= 1770	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 1770
+
+;===========================================================================
+[mauv_zone_beton_lom_3w]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_3w"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_3;
+
+awaking_time		= 10
+blowout_time		= 1770	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 1770
+;===========================================================================
+[mauv_zone_beton_lom_4w]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_4w"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_4;
+
+awaking_time		= 10
+blowout_time		= 1770	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 1770
+;===========================================================================
+[mauv_zone_beton_lom_5w]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_5w"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_5;
+
+awaking_time		= 10
+blowout_time		= 1770	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 1770
+;===========================================================================
+[mauv_zone_beton_lom_6w]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_6w"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_6;
+
+awaking_time		= 10
+blowout_time		= 1770	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 1770
+;===========================================================================
+[mauv_zone_beton_lom_7w]:mauv_zone_5beton_lom
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\beton_lom_7w"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;
+visual			= physics\anomaly\an_ston\beton_lom_7;
+
+awaking_time		= 10
+blowout_time		= 1770	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 1770
+
+;===========================================================================
+
+
+
+
+
+
+
+
+

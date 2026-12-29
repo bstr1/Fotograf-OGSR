@@ -1,0 +1,200 @@
+;;;;;Зоны постпроцессные и другие пугалки;;;;;;;
+;;;;;;;;;;;;;;Кислотная;;;;;;;;;;;;;;
+[mauv_zone_post]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_post"
+$prefetch 		= 16
+class			= Z_MBALD
+;script_binding = amk_anoms.bind
+
+hit_impulse_scale			= 0.0
+effective_radius			= 3.0 ;размер радиуса в процентах от оригинального, где действует зона
+
+ef_anomaly_type			= 1
+ef_weapon_type			= 13
+
+sound			= $no_sound
+postprocess		= postprocess_acid_3	
+
+artefacts			= 
+BirthProbability	= ;0.9
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.99
+max_start_power		= 1.00
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ;terra\razlom\dark_ash;group_items\ozero_marevo_00;; 
+blowout_particles	= ;terra\sosnodub\asid_mist_sosn_blow;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+;tearing_particles	= 
+;torn_particles      = 
+
+hit_small_particles			= ;terra\sosnodub\group_items\sosna_enter_small; эффект малого удара аномалии
+hit_big_particles			= ;terra\sphere\group_items\sosn_shar_sm; получение хита - эффект полного удара аномалии
+idle_small_particles		= ;terra\sosnodub\group_items\sosna_enter_small;подсветка болта
+idle_big_particles			= ;terra\lava\group_items\shleif_lava_02
+;entrance_small_particles	= 
+;entrance_big_particles		= 
+
+idle_sound			= $no_sound;ambient\zhar;  	;постоянный звук
+blowout_sound		= $no_sound;$no_sound;;во время выброса(удара) в центре аномалии	
+hit_sound			= anomaly\buzz_hit;$no_sound		;на персонаже, когда тот получает хит
+;entrance_sound		= $no_sound;						;при попадании объекта в аномалию
+
+hit_type		    = chemical_burn;burn
+hit_impulse_scale	= 0.1;0.1;0.1			;соотношение физического импульса и силы хита
+effective_radius	= 0.99 ;размер радиуса в процентах от оригинального, где действует зона
+
+disable_time		= 10000	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 1000		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= 2000;4000	;время отключения idle партиклов
+
+ignore_nonalive		= true
+ignore_small		= true
+ignore_artefacts	= true
+
+blowout_light		= off
+idle_light = off
+
+awaking_time		= 10;1000
+blowout_time		= 2000;4000	; время выброса энергии аномалии
+accamulate_time		= 10;1000
+
+ignore_light		= true
+visible_by_detector = off
+blowout_wind		= off
+spawn_blowout_artefacts = off 
+
+;;;;;;;;;;;;;;Радиоактивная;;;;;;;;;;;;;;
+[mauv_zone_post_rad]:mauv_zone_post;mauv_zone_post_1
+$spawn 			= "zones\mauv_post_rad"
+
+sound			= $no_sound
+postprocess		= postprocess_radik_1	 
+hit_sound		= anomaly\terra\rad_tor_hit1;
+hit_type		= radiation;burn
+
+;;;;;;;;;;;;;;Зоны в церкви на Болотах;;;;;;;;;;;;;;
+[mauv_zone_post_red]:mauv_zone_post;mauv_zone_post_2
+$spawn 			= "zones\mauv_post_red"
+
+sound			= $no_sound
+postprocess		= postprocess_reds	 
+hit_sound		= $no_sound;anomaly\terra\rad_tor_hit1;
+hit_type		= strike;
+
+;;;;;;;;;;;;;;Психотическая;;;;;;;;;;;;;;
+;[mauv_zone_post_3]:mauv_zone_post
+;$spawn 			= "zones\mauv_post"
+
+;sound			= $no_sound
+;postprocess		= postprocess_telep	 
+;blowout_sound	= anomaly\terra\bhoot_blow;	
+;hit_sound		= $no_sound;anomaly\terra\rad_tor_hit1;
+;hit_type		= telepatic;burn
+;awaking_time		= 50;1000
+;blowout_time		= 5000;; 
+;accamulate_time		= 50;1000
+
+;;;;;;;;;;;;;;Психотическая1;;;;;;;;;;;;;;
+;[mauv_zone_post_3a]:mauv_zone_post
+;$spawn 			= "zones\mauv_post"
+
+;sound			= $no_sound
+;postprocess		= postprocess_telep	 
+;blowout_sound	= anomaly\terra\bhoot_blow2;	
+;hit_sound		= $no_sound;anomaly\terra\rad_tor_hit1;
+;hit_type		= telepatic;burn
+;awaking_time		= 50;1000
+;blowout_time		= 5000; 
+;accamulate_time		= 50;1000
+
+;;;;;;;;;;;;;;Контролёрная;;;;;;;;;;;;;;
+;[mauv_zone_post_4]:mauv_zone_post
+;$spawn 			= "zones\mauv_post"
+
+;sound				= $no_sound
+;hit_impulse_scale	= 0.2
+;postprocess			= postprocess_contr	 
+;min_start_power		= 1.2
+;max_start_power		= 1.5
+;blowout_particles	= terra\yant\group_items\black_fog_zone1
+;blowout_sound		= anomaly\terra\post_04_blow;monsters\controller\controller_presence_1_r;	
+;hit_sound			= anomaly\terra\post_04_blow1;$no_sound;anomaly\terra\rad_tor_hit1;
+;hit_type			= telepatic;burn
+;awaking_time		= 50;1000
+;blowout_time		= 3500; 
+;accamulate_time		= 50;1000
+
+;;;;;;;;;;;;;;Чёрно-белая;;;;;;;;;;;;;;
+[mauv_zone_post_5]:mauv_zone_post
+$spawn 			= "zones\mauv_post_5"
+
+sound			= $no_sound
+postprocess		= postprocess_radik_1	 
+blowout_sound	= anomaly\terra\rad_tor_hit1;$no_sound;	
+hit_sound		= anomaly\terra\rad_tor_hit1;
+hit_type		= radiation;burn
+
+;;;;;;;;;;;;;;Чёрно-белая1;;;;;;;;;;;;;;
+[mauv_zone_post_5a]:mauv_zone_post
+$spawn 			= "zones\mauv_post_5a"
+
+sound			= $no_sound
+postprocess		= postprocess_radik_1	 
+blowout_sound	= $no_sound;	
+hit_sound		= anomaly\terra\rad_tor_hit1;
+hit_type		= radiation;burn
+
+;;;;;;;;;;;;;;Активные могилы;;;;;;;;;;;;;;
+[mauv_zone_mogila]:mauv_zone_post
+$spawn 			= "zones\mauv_mogila"
+
+sound				= $no_sound
+postprocess			= postprocess_empt	 
+blowout_particles	= terra\church\mogila_activ;;
+blowout_sound		= anomaly\anomaly_body_tear_1;$no_sound;
+hit_sound			= $no_sound;anomaly\terra\rad_tor_hit1;
+hit_type			= strike;
+awaking_time		= 10;1000
+blowout_time		= 7000;4000	; время выброса энергии аномалии
+accamulate_time		= 10;1000
+
+ignore_nonalive		= false
+ignore_small		= false
+
+blowout_light		= on
+light_color		    = 2.5,0.3,0.2;0.373,0.200,0.059
+light_range		    = 10.0;7
+light_time 		    = 2.0;5
+light_height		= 1.5
+
+ignore_light		= false
+
+;-----------------Активные костры------
+[mauv_zone_littlefire]:mauv_zone_post
+$spawn 			= "zones\mauv_littlefire"
+
+sound				= $no_sound
+postprocess			= postprocess_empt	 
+blowout_particles	= terra\redfire\fire_red_1_small;
+blowout_sound		= anomaly\terra\redfire_blow1;$no_sound;;
+hit_sound			= $no_sound;;
+hit_type			= burn;
+awaking_time		= 10;1000
+blowout_time		= 5000;4000	; время выброса энергии аномалии
+accamulate_time		= 10;1000
+
+ignore_nonalive		= false
+ignore_small		= false
+
+blowout_light		= on
+light_color		    = 0.373,0.200,0.059;
+light_range		    = 7;
+light_time 		    = 5;
+light_height		= 1.5;
+
+ignore_light		= false

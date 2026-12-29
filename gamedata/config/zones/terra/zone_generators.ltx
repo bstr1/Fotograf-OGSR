@@ -1,0 +1,174 @@
+;;;;;;;;;;;;;;Озеро Генераторов визуал;;;;;;;;;;;;;;
+[mauv_zone_ozero]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_ozero"
+$prefetch 		= 16
+class			= Z_MBALD
+;script_binding = amk_anoms.bind
+
+hit_impulse_scale			= 0.02
+effective_radius			= 0.05 ;размер радиуса в процентах от оригинального, где действует зона
+
+ef_anomaly_type			= 1
+ef_weapon_type			= 13
+
+sound			= $no_sound
+postprocess		= postprocess_empt;postprocess_new
+
+artefacts			= 
+BirthProbability	= ;0.9
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.02
+max_start_power		= 0.05
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= terra\sphere\ozero_idle;group_items\ozero_marevo_00;; 
+blowout_particles	= ;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+;awake_particles	= terra\lava\lava1_blast;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+;tearing_particles	= 
+;torn_particles      = 
+idle_particles_dont_stop	= true;
+
+hit_small_particles			= ;terra\lava\lava1_hit_small;terra\lava\group_items\shleif_lava  ;эффект малого удара аномалии
+hit_big_particles			= ;terra\lava\group_items\shleif_lava_02;получение хита - эффект полного удара аномалии
+idle_small_particles		= 
+idle_big_particles			= 
+entrance_small_particles	= ;terra\lava\lava1_hit_small
+entrance_big_particles		= ;terra\lava\group_items\shleif_lava_02
+
+idle_sound			= $no_sound;anomaly\terra\circus_a_idle1;$no_sound;  	;постоянный звук
+blowout_sound		= $no_sound;во время выброса(удара) в центре аномалии	
+hit_sound			= $no_sound		;на персонаже, когда тот получает хит
+body_tearing_sound	= $no_sound;			;звук разрывания трупа
+entrance_sound		= $no_sound;						;при попадании объекта в аномалию
+
+hit_type		    = chemical_burn
+hit_impulse_scale	= 0.5;0.1;0.1			;соотношение физического импульса и силы хита
+effective_radius	= 0.9 ;размер радиуса в процентах от оригинального, где действует зона
+
+disable_time		= 5000	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 5000		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= 1000	;время отключения idle партиклов
+
+ignore_nonalive		= true
+ignore_small		= true
+ignore_artefacts	= true
+
+blowout_light		= off
+light_color		    = 0.0,1.0,0.0
+light_range		    = 0.0
+light_time 		    = 0.8;0.35
+light_height		= -5			;подъем источника света на высоту
+
+idle_light = off
+idle_light_range = 12.0
+idle_light_range_delta = 0.2
+idle_light_anim = kogot_id
+idle_light_height = 3			;подъем источника света на высоту
+
+awaking_time		= 100;1000
+blowout_time		= 1000	; время выброса энергии аномалии
+accamulate_time		= 500
+
+blowout_light_time		= 800 ; свет при выбросе энергии аномалии
+blowout_explosion_time	= 800 ; время взрыва энергии аномалии
+;actor_blowout_radius_percent=		0.05
+
+ignore_light		= false
+visible_by_detector = off
+blowout_wind		= off
+spawn_blowout_artefacts = off   ;off
+
+;;;;;;;;;;;;;;;;;
+[mauv_zone_gener_big];:mauv_zone_ozero
+$spawn 			= "zones\mauv_gener_big"
+;$prefetch 		= 16
+class			= Z_MBALD
+hit_impulse_scale			= 0.95
+effective_radius			= 0.95 ;размер радиуса в процентах от оригинального, где действует зона
+
+ef_anomaly_type			= 1
+ef_weapon_type			= 13
+
+sound			= $no_sound
+postprocess		= postprocess_empt;postprocess_new
+
+artefacts			= 
+BirthProbability	= ;0.9
+;----------- Anomaly settings -----------------------
+min_start_power		= 1.02
+max_start_power		= 1.55
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= anomaly2\generator\generator_accum_idle;group_items\ozero_marevo_00;; 
+blowout_particles	= anomaly2\generator\generator_accum_blast1;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+;awake_particles	= terra\lava\lava1_blast;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+;tearing_particles	= 
+;torn_particles      = 
+idle_particles_dont_stop	= true;
+
+hit_small_particles			= ;terra\lava\lava1_hit_small;terra\lava\group_items\shleif_lava  ;эффект малого удара аномалии
+hit_big_particles			= ;terra\lava\group_items\shleif_lava_02;получение хита - эффект полного удара аномалии
+;idle_small_particles		= 
+;idle_big_particles			= 
+;entrance_small_particles	= ;terra\lava\lava1_hit_small
+;entrance_big_particles		= ;terra\lava\group_items\shleif_lava_02
+
+idle_sound			= anomaly\electra_idle1;anomaly\terra\circus_a_idle1;$no_sound;  	;постоянный звук
+blowout_sound		= anomaly\electra_blast1;во время выброса(удара) в центре аномалии	
+hit_sound			= $no_sound		;на персонаже, когда тот получает хит
+body_tearing_sound	= $no_sound;			;звук разрывания трупа
+;entrance_sound		= $no_sound;						;при попадании объекта в аномалию
+
+hit_type		    = shock
+;hit_impulse_scale	= 0.5;0.1;0.1			;соотношение физического импульса и силы хита
+;effective_radius	= 0.9 ;размер радиуса в процентах от оригинального, где действует зона
+
+disable_time		= 5000	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 5000		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= 100	;время отключения idle партиклов
+
+ignore_nonalive		= true
+ignore_small		= false
+ignore_artefacts	= true
+
+blowout_light		= on
+light_color		    = 0.8,0.9,1
+light_range		    = 3.0
+light_time 		    = 1.0;0.35
+light_height		= 0.5			;подъем источника света на высоту
+
+idle_light = off
+idle_light_range = 15.0
+idle_light_range_delta = 0.2
+idle_light_anim = tv_light_0
+idle_light_height = 0.5			;подъем источника света на высоту
+
+awaking_time		= 100;1000
+blowout_time		= 2000	; время выброса энергии аномалии
+accamulate_time		= 500
+
+blowout_light_time		= 800 ; свет при выбросе энергии аномалии
+blowout_explosion_time	= 800 ; время взрыва энергии аномалии
+;actor_blowout_radius_percent=		0.05
+
+ignore_light		= false
+visible_by_detector = off
+blowout_wind		= off
+spawn_blowout_artefacts = off   ;off
+
+;;;;;;;;;;;;;;;;;
+;[mauv_zone_shar_white]:mauv_zone_ozero
+;postprocess		= postprocess_electra;postprocess_new
+;idle_particles			= terra\mist\mist_sph_white;group_items\ozero_marevo_00;; 
+;hit_small_particles		= terra\mist\group_items\mist_hit_white;получение хита - эффект полного удара аномалии
+;hit_big_particles		= terra\mist\group_items\mist_hit_white;получение хита - эффект полного удара аномалии
+;hit_sound				= anomaly\bfuzz_hit;$no_sound;на персонаже, когда тот получает хит
+

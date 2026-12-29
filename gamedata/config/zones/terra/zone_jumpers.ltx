@@ -1,0 +1,93 @@
+
+;----------- Каменный прыгун (Затон) -------------
+[mauv_zone_jump_zp]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_jump_zp"
+;$prefetch 		= 16
+class			= Z_AMEBA
+script_binding = amk_anoms.bind
+visual			= physics\anomaly\an_ston\jumper_ston_zp.ogf
+
+hit_impulse_scale	= 0.25
+effective_radius	= 0.95 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.9
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+ef_anomaly_type			= 1
+ef_weapon_type			= 13
+
+artefacts		= ;af_rusty_thorn,0.7,af_rusty_kristall,0.25,af_rusty_sea-urchin,0.05
+BirthProbability = 0.1
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.1
+max_start_power		= 0.5
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+;idle_particles		= terra\lava\lava1_inviz; 
+;idle_sound			= anomaly\terra\lava_i_idle1;$no_sound;  	;постоянный звук
+
+hit_type		= strike;chemical_burn
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+awaking_time		= 10
+blowout_time		= 4000	
+accamulate_time		= 10
+
+attack_animation_start	= 0
+attack_animation_end	= 5000
+
+idle_light			= off
+
+ignore_light		= false
+visible_by_detector = off
+
+blowout_light		= on
+light_color		    = 0.2,0.2,0.2
+light_range		    = 5.0
+light_time 		    = 4.0;2.8;2.35
+light_height		= 1.5			;подъем источника света на высоту
+
+idle_sound			= $no_sound;anomaly\gravi_idle00							;постоянный звук
+blowout_sound		= anomaly\terra\jumper_st_hit;	;во время выброса(удара) в центре аномалии	
+hit_sound			= $no_sound;anomaly\fear_1  ;anomaly\anomaly_gravy_hit1	;на персонаже, когда тот получает хит
+body_tearing_sound	= $no_sound;anomaly\anomaly_body_tear_1						;звук разрывания трупа
+entrance_sound		= $no_sound;anomaly\swamp_appear_1						;при попадании объекта в аномалию
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; ветер
+blowout_wind		= off
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;рождение артефактов во время срабатывания
+spawn_blowout_artefacts = off
+
+;----------- Каменный прыгун-------------
+[mauv_zone_jump_ston]:mauv_zone_jump_zp
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_jump_ston"
+;$prefetch 		= 16
+class			= Z_AMEBA
+script_binding = amk_anoms.bind
+visual			= physics\anomaly\an_ston\jumper_ston.ogf
+
+;----------- Лесной прыгун-------------
+[mauv_zone_jump_wood]:mauv_zone_jump_zp
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_jump_wood"
+;$prefetch 		= 16
+class			= Z_AMEBA
+script_binding = amk_anoms.bind
+visual			= physics\anomaly\an_ston\jumper_wood.ogf
+blowout_sound		= anomaly\terra\jumper_wood_hit;	;во время выброса(удара) в центре аномалии	

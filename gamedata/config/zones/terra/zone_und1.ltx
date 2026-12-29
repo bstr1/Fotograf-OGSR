@@ -1,0 +1,389 @@
+
+;------------ Урод в вентиляции х18  ------------
+[mauv_zone_urod_vent]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\urod_vent"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;ZS_BFUZZ;
+visual			= physics\anomaly\und\urod_alive.ogf;
+;hit_impulse_scale	= 0.29
+;effective_radius	= 0.95 
+ef_anomaly_type			= 7
+ef_weapon_type			= 19
+
+hit_impulse_scale	= 0.2
+effective_radius	= 0.55 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.7
+min_speed_to_react = 3.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+;ef_anomaly_type			= 1;7
+;ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.15
+max_start_power		= 0.35
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ; 
+blowout_particles	= ;terra\sphere\stone_blow_new;
+hit_big_particles	= ;terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= telepatic;strike
+
+idle_sound			= $no_sound;;	
+blowout_sound		= $no_sound;anomaly\terra\stone_tremor_blow;$no_sound; 
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+awaking_time		= 10
+blowout_time		= 6670	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 6670
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+ignore_light		= true
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= off
+blowout_wind		= off
+spawn_blowout_artefacts = off
+
+[mauv_zone_urod_bochka]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\urod_bochka"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;ZS_BFUZZ;
+visual			= physics\anomaly\und\urod_alive.ogf;
+;hit_impulse_scale	= 0.29
+;effective_radius	= 0.95 
+ef_anomaly_type			= 7
+ef_weapon_type			= 19
+
+hit_impulse_scale	= 0.32
+effective_radius	= 0.95 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.5
+min_speed_to_react = 3.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+;ef_anomaly_type			= 1;7
+;ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.15
+max_start_power		= 0.35
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ; 
+blowout_particles	= ;terra\sphere\stone_blow_new;
+hit_big_particles	= ;terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= telepatic;strike
+
+idle_sound			= $no_sound;;	
+blowout_sound		= $no_sound;anomaly\terra\stone_tremor_blow;$no_sound; 
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+awaking_time		= 10
+blowout_time		= 3350	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 3350
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+ignore_light		= true
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= off
+blowout_wind		= off
+spawn_blowout_artefacts = off
+
+;************** Вентилятор-убийца в х5 и пр.*****************************
+[mauv_zone_vent_02]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_vent_02"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;ZS_BFUZZ;
+visual			= physics\anomaly\und\vent_02.ogf;
+;hit_impulse_scale	= 0.29
+;effective_radius	= 0.95 
+ef_anomaly_type			= 1;7
+ef_weapon_type			= 13;19
+
+hit_impulse_scale	= 0.2
+effective_radius	= 0.75 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.5
+min_speed_to_react = 3.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+;ef_anomaly_type			= 1;7
+;ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 10;0.15
+max_start_power		= 15;0.35
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ; 
+blowout_particles	= ;terra\sphere\stone_blow_new;
+hit_big_particles	= ;terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= strike;strike
+
+idle_sound			= $no_sound;;	
+blowout_sound		= $no_sound;anomaly\terra\stone_tremor_blow;$no_sound; 
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+awaking_time		= 10
+blowout_time		= 1300	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 1300; 131-132 frames on all attacks/blasts
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+ignore_light		= true
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= off
+blowout_wind		= off
+spawn_blowout_artefacts = off
+
+;************** Вентилятор-убийца в х14 и пр.*****************************
+[mauv_zone_vent_03]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_vent_03"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;ZS_BFUZZ;
+visual			= dynamics\el_tehnika\ventilator_03.ogf;
+;hit_impulse_scale	= 0.29
+;effective_radius	= 0.95 
+ef_anomaly_type			= 1;7
+ef_weapon_type			= 13;19
+
+hit_impulse_scale	= 0.2
+effective_radius	= 0.75 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.5
+min_speed_to_react = 3.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+;ef_anomaly_type			= 1;7
+;ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 10;0.15
+max_start_power		= 15;0.35
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ; 
+blowout_particles	= ;terra\sphere\stone_blow_new;
+hit_big_particles	= ;terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= strike;strike
+
+idle_sound			= $no_sound;;	
+blowout_sound		= $no_sound;anomaly\terra\stone_tremor_blow;$no_sound; 
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+awaking_time		= 10
+blowout_time		= 4500	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 4500; 135-136 frames on all attacks/blasts
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+ignore_light		= true
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= off
+blowout_wind		= off
+spawn_blowout_artefacts = off
+
+;************** Вагонетка-убийца в х14*****************************
+[mauv_vagonetka]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_vagonetka"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;ZS_BFUZZ;
+visual			= physics\anomaly\und\vagonetka.ogf;
+;hit_impulse_scale	= 0.29
+;effective_radius	= 0.95 
+ef_anomaly_type			= 1;7
+ef_weapon_type			= 13;19
+
+hit_impulse_scale	= 0.2
+effective_radius	= 0.75 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.5
+min_speed_to_react = 3.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+;ef_anomaly_type			= 1;7
+;ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 10;0.15
+max_start_power		= 15;0.35
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ; 
+blowout_particles	= ;terra\sphere\stone_blow_new;
+hit_big_particles	= ;terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= strike;strike
+
+idle_sound			= $no_sound;;	
+blowout_sound		= $no_sound;anomaly\terra\stone_tremor_blow;$no_sound; 
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+awaking_time		= 10
+blowout_time		= 1310	
+accamulate_time		= 1000
+
+attack_animation_start	= 0
+attack_animation_end	= 1310; 131, 166 frames on all attacks/blasts
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+ignore_light		= true
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= off
+blowout_wind		= off
+spawn_blowout_artefacts = off
+
+;************** Лиана в х14*****************************
+[mauv_lian_x14]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_lian_x14"
+;$prefetch 		= 16
+class			= Z_AMEBA;Z_RUSTYH;ZS_BFUZZ;
+visual			= physics\anomaly\an_lian\liana_x14.ogf;
+;hit_impulse_scale	= 0.29
+;effective_radius	= 0.95 
+ef_anomaly_type			= 1;7
+ef_weapon_type			= 13;19
+
+hit_impulse_scale	= 0.2
+effective_radius	= 0.75 ;размер радиуса в процентах от оригинального, где действует зона
+max_velocity_in_zone= 0.5
+min_speed_to_react = 3.05 ;7.01
+sound			= zone_mosquito_bald
+postprocess		= postprocess_new
+
+;ef_anomaly_type			= 1;7
+;ef_weapon_type			= 13;19
+
+artefacts		= ;af_rusty_thorn,0.7
+BirthProbability = 0.0
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 10;0.15
+max_start_power		= 15;0.35
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= ; 
+blowout_particles	= ;terra\sphere\stone_blow_new;
+hit_big_particles	= ;terra\ameba\group_items\stone_hit;получение хита - эффект полного удара аномалии
+
+hit_type		= strike;strike
+
+idle_sound			= $no_sound;;	
+blowout_sound		= $no_sound;anomaly\terra\stone_tremor_blow;$no_sound; 
+
+disable_time		= -1	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 500		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= -1	;время отключения idle партиклов
+
+awaking_time		= 10
+blowout_time		= 610	
+accamulate_time		= 10
+
+attack_animation_start	= 0
+attack_animation_end	= 610; 61  frames on all attacks/blasts
+
+ignore_nonalive		= false;
+ignore_small		= false;
+ignore_artefacts	= true
+
+ignore_light		= true
+visible_by_detector = off
+
+idle_light = off
+blowout_light		= off
+blowout_wind		= off
+spawn_blowout_artefacts = off

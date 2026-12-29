@@ -1,0 +1,277 @@
+;Основан на ++ zone_sosnodub.ltx ++, урезан
+
+[mauv_zone_sosno_mincer]
+GroupControlSection			= spawn_group_zone
+$spawn 						= "zones\mauv_sosno_mincer"
+$prefetch 					= 16
+class						= Z_MINCER;ZS_MINCE	
+script_binding = amk_anoms.bind
+
+ef_anomaly_type				= 5;2
+ef_weapon_type				= 17;14
+
+sound						= zone_mosquito_bald
+;postprocess          = postprocess_gravi
+hit_effect					= explosions\expl_02_sparks
+
+artefacts					= ;af_blood,0.7, af_mincer_meat, 0.25,af_soul, 0.05
+BirthProbability			= ;0.1
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 1.19
+max_start_power		= 1.65
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles				= terra\sosnodub\sosnodub_idle;amk_anoms\mincer_idle
+tearing_particles			= anomaly2\body_tear_00
+torn_particles				= terra\sosnodub\group_items\sosn_glow_0_sm;anomaly2\gravi_anomaly_shield_00
+accum_particles				= terra\sosnodub\sosnodub_blow;anomaly2\gravi_zaxvat_myasorubka
+awake_particles				= terra\sosnodub\sosnodub_blow;anomaly2\gravi_zaxvat_myasorubka
+blowout_particles			= terra\sosnodub\sosnodub_blow;anomaly2\gravi_zaxvat_myasorubka ;gravity_blast_03
+
+hit_small_particles			= hit_fx\hit_metal_02
+hit_big_particles			= anomaly2\gravity_damage_02_blood2
+idle_small_particles		= terra\sosnodub\group_items\sosna_damage_01_smoke;anomaly2\gravity_damage_01_smoke
+idle_big_particles			= anomaly2\gravity_damage_02_blood2; anomaly2\gravity_damage_02_smoke
+entrance_small_particles	= terra\sosnodub\group_items\sosna_enter_small;amk_anoms\mincer_blast ;anomaly2\gravi_anomaly_shield_00
+entrance_big_particles		= terra\sosnodub\sosnodub_enter;anomaly2\gravi_anomaly_00;
+
+tele_particles_small		= terra\sosnodub\group_items\sosna_damage_01_smoke;anomaly2\gravity_damage_01_smoke	;anomaly2\gravity_damage_01_smoke
+tele_particles_big			= terra\sosnodub\group_items\sosna_damage_02_smoke;anomaly2\gravity_damage_02_smoke	
+
+idle_sound					= anomaly\terra\sosn_m_idle1;$no_sound;anomaly\gravi_idle01						;постоянный звук
+awake_sound					= anomaly\terra\sosn_m_blow;anomaly\anomaly_mincer_blowout;$no_sound;anomaly\gravi_idle01
+accum_sound					= anomaly\terra\sosn_m_blow;anomaly\anomaly_mincer_blowout;$no_sound;anomaly\gravi_idle01
+blowout_sound				= anomaly\terra\sosn_m_blow;anomaly\anomaly_mincer_blowout;;$no_sound;		;во время выброса(удара) в центре аномалии	
+hit_sound					= anomaly\anomaly_gravy_hit1;$no_sound;anomaly\anomaly_gravy_hit1								;на персонаже, когда тот получает хит
+entrance_sound				= anomaly\gravi_idle01;anomaly\terra\sosn_m_idle1;$no_sound;										;при попадании объекта в аномалию
+body_tearing_sound			= anomaly\anomaly_body_tear_1;$no_sound;								;звук разрывания трупа
+hit_type					= strike
+hit_impulse_scale			= 0.1							;соотношение физического импульса и силы хита
+effective_radius      = 0.8              ;размер радиуса в процентах от оригинального, где действует зона
+
+disable_time				= -1							;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small			= -1							;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time			= 100							;время отключения idle партиклов
+
+ignore_nonalive				= false
+ignore_small				= false
+ignore_artefacts			= true
+
+blowout_light				= on
+light_color					= 0.0,0.76,0.1
+light_range					= 20.0
+light_time 					= 0.38 ;0.35
+light_height				= 1.5								;подъем источника света на высоту
+
+idle_light					= off
+
+awaking_time				= 50
+blowout_time				= 10000	
+accamulate_time				= 4000
+
+blowout_particles_time		= 50
+blowout_sound_time  		= 100
+blowout_light_time			= 5988
+blowout_explosion_time		= 5999
+
+;параметры телекинеза для зоны
+throw_in_impulse				= 4000;1000;						;сила втягивания для единичной массы на расстоянии один метр
+throw_out_impulse				= 4000;1500;						;сила выбрасывания взрывом
+throw_in_impulse_alive			= 1000;800; 250;200 800			;сила импульса втягивания для живых
+throw_in_atten					= 3;1.5; 1.2	;3					;коэфф. затягивания (чем меньше, тем плавнее затягивает)
+blowout_radius_percent			= 0.9;0							;радиус (в процентах от всего радиуса) непосредственно выброса
+actor_blowout_radius_percent	= 0.9;0.5
+tele_height						= 10 ;1.5						;высота подъема телекинеза 
+time_to_tele					= 7000							;время деражания объекта в воздухе
+tele_pause						= 4000							;пауза перед тем как снова поднять упавший объект
+
+visible_by_detector			= off
+
+;; ветер
+blowout_wind				= on
+
+blowout_wind_time_start     = 0
+blowout_wind_time_peak      = 5900
+blowout_wind_time_end		= 10000;9999
+blowout_wind_power			= 0.5								;сила поднимаего ветра (от 0 до 1), в момент blowout_wind_time_peak 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;рождение артефактов во время срабатывания
+spawn_blowout_artefacts		= off
+
+artefact_spawn_probability	= 0.09								;вероятность, что во время срабатывания аномалии будет рожден артефакт
+artefact_spawn_particles	= anomaly2\gravi_anomaly_shield_00	;партиклы, которые отыграются на месте рождения артефакта (опционально)
+artefact_born_sound			= anomaly\pux_blast					;звук, который отыграются на месте рождения артефакта (опционально)
+throw_out_power				= 15								;импульс с которым артефакт будет выброшен из зоны в произвольном направлении
+artefact_spawn_height		= 10								;(м) высота на центром зоны где будет рожден артефакт
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;DISTORT+LEAVES_IDLE;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[mauv_zone_sosno_mincer_1]:mauv_zone_sosno_mincer
+GroupControlSection			= spawn_group_zone
+$spawn 						= "zones\mauv_sosno_mincer_1"
+$prefetch 					= 16
+
+idle_particles				= terra\sosnodub\sosnodub_idle_1;amk_anoms\mincer_idle
+idle_sound					= anomaly\terra\sosn_m_idle
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;DISTORT_IDLE;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[mauv_zone_sosno_mincer_2]:mauv_zone_sosno_mincer
+GroupControlSection			= spawn_group_zone
+$spawn 						= "zones\mauv_sosno_mincer_2"
+$prefetch 					= 16
+
+idle_particles				= terra\sosnodub\sosnodub_idle_2;amk_anoms\mincer_idle
+idle_sound					= anomaly\terra\sosn_m_idle
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;DISTORT_WATER_IDLE;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;
+[mauv_zone_swamp_mincer]:mauv_zone_sosno_mincer
+GroupControlSection			= spawn_group_zone
+$spawn 						= "zones\mauv_swamp_mincer"
+$prefetch 					= 16
+class						= Z_MINCER;ZS_MINCE	
+
+idle_particles				= terra\sosnodub\swamp_myaso_idle;amk_anoms\mincer_idle
+blowout_particles			= terra\sosnodub\swamp_myaso_blow;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+torn_particles				= terra\sosnodub\group_items\swamp_glow_0_sm;anomaly2\gravi_anomaly_shield_00
+accum_particles				= terra\sosnodub\swamp_myaso_blow;anomaly2\gravi_zaxvat_myasorubka
+awake_particles				= terra\sosnodub\swamp_myaso_blow;anomaly2\gravi_zaxvat_myasorubka
+
+idle_small_particles		= terra\sosnodub\group_items\swamp_damage_01_smoke;anomaly2\gravity_damage_01_smoke
+entrance_small_particles	= terra\sosnodub\group_items\swamp_enter_small;amk_anoms\mincer_blast ;anomaly2\gravi_anomaly_shield_00
+entrance_big_particles		= terra\sosnodub\swamp_myaso_enter;anomaly2\gravi_anomaly_00;
+
+tele_particles_small		= terra\sosnodub\group_items\swamp_damage_01_smoke;anomaly2\gravity_damage_01_smoke	;anomaly2\gravity_damage_01_smoke
+tele_particles_big			= terra\sosnodub\group_items\swamp_damage_02_smoke;anomaly2\gravity_damage_02_smoke	
+
+idle_sound			= anomaly\terra\sosn_m_idle1;sosn_m_idle1
+
+idle_light = off
+idle_light_range = 15.0
+idle_light_range_delta = 0.2
+idle_light_anim = myaso_w_00
+idle_light_height = 3			;подъем источника света на высоту
+
+;;;;;;;;;;;;;;asid-mist_small;;;;;;;;;;;;;;
+[mauv_zone_aisdsmall]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_aisdsmall"
+$prefetch 		= 16
+class			= Z_MBALD
+script_binding = amk_anoms.bind
+
+hit_impulse_scale			= 0.0
+effective_radius			= 3.0 ;размер радиуса в процентах от оригинального, где действует зона
+
+ef_anomaly_type			= 1
+ef_weapon_type			= 13
+
+sound			= $no_sound
+postprocess		= postprocess_acid_2	
+
+artefacts			= 
+BirthProbability	= ;0.9
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.99
+max_start_power		= 1.00
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= terra\sosnodub\asid_mist_sosn;group_items\ozero_marevo_00;; 
+blowout_particles	= terra\sosnodub\asid_mist_sosn_blow;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+tearing_particles	= 
+torn_particles      = 
+idle_particles_dont_stop	= true;
+
+hit_small_particles			= terra\sosnodub\group_items\sosna_enter_small;terra\sosnodub\group_items\sosna_enter_small; эффект малого удара аномалии
+hit_big_particles			= ;terra\sphere\group_items\sosn_shar_sm; получение хита - эффект полного удара аномалии
+idle_small_particles		= terra\sosnodub\group_items\sosna_enter_small;terra\sosnodub\group_items\sosna_enter_small; подсветка болта
+idle_big_particles			= ;terra\lava\group_items\shleif_lava_02
+entrance_small_particles	= 
+entrance_big_particles		= 
+
+idle_sound			= $no_sound;ambient\zhar;anomaly\terra\lava_i_idle1;  	;постоянный звук
+blowout_sound		= anomaly\terra\acid_blow1;anomaly\terra\redfire_blow;$no_sound;;во время выброса(удара) в центре аномалии	
+hit_sound			= $no_sound;anomaly\terra\lava_zhar;$no_sound		;на персонаже, когда тот получает хит
+entrance_sound		= $no_sound;						;при попадании объекта в аномалию
+
+hit_type		    = chemical_burn;burn
+hit_impulse_scale	= 0.1;0.1;0.1			;соотношение физического импульса и силы хита
+effective_radius	= 0.89 ;размер радиуса в процентах от оригинального, где действует зона
+
+disable_time		= 10000	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 1000		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= 2800;2000;4000	;время отключения idle партиклов
+
+ignore_nonalive		= false
+ignore_small		= false
+ignore_artefacts	= true
+
+blowout_light		= off
+light_color		    = 1.7,0.3,0.0;1.0,0.58,0.0
+light_animation     = kogot_id
+light_range		    = 10.0
+light_time 		    = 4.35;5.5;
+light_height		= 2.00			;подъем источника света на высоту
+
+idle_light = off
+idle_light_range = 12.0
+idle_light_range_delta = 0.2
+idle_light_anim = kogot_id
+idle_light_height = 0.2			;подъем источника света на высоту
+
+awaking_time		= 10;1000
+blowout_time		= 3500;2600;4000	; время выброса энергии аномалии
+accamulate_time		= 10;1000
+
+;blowout_light_time		= 800 ; свет при выбросе энергии аномалии
+;blowout_explosion_time	= 800 ; время взрыва энергии аномалии
+;actor_blowout_radius_percent=		0.05
+
+ignore_light		= false
+visible_by_detector = off
+blowout_wind		= off
+spawn_blowout_artefacts = off   
+
+; Доработать дочерний конфиг, измеить тип хита на пси
+[mauv_zone_psiline]:mauv_zone_aisdsmall
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_psiline"
+$prefetch 		= 16
+;script_binding = ;amk_anoms.bind
+
+postprocess		= postprocess_telep	
+
+idle_particles		= terra\razlom\psi_field_jup;; 
+blowout_particles	= ;
+idle_sound			= $no_sound;  
+blowout_sound		= $no_sound;
+ignore_nonalive		= true
+ignore_small		= true
+
+[mauv_zone_psiline_1]:mauv_zone_aisdsmall
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_psiline_1"
+$prefetch 		= 16
+;script_binding = ;amk_anoms.bind
+
+postprocess		= postprocess_telep	
+
+idle_particles		= terra\razlom\psi_field_yant;; 
+blowout_particles	= ;
+idle_sound			= $no_sound;  
+blowout_sound		= $no_sound;
+ignore_nonalive		= true
+ignore_small		= true

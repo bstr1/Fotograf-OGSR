@@ -1,0 +1,248 @@
+
+;;;;;;;;;;;;;;Красный огонь;;;;;;;;;;;;;;
+[mauv_zone_redfire]
+GroupControlSection	= spawn_group_zone
+$spawn 			= "zones\mauv_redfire"
+$prefetch 		= 16
+class			= Z_MBALD
+
+hit_impulse_scale			= 0.0
+effective_radius			= 3.0 ;размер радиуса в процентах от оригинального, где действует зона
+
+ef_anomaly_type			= 1
+ef_weapon_type			= 13
+
+sound			= $no_sound
+postprocess		= postprocess_lava	
+
+artefacts			= 
+BirthProbability	= ;0.9
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.99
+max_start_power		= 1.00
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles		= terra\redfire\fire_red_1;; 
+blowout_particles	= terra\redfire\fire_red_1_blow;;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+tearing_particles	= 
+torn_particles      = 
+idle_particles_dont_stop	= true;
+
+hit_small_particles			= terra\redfire\group_items\fire_hit_small;terra\lava\group_items\shleif_lava  ;эффект малого удара аномалии
+hit_big_particles			= terra\redfire\group_items\fire_hit_big;terra\lava\group_items\shleif_lava_02;получение хита - эффект полного удара аномалии
+idle_small_particles		= terra\redfire\group_items\fire_hit_small; подсветка болта
+idle_big_particles			= ;terra\lava\group_items\shleif_lava_02
+entrance_small_particles	= 
+entrance_big_particles		= 
+
+idle_sound			= ambient\zhar;anomaly\terra\lava_i_idle1;  	;постоянный звук
+blowout_sound		= anomaly\terra\redfire_blow;$no_sound;;во время выброса(удара) в центре аномалии	
+hit_sound			= $no_sound;anomaly\terra\lava_zhar;$no_sound		;на персонаже, когда тот получает хит
+entrance_sound		= $no_sound;						;при попадании объекта в аномалию
+
+hit_type		    = burn
+hit_impulse_scale	= 0.1;0.1;0.1			;соотношение физического импульса и силы хита
+effective_radius	= 0.99 ;размер радиуса в процентах от оригинального, где действует зона
+
+disable_time		= 10000	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small	= 1000		;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time	= 4000	;время отключения idle партиклов
+
+ignore_nonalive		= false
+ignore_small		= false
+ignore_artefacts	= true
+
+blowout_light		= on
+light_color		    = 1.7,0.3,0.0;1.0,0.58,0.0
+light_animation     = lava_blow
+light_range		    = 10.0
+light_time 		    = 4.35;5.5;
+light_height		= 2.00			;подъем источника света на высоту
+
+idle_light = off
+idle_light_range = 3.0
+idle_light_range_delta = 0.2
+idle_light_anim = lava_id
+idle_light_height = 1.2			;подъем источника света на высоту
+
+awaking_time		= 10;1000
+blowout_time		= 4000	; время выброса энергии аномалии
+accamulate_time		= 10;1000
+
+;blowout_light_time		= 800 ; свет при выбросе энергии аномалии
+;blowout_explosion_time	= 800 ; время взрыва энергии аномалии
+;actor_blowout_radius_percent=		0.05
+
+ignore_light		= false
+visible_by_detector = off
+blowout_wind		= off
+spawn_blowout_artefacts = off   ;offspawn_blowout_artefacts = off   ;off
+
+;;;;;Подводный огонь
+[mauv_zone_redfire_ground]:mauv_zone_redfire
+$spawn 			= "zones\mauv_redfire_ground"
+$prefetch 		= 16
+idle_particles		= terra\redfire\redfire_inv_idle;terra\redfire\redfire_ground_idle; 
+blowout_particles	= terra\redfire\redfire_inv_blow;terra\lava\lava1_hit_small;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+
+idle_sound			= anomaly\terra\redfire_ground_idle;$no_sound;;  	;постоянный звук
+blowout_sound		= anomaly\terra\redfire_blow;$no_sound;;во время выброса(удара) в центре аномалии
+
+;;;;;Скрытый огонь;;;;;;;;;
+[mauv_zone_redfire_ground_1]:mauv_zone_redfire
+$spawn 			= "zones\mauv_redfire_ground_1"
+$prefetch 		= 16
+idle_particles		= terra\redfire\group_items\flame_distort_r;terra\redfire\redfire_ground_idle; 
+blowout_particles	= terra\redfire\redfire_inv_blow;terra\lava\lava1_hit_small;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+
+idle_sound			= anomaly\terra\redfire_ground_idle;$no_sound;;  	;постоянный звук
+blowout_sound		= anomaly\terra\redfire_blow;$no_sound;;во время выброса(удара) в центре аномалии
+
+;;;;;Болотный огонь;;;;;;;;;
+[mauv_zone_swampfire]:mauv_zone_redfire; малозаметный
+$spawn 			= "zones\mauv_swampfire"
+$prefetch 		= 16
+postprocess		= postprocess_empt
+
+idle_particles		= terra\redfire\swamp_inv_idle;group_items\swamp_distort;terra\redfire\redfire_ground_idle; 
+blowout_particles	= terra\redfire\swampfire_inv_blow;terra\lava\lava1_hit_small;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+
+hit_small_particles			= terra\redfire\group_items\swampfire_hit_small;terra\lava\group_items\shleif_lava  ;эффект малого удара аномалии
+hit_big_particles			= terra\redfire\group_items\swampfire_hit_big;terra\lava\group_items\shleif_lava_02;получение хита - эффект полного удара аномалии
+idle_small_particles		= terra\redfire\group_items\swampfire_hit_small; подсветка болта
+
+idle_sound			= anomaly\buzz_idle;anomaly\terra\redfire_ground_idle;$no_sound;;  	;постоянный звук
+blowout_sound		= anomaly\terra\redfire_blow;$no_sound;;во время выброса(удара) в центре аномалии
+
+blowout_light		= on
+light_color		    = 0.498,0.584,0.0;
+;light_animation     = lava_blow
+light_range		    = 10.0
+light_time 		    = 4.35;5.5;
+light_height		= 2.00			;подъем источника света на высоту
+
+[mauv_zone_swampfire1]:mauv_zone_swampfire 
+$spawn 			= "zones\mauv_swampfire1"
+$prefetch 		= 16
+idle_particles		= terra\redfire\swamp_inv_idle1;group_items\swamp_distort;terra\redfire\redfire_ground_idle; 
+blowout_particles	= terra\redfire\swampfire_inv_blow;terra\lava\lava1_hit_small;реакция на болт - эффект аномалии при выбросе энергии ( если вы в нее зайдете
+
+idle_sound			= anomaly\buzz_idle;anomaly\terra\redfire_ground_idle;$no_sound;;  	;постоянный звук
+blowout_sound		= anomaly\terra\redfire_blow;$no_sound;;во время выброса(удара) в центре аномалии
+
+;;;;;Газировка;;;;;;;;
+[mauv_zone_gaz]
+GroupControlSection			= spawn_group_zone
+$spawn 						= "zones\mauv_gaz"
+$prefetch 					= 16
+class						= Z_MBALD
+
+hit_impulse_scale			= 0.1
+effective_radius			= 1.0 ;размер радиуса в процентах от оригинального, где действует зона
+
+ef_anomaly_type				= 1
+ef_weapon_type				= 13
+
+sound						= 
+postprocess					= postprocess_empt
+	
+artefacts					= ;af_ameba_slime, 0.8, af_ameba_slug, 0.2, af_ameba_mica, 0.0
+BirthProbability 			= ;0.2
+
+
+;----------- Anomaly settings -----------------------
+min_start_power		= 0.99
+max_start_power		= 1.00
+attenuation			= 1
+period				= 1
+min_artefact_count	= 0
+max_artefact_count	= 0
+
+idle_particles				= terra\studen_old\studen_idle_bottom_terra
+blowout_particles			= terra\studen_old\studen_blow_bottom_terra
+
+hit_small_particles			= terra\studen_old\group_items\studen_entersm_terra;anomaly2\group_items\studen_idle_bottom_00
+hit_big_particles			= terra\studen_old\group_items\studen_hit_glow_terra;anomaly2\group_items\studen_idle_bottom_00
+idle_small_particles		= terra\studen_old\group_items\studen_entersm_terra;anomaly2\group_items\studen_idle_bottom_00
+idle_big_particles			= ;anomaly2\group_items\studen_idle_bottom_00
+idle_particles_dont_stop	= true;
+
+idle_sound					= anomaly\buzz_idle; bfuzz_blowout		;постоянный звук
+blowout_sound				= anomaly\terra\gaz_blow; bfuzz_hit		;во время выброса(удара) в центре аномалии	
+hit_sound					= anomaly\buzz_hit; bfuzz_hit		;на персонаже, когда тот получает хит
+entrance_sound				= anomaly\buzz_hit; bfuzz_hit		;при попадании объекта в аномалию
+
+hit_type					= chemical_burn
+							  
+disable_time				= 10000	;время игнорирования неживого объекта в зоне (-1 если не нужно)
+disable_time_small			= 1000;-1	;время игнорирования маленького неживого объекта в зоне (-1 если не нужно)
+disable_idle_time			= 2000	;время отключения idle партиклов
+
+ignore_nonalive				= false
+ignore_small				= false
+ignore_artefacts			= true
+
+blowout_light				= on
+light_color		    		= 0.368,0.432,0.0;0.184,0.216,0.0
+;light_animation             = light_green_01
+light_range		    		= 7
+light_time 		    		= 3.0
+light_height				= 1.75			;подъем источника света на высоту
+
+
+idle_light					= off
+idle_light_range			= 5.0
+idle_light_range_delta 		= 0.2
+idle_light_anim				= acid_id1
+idle_light_height			= 0.7;			;подъем источника света на высоту
+
+awaking_time				= 10
+blowout_time				= 3000	
+accamulate_time				= 10
+
+visible_by_detector 		= off
+
+blowout_wind				= off
+
+blowout_wind_time_start 	= 0
+blowout_wind_time_peak  	= 600
+blowout_wind_time_end		= 899
+blowout_wind_power			= 0.5			;сила поднимаего ветра (от 0 до 1), в момент blowout_wind_time_peak 
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;рождение артефактов во время срабатывания
+spawn_blowout_artefacts = off
+
+;;;Малозаметная газировка;;;;;;;;;;;;
+[mauv_zone_gaz1]:mauv_zone_gaz
+$spawn 						= "zones\mauv_gaz1"
+
+idle_particles				= terra\studen_old\studen_idle_bottom_terra1
+idle_light					= off
+
+;;;газировки подземная (с подсветкой);;;;;;;;;;;;
+[mauv_zone_gaz2]:mauv_zone_gaz
+$spawn 						= "zones\mauv_gaz2"
+
+idle_light					= on
+idle_light_range			= 5.0
+idle_light_range_delta 		= 0.2
+idle_light_anim				= acid_id1
+idle_light_height			= 0.7;			;подъем источника света на высоту
+
+[mauv_zone_gaz3]:mauv_zone_gaz ; игнор объектов
+$spawn 						= "zones\mauv_gaz3"
+
+ignore_nonalive				= true
+ignore_small				= true
+ignore_artefacts			= true
+
+idle_light					= on
+idle_light_range			= 5.0
+idle_light_range_delta 		= 0.2
+idle_light_anim				= acid_id1
+idle_light_height			= 0.7;			;подъем источника света на высоту

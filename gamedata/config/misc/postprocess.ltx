@@ -113,13 +113,13 @@ ppe_file                                 = necropolis.ppe;controller_hit.ppe;
 radius_min                               = 0.8
 radius_max                               = 6.5
 
-;---------РљРѕСЂРѕС‚РєР°СЏ С‚СЊРјР°------------
+;---------Короткая тьма------------
 [mauv_04]
 ppe_file                                 = dark.ppe
 radius_min                               = 0.3
 radius_max                               = 2.0
 
-;---------"РСЃС‚РѕС‡РЅРёРє"------------
+;---------"Источник"------------
 [mauv_05]
 ppe_file                                 = necropolis.ppe;  
 ppe_file                                 = dark.ppe  
@@ -130,7 +130,7 @@ radius_max                               = 3.5
 ppe_file                                 = nosferatu.ppe;  
 radius_min                               = 0.2
 radius_max                               = 3.5
-;---------"Р›С‘Рґ"------------
+;---------"Лёд"------------
 [mauv_07]
 ppe_file                                 = controller_hit.ppe;  
 radius_min                               = 0.2
@@ -256,7 +256,7 @@ pp_eff_cyclic                            = 1
 pp_eff_name                              = nightvision_good.ppe
 pp_eff_cyclic                            = 1
 
-; РњРѕРё РџРќР’
+; Мои ПНВ
 
 [effector_nightvision_default]
 pp_eff_name                              = nightvision_test.ppe
@@ -305,3 +305,65 @@ pp_eff_overlap                           = true
 pp_eff_name                              = electra.ppe
 pp_eff_cyclic                            = 1
 pp_eff_overlap                           = true
+
+
+
+;Postprocess Terra
+[postprocess_lava]
+ppe_file		= fire_hit.ppe
+radius_min		= 0.3
+radius_max		= 1.0
+
+[postprocess_empt]
+ppe_file		= fire_hit.ppe
+radius_min		= 0.03
+radius_max		= 0.1
+
+[postprocess_acid_1]
+ppe_file		= acid_1.ppe
+radius_min		= 0.1
+radius_max		= 1.3
+
+[postprocess_acid_2]
+ppe_file		= acid_2.ppe
+radius_min		= 0.1
+radius_max		= 1.2
+
+[postprocess_acid_3]
+ppe_file		= acid_3.ppe;grayscale_3.ppe;
+radius_min		= 0.1
+radius_max		= 1.5;5.0
+
+[postprocess_radik_1]
+ppe_file		= radik_1.ppe;
+radius_min		= 0.1
+radius_max		= 1.5;5.0
+
+[postprocess_reds]
+ppe_file		= red_0.ppe;controller_hit.ppe;
+radius_min		= 0.1
+radius_max		= 1.5;5.0
+
+[postprocess_telep]
+ppe_file		= telepatic_terra.ppe;controller_hit.ppe;
+radius_min		= 0.1
+radius_max		= 1.5;5.0
+
+[postprocess_contr]
+ppe_file		= controller_hit.ppe;
+radius_min		= 0.7
+radius_max		= 1.5;5.0
+
+[postprocess_dark]
+ppe_file		= dark.ppe;
+radius_min		= 0.7
+radius_max		= 1.5;5.0
+
+; [effector_psy_health]
+; pp_eff_name		= telepatic_terra.ppe;snd_shock.ppe; изменено
+; pp_eff_cyclic	= 1
+; ;cam_eff_name	= camera_effects\radar_stop.anm ;fixme
+; ;cam_eff_cyclic	= 0 ; fixme
+
+
+
