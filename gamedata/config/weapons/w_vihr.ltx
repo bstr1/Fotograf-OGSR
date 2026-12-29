@@ -42,11 +42,16 @@ visual                                = dynamics\weapons\wpn_val\wpn_val_nimble.
 
 silencer_status                       = 2
 silencer_name                         = sil_vihr
+scope_name                            = 1p78
+scope_names                           = 1p78, okp, ekp, 9x39scope, rakurs, ac10632, eot, microt1
 scope_respawn_1p78                    = wpn_vihr_1p78
 scope_respawn_9x39scope               = wpn_vihr_9x39scope
 scope_respawn_ekp                     = wpn_vihr_ekp
 scope_respawn_okp                     = wpn_vihr_okp
 scope_respawn_rakurs                  = wpn_vihr_rakurs
+scope_respawn_ac10632                 = wpn_vihr_ac10632
+scope_respawn_eot                     = wpn_vihr_eot
+scope_respawn_microt1                 = wpn_vihr_microt1
 
 silencer_x                            = 177
 silencer_y                            = 2
@@ -89,6 +94,7 @@ item_visual                           = dynamics\weapons\wpn_val\wpn_val_nimble_
 hud                                   = wpn_vihr_rakurs_hud
 visual                                = dynamics\weapons\wpn_val\wpn_val_nimble_rakurs.ogf
 
+scope_name                            = rakurs
 scope_respawn                         = wpn_vihr
 
 scope_x                               = 67
@@ -111,8 +117,9 @@ scope_x                               = 66
 scope_y                               = 6
 
 [wpn_vihr_ekp_hud]:wpn_vihr_hud
+aim_hud_offset_pos		              = -0.0685,-0.01,0
+aim_hud_offset_pos_16x9               = -0.0685,-0.01,0
 aim_hud_offset_rot                    = 0.000000,0.000000,0.000000
-aim_hud_offset_pos_16x9               = -0.070000,-0.010000,0.000000
 aim_hud_offset_rot_16x9               = 0.000000,0.000000,0.000000
 
 item_visual                           = dynamics\weapons\wpn_val\wpn_val_nimble_ekp_hud.ogf
@@ -128,9 +135,9 @@ scope_x                               = 76
 scope_y                               = 7
 
 [wpn_vihr_okp_hud]:wpn_vihr_hud
-aim_hud_offset_pos                    = -0.065000,0.011500,-0.07
+aim_hud_offset_pos                    = -0.0645,0.0115,-0.07
 aim_hud_offset_rot                    = 0.000000,0.000000,0.000000
-aim_hud_offset_pos_16x9               = -0.065000,0.011500,-0.07
+aim_hud_offset_pos_16x9               = -0.0645,0.0115,-0.07
 aim_hud_offset_rot_16x9               = 0.000000,0.000000,0.000000
 
 item_visual                           = dynamics\weapons\wpn_val\wpn_val_nimble_okp_hud.ogf
@@ -167,3 +174,51 @@ aim_hud_offset_pos                    = -0.067500,0.035500,-0.09
 aim_hud_offset_rot                    = 0.000000,0.000000,0.000000
 aim_hud_offset_pos_16x9               = -0.067500,0.035500,-0.09
 aim_hud_offset_rot_16x9               = 0.000000,0.000000,0.000000
+
+[wpn_vihr_ac10632]:wpn_vihr
+hud                                   = wpn_vihr_ac10632_hud
+visual                                = dynamics\weapons\wpn_val\wpn_val_nimble_ac10632.ogf
+
+scope_name                            = ac10632
+scope_respawn                         = wpn_vihr
+
+scope_x                               = 133
+scope_y                               = -16
+
+[wpn_vihr_ac10632_hud]:wpn_vihr_hud
+aim_hud_offset_pos                    = -0.0676,0.00390002,-0.1341
+aim_hud_offset_pos_16x9               = -0.0676,0.00390002,-0.1341
+
+item_visual                           = dynamics\weapons\wpn_val\wpn_val_nimble_ac10632_hud.ogf
+
+[wpn_vihr_eot]:wpn_vihr
+hud                                   = wpn_vihr_eot_hud
+visual                                = dynamics\weapons\wpn_val\wpn_val_nimble_eot.ogf
+
+scope_name                            = eot
+scope_respawn                         = wpn_vihr
+
+scope_x                               = 135
+scope_y                               = -18
+
+[wpn_vihr_eot_hud]:wpn_vihr_hud
+aim_hud_offset_pos                    = -0.0679,0.00230002,-0.1341
+aim_hud_offset_pos_16x9               = -0.0679,0.00230002,-0.1341
+
+item_visual                           = dynamics\weapons\wpn_val\wpn_val_nimble_eot_hud.ogf
+
+[wpn_vihr_microt1]:wpn_vihr
+hud                                   = wpn_vihr_microt1_hud
+visual                                = dynamics\weapons\wpn_val\wpn_val_nimble_micro-t1.ogf
+
+scope_name                            = microt1
+scope_respawn                         = wpn_vihr
+
+scope_x                               = 135
+scope_y                               = -17
+
+[wpn_vihr_microt1_hud]:wpn_vihr_hud
+aim_hud_offset_pos                    = -0.0643,0.0265,-0.1341
+aim_hud_offset_pos_16x9               = -0.0643,0.0265,-0.1341
+
+item_visual                           = dynamics\weapons\wpn_val\wpn_val_nimble_micro-t1_hud.ogf

@@ -312,10 +312,17 @@ PDM_disp_crouch_no_acc                             = 1.0
 hud                                                = wpn_g36_nimble_hud
 visual                                             = dynamics\weapons\wpn_g36\wpn_g36_nimble.ogf
 
-scope_status                                       = 0
+scope_status                                       = 2
 grenade_launcher_status                            = 0
 scope_zoom_factor                                  = 100
 scope_texture                                      = wpn_crosshair_g36
+scope_name                                         = ac10632
+scope_names                                        = ac10632, acog, eot, microt1, specter
+scope_respawn_ac10632                              = wpn_g36_nimble_ac10632
+scope_respawn_acog                                 = wpn_g36_nimble_acog
+scope_respawn_eot                                  = wpn_g36_nimble_eot
+scope_respawn_microt1                              = wpn_g36_nimble_microt1
+scope_respawn_specter                              = wpn_g36_nimble_specter
 
 silencer_x                                         = 269
 silencer_y                                         = 19
@@ -377,3 +384,105 @@ fire_point2                                        = 0,0,0
 item_visual                                        = dynamics\weapons\wpn_g36\wpn_g36_nimble_hud.ogf
 
 shell_point                                        = 0.07,0.050000,-0.020000
+
+[wpn_g36_nimble_ac10632]:wpn_g36_nimble
+hud                                   = wpn_g36_nimble_ac10632_hud
+visual                                = dynamics\weapons\wpn_g36\wpn_g36_nimble_ac10632.ogf
+
+scope_name                            = ac10632
+scope_respawn                         = wpn_g36_nimble
+
+scope_x                               = 92
+scope_y                               = -13
+
+[wpn_g36_nimble_ac10632_hud]:wpn_g36_nimble_hud
+aim_hud_offset_pos                    = -0.0629,-0.0073,-0.0928
+aim_hud_offset_rot                    = 0,0,0
+aim_hud_offset_pos_16x9               = -0.0629,-0.0073,-0.0928
+aim_hud_offset_rot_16x9               = 0,0,0
+
+item_visual                           = dynamics\weapons\wpn_g36\wpn_g36_nimble_ac10632_hud.ogf
+
+[wpn_g36_nimble_acog]:wpn_g36_nimble
+min_radius                            = 5
+max_radius                            = 700
+
+hud                                   = wpn_g36_nimble_acog_hud
+visual                                = dynamics\weapons\wpn_g36\wpn_g36_nimble_acog.ogf
+
+scope_name                            = acog
+scope_respawn                         = wpn_g36_nimble
+
+scope_x                               = 78
+scope_y                               = -13
+
+[wpn_g36_nimble_acog_hud]:wpn_g36_nimble_hud
+aim_hud_offset_pos                    = -0.06355,-0.01085,-0.126
+aim_hud_offset_rot                    = 0,0,0
+aim_hud_offset_pos_16x9               = -0.06355,-0.01085,-0.126
+aim_hud_offset_rot_16x9               = 0,0,0
+
+anm_shots_when_aim_last               = mg36_shoot_scope, idle_empty
+anm_shoot_aim                         = mg36_shoot_scope, shoot
+
+item_visual                           = dynamics\weapons\wpn_g36\wpn_g36_nimble_acog_hud.ogf
+
+[wpn_g36_nimble_eot]:wpn_g36_nimble
+hud                                   = wpn_g36_nimble_eot_hud
+visual                                = dynamics\weapons\wpn_g36\wpn_g36_nimble_eot.ogf
+
+scope_name                            = eot
+scope_respawn                         = wpn_g36_nimble
+
+scope_x                               = 92
+scope_y                               = -13
+
+[wpn_g36_nimble_eot_hud]:wpn_g36_nimble_hud
+aim_hud_offset_pos                    = -0.0634,-0.0106,-0.0928
+aim_hud_offset_rot                    = 0,0,0
+aim_hud_offset_pos_16x9               = -0.0634,-0.0106,-0.0928
+aim_hud_offset_rot_16x9               = 0,0,0
+
+item_visual                           = dynamics\weapons\wpn_g36\wpn_g36_nimble_eot_hud.ogf
+
+[wpn_g36_nimble_microt1]:wpn_g36_nimble
+hud                                   = wpn_g36_nimble_microt1_hud
+visual                                = dynamics\weapons\wpn_g36\wpn_g36_nimble_micro-t1.ogf
+
+scope_name                            = microt1
+scope_respawn                         = wpn_g36_nimble
+
+scope_x                               = 92
+scope_y                               = -13
+
+[wpn_g36_nimble_microt1_hud]:wpn_g36_nimble_hud
+aim_hud_offset_pos                    = -0.063,-0.0132,-0.0928
+aim_hud_offset_rot                    = 0,0,0
+aim_hud_offset_pos_16x9               = -0.063,-0.0132,-0.0928
+aim_hud_offset_rot_16x9               = 0,0,0
+
+item_visual                           = dynamics\weapons\wpn_g36\wpn_g36_nimble_micro-t1_hud.ogf
+
+[wpn_g36_nimble_specter]:wpn_g36_nimble
+min_radius                            = 5
+max_radius                            = 700
+
+hud                                   = wpn_g36_nimble_specter_hud
+visual                                = dynamics\weapons\wpn_g36\wpn_g36_nimble_specter.ogf
+
+scope_name                            = specter
+scope_respawn                         = wpn_g36_nimble
+
+scope_x                               = 77
+scope_y                               = -15
+
+[wpn_g36_nimble_specter_hud]:wpn_g36_nimble_hud
+aim_hud_offset_pos                    = -0.0633,-0.0157,-0.1016
+aim_hud_offset_rot                    = 0,0,0
+aim_hud_offset_pos_16x9               = -0.0633,-0.0157,-0.1016
+aim_hud_offset_rot_16x9               = 0,0,0
+
+anm_shots_when_aim_last               = mg36_shoot_scope, idle_empty
+anm_shoot_aim                         = mg36_shoot_scope, shoot
+
+item_visual                           = dynamics\weapons\wpn_g36\wpn_g36_nimble_specter_hud.ogf

@@ -195,8 +195,15 @@ hud                                   = wpn_aug_a3_hud
 visual                                = dynamics\weapons\wpn_aug\wpn_aug_a3.ogf
 ph_mass                               = 4
 
-scope_status                          = 0
+scope_status                          = 2
 scope_zoom_factor                     = 100
+scope_name                            = ac10632
+scope_names                           = ac10632, acog, eot, microt1, specter
+scope_respawn_ac10632                 = wpn_aug_a3_ac10632
+scope_respawn_acog                    = wpn_aug_a3_acog
+scope_respawn_eot                     = wpn_aug_a3_eot
+scope_respawn_microt1                 = wpn_aug_a3_microt1
+scope_respawn_specter                 = wpn_aug_a3_specter
 
 silencer_x                            = 209
 silencer_y                            = 3
@@ -237,3 +244,89 @@ anm_gasmask_empty                     = aug_clear, idle_empty
 fire_point                            = 0.000000,0.014800,0.326000
 
 item_visual                           = dynamics\weapons\wpn_aug\wpn_aug_a3_hud.ogf
+
+[wpn_aug_a3_ac10632]:wpn_aug_a3
+hud                                   = wpn_aug_a3_ac10632_hud
+visual                                = dynamics\weapons\wpn_aug\wpn_aug_a3_ac10632.ogf
+
+scope_name                            = ac10632
+scope_respawn                         = wpn_aug_a3
+
+scope_x                               = 126
+scope_y                               = -16
+
+[wpn_aug_a3_ac10632_hud]:wpn_aug_a3_hud
+aim_hud_offset_pos                    = -0.0696,0.0171,-0.1203
+aim_hud_offset_pos_16x9               = -0.0696,0.0171,-0.1203
+
+item_visual                           = dynamics\weapons\wpn_aug\wpn_aug_a3_ac10632_hud.ogf
+
+[wpn_aug_a3_acog]:wpn_aug_a3
+hud                                   = wpn_aug_a3_acog_hud
+visual                                = dynamics\weapons\wpn_aug\wpn_aug_a3_acog.ogf
+
+scope_name                            = acog
+scope_respawn                         = wpn_aug_a3
+
+scope_x                               = 116
+scope_y                               = -20
+
+[wpn_aug_a3_acog_hud]:wpn_aug_a3_hud
+aim_hud_offset_pos                    = -0.07055,0.015,-0.1696
+aim_hud_offset_pos_16x9               = -0.07055,0.015,-0.1696
+
+anm_shots_when_aim_last               = aug_shoot_scope, idle_empty
+anm_shoot_aim                         = aug_shoot_scope
+
+item_visual                           = dynamics\weapons\wpn_aug\wpn_aug_a3_acog_hud.ogf
+
+[wpn_aug_a3_eot]:wpn_aug_a3
+hud                                   = wpn_aug_a3_eot_hud
+visual                                = dynamics\weapons\wpn_aug\wpn_aug_a3_eot.ogf
+
+scope_name                            = eot
+scope_respawn                         = wpn_aug_a3
+
+scope_x                               = 127
+scope_y                               = -18
+
+[wpn_aug_a3_eot_hud]:wpn_aug_a3_hud
+aim_hud_offset_pos                    = -0.07025,0.0145,-0.1245
+aim_hud_offset_pos_16x9               = -0.07025,0.0145,-0.1245
+
+item_visual                           = dynamics\weapons\wpn_aug\wpn_aug_a3_eot_hud.ogf
+
+[wpn_aug_a3_microt1]:wpn_aug_a3
+hud                                   = wpn_aug_a3_microt1_hud
+visual                                = dynamics\weapons\wpn_aug\wpn_aug_a3_micro-t1.ogf
+
+scope_name                            = microt1
+scope_respawn                         = wpn_aug_a3
+
+scope_x                               = 127
+scope_y                               = -19
+
+[wpn_aug_a3_microt1_hud]:wpn_aug_a3_hud
+aim_hud_offset_pos                    = -0.07005,0.0135,-0.1065
+aim_hud_offset_pos_16x9               = -0.07005,0.0135,-0.1065
+
+item_visual                           = dynamics\weapons\wpn_aug\wpn_aug_a3_micro-t1_hud.ogf
+
+[wpn_aug_a3_specter]:wpn_aug_a3
+hud                                   = wpn_aug_a3_specter_hud
+visual                                = dynamics\weapons\wpn_aug\wpn_aug_a3_specter.ogf
+
+scope_name                            = specter
+scope_respawn                         = wpn_aug_a3
+
+scope_x                               = 116
+scope_y                               = -19
+
+[wpn_aug_a3_specter_hud]:wpn_aug_a3_hud
+aim_hud_offset_pos                    = -0.07035,0.0126,-0.1491
+aim_hud_offset_pos_16x9               = -0.07035,0.0126,-0.1491
+
+anm_shots_when_aim_last               = aug_shoot_scope, idle_empty
+anm_shoot_aim                         = aug_shoot_scope
+
+item_visual                           = dynamics\weapons\wpn_aug\wpn_aug_a3_specter_hud.ogf

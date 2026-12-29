@@ -24,44 +24,6 @@ attach_bone_name                = bip01_r_hand
 auto_attach                     = false
 
 
-[device_pda_npc]:identity_immunities
-class                                    = II_ATTCH
-cform                                    = skeleton
-
-visual                                   = equipments\item_pda.ogf    
-quest_item                               = false
-cost                                     = 1000
-
-description                              = enc_equipment_device_pda
-inv_name                                 = device_pda
-inv_name_short                           = device_pda
-inv_weight                               = 0.2
-
-inv_grid_width                           = 2
-inv_grid_height                          = 1
-inv_grid_x                               = 6
-inv_grid_y                               = 13
-
-
-[zheton]:identity_immunities
-class                                    = II_ATTCH
-cform                                    = skeleton
-
-visual                                   = equipments\medal.ogf
-description                              = zheton_description
-inv_name                                 = zheton_inv_name
-inv_name_short                           = zheton_inv_name
-inv_weight                               = 0.0
-
-inv_grid_width                           = 1
-inv_grid_height                          = 1
-inv_grid_x                               = 0
-inv_grid_y                               = 39
-
-cost                                     = 0
-can_trade                                = false
-
-
 [device_torch]:identity_immunities
 class                           = TORCH_S
 cform                           = skeleton
@@ -106,111 +68,351 @@ camera_omni_offset              = 0, 0.1, 0.4
 camera_min_target_dist          = 0.5
 
 
-[zamok]:identity_immunities
-cform                  = skeleton
-class                  = II_ATTCH
+[detector_simple]:identity_immunities
+class                           = D_SIMDET
+cform                           = skeleton
 
-visual                 = equipments\item_datchik3.ogf
-cost                   = 30000
-inv_name               = zamok
-inv_name_short         = zamok
-description            = zamok_desc
-inv_weight             = 0.2
-inv_grid_width         = 1
-inv_grid_height        = 1
-inv_grid_x             = 29
-inv_grid_y             = 13
+visual                          = equipments\item_datchik1.ogf
+description                     = enc_equipment_devic_detect1
+radius                          = 10
+buzzer_radius                   = 1.5
+noise                           = zone_mosquito_bald       ;detectors\geiger_noise_loop
+buzzer                          = zone_mosquito_bald       ;detectors\DA-2_alarm_loop
+ef_detector_type                = 1
 
-attach_angle_offset    = -0.287979, 1.560923, 1.544060
-attach_position_offset = 0.096910, -0.013594, 0.107925
-attach_bone_name       = bip01_r_hand
-auto_attach            = false
+inv_name                        = st_detector
+inv_name_short                  = st_detector
+inv_weight                      = 0.1
 
-bone_name              = bip01_r_hand
-position_offset        = 0.0,0.0,0.0
-angle_offset           = 1.570790,1.570790,3.92699
+inv_grid_width                  = 1
+inv_grid_height                 = 1
+inv_grid_x                      = 9
+inv_grid_y                      = 14
+
+cost                            = 500
+belt                            = true
+default_to_ruck                 = true
+
+;описание распознаваемых детектором зон
+zone_class_1                    = zone_mosquito_bald
+
+zone_sound_1_                   = $no_sound
+zone_sound_1_1                  = $no_sound
+zone_sound_1_2                  = $no_sound
+zone_sound_1_3                  = $no_sound
+
+zone_min_freq_1                 = 0.1 ;0.5
+zone_max_freq_1                 = 40
+
+zone_class_2                    = zone_mincer
+zone_sound_2_                   = $no_sound
+zone_min_freq_2                 = 0.1
+zone_max_freq_2                 = 20
+
+zone_class_3                    = zone_radioactive
+zone_sound_3_                   = detectors\DA-2_beep1
+zone_sound_3_                   = detectors\geiger_1
+zone_sound_3_1                  = detectors\geiger_2
+zone_sound_3_2                  = detectors\geiger_3
+zone_sound_3_3                  = detectors\geiger_4
+zone_sound_3_4                  = detectors\geiger_5
+zone_sound_3_5                  = detectors\geiger_6
+zone_sound_3_6                  = detectors\geiger_1
+zone_sound_3_7                  = detectors\geiger_1
+zone_sound_3_8                  = detectors\geiger_1
+zone_min_freq_3                 = 1
+zone_max_freq_3                 = 20
+
+zone_class_4                    = zone_gravi_zone
+zone_sound_4_                   = $no_sound
+zone_min_freq_4                 = 0.5
+zone_max_freq_4                 = 30
 
 
-[nv_bad]:identity_immunities
-class                                    = II_ATTCH
-cform                                    = skeleton
-visual                                   = equipments\light_night.ogf
-radius                                   = 1
-description                              = nv_bad_descr
+[detector_advances]:identity_immunities
+class                           = D_SIMDET
+cform                           = skeleton
 
-slot                                     = 11
-default_to_ruck                          = false
+visual                          = equipments\item_datchik2.ogf
+description                     = enc_equipment_devic_detect2
+radius                          = 10
+buzzer_radius                   = 1.5
+noise                           = zone_mosquito_bald       ;detectors\geiger_noise_loop
+buzzer                          = zone_mosquito_bald       ;detectors\DA-2_alarm_loop
+ef_detector_type                = 1
 
-inv_name                                 = nv_bad
-inv_name_short                           = nv_bad
-inv_weight                               = 0.2
+inv_name                        = st_detector2
+inv_name_short                  = st_detector2
+inv_weight                      = 0.3
 
-inv_grid_width                           = 2
-inv_grid_height                          = 1
-inv_grid_x                               = 0
-inv_grid_y                               = 2
-cost                                     = 8500
+inv_grid_width                  = 1
+inv_grid_height                 = 1
+inv_grid_x                      = 15
+inv_grid_y                      = 7
 
-r_pnv_color                              = 0.1, 0.6, 0.3
-r_pnv_mode                               = 1
-r_pnv_noise                              = 0.15
-r_pnv_scanlines                          = 0.15
-r_pnv_radius                             = 0.45
-r_pnv_scintillation                      = 0.998
+cost                            = 10000
+belt                            = true;
+default_to_ruck                 = true
 
-r_pnv_num_tubes                          = 2
-r_pnv_gain_current                       = 2.0
-r_pnv_gain_offset                        = 1.0
-r_pnv_size_vignet                        = 0.1
-r_pnv_alfa_vignete                       = 1
-r_pnv_washout_thresh                     = 0.1
-r_pnv_glitch                             = 0
+;описание распознаваемых детектором зон
+zone_class_1                    = zone_mosquito_bald
+zone_sound_1_                   = detectors\DA-2_beep1
+zone_min_freq_1                 = 0.1 ;0.5
+zone_max_freq_1                 = 40
 
-[nv_good]:nv_bad
-description                              = nv_good_descr
-inv_name                                 = nv_good
-inv_name_short                           = nv_good
-inv_weight                               = 0.15
-inv_grid_width                           = 2
-inv_grid_height                          = 1
-inv_grid_x                               = 2
-inv_grid_y                               = 2
-cost                                     = 17500
-nightvision_sect                         = effector_nightvision_good
+zone_class_2                    = zone_mincer
+zone_sound_2_                   = detectors\DA-2_beep1
+zone_min_freq_2                 = 0.1
+zone_max_freq_2                 = 20
 
-r_pnv_color                              = 0.2, 0.9, 0.37
-r_pnv_mode                               = 1
-r_pnv_noise                              = 0.04
-r_pnv_scanlines                          = 0.05
-r_pnv_radius                             = 0.5
-r_pnv_scintillation                      = 0.999
+zone_class_3                    = zone_radioactive
+zone_sound_3_                   = detectors\geiger_1
+zone_sound_3_1                  = detectors\geiger_2
+zone_sound_3_2                  = detectors\geiger_3
+zone_sound_3_3                  = detectors\geiger_4
+zone_sound_3_4                  = detectors\geiger_5
+zone_sound_3_5                  = detectors\geiger_6
+zone_sound_3_6                  = detectors\geiger_1
+zone_sound_3_7                  = detectors\geiger_1
+zone_sound_3_8                  = detectors\geiger_1
+zone_min_freq_3                 = 1
+zone_max_freq_3                 = 20
 
-r_pnv_num_tubes                          = 2
-r_pnv_gain_current                       = 2
-r_pnv_gain_offset                        = 0.5
-r_pnv_size_vignet                        = 0.05
-r_pnv_alfa_vignete                       = 1
-r_pnv_washout_thresh                     = 0.4
-r_pnv_glitch                             = 0
+zone_class_4                    = zone_gravi_zone
+zone_sound_4_                   = detectors\DA-2_beep1
+zone_min_freq_4                 = 0.5
+zone_max_freq_4                 = 30
 
-[nv_bast]:nv_bad
-description                              = nv_bast_descr
-inv_name                                 = nv_bast
-inv_name_short                           = nv_bast
-inv_weight                               = 0.13
-inv_grid_width                           = 2
-inv_grid_height                          = 1
-inv_grid_x                               = 4
-inv_grid_y                               = 2
-cost                                     = 45000
-nightvision_sect                         = effector_nightvision_bast
 
-r_pnv_color                              = 0.2, 0.8, 0.6
-r_pnv_mode                               = 3
-r_pnv_noise                              = 0.05
-r_pnv_scanlines                          = 0.05
-r_pnv_radius                             = 0.5
-r_pnv_scintillation                      = 0.998
-heat_fade_distance                       = 1.0, 10.0, 0.0, 0.0
-heat_vision_blurring                     = 0.0, 1.0, 0.0, 0.0
-heat_vision_steps                        = 0.0, 0.3, 0.5, 0.0
+[detector_elite_sak]:identity_immunities
+class                           = D_SIMDET
+cform                           = skeleton
+
+visual                          = equipments\item_datchik3.ogf
+description                     = enc_equipment_devic_detect_sak
+radius                          = 10
+buzzer_radius                   = 1.5
+noise                           = zone_mosquito_bald       ;detectors\geiger_noise_loop
+buzzer                          = zone_mosquito_bald       ;detectors\DA-2_alarm_loop
+ef_detector_type                = 1
+inv_name                        = st_detector_sak
+inv_name_short                  = st_detector_sak
+inv_weight                      = 0.5
+
+inv_grid_width                  = 1
+inv_grid_height                 = 1
+inv_grid_x                      = 5
+inv_grid_y                      = 14
+
+cost                            = 100000
+belt                            = true
+default_to_ruck                 = true
+
+;описание распознаваемых детектором зон
+;Трамплин
+zone_class_1                    = zone_mosquito_bald
+zone_sound_1_                   = detectors\DA-2_beep1
+zone_min_freq_1                 = 0.1    ;0.5
+zone_max_freq_1                 = 40
+zone_map_location_1             = anomaly_bald_location
+;Карусель
+zone_class_2                    = zone_mincer
+zone_sound_2_                   = detectors\DA-2_beep1
+zone_min_freq_2                 = 0.1
+zone_max_freq_2                 = 20
+zone_map_location_2             = anomaly_minc_location
+;Очаг радиоактивности
+zone_class_3                    = zone_radioactive
+zone_sound_3_                   = detectors\geiger_1
+zone_sound_3_1                  = detectors\geiger_2
+zone_sound_3_2                  = detectors\geiger_3
+zone_sound_3_3                  = detectors\geiger_4
+zone_sound_3_4                  = detectors\geiger_5
+zone_sound_3_5                  = detectors\geiger_6
+zone_sound_3_6                  = detectors\geiger_1
+zone_sound_3_7                  = detectors\geiger_1
+zone_sound_3_8                  = detectors\geiger_1
+zone_min_freq_3                 = 1
+zone_max_freq_3                 = 20
+zone_map_location_3             = anomaly_rad_location
+;Воронка
+zone_class_4                    = zone_gravi_zone
+zone_sound_4_                   = detectors\DA-2_beep1
+zone_min_freq_4                 = 0.5
+zone_max_freq_4                 = 30
+zone_map_location_4             = anomaly_grav_location
+;Электра
+zone_class_5                    = zone_witches_galantine
+zone_sound_5_                   = detectors\DA-2_beep1
+zone_min_freq_5                 = 0.1
+zone_max_freq_5                 = 30
+zone_map_location_5             = anomaly_elec_location
+;Жарка
+zone_class_6                    = zone_zharka_static
+zone_sound_6_                   = detectors\DA-2_beep1
+zone_min_freq_6                 = 0.1
+zone_max_freq_6                 = 30
+zone_map_location_6             = anomaly_burn_location
+;ICE
+zone_class_7                    = zone_ice
+zone_sound_7_                   = detectors\DA-2_beep1
+zone_min_freq_7                 = 0.1
+zone_max_freq_7                 = 30
+zone_map_location_7             = anomaly_ice_location
+attach_angle_offset             = -0.160570,-1.425061,-0.361283
+attach_position_offset          = 0.160570,-0.060214,0.020071
+attach_bone_name                = bip01_l_hand
+auto_attach                     = false
+
+
+[filin_pribor]:detector_simple
+class                           = D_SIMDET
+cform                           = skeleton
+visual                          = equipments\item_datchik3.ogf
+description                     = filin_pribor_description
+radius                          = 10    ;15
+buzzer_radius                   = 1.5
+noise                           = zone_mosquito_bald       ;detectors\geiger_noise_loop
+buzzer                          = zone_mosquito_bald       ;detectors\DA-2_alarm_loop
+ef_detector_type                = 1
+
+quest_item                      = false
+
+inv_name                        = filin_pribor_inv_name
+inv_name_short                  = filin_pribor_inv_name
+inv_weight                      = 0.25
+
+inv_grid_width                  = 1
+inv_grid_height                 = 1
+inv_grid_x                      = 27
+inv_grid_y                      = 10
+cost                            = 5000
+
+
+[coder_x18]:detector_simple
+class                           = D_SIMDET
+cform                           = skeleton
+visual                          = equipments\item_datchik3.ogf
+description                     = coder_x18_description
+radius                          = 10    ;15
+buzzer_radius                   = 1.5
+noise                           = zone_mosquito_bald       ;detectors\geiger_noise_loop
+buzzer                          = zone_mosquito_bald       ;detectors\DA-2_alarm_loop
+ef_detector_type                = 1
+
+quest_item                      = false
+
+inv_name                        = coder_x18_inv_name
+inv_name_short                  = coder_x18_inv_name
+inv_weight                      = 0.32
+
+inv_grid_width                  = 1
+inv_grid_height                 = 1
+inv_grid_x                      = 29
+inv_grid_y                      = 11
+cost                            = 5000
+
+
+[device_meter]:identity_immunities
+class                              = D_SIMDET
+cform                              = skeleton
+visual                             = equipments\item_decoder.ogf
+radius                             = 10
+buzzer_radius                      = 1.5
+noise                              = zone_mosquito_bald       ;detectors\geiger_noise_loop 
+buzzer                             = zone_mosquito_bald       ;detectors\DA-2_alarm_loop
+quest_item                         = true
+
+ef_detector_type                   = 1
+
+;описание распознаваемых детектором зон
+zone_class_1                       = zone_mosquito_bald
+zone_sound_1_                      = detectors\DA-2_beep1
+zone_min_freq_1                    = 0.1    ;0.5
+zone_max_freq_1                    = 40
+    
+zone_class_2                       = zone_mincer
+zone_sound_2_                      = detectors\DA-2_beep1 
+zone_min_freq_2                    = 0.1
+zone_max_freq_2                    = 20
+
+zone_class_3                       = zone_radioactive
+zone_sound_3_                      = detectors\geiger_click3 
+zone_min_freq_3                    = 1
+zone_max_freq_3                    = 20
+
+zone_class_4                       = zone_gravi_zone
+zone_sound_4_                      = detectors\DA-2_beep1
+zone_min_freq_4                    = 0.5
+zone_max_freq_4                    = 30
+
+description                        = 
+
+inv_name                           = device_meter_inv_name
+inv_name_short                     = device_meter_inv_name
+inv_weight                         = 0
+
+inv_grid_width                     = 1
+inv_grid_height                    = 1
+inv_grid_x                         = 4
+inv_grid_y                         = 35
+cost                               = 1500
+;belt                              = true;
+default_to_ruck                    = false
+
+attach_angle_offset                = -0.160570,-1.425061,-0.361283
+attach_position_offset             = 0.160570,-0.060214,0.020071
+attach_bone_name                   = bip01_l_hand
+auto_attach                        = false
+
+
+[kastrula]:identity_immunities 
+class                           = D_SIMDET
+cform                           = skeleton
+
+visual                          = physics\decor\kitchen_kastrula.ogf
+radius                          = 10    ;15
+buzzer_radius                   = 1.5
+noise                           = zone_mosquito_bald       ;detectors\geiger_noise_loop 
+buzzer                          = zone_mosquito_bald       ;detectors\DA-2_alarm_loop
+quest_item                      = true
+
+ef_detector_type                = 1
+
+zone_class_1                    = zone_mosquito_bald
+zone_sound_1_                   = detectors\DA-2_beep1
+zone_min_freq_1                 = 0.1    ;0.5
+zone_max_freq_1                 = 40
+    
+zone_class_2                    = zone_mincer
+zone_sound_2_                   = detectors\DA-2_beep1 
+zone_min_freq_2                 = 0.1
+zone_max_freq_2                 = 20
+
+zone_class_3                    = zone_radioactive
+zone_sound_3_                   = detectors\geiger_click3 
+zone_min_freq_3                 = 1
+zone_max_freq_3                 = 20
+
+zone_class_4                    = zone_gravi_zone
+zone_sound_4_                   = detectors\DA-2_beep1
+zone_min_freq_4                 = 0.5
+zone_max_freq_4                 = 30
+
+description                     = kastrula_description
+
+inv_name                        = kastrula_inv_name
+inv_name_short                  = kastrula_inv_name
+inv_weight                      = 0
+
+inv_grid_width                  = 2
+inv_grid_height                 = 1
+inv_grid_x                      = 6
+inv_grid_y                      = 19
+cost                            = 100
+default_to_ruck                 = false
+
+attach_angle_offset             = -0.160570,-1.425061,-0.361283
+attach_position_offset          = 0.160570,-0.060214,0.020071
+attach_bone_name                = bip01_l_hand
+auto_attach                     = false

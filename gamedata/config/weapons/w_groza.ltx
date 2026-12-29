@@ -243,6 +243,10 @@ aim_hud_offset_pos                      = -0.0610001,0.0435,0
 aim_hud_offset_rot                      = 0.000000,0.000000,0.000000
 aim_hud_offset_pos_16x9                 = -0.0610001,0.0435,0
 aim_hud_offset_rot_16x9                 = 0.000000,0.000000,0.000000
+gl_hud_offset_pos_16x9 					= -0.0605001,0.044,0
+gl_hud_offset_rot_16x9	 				= 0,0,0
+gl_hud_offset_pos	 					= -0.0605001,0.044,0
+gl_hud_offset_rot_16x9	 				= 0,0,0
 
 anm_show_g                              = groza_gl_draw, gl_idle_scope
 anm_hide_g                              = groza_gl_holster, gl_idle_scope
@@ -307,7 +311,14 @@ visual                                  = dynamics\weapons\wpn_groza\wpn_groza_n
 zoom_rotate_time                        = 6
 
 silencer_status                         = 0
+scope_name                              = po4x34
+scope_names                             = po4x34, ac10632, acog, eot, microt1, specter
 scope_respawn_po4x34                    = wpn_groza_nimble_po4x34
+scope_respawn_ac10632                   = wpn_groza_nimble_ac10632
+scope_respawn_acog                      = wpn_groza_nimble_acog
+scope_respawn_eot                       = wpn_groza_nimble_eot
+scope_respawn_microt1                   = wpn_groza_nimble_microt1
+scope_respawn_specter                   = wpn_groza_nimble_specter
 
 grenade_launcher_x                      = 70
 grenade_launcher_y                      = 18
@@ -356,3 +367,95 @@ anm_switch_g                            = groza_gl_on_scope, gl_on_scope
 
 gl_hud_offset_pos_16x9                  = -0.0610001,0.0445,0
 gl_hud_offset_rot_16x9	                = 0,0,0
+
+[wpn_groza_nimble_ac10632]:wpn_groza_nimble
+hud                                   = wpn_groza_nimble_ac10632_hud
+visual                                = dynamics\weapons\wpn_groza\wpn_groza_nimble_ac10632.ogf
+
+scope_name                            = ac10632
+scope_respawn                         = wpn_groza_nimble
+
+scope_x                               = 90
+scope_y                               = -12
+
+[wpn_groza_nimble_ac10632_hud]:wpn_groza_nimble_hud
+aim_hud_offset_pos                    = -0.0703,0.0138,-0.1318
+aim_hud_offset_pos_16x9               = -0.0703,0.0138,-0.1318
+
+item_visual                           = dynamics\weapons\wpn_groza\wpn_groza_nimble_ac10632_hud.ogf
+
+[wpn_groza_nimble_acog]:wpn_groza_nimble
+min_radius                            = 5
+max_radius                            = 200
+
+hud                                   = wpn_groza_nimble_acog_hud
+visual                                = dynamics\weapons\wpn_groza\wpn_groza_nimble_acog.ogf
+
+scope_name                            = acog
+scope_respawn                         = wpn_groza_nimble
+
+scope_x                               = 83
+scope_y                               = -13
+
+[wpn_groza_nimble_acog_hud]:wpn_groza_nimble_hud
+aim_hud_offset_pos                    = -0.0703,0.0119,-0.183701
+aim_hud_offset_pos_16x9               = -0.0703,0.0119,-0.183701
+
+anm_shots_w_gl_when_aim               = groza_shoot_scope_w_gl, shoot
+anm_shoot_aim                         = groza_unik_shoot_scope, shoot
+
+item_visual                           = dynamics\weapons\wpn_groza\wpn_groza_nimble_acog_hud.ogf
+
+[wpn_groza_nimble_eot]:wpn_groza_nimble
+hud                                   = wpn_groza_nimble_eot_hud
+visual                                = dynamics\weapons\wpn_groza\wpn_groza_nimble_eot.ogf
+
+scope_name                            = eot
+scope_respawn                         = wpn_groza_nimble
+
+scope_x                               = 91
+scope_y                               = -12
+
+[wpn_groza_nimble_eot_hud]:wpn_groza_nimble_hud
+aim_hud_offset_pos                    = -0.07,0.0112,-0.157801
+aim_hud_offset_pos_16x9               = -0.07,0.0112,-0.157801
+
+item_visual                           = dynamics\weapons\wpn_groza\wpn_groza_nimble_eot_hud.ogf
+
+[wpn_groza_nimble_microt1]:wpn_groza_nimble
+hud                                   = wpn_groza_nimble_microt1_hud
+visual                                = dynamics\weapons\wpn_groza\wpn_groza_nimble_micro-t1.ogf
+
+scope_name                            = microt1
+scope_respawn                         = wpn_groza_nimble
+
+scope_x                               = 95
+scope_y                               = -13
+
+[wpn_groza_nimble_microt1_hud]:wpn_groza_nimble_hud
+aim_hud_offset_pos                    = -0.07,0.01,-0.1386
+aim_hud_offset_pos_16x9               = -0.07,0.01,-0.1386
+
+item_visual                           = dynamics\weapons\wpn_groza\wpn_groza_nimble_micro-t1_hud.ogf
+
+[wpn_groza_nimble_specter]:wpn_groza_nimble
+min_radius                            = 5
+max_radius                            = 200
+
+hud                                   = wpn_groza_nimble_specter_hud
+visual                                = dynamics\weapons\wpn_groza\wpn_groza_nimble_specter.ogf
+
+scope_name                            = specter
+scope_respawn                         = wpn_groza_nimble
+
+scope_x                               = 83
+scope_y                               = -13
+
+[wpn_groza_nimble_specter_hud]:wpn_groza_nimble_hud
+aim_hud_offset_pos                    = -0.0701,0.0089,-0.163101
+aim_hud_offset_pos_16x9               = -0.0701,0.0089,-0.163101
+
+anm_shots_w_gl_when_aim               = groza_shoot_scope_w_gl, shoot
+anm_shoot_aim                         = groza_unik_shoot_scope, shoot
+
+item_visual                           = dynamics\weapons\wpn_groza\wpn_groza_nimble_specter_hud.ogf

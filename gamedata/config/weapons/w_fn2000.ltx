@@ -243,8 +243,15 @@ control_inertion_factor               = 1.0f
 hud                                   = wpn_fn2000_nimble_hud
 visual                                = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble.ogf
 
-scope_status                          = 0
+scope_status                          = 2
 scope_zoom_factor                     = 100
+scope_name                            = ac10632
+scope_names                           = ac10632, acog, eot, microt1, specter
+scope_respawn_ac10632                 = wpn_fn2000_nimble_ac10632
+scope_respawn_acog                    = wpn_fn2000_nimble_acog
+scope_respawn_eot                     = wpn_fn2000_nimble_eot
+scope_respawn_microt1                 = wpn_fn2000_nimble_microt1
+scope_respawn_specter                 = wpn_fn2000_nimble_specter
 
 silencer_x                            = 221
 silencer_y                            = -1
@@ -270,3 +277,95 @@ gl_hud_offset_pos_16x9				  = -0.1061,0.005,0
 gl_hud_offset_rot_16x9	 			  = -0.0035,-0.011,0
 
 item_visual                           = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble_hud.ogf
+
+[wpn_fn2000_nimble_ac10632]:wpn_fn2000_nimble
+hud                                   = wpn_fn2000_nimble_ac10632_hud
+visual                                = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble_ac10632.ogf
+
+scope_name                            = ac10632
+scope_respawn                         = wpn_fn2000_nimble
+
+scope_x                               = 114
+scope_y                               = -24
+
+[wpn_fn2000_nimble_ac10632_hud]:wpn_fn2000_nimble_hud
+aim_hud_offset_pos                    = -0.0664,0.0103,-0.1012
+aim_hud_offset_pos_16x9               = -0.0664,0.0103,-0.1012
+
+item_visual                           = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble_ac10632_hud.ogf
+
+[wpn_fn2000_nimble_acog]:wpn_fn2000_nimble
+min_radius                            = 5
+max_radius                            = 200
+
+hud                                   = wpn_fn2000_nimble_acog_hud
+visual                                = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble_acog.ogf
+
+scope_name                            = acog
+scope_respawn                         = wpn_fn2000_nimble
+
+scope_x                               = 102
+scope_y                               = -28
+
+[wpn_fn2000_nimble_acog_hud]:wpn_fn2000_nimble_hud
+aim_hud_offset_pos                    = -0.06715,0.009,-0.142299
+aim_hud_offset_pos_16x9               = -0.06715,0.009,-0.142299
+
+anm_shots_w_gl_when_aim               = fn2000_wgl_shoot_scope, shoot
+anm_shoot_aim                         = fn2000_shoot_scope, shoot
+
+item_visual                           = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble_acog_hud.ogf
+
+[wpn_fn2000_nimble_eot]:wpn_fn2000_nimble
+hud                                   = wpn_fn2000_nimble_eot_hud
+visual                                = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble_eot.ogf
+
+scope_name                            = eot
+scope_respawn                         = wpn_fn2000_nimble
+
+scope_x                               = 114
+scope_y                               = -25
+
+[wpn_fn2000_nimble_eot_hud]:wpn_fn2000_nimble_hud
+aim_hud_offset_pos                    = -0.06715,0.0098,-0.096399
+aim_hud_offset_pos_16x9               = -0.06715,0.0098,-0.096399
+
+item_visual                           = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble_eot_hud.ogf
+
+[wpn_fn2000_nimble_microt1]:wpn_fn2000_nimble
+hud                                   = wpn_fn2000_nimble_microt1_hud
+visual                                = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble_micro-t1.ogf
+
+scope_name                            = microt1
+scope_respawn                         = wpn_fn2000_nimble
+
+scope_x                               = 114
+scope_y                               = -26
+
+[wpn_fn2000_nimble_microt1_hud]:wpn_fn2000_nimble_hud
+aim_hud_offset_pos                    = -0.06685,0.0057,-0.0773
+aim_hud_offset_pos_16x9               = -0.06685,0.0057,-0.0773
+
+item_visual                           = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble_micro-t1_hud.ogf
+
+[wpn_fn2000_nimble_specter]:wpn_fn2000_nimble
+min_radius                            = 5
+max_radius                            = 200
+
+hud                                   = wpn_fn2000_nimble_specter_hud
+visual                                = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble_specter.ogf
+
+scope_name                            = specter
+scope_respawn                         = wpn_fn2000_nimble
+
+scope_x                               = 102
+scope_y                               = -28
+
+[wpn_fn2000_nimble_specter_hud]:wpn_fn2000_nimble_hud
+aim_hud_offset_pos                    = -0.06715,0.0059,-0.117099
+aim_hud_offset_pos_16x9               = -0.06715,0.0059,-0.117099
+
+anm_shots_w_gl_when_aim               = fn2000_wgl_shoot_scope, shoot
+anm_shoot_aim                         = fn2000_shoot_scope, shoot
+
+item_visual                           = dynamics\weapons\wpn_fn2000\wpn_fn2000_nimble_specter_hud.ogf

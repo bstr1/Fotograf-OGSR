@@ -208,7 +208,12 @@ hud                                   = wpn_spas12_nimble_hud
 visual                                = dynamics\weapons\wpn_spas12\wpn_spas12_nimble
 ph_mass                               = 4
 
-scope_status                          = 0
+scope_status                          = 2
+scope_name                            = ac10632
+scope_names                           = ac10632, eot, microt1
+scope_respawn_ac10632                 = wpn_spas12_nimble_ac10632
+scope_respawn_eot                     = wpn_spas12_nimble_eot
+scope_respawn_microt1                 = wpn_spas12_nimble_microt1
 
 position                              = -0.024, -0.081, 0.02
 orientation                           = 0,-5,0
@@ -279,3 +284,57 @@ hands_orientation                     = 0,0,0
 item_visual                           = dynamics\weapons\wpn_spas12\wpn_spas12_nimble_hud
 
 shell_point                           = 0.02,0.03,-0.045
+
+[wpn_spas12_nimble_ac10632]:wpn_spas12_nimble
+hud                                   = wpn_spas12_nimble_ac10632_hud
+visual                                = dynamics\weapons\wpn_spas12\wpn_spas12_nimble_ac10632.ogf
+
+scope_name                            = ac10632
+scope_respawn                         = wpn_spas12_nimble
+
+scope_x                               = 120
+scope_y                               = -8
+
+[wpn_spas12_nimble_ac10632_hud]:wpn_spas12_nimble_hud
+aim_hud_offset_pos                    = -0.0652,0.0071,-0.123
+aim_hud_offset_rot                    = 0,0,0
+aim_hud_offset_pos_16x9               = -0.0652,0.0071,-0.123
+aim_hud_offset_rot_16x9               = 0,0,0
+
+item_visual                           = dynamics\weapons\wpn_spas12\wpn_spas12_nimble_ac10632_hud.ogf
+
+[wpn_spas12_nimble_eot]:wpn_spas12_nimble
+hud                                   = wpn_spas12_nimble_eot_hud
+visual                                = dynamics\weapons\wpn_spas12\wpn_spas12_nimble_eot.ogf
+
+scope_name                            = eot
+scope_respawn                         = wpn_spas12_nimble
+
+scope_x                               = 120
+scope_y                               = -8
+
+[wpn_spas12_nimble_eot_hud]:wpn_spas12_nimble_hud
+aim_hud_offset_pos                    = -0.0659,0.0056,-0.1145
+aim_hud_offset_rot                    = 0,0,0
+aim_hud_offset_pos_16x9               = -0.0659,0.0056,-0.1145
+aim_hud_offset_rot_16x9               = 0,0,0
+
+item_visual                           = dynamics\weapons\wpn_spas12\wpn_spas12_nimble_eot_hud.ogf
+
+[wpn_spas12_nimble_microt1]:wpn_spas12_nimble
+hud                                   = wpn_spas12_nimble_microt1_hud
+visual                                = dynamics\weapons\wpn_spas12\wpn_spas12_nimble_micro-t1.ogf
+
+scope_name                            = microt1
+scope_respawn                         = wpn_spas12_nimble
+
+scope_x                               = 120
+scope_y                               = -9
+
+[wpn_spas12_nimble_microt1_hud]:wpn_spas12_nimble_hud
+aim_hud_offset_pos                    = -0.0659,0.0037,-0.115
+aim_hud_offset_rot                    = 0,0,0
+aim_hud_offset_pos_16x9               = -0.0659,0.0037,-0.115
+aim_hud_offset_rot_16x9               = 0,0,0
+
+item_visual                           = dynamics\weapons\wpn_spas12\wpn_spas12_nimble_micro-t1_hud.ogf

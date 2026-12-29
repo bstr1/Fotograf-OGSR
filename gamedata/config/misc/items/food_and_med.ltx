@@ -12,6 +12,7 @@ wounds_heal_perc                         = 0
 eat_portions_num                         = 1
 keep_visual                              = true
 
+ui3d_icon								 = false
 
 [bread]:use_base
 $prefetch                                = 64
@@ -1317,7 +1318,6 @@ GroupControlSection                      = spawn_group
 
 visual                                   = food\konfets.ogf
 
-quest_item                               = false
 cost                                     = 100
 
 description                              = sweets_desc
@@ -1406,8 +1406,122 @@ eat_health                               = 0.8
 eat_radiation                            = -0.7
 eat_max_power                            = 0.1
 eat_thirst                               = -0.5
-
 wounds_heal_perc                         = 0.3
 
-
 hud                                      = wpn_vodka_hud
+
+
+[nastoyka]:use_base
+visual                          = food\nastoyka.ogf
+
+description                     = nastoyka_description
+
+inv_name                        = nastoyka_inv_name
+inv_name_short                  = nastoyka_inv_name
+inv_weight                      = 0.5
+
+inv_grid_width                  = 1
+inv_grid_height                 = 2
+inv_grid_x                      = 38
+inv_grid_y                      = 8
+cost                            = 5000
+
+eat_health                      = -0.1
+eat_satiety                     = 0.60
+eat_thirst                      = 0.5
+eat_power                       = 1
+eat_alcohol                     = 0.3
+eat_max_power                   = 0.2
+
+hud                             = wpn_vodka_hud
+
+
+[evergy1_true]:use_base
+visual                          = food\red_goroshek.ogf
+description                     = evergy1_true_description
+
+inv_name                        = evergy1_true_inv_name
+inv_name_short                  = evergy1_true_inv_name
+inv_weight                      = 0.3
+
+inv_grid_width                  = 1
+inv_grid_height                 = 1
+inv_grid_x                      = 24
+inv_grid_y                      = 40
+cost                            = 500
+
+eat_alcohol                     = 0.5
+eat_max_power                   = 0
+
+hud                             = wpn_vodka_hud
+
+
+[young_d]:use_base
+class                           = II_MEDKI
+cform                           = skeleton
+
+visual                          = med\item_aptechk0.ogf
+description                     = young_d_description
+inv_name                        = young_d_inv_name
+inv_name_short                  = young_d_inv_name
+inv_weight                      = 0.2
+
+inv_grid_width                  = 1
+inv_grid_height                 = 1
+inv_grid_x                      = 31
+inv_grid_y                      = 38
+cost                            = 0
+can_trade                       = false
+
+eat_health                      = -0.3
+eat_satiety                     = -0.3
+eat_power                       = -0.2
+eat_radiation                   = -0.1
+
+wounds_heal_perc                = 0.3
+eat_portions_num                = 1
+eat_max_power                   = -0.1
+
+hud                             = wpn_vodka_hud
+
+
+[evergy3_true]:use_base
+visual                          = food\item_glas_m.ogf
+description                     = evergy3_true_description
+
+inv_name                        = evergy3_true_inv_name
+inv_name_short                  = evergy3_true_inv_name
+inv_weight                      = 0.089
+
+inv_grid_width                  = 1
+inv_grid_height                 = 1
+inv_grid_x                      = 32
+inv_grid_y                      = 38
+cost                            = 0
+
+eat_health                      = 0.012
+eat_satiety                     = 0.15
+eat_power                       = 0.02
+
+hud                             = wpn_vodka_hud
+
+
+[evergy4_true]:use_base
+visual                          = food\item_glas_m.ogf
+description                     = evergy4_true_description
+
+inv_name                        = evergy4_true_inv_name
+inv_name_short                  = evergy4_true_inv_name
+inv_weight                      = 0.079
+
+inv_grid_width                  = 1
+inv_grid_height                 = 1
+inv_grid_x                      = 33
+inv_grid_y                      = 38
+cost                            = 0
+
+eat_health                      = -0.012
+eat_satiety                     = -0.35
+eat_power                       = -0.12
+
+hud                             = wpn_vodka_hud

@@ -202,7 +202,12 @@ condition_shot_dec                    = 0.0004
 hud                                   = wpn_desert_eagle_nimble_hud
 visual                                = dynamics\weapons\wpn_desert_eagle\wpn_desert_eagle_nimble
 
-scope_status                          = 0
+scope_status                          = 2
+scope_name                            = ac10632
+scope_names                           = ac10632, eot, microt1
+scope_respawn_ac10632                 = wpn_desert_eagle_nimble_ac10632
+scope_respawn_eot                     = wpn_desert_eagle_nimble_eot
+scope_respawn_microt1                 = wpn_desert_eagle_nimble_microt1
 
 [wpn_desert_eagle_nimble_hud]:wpn_desert_eagle_hud
 aim_hud_offset_pos                    = -0.076000,0.031000,-0.09
@@ -213,3 +218,57 @@ aim_hud_offset_rot_16x9               = 0.000000,0.000000,0.000000
 anm_reload_empty                      = deagle_reload_empty, reload_empty_nimble
 
 item_visual                           = dynamics\weapons\wpn_desert_eagle\wpn_desert_eagle_nimble_hud
+
+[wpn_desert_eagle_nimble_ac10632]:wpn_desert_eagle_nimble
+hud                                   = wpn_desert_eagle_nimble_ac10632_hud
+visual                                = dynamics\weapons\wpn_desert_eagle\wpn_desert_eagle_nimble_ac10632.ogf
+
+scope_name                            = ac10632
+scope_respawn                         = wpn_desert_eagle_nimble
+
+scope_x                               = 42
+scope_y                               = -29
+
+[wpn_desert_eagle_nimble_ac10632_hud]:wpn_desert_eagle_nimble_hud
+aim_hud_offset_pos                    = -0.0759,0.0103,-0.185
+aim_hud_offset_rot                    = 0,0,0
+aim_hud_offset_pos_16x9               = -0.0759,0.0103,-0.185
+aim_hud_offset_rot_16x9               = 0,0,0
+
+item_visual                           = dynamics\weapons\wpn_desert_eagle\wpn_desert_eagle_nimble_ac10632_hud.ogf
+
+[wpn_desert_eagle_nimble_eot]:wpn_desert_eagle_nimble
+hud                                   = wpn_desert_eagle_nimble_eot_hud
+visual                                = dynamics\weapons\wpn_desert_eagle\wpn_desert_eagle_nimble_eot.ogf
+
+scope_name                            = eot
+scope_respawn                         = wpn_desert_eagle_nimble
+
+scope_x                               = 46
+scope_y                               = -30
+
+[wpn_desert_eagle_nimble_eot_hud]:wpn_desert_eagle_nimble_hud
+aim_hud_offset_pos                    = -0.0766,0.0087,-0.235
+aim_hud_offset_rot                    = 0,0,0
+aim_hud_offset_pos_16x9               = -0.0766,0.0087,-0.235
+aim_hud_offset_rot_16x9               = 0,0,0
+
+item_visual                           = dynamics\weapons\wpn_desert_eagle\wpn_desert_eagle_nimble_eot_hud.ogf
+
+[wpn_desert_eagle_nimble_microt1]:wpn_desert_eagle_nimble
+hud                                   = wpn_desert_eagle_nimble_microt1_hud
+visual                                = dynamics\weapons\wpn_desert_eagle\wpn_desert_eagle_nimble_micro-t1.ogf
+
+scope_name                            = microt1
+scope_respawn                         = wpn_desert_eagle_nimble
+
+scope_x                               = 45
+scope_y                               = -31
+
+[wpn_desert_eagle_nimble_microt1_hud]:wpn_desert_eagle_nimble_hud
+aim_hud_offset_pos                    = -0.0759,0.0071,-0.209
+aim_hud_offset_rot                    = 0,0,0
+aim_hud_offset_pos_16x9               = -0.0759,0.0071,-0.209
+aim_hud_offset_rot_16x9               = 0,0,0
+
+item_visual                           = dynamics\weapons\wpn_desert_eagle\wpn_desert_eagle_nimble_micro-t1_hud.ogf

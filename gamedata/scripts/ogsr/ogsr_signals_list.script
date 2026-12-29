@@ -1,30 +1,31 @@
-
 -- список явно подключаемых модулей
 -- здесь надо регистрировать модули, которые не будут подключаться автоматически
 -- например те, у которых имя модуля не начинается на ogse
 
 addons = {
-	"amkii_transmutator",
 	"amk_mod",
+	"amkii_transmutator",
+	"biodetector",
+	"braad_test",
 	"dsh_anomaly_detector",
-	-- "dsh",
 	"dsh_cop_weather",
+	"dsh_rukzak",
 	"dsh_sleep",
 	"fotograf",
 	"key_handlers",
+	"monster_explosion",
 	"ogse_anomaly",
-	"ogse_st_mgr",
 	"ogse_qt",
-	"ogse_surge_mgr",
 	"ogse_sleep_mgr",
+	"ogse_st_mgr",
+	"ogse_surge_mgr",
+	"ogse_torch",
+	"ogsr_3dss",
 	"ogsr_actor_animation",
 	"ogsr_night_vision",
 	"ogsr_quick_saveload",
-	"ui_inv_descr",
-	"braad_test",
-	"ogse_torch",
-	"tunnel",
+	"totalizator",
 	"treasure_manager",
-	"biodetector",
-	"monster_explosion",
+	"tunnel",
+	"ui_inv_descr",
 }
