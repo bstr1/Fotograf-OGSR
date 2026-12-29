@@ -38,10 +38,7 @@ function on_item_use(obj)
     end
     -- bstr: пока что тут будет
     if section == "treasure_item" then
-        local sobj = alife():create("m_inventory_box", db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id())
-        sobj = alife():object(sobj.id)
-        sobj.custom_data = "[logic]\ncfg = scripts\\treasure_inventory_box.ltx"
-        sobj:used_ai_locations(false)
+        return dsh_rukzak.on_use(obj)
     end
 end
 

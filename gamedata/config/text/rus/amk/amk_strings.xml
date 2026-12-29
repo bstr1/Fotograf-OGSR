@@ -67,13 +67,6 @@
   <text>Спать до выздоровления</text>
 </string>
 
-<string id="amk_dots_title">
-  <text>Введите текст метки</text>
-</string>
-<string id="amk_dots_done">
-  <text>Поставить</text>
-</string>
-
 <string id="nano_mod_complete_w">
   <text>Модификация костюма завершена. Грузоподъёмность увеличена на 250 кг.</text>
 </string>

@@ -346,11 +346,11 @@
     <texture id="ui_icons_newPDA_showtext_h" x="563" y="910" width="20" height="20"/>
     <texture id="ui_icons_newPDA_showtext_t" x="563" y="878" width="20" height="20"/>
     <texture id="ui_icons_newPDA_zoom_d" x="459" y="999" width="18" height="14"/>
-    <texture id="ui_icons_newPDA_zoom_h" x="500" y="881" width="18" height="14"/>
+    <texture id="ui_icons_newPDA_zoom_h" x="638" y="893" width="21" height="15"/>
     <texture id="ui_icons_newPDA_zoom_e" x="459" y="999" width="18" height="14"/>
     <texture id="ui_icons_newPDA_zoom_t" x="638" y="893" width="21" height="15"/>
     <texture id="ui_icons_newPDA_ZoomMin_e" x="672" y="926" width="18" height="14"/>
-    <texture id="ui_icons_newPDA_ZoomMin_h" x="672" y="894" width="18" height="14"/>
+    <texture id="ui_icons_newPDA_ZoomMin_h" x="670" y="957" width="21" height="15"/>
     <texture id="ui_icons_newPDA_ZoomMin_d" x="672" y="926" width="18" height="14"/>
     <texture id="ui_icons_newPDA_ZoomMin_t" x="670" y="957" width="21" height="15"/>
     <texture id="ui_icons_newPDA_editUserSpot_d" x="670" y="826" width="20" height="20"/>
@@ -498,5 +498,6 @@
     <texture id="ui_listline3_b"		x="986" y="108" width="4" height="16"/>
     <texture id="ui_listline3_back"		x="990" y="108" width="28" height="16"/>
     <texture id="ui_listline3_e"		x="1008" y="108" width="4" height="16"/>
-
+	
+	<texture id="ui_hint_descr"			x="220" y="2" width="460" height="350"/>
 </ui_texture>

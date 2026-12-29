@@ -1,0 +1,15 @@
+<w>
+    <file name="ui\ui_common">
+        <texture id="ui_icons_newPDA_scrl_arrow_up_e" x="200" y="240" width="96" height="48"/>
+        <texture id="ui_icons_newPDA_scrl_arrow_up_h" x="300" y="240" width="96" height="48"/>
+        <texture id="ui_icons_newPDA_scrl_arrow_down_e" x="200" y="290" width="96" height="48"/>
+        <texture id="ui_icons_newPDA_scrl_arrow_down_h" x="300" y="290" width="96" height="48"/>
+        <texture id="ui_icons_newPDA_scrl_arrow_left_e" x="400" y="240" width="48" height="96"/>
+        <texture id="ui_icons_newPDA_scrl_arrow_right_e" x="450" y="240" width="48" height="96"/>
+        <texture id="ui_icons_newPDA_scrl_arrow_left_h" x="400" y="340" width="48" height="96"/>
+        <texture id="ui_icons_newPDA_scrl_arrow_right_h" x="450" y="340" width="48" height="96"/>
+
+        <texture id="ui_scroll_PDA_box_hor_back" x="837" y="571" width="30" height="15"/>
+        <texture id="ui_scroll_PDA_box" x="922" y="259" width="17" height="28"/>
+    </file>
+</w>

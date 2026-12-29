@@ -25,6 +25,10 @@ class "se_weapon"(cse_alife_item_weapon)
 function se_weapon:__init(section)
     super(section)
 end
+function se_weapon:on_before_register()
+    cse_alife_item_weapon.on_before_register(self)
+    event("se_item:on_before_register"):trigger({sobj = self})
+end
 function se_weapon:on_register()
     cse_alife_item_weapon.on_register(self)
     -- Регистрация в таскменеджере
@@ -45,6 +49,10 @@ end
 class "se_weapon_shotgun"(cse_alife_item_weapon_shotgun)
 function se_weapon_shotgun:__init(section)
     super(section)
+end
+function se_weapon_shotgun:on_before_register()
+    cse_alife_item_weapon_shotgun.on_before_register(self)
+    event("se_item:on_before_register"):trigger({sobj = self})
 end
 function se_weapon_shotgun:on_register()
     cse_alife_item_weapon_shotgun.on_register(self)
@@ -67,6 +75,10 @@ class "se_weapon_magazined"(cse_alife_item_weapon_magazined)
 function se_weapon_magazined:__init(section)
     super(section)
 end
+function se_weapon_magazined:on_before_register()
+    cse_alife_item_weapon_magazined.on_before_register(self)
+    event("se_item:on_before_register"):trigger({sobj = self})
+end
 function se_weapon_magazined:on_register()
     cse_alife_item_weapon_magazined.on_register(self)
     -- Регистрация в таскменеджере
@@ -87,6 +99,10 @@ end
 class "se_weapon_magazined_w_gl"(cse_alife_item_weapon_magazined_w_gl)
 function se_weapon_magazined_w_gl:__init(section)
     super(section)
+end
+function se_weapon_magazined_w_gl:on_before_register()
+    cse_alife_item_weapon_magazined_w_gl.on_before_register(self)
+    event("se_item:on_before_register"):trigger({sobj = self})
 end
 function se_weapon_magazined_w_gl:on_register()
     cse_alife_item_weapon_magazined_w_gl.on_register(self)

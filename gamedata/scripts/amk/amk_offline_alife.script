@@ -169,11 +169,9 @@ function add_fresh_meat(obj)
 					if IsStalker(zz) and zz.m_story_id~=nil and zz.m_story_id==4294967295 then
 						if not items[obj.parent_id] then items[obj.parent_id] = {} end
 						table.insert(items[obj.parent_id], {id = obj.id, name=obj:name()})
-						gps_habar.insert_item(obj.parent_id, obj) -- Idler++-- корректируем хабар в помеченных тайниках
 					else
 						if not items[obj.parent_id] then items[obj.parent_id] = {} end
 						table.insert(items[obj.parent_id], {id = obj.id, name=obj:name()})
-						gps_habar.insert_item(obj.parent_id, obj) -- Idler++-- корректируем хабар в помеченных тайниках
 					end
 				end
 			end
@@ -389,7 +387,7 @@ function collect_info(victim,map)
 						if vdata.fire_power<fp then vdata.fire_power=fp end
 					elseif www:can_switch_online() and victim.position:distance_to(www.position)<look_radius and sobj_is_far(www, to_actor) then
 						--if www.parent_id==nil or www.parent_id==65535 or (sim:object(www.parent_id) and sim:object(www.parent_id):section_name()=="inventory_box") then
-						if www.parent_id==nil or www.parent_id==65535 or (sim:object(www.parent_id) and sim:object(www.parent_id):clsid() == clsid.inventory_box) then
+						if www.parent_id==nil or www.parent_id==65535 then
 							table.insert(vdata.weapons.seen, {id = www.id, name = www:name()})
 						end
 					end
@@ -461,7 +459,7 @@ function collect_info(victim,map)
 				if off_npcs[map].artefacts[a] then
 					local artefact = sim:object(off_npcs[map].artefacts[a].id)
 					if (artefact and artefact.can_switch_online and artefact:can_switch_online() and artefact:name() == off_npcs[map].artefacts[a].name and victim.position:distance_to(artefact.position)<look_radius and sobj_is_far(artefact, to_actor)) then
-						if artefact.parent_id==nil or artefact.parent_id==65535 or (sim:object(artefact.parent_id) and (sim:object(artefact.parent_id):clsid() == clsid.inventory_box or amk_anoms.is_zone_clsid(sim:object(artefact.parent_id):clsid()))) then
+						if (artefact.parent_id==nil or artefact.parent_id==65535 or (sim:object(artefact.parent_id) and amk_anoms.is_zone_clsid(sim:object(artefact.parent_id):clsid()))) then
 							table.insert(vdata.artefacts, {id = artefact.id, name = artefact:name()})
 						end
 					end
@@ -1044,13 +1042,11 @@ function pick_item(npc, obj)
 			if (new.parent_id) then
 				if not items[new.parent_id] then items[new.parent_id] = {} end
 				table.insert(items[new.parent_id], {id = new.id, name = new:name()})
-	gps_habar.insert_item(new.parent_id, new) -- Idler++-- корректируем хабар в помеченных тайниках
 			end
 			if (obj.parent_id and items[obj.parent_id] and table.getn(items[obj.parent_id])>0) then
 				for z=1, table.getn(items[obj.parent_id]) do
 					if (items[obj.parent_id][z] and items[obj.parent_id][z].id == obj.id) then
 						table.remove(items[obj.parent_id], z)
-	gps_habar.remove_item(obj.parent_id, items[obj.parent_id][z]) -- Idler++-- корректируем хабар в помеченных тайниках
 						break
 					end
 				end
@@ -1453,7 +1449,6 @@ function process_trade(npc)
 						for z=1, table.getn(items[npc.id]) do
 							if (items[npc.id][z] and items[npc.id][z].id == vv.id) then
 								table.remove(items[npc.id], z)
-					gps_habar.remove_item(npc.id, items[npc.id][z]) -- Idler++-- корректируем хабар в помеченных тайниках
 								break
 							end
 						end

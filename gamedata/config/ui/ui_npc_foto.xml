@@ -29,6 +29,10 @@
 	<texture id="ui_npc_verka" x="660" y="324" width="165" height="108" />
 	<texture id="ui_npc_pmc_leader2" x="825" y="324" width="165" height="108" />
 	<texture id="ui_npc_inv" x="0" y="540" width="165" height="108" />
+    <texture id="ui_npc_pmc_leader" x="0" y="541" width="165" height="108" />
+    <texture id="ui_npc_pmc_face" x="165" y="541" width="165" height="108" />
+    <texture id="ui_npc_pmc_gas" x="328" y="541" width="165" height="108" />
+    <texture id="ui_npc_pmc_gas_kap" x="494" y="541" width="165" height="108" />
 	
 </ui_texture>
 

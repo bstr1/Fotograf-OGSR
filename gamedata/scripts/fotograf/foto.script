@@ -1056,8 +1056,7 @@ function max_transfer(first_speaker, second_speaker)
     dialogs.relocate_item_section(first_speaker, "max_ruk", "out", 1)
     dialogs.relocate_item_section(second_speaker, "treasure_item", "in", 1)
     dialogs.relocate_item_section(second_speaker, "treasure_item", "in", 1)
-    dialogs.relocate_item_section(second_speaker, "amk_metka", "in", 1)
-    dialogs.relocate_item_section(second_speaker, "amk_metka", "in", 1)
+    dialogs.relocate_item_section(second_speaker, "wpn_usp", "in", 1)
 end
 -- ----------------------------------- TOOLS ------------------------------------- 
 -- ----------------------------------- Спавн аномалии ----------------------------

@@ -113,9 +113,6 @@ end
 
 function isValuable(obj)
     local sec = obj:section()
-    if sec == "amk_metka" then
-        return false, false
-    end
     if valuable_clsid[obj:clsid()] then
         return true, false
     end

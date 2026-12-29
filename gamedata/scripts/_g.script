@@ -1641,6 +1641,7 @@ function start_game_callback()
 	treasure_manager.clear_treasure_manager()
 	xr_sound.clear_all_sound_object()
 	dialog_manager.fill_phrase_table()
+	xs_sandbox.init()
 end
 
 ammo_section = {}
@@ -1705,10 +1706,25 @@ function release(o)
 	end
 end
 
+function math.round(v)
+    return (v>=0 and math.floor(v+0.5)) or math.ceil(v-0.5)
+end
+
 -- Prophet13: Вместо ai:create, все варианты
 -- Аргументы (секция, вектор, lv, gv, id объекта (если выдаёте в тайник или инвентарь НПС))
 function create(...)
 return ai:create(...)
+end
+
+--Prophet13: Движковый метод для создания патронов.
+function create_ammo(sect, pos, lv, gv, id, bs)
+return ai:create_ammo(sect, pos, lv, gv, id, bs)
+end
+
+-- Prophet13: Единые и комфортные в написании функции взаимодействия с актором.
+-- Вместо db.actor:object()
+function actor_object(o)
+return db.actor:object(o)
 end
 
 function get_u32(section, param, def_val, ini_file)

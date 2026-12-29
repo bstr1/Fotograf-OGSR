@@ -43,8 +43,8 @@
 		<texture>amk_blank_01</texture>		
 	</chicon_frame_line>
 	
-	<a_static x="250" y="-3" width="32" height="32"	frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1">
-		<texture>ui\ui_pda_anims_03</texture>
+	<a_static x="9999" y="-3" width="32" height="32"	frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1">
+		<texture></texture>
 	</a_static>
 
    
@@ -61,13 +61,13 @@
 		<texture>ui\amk_blank</texture>
 	</right_auto_static>
 
-	<left_auto_static x="8" y="41" width="4" height="430">
+	<left_auto_static x="9999" y="41" width="4" height="430">
 		<texture>ui\amk_blank</texture>
 	</left_auto_static>
-	<left_auto_static x="416" y="82" width="4" height="388">
+	<left_auto_static x="9999" y="82" width="4" height="388">
 		<texture>ui\amk_blank</texture>
 	</left_auto_static>
-	<left_auto_static x="14" y="78" width="405" height="2" stretch="1">
+	<left_auto_static x="9999" y="78" width="405" height="2" stretch="1">
 		<texture>ui\ui_pda_horizontal_line</texture>
 	</left_auto_static>
 

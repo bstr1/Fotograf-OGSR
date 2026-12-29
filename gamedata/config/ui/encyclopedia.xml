@@ -33,7 +33,7 @@
     </right_frame_line>
 
 	<tree_root_font font="letterica18" r="120" g="117" b="67">Encyclopedia</tree_root_font>
-	<tree_item_font font="letterica16" r="120" g="117" b="67">Encyclopedia</tree_item_font>
+	<tree_item_font font="letterica18" r="120" g="117" b="67">Encyclopedia</tree_item_font>
 
 
     <!-- ENCYCLOPEDIA INDEX LIST -->
@@ -41,8 +41,8 @@
         <font font="letterica16" r="120" g="117" b="67"/>
     </idx_list>
 
-    <a_static x="250" y="-3" width="32" height="32" frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1">
-        <texture>ui\ui_pda_anims_04</texture>
+    <a_static x="9999" y="-3" width="32" height="32" frames="16" duration="1000" columns="8" frame_width="32" frame_height="32" cyclic="1" autoplay="1">
+        <texture></texture>
     </a_static>
 
     <info_list x="33" y="41" width="561" height="546" item_height="15" right_ident="5" top_indent="47" scroll_profile="pda" always_show_scroll="0">
@@ -53,13 +53,13 @@
 		<texture>ui_pda_frame2</texture>		
 	</mask_frame_window>
   	
-	<left_auto_static x="8" y="41" width="4" height="430">
+	<left_auto_static x="9999" y="41" width="4" height="430">
 		<texture>ui\amk_blank</texture>
 	</left_auto_static>
-	<left_auto_static x="416" y="41" width="4" height="430">
+	<left_auto_static x="9999" y="41" width="4" height="430">
 		<texture>ui\amk_blank</texture>
 	</left_auto_static>
-	<left_auto_static x="14" y="40" width="405" height="2" stretch="1">
+	<left_auto_static x="9999" y="40" width="405" height="2" stretch="1">
 		<texture>ui\amk_blank</texture>
 	</left_auto_static>
 

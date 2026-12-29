@@ -564,7 +564,7 @@ end
 local tbl_good =
     {"Вау, как мне повезло сегодня! Такой хабар с нычки чей-то снял - просто Клондайк! Низкий поклон за труды, продолжай в том же духе!",
      "Кто же так хабар ценный нычет? Я легко нашел и забрал. Спасибо тебе, лошара безмозглый, ножки дедушкины пожалел!",
-     "Тиха украинская ночь, но сало надо перепрятать. Сопля зеленая, перепрятал твой хабар неподалеку - попробуй найди!",
+     "Сопля зеленая, перепрятал твой хабар неподалеку - попробуй найди!",
      "Не перевелись еще дебилы на Земле! Если бы не они - пришлось бы деду старому ножками далеко в Зону топать. Хороший хабар насобирал, подсобил дедушке старому. Было ваше - стало наше.",
      "Учишь вас, учишь нычки делать - одни двойки! Хабар хороший поднял сейчас в одной и не употел совсем! Молодцом, кретин!",
      "Ага! От меня не спрячешь! Я спинным мозгом нычки чую! Давай-давай, собирай побольше, я заберу!",
@@ -714,6 +714,10 @@ local box_sections = {
     m_inventory_box = true
 }
 
+local rukzak_sections = {
+    dsh_treasure_item = true
+}
+
 local scan_box = 100 -- Минимум 100 вещей
 local delay_min = 5 * 60 -- 5 игровых часов
 local scan_period = 5 * 60 -- проверка тайников раз в 5 игровых минут
@@ -732,8 +736,12 @@ end
 
 local function get_boxes()
     local boxes = {}
+    local ruks = {}
     for a = 1, 65535 do
         local sobj = alife():object(a)
+        if sobj and rukzak_sections[sobj:section_name()] then
+            ruks[sobj.id] = true
+        end
         if sobj and sobj.parent_id ~= nil and sobj.parent_id ~= 65535 then
             local pobj = alife():object(sobj.parent_id)
             if pobj and box_sections[pobj:section_name()] then
@@ -745,7 +753,7 @@ local function get_boxes()
             end
         end
     end
-    return boxes
+    return boxes, ruks
 end
 
 local function game_time_minutes()
@@ -759,6 +767,23 @@ local function steal_box_items(sim, items)
             sim:release(sobj, true)
         end
     end
+end
+
+local function get_rukzak_count(ruk_id)
+    local count = 0
+    for _, item in ipairs(dsh_rukzak.load_rukzak(ruk_id)) do
+        if item.game_type == "ammo" then
+            count = count + math.ceil(item.count / get_u32(item.section, "box_size", 1))
+        else
+            count = count + item.count
+        end
+    end
+    return count
+end
+
+local function steal_rukzak_items(ruk_id)
+    dsh_rukzak.save_rukzak(ruk_id, {})
+    dsh_rukzak.add_gps_list(ruk_id)
 end
 
 local function send_theft_sms(thief)
@@ -784,7 +809,8 @@ function scan_habar()
     end
     local sim = alife()
     local now = game_time_minutes()
-    for box_id, items in pairs(get_boxes()) do
+    local boxes, ruks = get_boxes()
+    for box_id, items in pairs(boxes) do
         local key = "boryan67_theft_" .. box_id
         local count = table.getn(items)
         local t = xr_logic.pstor_retrieve(actor, key, no_theft_timer)
@@ -799,6 +825,25 @@ function scan_habar()
             end
         elseif t ~= no_theft_timer then
             -- тайник опустошен - таймер сбрасывается
+            xr_logic.pstor_store(actor, key, no_theft_timer)
+        end
+    end
+    if dsh_rukzak.check_used_rucksak() then
+        return
+    end
+    for ruk_id in pairs(ruks) do
+        local key = "boryan67_theft_" .. ruk_id
+        local count = get_rukzak_count(ruk_id)
+        local t = xr_logic.pstor_retrieve(actor, key, no_theft_timer)
+        if count >= scan_box then
+            if t == no_theft_timer then
+                xr_logic.pstor_store(actor, key, now)
+            elseif now - t >= delay_min then
+                steal_rukzak_items(ruk_id)
+                xr_logic.pstor_store(actor, key, no_theft_timer)
+                send_theft_sms(thief)
+            end
+        elseif t ~= no_theft_timer then
             xr_logic.pstor_store(actor, key, no_theft_timer)
         end
     end

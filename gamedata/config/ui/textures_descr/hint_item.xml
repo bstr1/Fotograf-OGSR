@@ -1,0 +1,14 @@
+<w>
+    <file name="ui\hint_descr">
+        <texture id="ui_hint_descr" x="0" y="0" width="450" height="350"/>
+        <texture id="ui_hint_descr_lt" x="0" y="0" width="32" height="32"/>
+        <texture id="ui_hint_descr_t" x="32" y="0" width="32" height="32"/>
+        <texture id="ui_hint_descr_rt" x="418" y="0" width="32" height="32"/>
+        <texture id="ui_hint_descr_l" x="0" y="32" width="32" height="32"/>
+        <texture id="ui_hint_descr_back" x="32" y="32" width="32" height="32"/>
+        <texture id="ui_hint_descr_r" x="418" y="32" width="32" height="32"/>
+        <texture id="ui_hint_descr_lb" x="0" y="318" width="32" height="32"/>
+        <texture id="ui_hint_descr_b" x="32" y="318" width="32" height="32"/>
+        <texture id="ui_hint_descr_rb" x="418" y="318" width="32" height="32"/>
+    </file>
+</w>

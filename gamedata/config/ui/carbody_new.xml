@@ -3,7 +3,7 @@
     <main x="0" y="0" width="1024" height="768"/>
 
     <static_icon x="9999" y="0" width="145" height="280" stretch="1"/>
-    <static_icon x="9999" y="0" width="145" height="280" stretch="1"/>
+    <static_icon x="-195" y="-6" width="400" height="40" stretch="1"/>
 
     <top_background x="106" y="0" width="812" height="768" stretch="1">
         <texture>ui_la_carbody_new_bg</texture>

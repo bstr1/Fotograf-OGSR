@@ -1,0 +1,29 @@
+<w>
+    <file name="ui\amk_pda_frame_sub_back">
+        <texture id="ui\amk_pda_frame_sub_back" x="0" y="0" width="32" height="32"/>
+    </file>
+    <file name="ui\amk_pda_frame_sub_l">
+        <texture id="ui\amk_pda_frame_sub_l" x="0" y="0" width="32" height="32"/>
+    </file>
+    <file name="ui\amk_pda_frame_sub_r">
+        <texture id="ui\amk_pda_frame_sub_r" x="0" y="0" width="32" height="32"/>
+    </file>
+    <file name="ui\amk_pda_frame_sub_t">
+        <texture id="ui\amk_pda_frame_sub_t" x="0" y="0" width="32" height="32"/>
+    </file>
+    <file name="ui\amk_pda_frame_sub_b">
+        <texture id="ui\amk_pda_frame_sub_b" x="0" y="0" width="32" height="32"/>
+    </file>
+    <file name="ui\amk_pda_frame_sub_lt">
+        <texture id="ui\amk_pda_frame_sub_lt" x="0" y="0" width="32" height="32"/>
+    </file>
+    <file name="ui\amk_pda_frame_sub_rt">
+        <texture id="ui\amk_pda_frame_sub_rt" x="0" y="0" width="32" height="32"/>
+    </file>
+    <file name="ui\amk_pda_frame_sub_rb">
+        <texture id="ui\amk_pda_frame_sub_rb" x="0" y="0" width="32" height="32"/>
+    </file>
+    <file name="ui\amk_pda_frame_sub_lb">
+        <texture id="ui\amk_pda_frame_sub_lb" x="0" y="0" width="32" height="32"/>
+    </file>
+</w>

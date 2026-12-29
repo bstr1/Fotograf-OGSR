@@ -134,32 +134,6 @@ function show_news()
     dsh.start_gtimerDHMS("show_news", 0, 0, math.random(40, 80), 0, "amk_mod.show_news")
 end
 
--- '*******************************************************************************
--- '   **   **   **   **   **    **   **   **   **    AMK_METKA     **   **   **   **   **    **   **   **   **
--- '*******************************************************************************
-local beakons = {}
-function check_beacon_drop(obj)
-    local sim = not (alife() == nil)
-    local actor = db ~= nil and db.actor ~= nil
-    local lp = level.present()
-    local dp = device() == nil or device():is_paused()
-    if obj:section() == "amk_metka" then
-        beakons[obj:id()] = true
-    end
-end
-
-function check_metka()
-    for id, v in pairs(beakons) do
-        local obj = level.object_by_id(id)
-        if obj then
-            beakons[id] = nil
-            if obj:parent() == nil then
-                local spwn = ui_dots.dots(get_hud(), id)
-                level.start_stop_menu(spwn, true)
-            end
-        end
-    end
-end
 
 function on_blowout_hit(npc, hide)
     local bt = blowout_type()
