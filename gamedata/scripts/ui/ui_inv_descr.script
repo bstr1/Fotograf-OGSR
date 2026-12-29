@@ -35,7 +35,7 @@ local forbidden_ammo = {
 }
 
 -- Параметры актёра, по которым считаются некоторые параметры артефактов или костюмов
-local conditions = {
+conditions = {
 	bleeding_restore_speed	= get_float("actor_condition", "wound_incarnation_v"),
 	health_restore_speed	= get_float("actor_condition", "satiety_health_v"),
 	power_restore_speed		= get_float("actor_condition", "satiety_power_v") * 100,
@@ -46,7 +46,7 @@ local conditions = {
 }
 
 -- параметры костюмов и артов
-local conditions_params = 
+conditions_params = 
 {
 	{ prop = "health_restore_speed",		text = string.format("%s", game.translate_string("ui_inv_health")),				tex = "health"		},
 	{ prop = "bleeding_restore_speed",		text = string.format("%s", game.translate_string("ui_inv_bleeding")),	    	tex = "bleeding"	},
@@ -58,7 +58,7 @@ local conditions_params =
 }
 
 -- Типы хитов и соответствующие им текстуры и названия
-local hit_types = 
+hit_types = 
 {
 	{ prop = "burn",						text = string.format("%s", game.translate_string("ui_inv_outfit_burn_protection")),				},
 	{ prop = "shock",						text = string.format("%s", game.translate_string("ui_inv_outfit_shock_protection")),	        },

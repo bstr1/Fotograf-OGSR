@@ -135,60 +135,6 @@ function mg_group_del()
 end
 
 
-function spawn_kristals()
-    ogse.spawn_item_in_inv("ks_active_01")
-    ogse.spawn_item_in_inv("ks_active_02")
-    ogse.spawn_item_in_inv("ks_active_03")
-    ogse.spawn_item_in_inv("ks_active_04")
-    ogse.spawn_item_in_inv("ks_active_05")
-    ogse.spawn_item_in_inv("ks_active_06")
-    ogse.spawn_item_in_inv("ks_active_07")
-    ogse.spawn_item_in_inv("ks_active_08")
-    ogse.spawn_item_in_inv("ks_active_09")
-    ogse.spawn_item_in_inv("ks_active_10")
-    ogse.spawn_item_in_inv("ks_active_11")
-    ogse.spawn_item_in_inv("ks_active_12")
-
-    ogse.spawn_item_in_inv("ks_reagent_01")
-    ogse.spawn_item_in_inv("ks_reagent_02")
-    ogse.spawn_item_in_inv("ks_reagent_03")
-    ogse.spawn_item_in_inv("ks_reagent_04")
-    ogse.spawn_item_in_inv("ks_reagent_05")
-    ogse.spawn_item_in_inv("ks_reagent_06")
-    ogse.spawn_item_in_inv("ks_reagent_07")
-    ogse.spawn_item_in_inv("ks_reagent_08")
-    ogse.spawn_item_in_inv("ks_reagent_09")
-    ogse.spawn_item_in_inv("ks_reagent_10")
-    ogse.spawn_item_in_inv("ks_reagent_11")
-    ogse.spawn_item_in_inv("ks_reagent_12")
-
-    ogse.spawn_item_in_inv("ks_absolut_01")
-    ogse.spawn_item_in_inv("ks_absolut_02")
-    ogse.spawn_item_in_inv("ks_absolut_03")
-    ogse.spawn_item_in_inv("ks_absolut_04")
-    ogse.spawn_item_in_inv("ks_absolut_05")
-    ogse.spawn_item_in_inv("ks_absolut_06")
-    ogse.spawn_item_in_inv("ks_absolut_07")
-    ogse.spawn_item_in_inv("ks_absolut_08")
-    ogse.spawn_item_in_inv("ks_absolut_09")
-    ogse.spawn_item_in_inv("ks_absolut_10")
-    ogse.spawn_item_in_inv("ks_absolut_11")
-    ogse.spawn_item_in_inv("ks_absolut_12")
-
-    ogse.spawn_item_in_inv("ks_talisman_01")
-    ogse.spawn_item_in_inv("ks_talisman_02")
-    ogse.spawn_item_in_inv("ks_talisman_03")
-    ogse.spawn_item_in_inv("ks_talisman_04")
-    ogse.spawn_item_in_inv("ks_talisman_05")
-    ogse.spawn_item_in_inv("ks_talisman_06")
-
-    ogse.spawn_item_in_inv("ks_obereg_01")
-    ogse.spawn_item_in_inv("ks_obereg_02")
-    ogse.spawn_item_in_inv("ks_obereg_03")
-    ogse.spawn_item_in_inv("ks_obereg_04")
-    ogse.spawn_item_in_inv("ks_obereg_05")
-    ogse.spawn_item_in_inv("ks_obereg_06")
-end
 
 -- ШТУРМОВЫЕ
 function spawn_rifle()
@@ -317,9 +263,3 @@ function spawn_gl()
     ogse.spawn_item_in_inv("wpn_rpg7") -- РПГ-7
     ogse.spawn_item_in_inv("wpn_m320") -- M320
 end
-
--- ogse.spawn_item_in_inv("wpn_addon_grenade_launcher") -- ГП-25
--- ogse.spawn_item_in_inv("wpn_addon_grenade_launcher_ag36") -- AG36
--- ogse.spawn_item_in_inv("wpn_addon_grenade_launcher_gl1") -- FN GL1
--- ogse.spawn_item_in_inv("wpn_addon_grenade_launcher_l123a2") -- L123A2 UGL
--- ogse.spawn_item_in_inv("wpn_addon_grenade_launcher_m203") -- M203

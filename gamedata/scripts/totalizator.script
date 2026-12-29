@@ -1,582 +1,247 @@
--- ПЕРЕМЕННЫЕ
-local constanta = 60 * 1000 -- // константа равная одной минуте реального времени
-local last_time_info = 0
-local last_time_send = 0
-local last_time_dolg = 0
-local last_time_deposit = 0
-local last_time_news = 0
+function attach(sm)
+    sm:subscribe({signal = "on_load", fun = this.on_load})
+    sm:subscribe({signal = "on_save", fun = this.on_save})
+end
+
+local hour = 3600
+local time_result = 2 * hour
+local time_send_dolg = hour
+local time_index_dolg = 12 * hour
+local time_index_deposit = 24 * hour
+
+local timer_result = "totalizator_result"
+local timer_send = "totalizator_send"
+local timer_dolg = "totalizator_dolg"
+local timer_deposit = "totalizator_deposit"
+
 local dolg = 0
 local bank = 0
 local deposit = 0
-local pause = 2 -- // пауза доступности диалога после розыгрыша - плюсуется к time_send_prize
-local time_send_prize = 720 -- // время прихода сообщения о выигрыше\проигрыше  -  в сек
-local time_send_dolg = constanta * 6 -- // посылаем напоминания о долге каждый игровой час (значение в  мск)  = 6 реальным минутам
-local time_index_dolg = constanta * 6 * 12 -- //индексируем долг каждые 12 игровых часов  (значение в  мск)
-local time_index_deposit = constanta * 6 * 24 -- //индексируем депозит каждые 24 игровых часов  (значение в  мск)
-local Timer_Info
-local Timer_News
-local gameTime_0
-local gameTime_1
-local gameTime_2
 local text_news = ""
 
--- АПДЕЙТ
-function Update()
-    timer_infoportion()
-    timer_deposit()
-    timer_dolg()
-    timer_send()
-    timer_news()
-end
-
--- ТАБЛИЦЫ
 local ts = {
-    sums_1 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 500,
-              500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500,
-              500, 500, 500, 500, 500, -- 14 сумм по 500 
-    1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000,
-              5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10000,
-              10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 15000, 15000, 15000, 15000, 15000,
-              15000, 15000, 15000, 15000, 15000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 25000,
-              25000, 25000, 25000, 25000, 25000, 25000, 25000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 75000,
-              75000, 75000, 75000, 75000, 75000, 100000, 100000, 100000, 100000, 100000, 200000, 200000, 200000, 300000,
-              300000, 400000, 500000},
-
-    sums_2 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 500,
-              500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500,
-              500, 500, 500, 500, 500, -- 14 сумм по 500 
-    1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 5000,
-              5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10000, 10000, 10000,
-              10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 15000, 15000, 15000, 15000, 15000, 15000, 15000,
-              15000, 15000, 15000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 25000, 25000, 25000,
-              25000, 25000, 25000, 25000, 25000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 75000, 75000, 75000,
-              75000, 75000, 75000, 100000, 100000, 100000, 100000, 100000, 200000, 200000, 200000, 200000, 300000,
-              300000, 400000, 500000},
-
-    sums_3 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 500, 500,
-              500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500,
-              500, 500, 500, 500, -- 14 сумм по 500 
-    1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 5000, 5000,
-              5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10000, 10000, 10000, 10000, 10000, 10000,
-              10000, 10000, 10000, 10000, 10000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000,
-              15000, 15000, 15000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 25000, 25000, 25000,
-              25000, 25000, 25000, 25000, 25000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 75000, 75000, 75000,
-              75000, 75000, 75000, 100000, 100000, 100000, 100000, 100000, 200000, 200000, 200000, 200000, 300000,
-              300000, 400000, 500000},
-
-    sums_4 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 500, 500, 500,
-              500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500,
-              500, 500, 500, -- 14 сумм по 500 
-    1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 5000, 5000, 5000,
-              5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10000, 10000, 10000, 10000, 10000, 10000,
-              10000, 10000, 10000, 10000, 10000, 10000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000,
-              15000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 25000, 25000, 25000, 25000, 25000,
-              25000, 25000, 25000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 75000, 75000, 75000, 75000, 75000,
-              75000, 100000, 100000, 100000, 100000, 100000, 200000, 200000, 200000, 200000, 300000, 300000, 300000,
-              400000, 400000, 500000},
-
-    sums_5 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 500, 500, 500,
-              500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500,
-              500, 500, 500, -- 14 сумм по 500 
-    1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 5000, 5000, 5000, 5000,
-              5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000,
-              10000, 10000, 10000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 20000, 20000,
-              20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 25000, 25000, 25000, 25000, 25000, 25000,
-              25000, 25000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 75000, 75000, 75000, 75000, 75000, 75000,
-              100000, 100000, 100000, 100000, 100000, 200000, 200000, 200000, 200000, 300000, 300000, 300000, 400000,
-              400000, 500000},
-
-    sums_6 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 500, 500,
-              500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500,
-              500, 500, 500, 500, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000,
-              5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10000, 10000, 10000, 10000,
-              10000, 10000, 10000, 10000, 10000, 10000, 10000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000,
-              15000, 15000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 25000, 25000, 25000, 25000, 25000,
-              25000, 25000, 25000, 25000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 75000, 75000, 75000, 75000,
-              75000, 75000, 100000, 100000, 100000, 100000, 100000, 200000, 200000, 200000, 200000, 300000, 300000,
-              300000, 400000, 400000, 500000},
-
-    sums_7 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 500, 500,
-              500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500,
-              500, 500, 500, 500, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 5000,
-              5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10000, 10000, 10000, 10000, 10000,
-              10000, 10000, 10000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 20000, 20000,
-              20000, 20000, 20000, 20000, 20000, 20000, 20000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000,
-              25000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 75000, 75000, 75000, 75000, 75000, 75000, 100000,
-              100000, 100000, 100000, 100000, 200000, 200000, 200000, 200000, 300000, 300000, 300000, 400000, 400000,
-              500000},
-
-    sums_8 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 500, 500,
-              500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500,
-              500, 500, 500, 500, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 5000,
-              5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10000, 10000, 10000, 10000, 10000,
-              10000, 10000, 10000, 10000, 10000, 10000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000,
-              15000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 25000, 25000, 25000, 25000, 25000,
-              25000, 25000, 25000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 75000, 75000, 75000, 75000, 75000,
-              75000, 100000, 100000, 100000, 100000, 100000, 200000, 200000, 200000, 200000, 300000, 300000, 300000,
-              400000, 400000, 500000},
-
-    sums_9 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 500, 500,
-              500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500,
-              500, 500, 500, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 5000, 5000,
-              5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10000, 10000, 10000, 10000, 10000, 10000,
-              10000, 10000, 10000, 10000, 10000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000, 15000,
-              20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 25000, 25000, 25000, 25000, 25000, 25000,
-              25000, 25000, 50000, 50000, 50000, 50000, 50000, 50000, 50000, 75000, 75000, 75000, 75000, 75000, 75000,
-              100000, 100000, 100000, 100000, 100000, 200000, 200000, 200000, 200000, 300000, 300000, 300000, 400000,
-              400000, 500000},
-
-    -- для максимальной ставки уменьшаем число безвыигрышных вариантов и разных мелких выигрышей
-    sums_10 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 500, 500,
-               500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 1000, 1000, 1000, 1000, 1000,
-               1000, 1000, 1000, 1000, 1000, 1000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10000,
-               10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 15000, 15000, 15000, 15000, 15000, 15000,
-               15000, 15000, 15000, 15000, 15000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000, 20000,
-               25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 25000, 50000, 50000, 50000, 50000, 50000, 50000,
-               50000, 50000, 75000, 75000, 75000, 75000, 75000, 75000, 75000, 100000, 100000, 100000, 100000, 100000,
-               200000, 200000, 200000, 200000, 300000, 300000, 300000, 400000, 400000, 500000}
+    {[0]=32,[500]=28,[1000]=19,[5000]=16,[10000]=11,[15000]=10,[20000]=9,[25000]=8,[50000]=7,[75000]=6,[100000]=5,[200000]=3,[300000]=2,[400000]=1,[500000]=1},
+    {[0]=31,[500]=28,[1000]=18,[5000]=15,[10000]=11,[15000]=10,[20000]=9,[25000]=8,[50000]=7,[75000]=6,[100000]=5,[200000]=4,[300000]=2,[400000]=1,[500000]=1},
+    {[0]=30,[500]=28,[1000]=17,[5000]=12,[10000]=11,[15000]=13,[20000]=9,[25000]=8,[50000]=7,[75000]=6,[100000]=5,[200000]=4,[300000]=2,[400000]=1,[500000]=1},
+    {[0]=29,[500]=28,[1000]=16,[5000]=13,[10000]=12,[15000]=10,[20000]=9,[25000]=8,[50000]=7,[75000]=6,[100000]=5,[200000]=4,[300000]=3,[400000]=2,[500000]=1},
+    {[0]=28,[500]=28,[1000]=15,[5000]=12,[10000]=11,[15000]=10,[20000]=11,[25000]=8,[50000]=7,[75000]=6,[100000]=5,[200000]=4,[300000]=3,[400000]=2,[500000]=1},
+    {[0]=30,[500]=28,[1000]=14,[5000]=13,[10000]=11,[15000]=10,[20000]=8,[25000]=9,[50000]=7,[75000]=6,[100000]=5,[200000]=4,[300000]=3,[400000]=2,[500000]=1},
+    {[0]=30,[500]=28,[1000]=13,[5000]=12,[10000]=8,[15000]=10,[20000]=9,[25000]=9,[50000]=7,[75000]=6,[100000]=5,[200000]=4,[300000]=3,[400000]=2,[500000]=1},
+    {[0]=30,[500]=28,[1000]=13,[5000]=12,[10000]=11,[15000]=10,[20000]=9,[25000]=8,[50000]=7,[75000]=6,[100000]=5,[200000]=4,[300000]=3,[400000]=2,[500000]=1},
+    {[0]=30,[500]=27,[1000]=13,[5000]=12,[10000]=11,[15000]=10,[20000]=9,[25000]=8,[50000]=7,[75000]=6,[100000]=5,[200000]=4,[300000]=3,[400000]=2,[500000]=1},
+    {[0]=29,[500]=18,[1000]=11,[5000]=10,[10000]=10,[15000]=11,[20000]=10,[25000]=9,[50000]=8,[75000]=7,[100000]=5,[200000]=4,[300000]=3,[400000]=2,[500000]=1}
 }
 
 local stavka = {1000, 5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000, 50000}
 
-local prize = {0, 500, 1000, 5000, 10000, 15000, 20000, 25000, 50000, 75000, 100000, 200000, 300000, 400000, 500000} -- таблица всех выигрышных сумм
-
-local portion = {"frase_1", "frase_2", "frase_3", "frase_4", "frase_5", "frase_6", "frase_7", "frase_8", "frase_9", "frase_10"}
+local deposit_tiers = {{50000, 5, 8}, {100000, 9, 12}, {300000, 13, 15}, {math.huge, 16, 20}}
+local dolg_tiers = {{50000, 10, 10}, {100000, 30, 30}, {300000, 50, 50}, {math.huge, 70, 70}}
 
 local type_frase = {"Получено ", "Отдано на хранение ", "Потеряно ", "Записано в долг ", "Всего на счету ", "Общий долг "}
 
--- ДЕНЕЖНЫЕ ОПЕРАЦИИ 
--- делаем ставку
-function transfer_stavka(npc, actor)
-    local money = actor:money()
-    for n, s in ipairs(stavka) do
-        if actor:has_info("frase_" .. n) then
-            if money > 0 and money < s then -- уменьшаем ставку до налички эктора - забираем ее - остальное пишем в долг
-                actor:transfer_money(money, npc) -- забрать наличку эктора
-                talk_message(3, money)
-                dolg = dolg + (s - money) -- долг будет равен ставка минус то шо забрали у эктора  -- также  надо приплюсовать прежний долг если он есть, если нет - плюсуется ноль - все норм
-                talk_message(4, s - money)
-                talk_message(6, dolg)
-            elseif money == 0 then -- если мани нет - даем эктору сыграть в долг
-                dolg = dolg + s -- если долг уже есть то плюсуем, если нет, то плюсуется ноль - все норм
-                talk_message(4, s)
-                talk_message(6, dolg)
-            elseif money == s then -- если нал равен ставке 
-                actor:transfer_money(s, npc) -- забираем ставку... а долг какой записан такой и остается
-                talk_message(3, s)
-                talk_message(6, dolg)
-            elseif money > s then -- если наличка эктора больше ставки
-                actor:transfer_money(s, npc) -- забираем сумму ставки...долг остается какой был... если был вообще...вычитать будем после розыгрыша
-                talk_message(3, s)
-                talk_message(6, dolg)
-                -- if dolg >= money then        --\ делаем перерасчет долга (если он есть): если долг больше либо равен остатку нала 
-                -- dolg = money - dolg          --\ вычитаем долг - эктор   остается без долгов
-                -- dolg = 0
-            end
-        end
+local function start_timer(name, delay, fun)
+    if not ogse_st_mgr.timer_exists(name) then
+        ogse_st_mgr.start_gtimer(name, delay, fun)
     end
-    this.totalizator(actor, npc)
 end
 
--- считаем выигрыш\проигрыш
-function totalizator(actor, npc)
-    local sums -- создаем локальную переменную sums без определенного значения
-    local summa = 0 -- создаем локальную переменную  summa с первоначальным значением 0 
-    for s, v in ipairs(portion) do -- итерируем таблицу поршней и если был выдан один из них  (один из 10)
-        if actor:has_info(v) then -- то его ключ  используем для присваивания к имени таблицы выигрышей (одной из 10)
-            sums = ts["sums_" .. s] -- присваиваем ключ в качестве числа к имени таблицы выигрышей
-            summa = sums[math.random(#sums)] -- локальной переменной summa рандомно присваиваем значение суммы по индексу выбранного  из диапазона кол-ва индексов таблицы sums_x ( номер присваивается ранее)
+local function index_sum(sum, tiers)
+    for _, tier in ipairs(tiers) do
+        if sum < tier[1] then
+            return math.ceil(sum + sum / 100 * math.random(tier[2], tier[3]))
         end
     end
-    for _, v in ipairs(prize) do
-        if summa == v then --   ищем в таблице prize число совпдающие с выпавшей суммой -  и если совпадение есть - определяем индекс
-            bank = summa -- начисляем сумму в банк
+end
+
+local function random_prize(weights)
+    local total = 0
+    for _, w in pairs(weights) do
+        total = total + w
+    end
+    local i = math.random(total)
+    for sum, w in pairs(weights) do
+        i = i - w
+        if i <= 0 then
+            return sum
+        end
+    end
+end
+
+local function start_dolg_timers()
+    start_timer(timer_send, time_send_dolg + math.random(1000, 5000), "totalizator.send")
+    start_timer(timer_dolg, time_index_dolg, "totalizator.percent_dolg")
+end
+
+local function play_stavka(n)
+    local summa = random_prize(ts[n])
+    local take = math.min(dolg, summa)
+    dolg = dolg - take
+    bank = summa - take
+    if take > 0 and bank > 0 then
+        text_news = "Сталкер, на этот раз тебе повезло.\\nТы выиграл " .. summa .. " р.\\nНо за тобой должок в " .. take .. " р., который я сразу вычту.\\nТак что твой выигрыш всего " .. bank .. " р. Можешь приходить забирать."
+    elseif take > 0 and dolg > 0 then
+        text_news = "Сталкер, ты выиграл " .. summa .. " р.\\nНо не спеши радоваться, всю сумму я забираю,\\nа ты - все еще должен " .. dolg .. " р.\\nТак что иди... в общем ты понял куда."
+    elseif take > 0 then
+        text_news = "Сталкер, хоть ты и выиграл " .. summa .. " р.,\\nно за тобой точно такой же должок, который я сразу заберу.\\nТак что получать тебе нечего."
+    elseif bank > 0 then
+        text_news = "Сталкер, твоя ставка сыграла.\\nТы выиграл " .. bank .. " р.\\nМожешь приходить забирать выигрыш."
+    elseif dolg > 0 then
+        text_news = "Сталкер, ставка не сыграла.\\nА сумма твоего долга возросла до " .. dolg .. " р.\\nВеревку и мыло подарю за медузу."
+    else
+        text_news = "Сталкер, ставка не сыграла.\\nПриходи в другой раз."
+    end
+    start_timer(timer_result, time_result, "totalizator.bet_result")
+    log3("[%s] stavka=%s, summa=%s, dolg=%s, bank=%s", script_name(), stavka[n], summa, dolg, bank)
+end
+
+function transfer_stavka(npc, actor)
+    for n, s in ipairs(stavka) do
+        if actor:has_info("frase_" .. n) then
+            local pay = math.min(actor:money(), s)
+            if pay > 0 then
+                actor:transfer_money(pay, npc)
+                talk_message(3, pay)
+            end
+            if pay < s then
+                dolg = dolg + s - pay
+                talk_message(4, s - pay)
+                start_dolg_timers()
+            end
+            talk_message(6, dolg)
+            disable_portion()
+            play_stavka(n)
             break
         end
     end
-    disable_portion() -- отключаем выданные поршни    
-    -- если выигрыша не было и  долгов пока нет то 
-    if dolg == 0 and bank == 0 then
-        text_news = "Сталкер, ставка не сыграла.\\nПриходи в другой раз."
-        start_timer_infoportion(time_send_prize + pause)
-        --  но если выигрыш был и долгов тоже нет то 
-    elseif dolg == 0 and bank > 0 then
-        text_news = "Сталкер, твоя ставка сыграла.\\nТы выиграл " .. tostring(bank) .. " р.\\nМожешь приходить забирать выигрыш."
-        start_timer_infoportion(time_send_prize + pause)
-        -- если должок есть и с выигрышем пролет то 
-    elseif dolg > 0 and bank == 0 then
-        text_news = "Сталкер, ставка не сыграла.\\nА сумма твоего долга возросла до " .. tostring(dolg) .. " р.\\nВеревку и мыло подарю за медузу."
-        start_timer_infoportion(time_send_prize + pause)
-        -- если у эктора есть должок и был выигрыш          
-    elseif dolg > 0 and bank > 0 then
-        -- и если  долг меньше банка то 
-        if dolg < bank then
-            text_news = "Сталкер, на этот раз тебе повезло.\\nТы выиграл " .. tostring(bank) .. " р.\\nНо за тобой должок в " .. tostring(dolg) .. " р., который я сразу вычту.\\nТак что твой выигрыш всего " .. tostring(bank - dolg) .. " р. Можешь приходить забирать."
+end
 
-            bank = bank - dolg -- итого банк равен сумме минус долг  - именно это и отдадим эктору когда он придет за выигрышем  -- то есть в этом случае не будем копить долги, а сразу их высчитаем
-            dolg = 0 -- долгов нема
-            start_timer_infoportion(time_send_prize + pause)
-            -- то же самое, но для случая если долг равен банку. Заберем выигрыш,  а эктору кукиш.
-        elseif dolg == bank then
-            text_news = "Сталкер, хоть ты и выиграл " .. tostring(bank) ..
-                            " р.,\\nно за тобой точно такой же должок, который я сразу заберу.\\nТак что получать тебе нечего."
-            dolg = 0 -- долгов нема
-            bank = 0 -- банк пустой
-            start_timer_infoportion(time_send_prize + pause)
-            -- если долг есть и был выигрыш, но долг поболе выигрыша 
-        elseif dolg > bank then
-            dolg = dolg - bank -- вычтем выигрыш из долга
-            text_news = "Сталкер, ты выиграл " .. tostring(bank) .. " р.\\nНо не спеши радоваться, всю сумму я забираю,\\nа ты - все еще должен " .. tostring(dolg) .. " р.\\nТак что иди... в общем ты понял куда." -- выдадим эктору собщение, что он остался в долгу и ему ниче не полагается
-            start_timer_infoportion(time_send_prize + pause)
-            bank = 0 -- надо ли?
-        end
+function bet_result()
+    if text_news ~= "" then
+        news_manager.send_tip(db.actor, text_news, 0, "default", 15000)
+        text_news = ""
     end
-end
-
--- здесь выдаем выигранное бабло
-
-function give_prize(actor, npc)
-    actor:give_money(bank) -- выдать эктору ту сумму, которая записалась в переменную bank 
-    talk_message(1, bank)
-    bank = 0 -- сразу обнуляем банк
-end
-
--- здесь отдаем долг - полностью, а не частями
-function give_dolg(first_speaker, second_speaker)
-    db.actor:transfer_money(dolg, second_speaker)
-    talk_message(3, dolg)
-    dolg = 0 -- обнуляем долг
-end
-
--- здесь отдаем  деньги на хранение 
-function transfer_bank()
-    if deposit == 0 then -- если депозит пока пуст и  в банке че есть то 
-        deposit = bank -- сделаем трансфер в другую переменную 
-        news_manager.send_tip(db.actor, "Сталкер, на твой счёт поступила сумма в " ..
-            tostring(deposit) .. " р.", 5, "default", 10000)
-        talk_message(2, deposit)
-        talk_message(5, deposit)
-        bank = 0
-    elseif deposit > 0 then
-        deposit = deposit + bank
-        news_manager.send_tip(db.actor, "Сталкер, на твой счёт поступила сумма в " .. tostring(bank) .. " р.\\nОбщая сумма депозита " .. tostring(deposit) .. " р.", 5, "default", 10000)
-        talk_message(2, bank)
-        talk_message(5, deposit)
-        bank = 0
-    end
-end
-
--- здесь забираем все накопленное непосильным трудом...  "три портсигара, две куртки замшевых..."
-function transfer_deposit(npc, actor)
-    local summa = 0
-    local t = {"dep_1", "dep_2", "dep_3"}
-    if actor:has_info("dep_1") then
-        summa = math.ceil(deposit / 10)
-        actor:give_money(summa)
-        news_manager.send_tip(db.actor, "Сталкер, с твоего депозита снята сумма в " .. tostring(summa) .. " р.\\nОстаток на счёте  " .. tostring(deposit - summa) .. " р.", 5, "default", 10000)
-        deposit = deposit - summa
-        talk_message(1, summa)
-        talk_message(5, deposit)
-        summa = 0
-    elseif actor:has_info("dep_2") then
-        summa = math.ceil(deposit / 2)
-        actor:give_money(summa)
-        news_manager.send_tip(db.actor, "Сталкер, с твоего депозита снята сумма в " .. tostring(summa) .. " р.\\nОстаток на счёте  " .. tostring(deposit - summa) .. " р.", 5, "default", 10000)
-        deposit = deposit - summa
-        talk_message(1, summa)
-        talk_message(5, deposit)
-        summa = 0
-    elseif actor:has_info("dep_3") then
-        actor:give_money(deposit)
-        news_manager.send_tip(db.actor, "Сталкер, с твоего депозита снята сумма в " .. tostring(deposit) .. " р.\\nОстаток на счёте ноль р.\\nСмотри как бы тебя не грабанули по дороге...", 5, "default", 10000)
-        talk_message(1, deposit)
-        deposit = 0
-        talk_message(5, deposit)
-    end
-    for _, v in ipairs(t) do
-        if db.actor:has_info(v) then
-            db.actor:disable_info_portion(v)
-        end
-    end
-end
-
--- ТАЙМЕРА
-function timer_news()
-    -- начинаем работать только если новость
-    if text_news and text_news ~= "" then
-        if Timer_News == nil then
-            -- если не успел доработать - перевзводим на остаток времени
-            if last_time_news ~= 0 then
-                Timer_News = time_global() + last_time_news -- / взводим таймер на остаток времени 
-                -- иначе -взводим на дефолтное время
-            else
-                Timer_News = time_global() + 1000 * time_send_prize
-            end
-        end
-        -- присваиваем переменной остаток времени до конца работы таймера
-        last_time_news = Timer_News - time_global()
-        -- проверяем не пора ли делать дело
-        if Timer_News < time_global() then -- / проверка текущего значения
-            Timer_News = nil -- / выключаем таймер
-            last_time_news = 0
-            -- выдаем сообщение
-            set_message()
-        end
-    end
-end
-
--- таймер для выключения инфпоршня недоступности диалога со ставками
-function start_timer_infoportion(seconds) -- / (пере)запуск таймера (из диалога)
-    Timer_Info = time_global() + seconds * 1000 -- / взводим таймер на   мин
-end
-
--- таймер для выключения инфпоршня недоступности диалога со ставками 
-function timer_infoportion()
-    if Timer_Info == nil then
-        -- если не успел доработать - перевзводим на остаток времени
-        if last_time_info ~= 0 then
-            Timer_Info = time_global() + last_time_info -- / взводим таймер на остаток времени 
-        end
-    else
-        -- присваиваем переменной остаток времени до конца работы таймера
-        last_time_info = Timer_Info - time_global()
-        -- get_console():execute("Таймер="..string.gsub(tostring(last_time_info/1000), " ", "_")) -- выводим в консоль время в обратном отсчете    
-        -- проверяем не пора ли делать дело
-        if Timer_Info < time_global() then -- / проверка текущего значения
-            enable_dialog()
-            Timer_Info = nil -- / выключаем таймер
-            last_time_info = 0
-        end
-    end
-end
-
--- таймер для выдачи гневных сообщений о долге
-function timer_send()
-    if dolg ~= 0 then
-        -- перевзводим
-        if gameTime_0 == nil then
-            if last_time_send ~= 0 then
-                gameTime_0 = time_global() + last_time_send
-            else
-                gameTime_0 = time_global() + time_send_dolg
-            end
-        end
-        -- считаем остаток времени
-        last_time_send = gameTime_0 - time_global()
-        -- проверяем не пора ли делать дело
-        if gameTime_0 < time_global() then
-            send()
-            -- обниливаем 
-            gameTime_0 = nil
-            last_time_send = 0
-        end
-        -- если долга уже нет - обниливаем         
-    else
-        gameTime_0 = nil
-        last_time_send = 0
-    end
-end
-
--- таймер для индексации суммы долга
-function timer_dolg()
-    if dolg ~= 0 then
-        -- перевзводим
-        if gameTime_1 == nil then
-            if last_time_dolg ~= 0 then
-                gameTime_1 = time_global() + last_time_dolg
-            else
-                gameTime_1 = time_global() + time_index_dolg
-            end
-        end
-        -- считаем остаток времени
-        last_time_dolg = gameTime_1 - time_global()
-        -- get_console():execute("Таймер="..string.gsub(tostring(last_time_dolg/1000), " ", "_")) -- выводим в консоль время в обратном отсчете    
-        -- проверяем не пора ли делать дело
-        if gameTime_1 < time_global() then
-            percent_dolg()
-            -- обниливаем 
-            gameTime_1 = nil
-            last_time_dolg = 0
-        end
-        -- если долга уже нет - обниливаем         
-    else
-        gameTime_1 = nil
-        last_time_dolg = 0
-    end
-end
-
--- таймер для индексации суммы депозита
-function timer_deposit()
-    if deposit ~= 0 then
-        -- перевзводим
-        if gameTime_2 == nil then
-            if last_time_deposit ~= 0 then
-                gameTime_2 = time_global() + last_time_deposit
-            else
-                gameTime_2 = time_global() + time_index_deposit
-            end
-        end
-        -- считаем остаток времени
-        last_time_deposit = gameTime_2 - time_global()
-        -- проверяем не пора ли делать дело
-        if gameTime_2 < time_global() then
-            percent_deposit()
-            -- обниливаем 
-            gameTime_2 = nil
-            last_time_deposit = 0
-        end
-        -- если депозит ликивдирован - обниливаем         
-    else
-        gameTime_2 = nil
-        last_time_deposit = 0
-    end
-end
-
--- ИНДЕКСАЦИЯ СУММ И ОТСЫЛКА СООБЩЕНИЙ
--- функция начисления процентов - активируется таймером через каждый игровой день
-function percent_deposit()
-    if deposit == 0 then
-        return
-    elseif deposit > 0 and deposit < 50000 then
-        deposit = math.ceil(deposit + deposit / 100 * math.random(5, 8))
-        news_manager.send_tip(db.actor, "Сталкер, сумма депозита выросла до " .. tostring(deposit) .. " р.", 5, "default", 10000)
-    elseif deposit > 50000 and deposit < 100000 then
-        deposit = math.ceil(deposit + deposit / 100 * math.random(9, 12))
-        news_manager.send_tip(db.actor, "Сталкер, сумма депозита выросла до " .. tostring(deposit) .. " р.", 5, "default", 10000)
-    elseif deposit > 100000 and deposit < 300000 then
-        deposit = math.ceil(deposit + deposit / 100 * math.random(13, 15))
-        news_manager.send_tip(db.actor, "Сталкер, сумма депозита выросла до " .. tostring(deposit) .. " р.", 5, "default", 10000)
-    elseif deposit > 300000 then
-        deposit = math.ceil(deposit + deposit / 100 * math.random(16, 20))
-        news_manager.send_tip(db.actor, "Сталкер, сумма депозита выросла до " .. tostring(deposit) .. " р.", 5, "default", 10000)
-    end
-end
-
--- функция индексации долга - активируется таймером через 12 игровых часов
-function percent_dolg()
-    if dolg == 0 then
-        return
-    elseif dolg > 0 and dolg < 50000 then
-        dolg = math.ceil(dolg + dolg / 100 * 10)
-        news_manager.send_tip(db.actor, "Сталкер, твой долг вырос до " .. tostring(dolg) .. " р.", 5, "default", 10000)
-    elseif dolg > 50000 and dolg < 100000 then
-        dolg = math.ceil(dolg + dolg / 100 * 30)
-        news_manager.send_tip(db.actor, "Сталкер, твой долг вырос до " .. tostring(dolg) .. " р.", 5, "default", 10000)
-    elseif dolg > 100000 and dolg < 300000 then
-        dolg = math.ceil(dolg + dolg / 100 * 50)
-        news_manager.send_tip(db.actor, "Сталкер, твой долг вырос до " .. tostring(dolg) .. " р.", 5, "default", 10000)
-    elseif dolg > 300000 then
-        dolg = math.ceil(dolg + dolg / 100 * 70)
-        news_manager.send_tip(db.actor, "Сталкер, твой долг вырос до " .. tostring(dolg) .. " р.", 5, "default", 10000)
-    end
-end
-
--- здесь начинаем угрожать эктору посылая ему сообщения о долге
-function send()
-    if dolg == 0 then
-        return
-    elseif dolg > 5000 and dolg < 30000 then
-        news_manager.send_tip(db.actor, "dolg_1", 0, "killer", 5000)
-    elseif dolg > 30000 and dolg < 50000 then
-        news_manager.send_tip(db.actor, "dolg_2", 0, "killer", 5000)
-    elseif dolg > 50000 and dolg < 80000 then
-        news_manager.send_tip(db.actor, "dolg_3", 0, "killer", 5000)
-    elseif dolg > 80000 and dolg < 110000 then
-        news_manager.send_tip(db.actor, "dolg_4", 0, "killer", 5000)
-    elseif dolg > 110000 and dolg < 150000 then
-        news_manager.send_tip(db.actor, "dolg_5", 0, "killer", 5000)
-    elseif dolg > 150000 and dolg < 200000 then
-        news_manager.send_tip(db.actor, "dolg_6", 0, "killer", 5000)
-    elseif dolg > 200000 and dolg < 300000 then
-        news_manager.send_tip(db.actor, "dolg_7", 0, "killer", 5000)
-    elseif dolg > 300000 and dolg < 400000 then
-        news_manager.send_tip(db.actor, "dolg_8", 0, "killer", 5000)
-    elseif dolg > 400000 and dolg < 500000 then
-        news_manager.send_tip(db.actor, "dolg_9", 0, "killer", 5000)
-    elseif dolg > 500000 then
-        news_manager.send_tip(db.actor, "dolg_10", 0, "killer", 5000)
-    end
-end
-
--- ПРЕКОНДИШЕНЫ И ПРОЧИЕ ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
--- прекондишен для диалога получения выигрыша
-function precond()
-    return bank > 0
-end
-
--- прекондишен для диалога со ставками
-function precond_2()
-    return bank == 0
-end
-
--- для диалога отдачи долга  
-function precond_3()
-    local money = db.actor:money()
-    return dolg > 0 and money >= dolg and bank == 0
-end
-
--- для диалога снятия депозита
-function precond_4()
-    return deposit > 0
-end
-
--- для фразы отказа 
-function precond_5()
-    return dolg > 100000
-end
-
--- для фразы 
-function precond_6()
-    return dolg < 100000
-end
-
--- функция рандомного выбора фраз ГГ - фразы со ставками
-function random_dialog()
-    local i = math.random(10)
-    db.actor:give_info_portion("frase_" .. tostring(i))
-    -- SendMessage("Выдаем поршень ".."frase_"..tostring(i))
-end
-
--- сообщение с иконкой в окно диалога
-function talk_message(id, num)
-    local task_texture, task_rect
-    if id == 3 or id == 4 or id == 6 then
-        task_texture, task_rect = get_texture_info("ui_iconsTotal_lost_money")
-    else
-        task_texture, task_rect = get_texture_info("ui_iconsTotal_found_money")
-    end
-    db.actor:give_talk_message(type_frase[id] .. tostring(num) .. " rur.", task_texture, task_rect, "iconed_answer_item")
-end
-
--- делаем диалог со ставками доступным
-function enable_dialog()
     if has_alife_info("totalizator") then
         db.actor:disable_info_portion("totalizator")
     end
 end
 
--- выключаем все выданные инфопоршни
-function disable_portion()
-    for k, v in pairs(portion) do
-        if db.actor:has_info(v) then
-            db.actor:disable_info_portion(v)
-            -- SendMessage("Отключаем поршень "..v)
+function give_prize(actor, npc)
+    actor:give_money(bank)
+    talk_message(1, bank)
+    log3("[%s] give_prize=%s", script_name(), bank)
+    bank = 0
+end
+
+function give_dolg(actor, npc)
+    db.actor:transfer_money(dolg, npc)
+    talk_message(3, dolg)
+    log3("[%s] give_dolg=%s", script_name(), dolg)
+    dolg = 0
+end
+
+function transfer_bank()
+    deposit = deposit + bank
+    news_manager.send_tip(db.actor, "Сталкер, на твой счёт поступила сумма в " .. bank .. " р.\\nОбщая сумма депозита " .. deposit .. " р.", 5, "default", 10000)
+    talk_message(2, bank)
+    talk_message(5, deposit)
+    bank = 0
+    start_timer(timer_deposit, time_index_deposit, "totalizator.percent_deposit")
+end
+
+function transfer_deposit(npc, actor)
+    local part = actor:has_info("dep_3") and 1 or actor:has_info("dep_2") and 2 or 10
+    local summa = math.ceil(deposit / part)
+    actor:give_money(summa)
+    deposit = deposit - summa
+    news_manager.send_tip(db.actor, "Сталкер, с твоего депозита снята сумма в " .. summa .. " р.\\nОстаток на счёте " .. deposit .. " р.", 5, "default", 10000)
+    talk_message(1, summa)
+    talk_message(5, deposit)
+    for n = 1, 3 do
+        if actor:has_info("dep_" .. n) then
+            actor:disable_info_portion("dep_" .. n)
         end
     end
 end
 
-function set_message()
-    if text_news and text_news ~= "" then
-        news_manager.send_tip(db.actor, text_news, 0, "default", 15000)
-        text_news = ""
+function percent_deposit()
+    if deposit == 0 then
+        return
+    end
+    deposit = index_sum(deposit, deposit_tiers)
+    news_manager.send_tip(db.actor, "Сталкер, сумма депозита выросла до " .. deposit .. " р.", 5, "default", 10000)
+    ogse_st_mgr.start_gtimer(timer_deposit, time_index_deposit, "totalizator.percent_deposit")
+end
+
+function percent_dolg()
+    if dolg == 0 then
+        return
+    end
+    dolg = index_sum(dolg, dolg_tiers)
+    news_manager.send_tip(db.actor, "Сталкер, твой долг вырос до " .. dolg .. " р.", 5, "default", 10000)
+    ogse_st_mgr.start_gtimer(timer_dolg, time_index_dolg, "totalizator.percent_dolg")
+end
+
+function send()
+    if dolg == 0 then
+        return
+    end
+    news_manager.send_tip(db.actor, "Сталкер, не забывай: ты должен " .. dolg .. " р.", 0, "default", 5000)
+    ogse_st_mgr.start_gtimer(timer_send, time_send_dolg + math.random(1000, 5000), "totalizator.send")
+end
+
+function precond()
+    return bank > 0
+end
+
+function precond_2()
+    return bank == 0
+end
+
+function precond_3()
+    return dolg > 0 and db.actor:money() >= dolg and bank == 0
+end
+
+function precond_4()
+    return deposit > 0
+end
+
+function precond_5()
+    return dolg > 100000
+end
+
+function precond_6()
+    return dolg < 100000
+end
+
+function random_dialog()
+    db.actor:give_info_portion("frase_" .. math.random(#stavka))
+end
+
+function disable_portion()
+    for n = 1, #stavka do
+        if db.actor:has_info("frase_" .. n) then
+            db.actor:disable_info_portion("frase_" .. n)
+        end
     end
 end
 
--- ОТЛАДОЧНЫЕ ФУНКЦИИ
-function Console(info)
-    get_console():execute("load ~ " .. info)
+function talk_message(id, num)
+    local icon = (id == 3 or id == 4 or id == 6) and "ui_iconsTotal_lost_money" or "ui_iconsTotal_found_money"
+    local texture, rect = get_texture_info(icon)
+    db.actor:give_talk_message(type_frase[id] .. tostring(num) .. texture, rect, "iconed_answer_item")
 end
 
-function SendMessage(text)
-    news_manager.send_tip(db.actor, text, 0, "default", 10000)
+function on_save()
+    ogse.save_var("totalizator.dolg", dolg)
+    ogse.save_var("totalizator.bank", bank)
+    ogse.save_var("totalizator.deposit", deposit)
+    ogse.save_var("totalizator.text_news", text_news)
+end
+
+function on_load()
+    dolg = ogse.load_var("totalizator.dolg", 0)
+    bank = ogse.load_var("totalizator.bank", 0)
+    deposit = ogse.load_var("totalizator.deposit", 0)
+    text_news = ogse.load_var("totalizator.text_news", "")
+    log3("[%s] on_load: dolg=%s, bank=%s, deposit=%s", script_name(), dolg, bank, deposit)
 end

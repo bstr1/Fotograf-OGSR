@@ -5643,10 +5643,8 @@
 
     <supplies>
       [spawn] \n
-      wpn_taurus \n
-      academ_flash \n
-      wpn_rpk74 \n
-      ammo_5.56x45_ap \n
+      wpn_pm_actor \n
+      wpn_knife_ots04 \n
 #include "gameplay\character_items.xml" \n
 #include "gameplay\character_food.xml" \n
 #include "gameplay\character_drugs.xml"      
@@ -5990,7 +5988,7 @@
 
 
 <specific_character id="zombik_stalk2" team_default = "1">
-    <name>Зомбированный наёмник</name>
+    <name>Зомбированный</name>
     <icon>ui_npc_u_stalker_zombie4</icon>
     <map_icon x="7" y="0"></map_icon>
     <bio>sim_zombied_veteran_bio</bio>
@@ -6017,7 +6015,7 @@
 
 
 <specific_character id="zombik_stalk3" team_default = "1">
-    <name>Зомбированный наёмник</name>
+    <name>Зомбированный</name>
     <icon>ui_npc_u_stalker_zombie5</icon>
     <map_icon x="7" y="0"></map_icon>
     <bio>sim_zombied_veteran_bio</bio>
@@ -6336,7 +6334,7 @@
 
 
 <specific_character id="zombik_stalk15" team_default = "1">
-    <name>Зомбированный наёмник</name>
+    <name>Зомбированный</name>
     <icon>ui_npc_u_stalker_zombie4</icon>
     <map_icon x="7" y="0"></map_icon>
     <bio>sim_zombied_veteran_bio</bio>

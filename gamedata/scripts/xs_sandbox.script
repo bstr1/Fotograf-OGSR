@@ -1,0 +1,92 @@
+local callbacks_recipients = {}
+
+local function register(callback_name, funct)
+	if callback_name and funct and type(funct)=="function" then
+		if not callbacks_recipients[callback_name] then
+			callbacks_recipients[callback_name]={}
+		end
+		table.insert(callbacks_recipients[callback_name],funct)
+	end
+end
+
+local function unregister(callback_name, funct)
+	if callback_name and funct and type(funct)=="function" then
+		if not callbacks_recipients[callback_name] then
+			return
+		end
+		for _,cb in ipairs(callbacks_recipients[callback_name]) do
+			if cb == funct then
+				table.remove(callbacks_recipients[callback_name], _)
+				return
+			end
+		end
+	end
+end
+
+local function trigger(evt)
+	local callback_name = evt:name()
+	if callback_name then
+		if callbacks_recipients[callback_name] then
+			local callbacks_to_remove = {}
+			for _,funct in ipairs(callbacks_recipients[callback_name]) do
+				if evt.__break == true then
+					break
+				end
+				funct(evt)
+				if evt.__removeThisCallback then
+					callbacks_to_remove[#callbacks_to_remove+1] = _
+					evt.__removeThisCallback = nil
+				end
+			end
+			if #callbacks_to_remove>0 then
+				for _, id in pairs(callbacks_to_remove) do
+					table.remove(callbacks_recipients[callback_name], id)
+				end
+			end
+		end
+	end
+end
+
+function init()
+	_G.event = event
+end
+
+class "event"
+
+function event:__init(name)
+	self.__evt_name = name
+end
+
+function event:name()
+	return self.__evt_name
+end
+
+function event:register(funct)
+	register(self.__evt_name, funct)
+	return self
+end
+
+function event:unregister(funct)
+	unregister(self.__evt_name, funct)
+	return self
+end
+
+function event:trigger(data_table)
+	if type(data_table) == "table" then
+		for k,v in pairs(data_table) do
+			self[k] = v
+		end
+	end
+	trigger(self)
+	return self
+end
+
+function event:stop()
+	self.__break = true
+	return self
+end
+
+function event:removeThisCallback()
+	self.__removeThisCallback = true
+	return self
+end

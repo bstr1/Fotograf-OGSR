@@ -6805,7 +6805,6 @@
 
 <dialog id="post_otklyuchil_dialog">
     <dont_has_info>post_off</dont_has_info>
-    <dont_has_info>ne_polez</dont_has_info>
     <has_info>orm_pristupaet</has_info>
     <phrase_list>
         <phrase id="0">
@@ -6839,8 +6838,6 @@
         </phrase>
         <phrase id="7">
             <text>post_otklyuchil_dialog_7</text>
-            <give_info>ne_polez</give_info>
-            <give_info>island_oblom</give_info>
         </phrase>
     </phrase_list>
 </dialog>

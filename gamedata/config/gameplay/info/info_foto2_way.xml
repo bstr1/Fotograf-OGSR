@@ -209,13 +209,14 @@
 <info_portion id="mark_dead"></info_portion>
 <info_portion id="mdead"></info_portion>
 <info_portion id="post_off">
-    <action>foto2.island_skala</action>
-    <action>foto2.check_time_ostrov</action>
+    <action>foto2.iof_spawn</action>
 </info_portion>
 <info_portion id="saharov_island_done"></info_portion>
 <info_portion id="flesh_in"></info_portion>
-<info_portion id="flesh_in1"></info_portion>
-<info_portion id="ne_polez"></info_portion>
+<info_portion id="flesh_in1">
+    <action>foto2.skala</action>
+    <action>foto2.bazar</action>
+</info_portion>
 <info_portion id="flesh_vzyal"></info_portion>
 <info_portion id="blastt"></info_portion>
 <info_portion id="nikogo_net"></info_portion>

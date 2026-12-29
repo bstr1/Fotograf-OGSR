@@ -28,7 +28,6 @@ GlobalEnable = false		--Включить скрипт? Подробные нас
 ----------------------------------------------------------------------------
 
 local subscribed
--- FOTOGRAF: локальные passthrough вместо игровых переводчиков (в этой сборке их определений нет)
 local function GetString(s) return s end
 local function GetItemName(s) return s end
 function subscribe()

@@ -1,18 +1,16 @@
-
------------------------------------------------------------------------
 -- Модуль учета, респавна аномалий и спавна артов на месте удаленных аномалий после выброса
 -- Унаследован от ogsm_anomaly авторы DEXXX, Offbar
 -- Dusty79, KamikaZze (c) OGS Evolution Team
 -- KRodin (с) 2016: Выкинул всё лишнее, оптимизировал скрипт.
 -- Используется некоторый код Dsh мода.
 -- version 3.0 (23/11/2016)
------------------------------------------------------------------------
+
 function attach(sm)
 	sm:subscribe({signal = "on_spawn",                  fun = this.anom_update})
 	sm:subscribe({signal = "on_after_blowout",          fun = this.on_after_blowout})
 	sm:subscribe({signal = "on_anomaly_spawn",          fun = this.on_anomaly_spawn})
 	sm:subscribe({signal = "on_anomaly_net_destroy",    fun = this.on_anomaly_net_destroy})
-	sm:subscribe({signal = "on_first_update",           fun = this.debug_zone})
+	-- sm:subscribe({signal = "on_first_update",           fun = this.debug_zone})
 end
 
 local DISABLE_ANOMS_RESPAWN = false -- DBG

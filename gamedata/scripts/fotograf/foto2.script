@@ -1570,11 +1570,11 @@ function spawn_restrov()
 end
 
 function message_to_sahar()
-    news_manager.send_tip(db.actor, "%c[10,5,255,10]Профессор, это Фотограф! Я нашёл вашу летающую штуковину, но рядом никого из людей нет. Одни монстры.", nil, nil, 20000)
+    news_manager.send_tip(db.actor, "%c[10,5,255,10]Профессор, это Фотограф! Я нашёл вашу летающую штуковину, но рядом никого из людей нет.", nil, nil, 20000)
 end
 
 function sms_sah_flesh()
-    news_manager.send_tip(db.actor, "%c[10,5,255,10]Профессор, это Фотограф! Я обнаружил труп академика. Сожалею. У него только есть флешка с какой-то информацией. Отдам её вашему коллеге Ормонту. Он, слава Богу, жив.", nil, nil, 30000)
+    news_manager.send_tip(db.actor, "%c[10,5,255,10]Профессор, это Фотограф! Я обнаружил флешку академика. Отдам её вашему коллеге Ормонту.", nil, nil, 20000)
 end
 
 function message_from_sahar_2()
@@ -1584,7 +1584,7 @@ function message_from_sahar_2()
 end
 
 function sms_flesh_back()
-    news_manager.send_tip(db.actor, "%c[0,128,128,255]Фотограф, это Сахаров. Я бесконечно благодарен Вам за помощь. Передайте, пожалуйста, флешку Ормонту. Ещё раз спасибо за всё.", nil, "saharov", 25000)
+    news_manager.send_tip(db.actor, "%c[0,128,128,255]Фотограф, это Сахаров. Передайте, пожалуйста, флешку Ормонту. Ещё раз спасибо за всё.", nil, "saharov", 25000)
 end
 
 function blast()
@@ -1616,7 +1616,9 @@ function skala()
     if db.actor then
         level.add_pp_effector("blink.ppe", 9112, false)
         local pos = vector():set(-25.673098, 29.998055, -122.653603)
+        local look_dir = vector():set(0.5, 0, 1)
         db.actor:set_actor_position(pos)
+        db.actor:set_actor_direction(-look_dir:getH())
     end
 end
 
@@ -1627,15 +1629,12 @@ function orm_spawn()
 end
 
 function iof_spawn()
-    local obj = spawn_patrol("ioffe", "orm_look_1")
+    local obj = spawn_patrol("ioffe", "iof_walk")
     alife():assign_story_id(obj.id, story_ids.ioffe)
     obj:set_health(0)
-end
 
-function island_skala()
-    local obj = alife_create("space_restrictor", "dyshlo", vector():set(-149.258, 22.168, 179.264))
-    local custom = "[logic]\ncfg = scripts\\new\\restr\\port_island.ltx"
-    val_test.rewrite_restrictor(obj, custom, 3)
+    local obj = alife_create("ormont_ruk", "dyshlo", vector():set(-150.521, 20.827, 185.0))
+    alife():use_ai_locations(obj, false)
 end
 
 function scan_monster()
@@ -1655,16 +1654,6 @@ function marksman_second()
     spawn_patrol("marksman4", "mark3_walk")
 end
 
--- Таймер ожидания появления острова
-function ostrov_wait_action()
-    foto2.iof_spawn()
-    foto2.ostrov_spawn()
-end
-
-function check_time_ostrov()
-    dsh.start_gtimerDHMS("ostrov_wait", 0, 0, 0.4, 0, "foto2.ostrov_wait_action")
-end
-
 function spawn_bluetree()
     alife_create("bluetree", "l05_bar", vector():set(-183.106, 1.047, 399.852))
 end
@@ -1677,12 +1666,6 @@ function palatka_trup_spawn()
     local obj = alife():create("palatka_trup", vector():set(156.043, -9.396, -196.847), 342766, 1330)
     alife():assign_story_id(obj.id, story_ids.palatka_trup)
     obj:set_health(0)
-end
-
-function ostrov_spawn()
-    local obj = alife_create("ostrov", "dyshlo", vector():set(-140.657, 20.587, 180.358))
-    local snd_obj = xr_sound.get_safe_sound_object([[ambient\new\actor_ostrov]])
-    snd_obj:play(db.actor, 0, sound_object.s2d)
 end
 
 function flesh_academ_have(task, objective)
