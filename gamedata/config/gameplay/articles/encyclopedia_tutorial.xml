@@ -1,33 +1,33 @@
-<article id="tutorial_binocular" name="binocular" group="tutorial">
+<article id="tutorial_binocular" name="binocular" group="tutorial" sort="1">
     <text>binoc_tutorial</text>
 </article>
-<article id="tutorial_crouch" name="crouch" group="tutorial">
+<article id="tutorial_crouch" name="crouch" group="tutorial" sort="1">
     <text>crouch_tutorial</text>
 </article>
-<article id="tutorial_hide_weapon" name="hide_weapon" group="tutorial">
+<article id="tutorial_hide_weapon" name="hide_weapon" group="tutorial" sort="1">
     <text>hide_weapon_tutorial</text>
 </article>
-<article id="tutorial_jump" name="jump" group="tutorial">
+<article id="tutorial_jump" name="jump" group="tutorial" sort="1">
     <text>jump_tutorial</text>
 </article>
-<article id="tutorial_overload" name="overload" group="tutorial">
+<article id="tutorial_overload" name="overload" group="tutorial" sort="1">
     <text>overload_tutorial</text>
 </article>
-<article id="tutorial_radiation" name="radiation" group="tutorial">
+<article id="tutorial_radiation" name="radiation" group="tutorial" sort="1">
     <text>radiation_tutorial</text>
 </article>
-<article id="tutorial_relation" name="relation" group="tutorial">
+<article id="tutorial_relation" name="relation" group="tutorial" sort="1">
     <text>relation_tutorial</text>
 </article>
-<article id="tutorial_sprint" name="sprint" group="tutorial">
+<article id="tutorial_sprint" name="sprint" group="tutorial" sort="1">
     <text>sprint_tutorial</text>
 </article>
-<article id="tutorial_weakness" name="weakness" group="tutorial">
+<article id="tutorial_weakness" name="weakness" group="tutorial" sort="1">
     <text>weakness_tutorial</text>
 </article>
-<article id="tutorial_weapon" name="weapon" group="tutorial">
+<article id="tutorial_weapon" name="weapon" group="tutorial" sort="1">
     <text>weapon_tutorial</text>
 </article>
-<article id="tutorial_wound" name="wound" group="tutorial">
+<article id="tutorial_wound" name="wound" group="tutorial" sort="1">
     <text>wound_tutorial</text>
 </article>
