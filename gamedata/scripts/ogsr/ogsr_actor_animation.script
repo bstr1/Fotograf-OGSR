@@ -153,6 +153,7 @@ end
 
 -- EMULATION TORCH AND NVG SWITCH
 function torch_and_nvg_switch(nvg)
+	if level.is_removing_objects() then return end
     local anm_time, new_speed = 0.0, 0.0
     local itm = db.actor:active_item()
     local det = db.actor:item_in_slot(8)

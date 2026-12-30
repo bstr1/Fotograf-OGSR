@@ -529,7 +529,6 @@ function actor_binder:item_to_slot(obj)
 end
 
 function actor_binder:on_use_object(obj)
-    boryan67.use_object(obj)
     local sobj = alife():object(obj:id())
     if sobj then
         self.am:call("on_use", obj, sobj)

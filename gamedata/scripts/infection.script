@@ -1,0 +1,436 @@
+local infect_green  = 4000
+local infect_yellow = 8000
+local infect_red    = 12000
+local infect_crit   = 16000
+local infect_death  = 20000
+
+-- эффекты приступов на жёлтом уровне и выше
+local use_fit_effects   = true
+local fit_chance_yellow = 0.15
+local fit_chance_red    = 0.35
+local fit_pain = {
+    "characters_voice\\human_01\\dolg\\fight\\hit\\hit_7",
+    "characters_voice\\human_01\\dolg\\fight\\hit\\hit_9",
+    "characters_voice\\human_01\\dolg\\fight\\hit\\hit_4",
+    "characters_voice\\human_01\\dolg\\fight\\hit\\hit_6",
+}
+
+local infect_count = 0
+local infect_timer = math.random(90, 270)
+local vaccine_time = 0
+local last_time = nil
+local acc = 0
+local pp_active = false
+local hud_marker = nil
+local follow_snd = {}
+
+local underground = {l08u_brainlab=true, l04u_labx18=true, l10u_bunker=true, l03u_agr_underground=true}
+local protective_outfits = {ecolog_outfit=true, protection_outfit=true, white_outfit=true, super_outfit=true}
+local multiportions = {evergy2_true=true, statya=true, pribor_zh=true, dudka=true}
+local hud_markers = {"infect_green", "infect_yellow", "infect_red"}
+
+local item_sounds = {
+    bread="new\\inv_baton", kolbasa="new\\inv_baton", conserva="new\\inv_conserva",
+    oreh="new\\inv_baton", oliv="new\\inv_conserva", sard="new\\inv_conserva",
+    tush="new\\inv_conserva", galet="new\\inv_baton", galet_s="new\\inv_baton",
+    ogirki="new\\inv_conserva", meat="new\\inv_baton", shprots="new\\inv_conserva",
+    pashtet="new\\inv_conserva", pringles="new\\inv_conserva", zel_goroshek="new\\inv_conserva",
+    gribki="new\\inv_conserva", kilka="new\\inv_conserva", sguschenka="new\\inv_conserva",
+    konfeta="new\\inv_baton",
+    mineral="new\\drink_voda", chernigov="new\\drink_pivo", old_melnik="new\\drink_pivo",
+    vodka="new\\drink_vodka", energy_drink="new\\drink_energy", cognac="new\\drink_cognac",
+    kagor="new\\drink_vino", beloe="new\\drink_vino", nastoyka="new\\inv_antirad",
+    medkit="new\\inv_medkit", medkit_army="new\\inv_medkit", medkit_scientic="new\\inv_medkit",
+    antirad="new\\inv_antirad", bandage="new\\inv_bandage", vacsina="new\\inv_antirad",
+}
+
+local ppe_id = {
+    blink=9112, dead_zone=9113, snd_shock=9114, proba_test=9115, agr_u_fade=9116,
+    escape=9117, duality_circle=9118, rename=9119, yantar_underground_psi=9120,
+}
+local visual = {
+    [0]={"blink"}, [1]={"dead_zone"}, [2]={"snd_shock"}, [3]={"proba_test"},
+    [4]={"agr_u_fade"}, [5]={"escape"}, [6]={"duality_circle"}, [7]={"rename"},
+    [8]={"yantar_underground_psi"}, [9]={"proba_test","snd_shock"},
+    [10]={"proba_test","dead_zone"}, [11]={"proba_test","agr_u_fade"},
+    [12]={"proba_test","yantar_underground_psi"}, [13]={"rename","blink"},
+    [14]={"rename","snd_shock"}, [15]={"rename","duality_circle"},
+    [16]={"escape","dead_zone"}, [17]={"escape","snd_shock"},
+    [18]={"escape","yantar_underground_psi"},
+}
+
+local cough_sounds = {
+    "ambient\\actor_gripp\\actor_gripp_1", "ambient\\actor_gripp\\actor_gripp_2",
+    "ambient\\actor_gripp\\actor_gripp_3", "ambient\\actor_gripp\\actor_gripp_4",
+    "ambient\\actor_gripp\\actor_gripp_5", "ambient\\actor_gripp\\actor_gripp_6",
+    "ambient\\actor_gripp\\actor_gripp_7",
+}
+local sneeze_sounds = {
+    "ambient\\actor_gripp\\chih_111",
+    "ambient\\actor_gripp\\chih_211",
+}
+local stage0_sounds = {
+    "ambient\\actor_gripp\\actor_grippreplik_0_1",
+    "ambient\\actor_gripp\\actor_grippreplik_0_2",
+    "ambient\\actor_gripp\\actor_grippreplik_0_3",
+}
+local stage1_sounds = {
+    "ambient\\actor_gripp\\actor_grippreplik_1_0",
+    "ambient\\actor_gripp\\actor_grippreplik_1_1",
+}
+
+local function play_snd(path)
+    if not path then return end
+    local actor = db.actor
+    if not actor then return end
+    local snd = xr_sound.get_safe_sound_object(path)
+    if not snd then return end
+    snd:play_at_pos(actor, actor:bone_position("bip01_head"))
+    follow_snd[snd] = true
+end
+
+local function update_snd(actor)
+    local pos = actor:bone_position("bip01_head")
+    for snd in pairs(follow_snd) do
+        if snd:playing() then
+            snd:set_position(pos)
+        else
+            follow_snd[snd] = nil
+        end
+    end
+end
+
+local function play_rand(tbl)
+    play_snd(tbl[math.random(#tbl)])
+end
+
+local function particle_effect(name, sound)
+    local actor = db.actor
+    if not actor then return end
+    local p = particles_object(name)
+    if p then p:play_at_pos(actor:bone_position("bip01_head")) end
+    if sound then play_snd(sound) end
+end
+
+local function visual_gluk(num)
+    local list = visual[num or math.random(0, 18)]
+    if not list then return end
+    for _, name in ipairs(list) do
+        level.add_pp_effector(name .. ".ppe", ppe_id[name], false)
+    end
+end
+
+local function close_inv()
+    local w = level.main_input_receiver()
+    if w then w:GetHolder():start_stop_menu(w, true) end
+end
+
+function virus_present() return infect_count > 0 end
+function virus_green() return infect_count > infect_green end
+function get_infect_count() return infect_count end
+function get_vaccine_time() return vaccine_time end
+function dudka_timer() level.enable_input() end
+
+function use_object(obj)
+    local actor = db.actor
+    if not actor or not obj then return end
+    local sect = obj:section()
+    if not sect then return end
+
+    play_snd(item_sounds[sect])
+
+    if sect == "mineral" and has_alife_info("GG_vacsina") then
+        actor:disable_info_portion("GG_vacsina")
+        vaccine_time = 900
+        infect_count = 0
+        if not has_alife_info("GG_recover_1") and not has_alife_info("GG_recover_2") then
+            actor:give_info_portion("GG_recover_2")
+        end
+    elseif sect == "nastoyka" then
+        close_inv()
+        game.start_tutorial("gluk_01")
+    elseif (sect == "medkit_army" or sect == "medkit_scientic" or sect == "vacsina") and infect_count > 0 then
+        if sect == "medkit_army" then
+            if infect_count > 3000 then
+                infect_count = infect_count - 3000
+            else
+                infect_count = 1
+            end
+        elseif sect == "medkit_scientic" then
+            if infect_count > 6000 then
+                infect_count = infect_count - 6000
+            else
+                infect_count = 0
+                if not has_alife_info("GG_recover_1") and not has_alife_info("GG_recover_2") then
+                    actor:give_info_portion("GG_recover_1")
+                end
+            end
+        elseif not has_alife_info("GG_vacsina") then
+            actor:give_info_portion("GG_vacsina")
+            play_snd("new\\vacsina")
+        end
+    end
+
+    if multiportions[sect] then
+        alife():create(sect, actor:position(), actor:level_vertex_id(), actor:game_vertex_id(), actor:id())
+    end
+
+    if sect == "dudka" then
+        close_inv()
+        local lname = level.name()
+        if lname == "l11_pripyat" or lname == "promzone" or lname == "deadcity" then
+            level.disable_input()
+            dsh.start_timer("dudka_timer", 15, "infection.dudka_timer")
+            level.add_cam_effector("camera_effects\\prison_1.anm", 25, false)
+            level.add_pp_effector("total_recall.ppe", 9118, false)
+            level.add_pp_effector("vibros_p.ppe", 9119, false)
+            particle_effect("mauvais\\dudka_post", "anomaly\\rat_dudka")
+            if not has_alife_info("krisalov_dudka_used") then
+                actor:give_info_portion("krisalov_dudka_used")
+                play_snd("ambient\\new\\actor_dudka")
+            end
+        else
+            particle_effect("mauvais\\dudka_wrong", "anomaly\\rat_dudka_wrong")
+            if not has_alife_info("krisalov_dudka_wrong") then
+                actor:give_info_portion("krisalov_dudka_wrong")
+                play_snd("ambient\\new\\actor_dudka_wrong")
+            end
+        end
+    elseif sect == "pribor_zh" then
+        close_inv()
+        level.add_cam_effector("camera_effects\\surge_01.anm", 25, false)
+        level.add_cam_effector("camera_effects\\surge_02.anm", 26, false)
+        level.add_pp_effector("sk_corpse.ppe", 2003, false)
+    elseif sect == "statya" then
+        close_inv()
+        game.start_tutorial("statya")
+    elseif sect == "evergy2_true" then
+        close_inv()
+        game.start_tutorial("evergy2_true")
+    end
+end
+
+local function fit_effect(actor)
+    local r = math.random()
+    if r < 0.35 then
+        level.add_pp_effector("dead_zone.ppe", 9301, false)
+        level.add_cam_effector("camera_effects\\fusker.anm", 9302, false, "")
+        level.add_pp_effector("amk_shoot.ppe", 9303, false)
+        play_snd(fit_pain[math.random(#fit_pain)])
+    elseif r < 0.7 then
+        play_snd("affects\\tinnitus3a")
+        level.add_pp_effector("blink.ppe", 9304, false)
+    elseif actor.power > 0.5 then
+        actor.power = -0.5
+    end
+end
+
+local function try_fit_effect(actor)
+    if not use_fit_effects or infect_count <= infect_yellow then return end
+    local chance = infect_count > infect_red and fit_chance_red or fit_chance_yellow
+    if math.random() < chance then fit_effect(actor) end
+end
+
+local function cough_attack(actor)
+    local n = math.random(#cough_sounds + #sneeze_sounds)
+    local sneeze = n > #cough_sounds
+    local hit_back = "camera_effects\\hit_back.anm"
+    if sneeze then
+        for id = 33334, 33340 do level.add_cam_effector(hit_back, id, false, "") end
+        visual_gluk(13)
+    else
+        level.add_cam_effector(hit_back, 33334, false, "")
+        if math.random() > 0.5 then
+            level.add_cam_effector(hit_back, 33335, false, "")
+            visual_gluk(5)
+        end
+    end
+    local sound = sneeze and sneeze_sounds[n - #cough_sounds] or cough_sounds[n]
+    play_snd(sound)
+    try_fit_effect(actor)
+end
+
+local levels = {
+    {infect_crit,   1.0,  "infect_red"},
+    {infect_red,    0.75, "infect_red"},
+    {infect_yellow, 0.5,  "infect_yellow"},
+    {infect_green,  0.25, "infect_green"},
+}
+
+local function apply_effects()
+    local factor, marker
+    for _, l in ipairs(levels) do
+        if infect_count > l[1] then
+            factor, marker = l[2], l[3]
+            break
+        end
+    end
+
+    if factor then
+        if not pp_active then
+            level.add_pp_effector("yantar_underground_psi.ppe", 33333, true)
+            pp_active = true
+        end
+        level.set_pp_effector_factor(33333, factor)
+    elseif pp_active then
+        level.remove_pp_effector(33333)
+        pp_active = false
+    end
+
+    local hud = get_hud()
+    if marker ~= hud_marker or (marker and not hud:GetCustomStatic(marker)) then
+        for _, name in ipairs(hud_markers) do
+            if name ~= marker and hud:GetCustomStatic(name) then
+                hud:RemoveCustomStatic(name, true)
+            end
+        end
+        if marker and not hud:GetCustomStatic(marker) then
+            hud:AddCustomStatic(marker, true)
+        end
+        hud_marker = marker
+    end
+end
+
+local stages = {
+    {1000,  "boryan_infect_0", stage0_sounds},
+    {4000,  "boryan_infect_1", stage1_sounds},
+    {8000,  "boryan_infect_2", "ambient\\actor_gripp\\actor_grippreplik_2", power=0.005},
+    {12000, "boryan_infect_3", "ambient\\actor_gripp\\actor_grippreplik_3", power=0.0025, health=0.0025},
+    {16000, "boryan_infect_4", "ambient\\actor_gripp\\actor_grippreplik_4", power=0.0025, health=0.0025},
+}
+local timer_levels = {infect_green, infect_yellow, infect_red, infect_crit}
+
+local function update_stages(actor, dt)
+    for _, st in ipairs(stages) do
+        local on = infect_count > st[1]
+        local has = has_alife_info(st[2])
+        if on and not has then
+            actor:give_info_portion(st[2])
+            if type(st[3]) == "table" then
+                play_rand(st[3])
+            else
+                play_snd(st[3])
+            end
+        elseif not on and has then
+            actor:disable_info_portion(st[2])
+        end
+        if on then
+            if st.power and actor.power > 0.12 then
+                actor.power = -math.min(st.power * dt, actor.power - 0.12)
+            end
+            if st.health and actor.health > 0.12 then
+                actor.health = -math.min(st.health * dt, actor.health - 0.12)
+            end
+        end
+    end
+    apply_effects()
+    if infect_count > infect_death then
+        ogse.make_suicide(actor)
+    end
+end
+
+local function infect_update(dt)
+    local actor = db.actor
+    if not actor or not actor:alive() then return end
+
+    if vaccine_time > 0 then
+        vaccine_time = vaccine_time - dt
+        if vaccine_time < 0 then vaccine_time = 0 end
+    end
+
+    if infect_count > 0 then
+        infect_count = math.min(infect_count + dt, 65535)
+        if has_alife_info("GG_recover_1") then actor:disable_info_portion("GG_recover_1") end
+        if has_alife_info("GG_recover_2") then actor:disable_info_portion("GG_recover_2") end
+    elseif vaccine_time <= 0 and underground[level.name()] then
+        infect_count = 1
+        local outfit = actor:get_current_outfit()
+        if outfit and protective_outfits[outfit:section()] then
+            local cond = outfit:condition()
+            if cond and cond > 0.7 then infect_count = 0 end
+        end
+    end
+
+    if infect_count > 0 then
+        local rate = 1
+        for _, lvl in ipairs(timer_levels) do
+            if infect_count > lvl then rate = rate + 1 end
+        end
+        infect_timer = infect_timer - dt * rate
+        if infect_timer <= 0 then
+            infect_timer = math.random(90, 270)
+            cough_attack(actor)
+        end
+    end
+
+    update_stages(actor, dt)
+end
+
+function on_first_update()
+    last_time = game.get_game_time()
+    acc = 0
+    pp_active = false
+    hud_marker = nil
+    follow_snd = {}
+    local hud = get_hud()
+    for _, name in ipairs(hud_markers) do
+        if hud:GetCustomStatic(name) then hud:RemoveCustomStatic(name, true) end
+    end
+    if db.actor and db.actor:alive() then apply_effects() end
+end
+
+function on_update()
+    local actor = db.actor
+    if not actor or not actor:alive() then
+        last_time = nil
+        return
+    end
+    update_snd(actor)
+    local now = game.get_game_time()
+    if ogse_sleep_mgr and ogse_sleep_mgr.is_sleep_active and ogse_sleep_mgr.is_sleep_active() then
+        last_time = now
+        acc = 0
+        return
+    end
+    if not last_time then
+        last_time = now
+        return
+    end
+    local elapsed = now:diffSec(last_time)
+    last_time = now
+    if not elapsed or elapsed <= 0 then return end
+    if elapsed > 30 then
+        acc = 0
+        return
+    end
+    acc = acc + elapsed
+    if acc < 1 then return end
+    local dt = math.floor(acc)
+    acc = acc - dt
+    infect_update(dt)
+end
+
+function on_save()
+    ogse.save_var("infection.infect_count", infect_count)
+    ogse.save_var("infection.infect_timer", infect_timer)
+    ogse.save_var("infection.vaccine_time", vaccine_time)
+end
+
+function on_load()
+    infect_count = math.floor(tonumber(ogse.load_var("infection.infect_count", 0)) or 0)
+    infect_timer = math.floor(tonumber(ogse.load_var("infection.infect_timer", math.random(90, 270))) or 90)
+    vaccine_time = math.floor(tonumber(ogse.load_var("infection.vaccine_time", 0)) or 0)
+    last_time = nil
+    acc = 0
+    pp_active = false
+    hud_marker = nil
+    follow_snd = {}
+end
+
+function attach(sm)
+    sm:subscribe({signal = "on_first_update", fun = this.on_first_update})
+    sm:subscribe({signal = "on_update", fun = this.on_update})
+    sm:subscribe({signal = "on_save", fun = this.on_save})
+    sm:subscribe({signal = "on_load", fun = this.on_load})
+    sm:subscribe({signal = "on_use", fun = this.use_object})
+end
