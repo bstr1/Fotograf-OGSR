@@ -1484,7 +1484,7 @@ end
 function mg_zasada_change()
     alife_create("controller_senator_black", "deadcity", vector():set(1.748, 15.624, 83.211))
     alife_create("controller_senator_brown", "deadcity", vector():set(4.255, 15.626, 80.718))
-    alife_create("wpn_pkm_zulus", "deadcity", vector():set(4.26, 15.62, 83.04))	
+    alife_create("wpn_pkm_zulus", "deadcity", vector():set(4.26, 15.62, 83.04))
 end
 
 function set_mg_zasada()

@@ -9,16 +9,16 @@ local function on_take(obj, sobj)
         local snd_obj = xr_sound.get_safe_sound_object([[zwuk\controller_evil]])
         snd_obj:play(db.actor, 0, sound_object.s2d)
 
-	elseif obj:section() == "korona" and db.actor:has_info("obmen") and db.actor:dont_has_info("greta_dark") and db.actor:dont_has_info("korona_est") then
+    elseif obj:section() == "korona" and db.actor:has_info("obmen") and db.actor:dont_has_info("greta_dark") and db.actor:dont_has_info("korona_est") then
         db.actor:give_info_portion("korona_est")
-		local snd_obj = xr_sound.get_safe_sound_object([[zwuk\mandra]])
-		snd_obj:play(db.actor, 0, sound_object.s2d)
+        local snd_obj = xr_sound.get_safe_sound_object([[zwuk\mandra]])
+        snd_obj:play(db.actor, 0, sound_object.s2d)
 
-	elseif obj:name() == "predbannik_wpn_bm16_0002" then
+    elseif obj:name() == "predbannik_wpn_bm16_0002" then
         ogse.make_suicide(db.actor)
-		local snd_obj = xr_sound.get_safe_sound_object([[zwuk\walther]])
-		snd_obj:play(db.actor, 0, sound_object.s2d)
-		
+        local snd_obj = xr_sound.get_safe_sound_object([[zwuk\walther]])
+        snd_obj:play(db.actor, 0, sound_object.s2d)
+        
     elseif obj:section() == "wpn_coltm45a1" and db.actor:dont_has_info("smith_razgovor_start") then
         db.actor:give_info_portion("smith_razgovor_start")
     elseif obj:section() == "wpn_foto" and db.actor:dont_has_info("fotik_nashel") then
@@ -734,7 +734,6 @@ local tbl_barman_outfit = { -- l04u_labx18
 function barman_outfit_spawn()
     local a = tbl_barman_outfit[math.random(table.getn(tbl_barman_outfit))]
     alife():create("outfit_stalker_m1", vector():set(a.position.x, a.position.y, a.position.z), a.lv, a.gv)
-    -- alife():create("outfit_stalker_m1",vector():set(-39.167,6.060,-32.668),265791,1272) 
 end
 
 local tbl_l85 = {{
@@ -1411,27 +1410,6 @@ function levsha_bar_have(task, info)
         return false
     end
     if db.actor:has_info("bar_ataka_01_mesto") then
-
-        local bpos = db.actor:position()
-        for a = 1, 65535 do
-            local obj = level.object_by_id(a)
-            if obj and obj:id() ~= db.actor:id() then
-                if IsMonster(obj) then
-                    local dist = obj:position():distance_to(bpos)
-                    if dist < 150 then
-                        local h = hit()
-                        h.draftsman = obj
-                        h.direction = vector():set(0, 0, 0)
-                        h:bone("bip01_spine")
-                        h.type = hit.explosion
-                        h.power = 10
-                        h.impulse = 100
-                        obj:hit(h)
-                    end
-                end
-            end
-        end
-
         return db.actor:give_info_portion("levsha_start_dialog_have")
     end
     return false
@@ -1519,54 +1497,53 @@ function sound_heli_prom()
 end
 
 function spawn_pda_boom()
-	local sobj = alife():create("bomba",vector():set(-50.112,3.540,261.312),108130,905)
-	if sobj then
-		ogse.save_variable("bomb",sobj.id)
-	end
+    local obj = alife_create("bomba", "promzone", vector():set(-50.112,3.540,261.312))
+    if obj then
+        ogse.save_variable("bomb", obj.id)
+    end
 end
 
 function lukash_boom()
-	local sim = alife()
-	local bpos,dist,bobj,obj,sobj
-	local bomb = ogse.load_variable("bomb")
-	if bomb == nil then return end
-	local k = type(bomb) == "number" and bomb or next(bomb)
-	bobj = level.object_by_id(k)
-	sobj = sim:object(k)
-	if bobj then
-		bpos = bobj:position()
-	elseif sobj then
-		bpos = vector():set(sobj.position.x,sobj.position.y,sobj.position.z)
-	end
-	if bpos == nil then return end
-	if sobj then sim:release(sobj) end
-	ogse.del_variable("bomb")
+    local bpos, dist, bobj, obj, sobj
+    local bomb = ogse.load_variable("bomb")
+    if bomb == nil then return end
+    local k = type(bomb) == "number" and bomb or next(bomb)
+    bobj = level.object_by_id(k)
+    sobj = alife():object(k)
+    if bobj then
+        bpos = bobj:position()
+    elseif sobj then
+        bpos = vector():set(sobj.position.x,sobj.position.y,sobj.position.z)
+    end
+    if bpos == nil then return end
+    if sobj then alife():release(sobj) end
+    ogse.del_variable("bomb")
 
-	particles_object([[explosions\explosion_fuelcan]]):play_at_pos(bpos)
-	xr_sound.get_safe_sound_object([[weapons\f1_explode]]):play_at_pos(db.actor,bpos,0)
+    particles_object([[explosions\explosion_fuelcan]]):play_at_pos(bpos)
+    xr_sound.get_safe_sound_object([[weapons\f1_explode]]):play_at_pos(db.actor,bpos,0)
 
-	for a = 1, 65535 do
-		obj = level.object_by_id(a)
-		if obj then
-			if IsMonster(obj) or IsStalker(obj) then
-				dist = obj:position():distance_to(bpos)
-				if dist < 50 then
-					if obj:id() == db.actor:id() then
-						level.add_pp_effector("amk_shoot.ppe", 2011, false)
-					else
-						local h = hit()
-						h.draftsman = db.actor
-						h.direction = vector():set(0,0,0)
-						h:bone("bip01_spine")
-						h.type = hit.explosion
-						h.power = 10
-						h.impulse = 100
-						obj:hit(h)
-					end
-				end
-			end
-		end
-	end
+    for a = 1, 65535 do
+        obj = level.object_by_id(a)
+        if obj then
+            if IsMonster(obj) or IsStalker(obj) then
+                dist = obj:position():distance_to(bpos)
+                if dist < 50 then
+                    if obj:id() == db.actor:id() then
+                        level.add_pp_effector("amk_shoot.ppe", 2011, false)
+                    else
+                        local h = hit()
+                        h.draftsman = db.actor
+                        h.direction = vector():set(0,0,0)
+                        h:bone("bip01_spine")
+                        h.type = hit.explosion
+                        h.power = 10
+                        h.impulse = 100
+                        obj:hit(h)
+                    end
+                end
+            end
+        end
+    end
 end
 
 
@@ -1607,7 +1584,7 @@ function mario_snaryaga_dal(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "paek2", "in", 1)
     dialogs.relocate_item_section(second_speaker, "grenade_rgd5", "in", 1)
     dialogs.relocate_item_section(second_speaker, "ammo_11.43x23_fmj", "in", 3)
-	dialogs.relocate_item_section(second_speaker, "stalker_guard_outfit", "in", 1)
+    dialogs.relocate_item_section(second_speaker, "stalker_guard_outfit", "in", 1)
 end
 
 function mario_snaryaga2_dal(first_speaker, second_speaker)
@@ -2040,7 +2017,6 @@ end
 
 function sd_brown_otdal(first_speaker, second_speaker)
     dialogs.relocate_item_section(first_speaker, "foto_01", "out", 2)
-    -- dialogs.relocate_item_section(first_speaker, "ammo_sd", "out", 1)
     dialogs.relocate_item_section(first_speaker, "plan_baza", "out", 1)
 end
 
@@ -2599,37 +2575,39 @@ end
 
 
 function create_fotki_restr()
-    local sobj = alife():create("space_restrictor", vector():set(30.458, 3.920, 250.032), 257507, 986)
-    local custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_03_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 3.0)
+    local obj, custom
 
-    sobj = alife():create("space_restrictor", vector():set(84.288, 17.870, -62.349), 364047, 1042)
+    obj = alife_create("space_restrictor", "promzone", vector():set(30.458, 3.920, 250.032))
+    custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_03_restr.ltx"
+    val_test.rewrite_restrictor(obj, custom, 3.0)
+
+    obj = alife_create("space_restrictor", "promzone", vector():set(84.288, 17.870, -62.349))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_04_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 3.0)
+    val_test.rewrite_restrictor(obj, custom, 3.0)
 
-    sobj = alife():create("space_restrictor", vector():set(148.996, 15.500, 107.705), 39960, 206)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(148.996, 15.500, 107.705))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_05_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(obj, custom, 2.0)
 
-    sobj = alife():create("space_restrictor", vector():set(157.816, 15.500, 115.207), 41517, 210)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(157.816, 15.500, 115.207))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_06_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(obj, custom, 2.0)
 
-    sobj = alife():create("space_restrictor", vector():set(-88.990, 3.388, 207.633), 951989, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-88.990, 3.388, 207.633))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_07_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 3.0)
+    val_test.rewrite_restrictor(obj, custom, 3.0)
 
-    sobj = alife():create("space_restrictor", vector():set(-85.408, 13.701, -49.620), 224994, 1269)
+    obj = alife_create("space_restrictor", "deadcity", vector():set(-85.408, 13.701, -49.620))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_08_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(obj, custom, 2.0)
 
-    sobj = alife():create("space_restrictor", vector():set(38.275, 29.987, -92.616), 330027, 0)
+    obj = alife_create("space_restrictor", "dyshlo", vector():set(38.275, 29.987, -92.616))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_09_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(obj, custom, 2.0)
 
-    sobj = alife():create("space_restrictor", vector():set(69.357, 8.459, 279.171), 181068, 602)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(69.357, 8.459, 279.171))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\foto_10_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 3.0)
+    val_test.rewrite_restrictor(obj, custom, 3.0)
 end
 
 function smith_dal_main(first_speaker, second_speaker)
@@ -2664,9 +2642,9 @@ function hunter_trup_spawn()
 end
 
 function create_katakomby_restr()
-    local sobj = alife():create("space_restrictor", vector():set(24.208, -18.482, -183.894), 909220, 796)
+    local obj = alife_create("space_restrictor", "aver", vector():set(24.208, -18.482, -183.894))
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\aver_katakomby_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 2.1)
+    val_test.rewrite_restrictor(obj, custom, 2.1)
 end
 
 function aver_katakomby_spawn()
@@ -2698,9 +2676,9 @@ function filin_vino_otdal(first_speaker, second_speaker)
 end
 
 function create_filin_restr()
-    local sobj = alife():create("space_restrictor", vector():set(172.541, -8.376, -65.511), 385081, 1360)
+    local obj = alife_create("space_restrictor", "deadcity", vector():set(172.541, -8.376, -65.511))
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\filin_mg_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 10.0)
+    val_test.rewrite_restrictor(obj, custom, 10.0)
 end
 
 function check_filin_pribor()
@@ -3031,13 +3009,13 @@ function shema_labs_have(first_speaker, second_speaker)
 end
 
 function create_uber_restr()
-    local sobj = alife():create("space_restrictor", vector():set(218.709, 1.099, -15.321), 818113, 1657)
+    local obj = alife_create("space_restrictor", "hiding_road", vector():set(218.709, 1.099, -15.321))
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\uber_restr1.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 2.0)
+    val_test.rewrite_restrictor(obj, custom, 2.0)
 
-    sobj = alife():create("space_restrictor", vector():set(205.013, 0.150, -29.494), 795921, 1658)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(205.013, 0.150, -29.494))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\uber_restr2.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 60.0)
+    val_test.rewrite_restrictor(obj, custom, 60.0)
 end
 
 function tank_ataka_spawn()
@@ -3064,7 +3042,7 @@ function uber_ataka_have(task, info)
 end
 
 function spawn_brown_dva()
-    local obj = alife():create("brown_dva", vector():set(215.311, 5.551, 3.580), 814019, 1654)
+    local obj = alife_create("brown_dva", "hiding_road", vector():set(215.311, 5.551, 3.580))
     obj.custom_data = "[logic]\ncfg = scripts\\foto\\brown_dva.ltx"
     alife():assign_story_id(obj.id, story_ids.brown_dva)
 end
@@ -3132,37 +3110,24 @@ end
 
 function road_mir_spawn()
     spawn_patrol("road_bandana_mir", "road_bandana_walk")
-    -- alife():create("road_bandana1_mir",vector():set(261.680,0.001,-40.765),881600,1678)
-    -- alife():create("road_bandana4_mir",vector():set(287.380,0.557,-36.486),922943,1678)
     spawn_patrol("road_bandana5_mir", "road_bandana5_walk")
+
     spawn_patrol("road_soldat_mir", "road_soldat_walk")
 
-    -- alife():create("road_patrul1_mir",vector():set(215.484,0.001,-50.926),813804,1653)
     spawn_patrol("road_patrul2_mir", "road_patrul2_walk")
     spawn_patrol("road_patrul3_mir", "road_patrul3_walk")
     spawn_patrol("road_patrul4_mir", "road_patrul4_walk")
     spawn_patrol("road_patrul5_mir", "road_patrul5_walk")
-    -- alife():create("road_antigas1_mir",vector():set(248.764,-0.001,35.937),861800,1661)
-    -- alife():create("road_antigas2_mir",vector():set(220.450,0.150,36.601),821167,1661)
-    -- alife():create("road_sniper_mir",vector():set(215.002,19.700,-5.175),812785,1654)
-    -- alife():create("road_vyshka1_mir",vector():set(272.921,18.247,11.847),900564,1676)
-    -- alife():create("road_vyshka2_mir",vector():set(271.615,10.568,10.899),898217,1676)
 
-    -- alife():create("road_vnutri1_mir",vector():set(213.077,5.550,-13.528),809144,1654)
     spawn_patrol("road_vnutri2_mir", "road_vnutri2_walk")
-    -- alife():create("road_vnutri3_mir",vector():set(210.580,5.550,16.087),805707,1654)
-    -- alife():create("road_vnutri4_mir",vector():set(216.187,5.550,30.691),815323,1654)
-    -- alife():create("road_vnutri5_mir",vector():set(213.683,5.550,-5.932),810395,1654)
-    -- alife():create("road_vnutri6_mir",vector():set(215.588,5.551,23.289),814099,1654)
-    -- alife():create("road_vnutri7_mir",vector():set(209.696,7.795,-25.807),804309,1654)
     spawn_patrol("road_vnutri8_mir", "road_vnutri8_walk")
     spawn_patrol("road_vnutri9_mir", "road_vnutri9_walk")
 end
 
 function create_tunnel_restr()
-    local sobj = alife():create("space_restrictor", vector():set(271.951, -8.786, 31.461), 899450, 1675)
+    local obj = alife_create("space_restrictor", "hiding_road", vector():set(271.951, -8.786, 31.461))
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\start_tunnel_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 9.6)
+    val_test.rewrite_restrictor(obj, custom, 9.6)
 end
 
 function x18_mafon_spawn()
@@ -3257,21 +3222,23 @@ function teleport_antivyhod2()
 end
 
 function create_ograb_restr()
-    local sobj = alife():create("space_restrictor", vector():set(-73.260, -6.454, 13.699), 3196, 70)
-    local custom = "[logic]\ncfg = scripts\\foto\\restr\\ograb_restr1.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 2)
+    local obj, custom
 
-    sobj = alife():create("space_restrictor", vector():set(-41.921, -6.241, -37.755), 4597, 34)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-73.260, -6.454, 13.699))
+    custom = "[logic]\ncfg = scripts\\foto\\restr\\ograb_restr1.ltx"
+    val_test.rewrite_restrictor(obj, custom, 2)
+
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-41.921, -6.241, -37.755))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\ograb_restr2.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 5)
+    val_test.rewrite_restrictor(obj, custom, 5)
 
-    sobj = alife():create("space_restrictor", vector():set(-81.178, -4.940, -70.965), 2709, 16)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-81.178, -4.940, -70.965))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\aground_antitaynik_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 1.2)
+    val_test.rewrite_restrictor(obj, custom, 1.2)
 
-    sobj = alife():create("space_restrictor", vector():set(-70.685, -6.874, -71.567), 3439, 16)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-70.685, -6.874, -71.567))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\aground_actor_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 5)
+    val_test.rewrite_restrictor(obj, custom, 5)
 end
 
 function ograblenie_aground()
@@ -3370,7 +3337,7 @@ function brown_six_dialog_nagrada(first_speaker, second_speaker)
     dialogs.relocate_money(first_speaker, 20000, "in")
     dialogs.relocate_item_section(second_speaker, "wpn_addon_grenade_launcher_m203", "in", 1)
     dialogs.relocate_item_section(second_speaker, "ammo_m209", "in", 5)
-	dialogs.relocate_item_section(second_speaker, "wpn_sig550_sniper", "in", 1)
+    dialogs.relocate_item_section(second_speaker, "wpn_sig550_sniper", "in", 1)
 end
 
 function glaza_ploti_have(first_speaker, second_speaker)
@@ -3391,19 +3358,19 @@ function spawn_dyshlo_zasada()
 end
 
 function create_aground_kontra_restr()
-    local sobj = alife():create("space_restrictor", vector():set(-81.178, -4.940, -70.965), 2709, 16)
+    local obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-81.178, -4.940, -70.965))
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\aground_kontra_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 1.5)
+    val_test.rewrite_restrictor(obj, custom, 1.5)
 end
 
 function aground_kontra_spawn()
-    alife():create("controller_babka", vector():set(-69.908, -6.875, -67.683), 3118, 16)
+    alife_create("controller_babka", "l03u_agr_underground", vector():set(-69.908, -6.875, -67.683))
 end
 
 function create_x16_fire_restr()
-    local sobj = alife():create("space_restrictor", vector():set(-94.697, 21.838, -31.159), 595, 309)
+    local obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-94.697, 21.838, -31.159))
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\x16_fire_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 5)
+    val_test.rewrite_restrictor(obj, custom, 5)
 end
 
 function x16_fire_spawn()
@@ -3638,7 +3605,7 @@ function shurup_raciya_spawn()
         alife():assign_story_id(obj.id, story_ids.svyazist_trup)
         obj:set_health(0)
     end
-	alife():create("shurup_krovosos", vector():set(-36.47, 19.78, -36.86), 129339, 913)
+    alife_create("shurup_krovosos", "promzone", vector():set(-36.47, 19.78, -36.86))
 end
 
 function check_shurup_raciya()
@@ -3650,7 +3617,7 @@ function shurup_raciya_nagrada(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "wpn_p90", "in", 1)
     dialogs.relocate_item_section(second_speaker, "sil_p90", "in", 1)
     dialogs.relocate_item_section(second_speaker, "ac10632", "in", 1)
-	dialogs.relocate_item_section(second_speaker, "medkit_army", "in", 2)
+    dialogs.relocate_item_section(second_speaker, "medkit_army", "in", 2)
 end
 
 function shurup_dezertir_nagrada(first_speaker, second_speaker)
@@ -3671,9 +3638,9 @@ function lesnik_tvar_nagrada(first_speaker, second_speaker)
 end
 
 function create_spynet_restr()
-    local sobj = alife():create("space_restrictor", vector():set(21.637, 42.499, 7.597), 5031, 1378)
+    local obj = alife_create("space_restrictor", "l12u_sarcofag", vector():set(21.637, 42.499, 7.597))
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\spynet_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 1.5)
+    val_test.rewrite_restrictor(obj, custom, 1.5)
 end
 
 function del_brown_dva()
@@ -3849,21 +3816,23 @@ function brown_five_spawn()
 end
 
 function create_escape_restr()
-    local sobj = alife():create("space_restrictor", vector():set(-57.676, -21.890, 44.117), 459, 393)
-    local custom = "[logic]\ncfg = scripts\\foto\\restr\\escape_restr_x10_01.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 3)
+    local obj, custom
 
-    sobj = alife():create("space_restrictor", vector():set(5.319, -19.407, 40.461), 7375, 426)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-57.676, -21.890, 44.117))
+    custom = "[logic]\ncfg = scripts\\foto\\restr\\escape_restr_x10_01.ltx"
+    val_test.rewrite_restrictor(obj, custom, 3)
+
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(5.319, -19.407, 40.461))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\escape_restr_x10_02.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 2)
+    val_test.rewrite_restrictor(obj, custom, 2)
 
-    sobj = alife():create("space_restrictor", vector():set(-1.018, -5.823, -12.573), 2661, 132)
+    obj = alife_create("space_restrictor", "l04u_labx18", vector():set(-1.018, -5.823, -12.573))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\escape_restr_x10_03.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 3)
+    val_test.rewrite_restrictor(obj, custom, 3)
 
-    sobj = alife():create("space_restrictor", vector():set(4.609, -10.820, -4.290), 3456, 136)
+    obj = alife_create("space_restrictor", "l04u_labx18", vector():set(4.609, -10.820, -4.290))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\escape_restr_x10_04.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 2)
+    val_test.rewrite_restrictor(obj, custom, 2)
 end
 
 function spawn_x10_monstry_01()
@@ -4019,9 +3988,9 @@ function spawn_peschera_tayniki()
 end
 
 function create_spynet2_restr()
-    local sobj = alife():create("space_restrictor", vector():set(24.953, 54.214, 41.922), 5394, 1378)
+    local obj = alife_create("space_restrictor", "l12u_sarcofag", vector():set(24.953, 54.214, 41.922))
     local custom = "[logic]\ncfg = scripts\\foto\\restr\\spynet2_restr.ltx"
-    val_test.rewrite_restrictor(sobj, custom, 12)
+    val_test.rewrite_restrictor(obj, custom, 12)
 end
 
 function smith_marodery_dialog_dal(first_speaker, second_speaker)

@@ -5,12 +5,16 @@ function rewrite_restrictor(obj, custom, radius)
     data.shapes:addSphere(radius, vector():set(0, 0, 0))
     data.custom_data:setString(custom)
     pk:set(data)
+    local pos = obj.position
+    log3("~~[%s]: create restrictor id %s on level %s at pos %s, radius = %s, custom = %s", script_name(), obj.id, obj.level_name, string.format("%.3f, %.3f, %.3f", pos.x, pos.y, pos.z), radius, (custom:gsub("[\r\n]+", " ")))
 end
 
 function del_restr(actor, obj, p)
     if obj then
         local obj = alife():object(obj:id())
         if obj then
+            local pos = obj.position
+            log3("~~[%s]: delete restrictor id %s on level %s at pos %s, custom = %s", script_name(), obj.id, obj.level_name, string.format("%.3f, %.3f, %.3f", pos.x, pos.y, pos.z), (obj.custom_data:gsub("[\r\n]+", " ")))
             alife():release(obj, true)
         end
     end
@@ -19,379 +23,380 @@ end
 -- ambient
 function create_ambroad_restr()
     local obj, custom
-    obj = alife():create("space_restrictor", vector():set(124.851, 0.270, 108.965), 670992, 1632)
+
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(124.851, 0.270, 108.965))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb_restr.ltx"
     rewrite_restrictor(obj, custom, 21.0)
 
-    obj = alife():create("space_restrictor", vector():set(-243.928, 12.016, -202.127), 91876, 1632)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-243.928, 12.016, -202.127))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb1_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-248.992, 19.547, -197.178), 86007, 1519)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-248.992, 19.547, -197.178))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb2_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-39.915, 4.123, 296.447), 399639, 1585)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-39.915, 4.123, 296.447))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb3_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-51.443, 4.123, 294.042), 382342, 1585)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-51.443, 4.123, 294.042))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb4_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-55.290, 4.124, 292.775), 375940, 1585)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-55.290, 4.124, 292.775))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb5_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-320.243, 11.321, -151.146), 31961, 1511)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-320.243, 11.321, -151.146))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb6_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-328.412, 15.615, -154.692), 27224, 1511)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-328.412, 15.615, -154.692))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb7_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-323.429, 15.766, -153.294), 29971, 1511)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-323.429, 15.766, -153.294))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb8_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-247.664, 17.683, -201.738), 87385, 1519)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-247.664, 17.683, -201.738))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb9_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(31.870, 0.092, -241.582), 515922, 1599)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(31.870, 0.092, -241.582))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb10_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(100.859, -0.005, -231.222), 631525, 1640)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(100.859, -0.005, -231.222))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb11_restr.ltx"
     rewrite_restrictor(obj, custom, 15.0)
 
-    obj = alife():create("space_restrictor", vector():set(56.471, 0.001, -226.916), 557193, 1607)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(56.471, 0.001, -226.916))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb12_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(80.175, 0.554, -269.795), 597458, 1615)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(80.175, 0.554, -269.795))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb13_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(117.150, 0.101, -260.478), 658029, 1627)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(117.150, 0.101, -260.478))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb14_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(263.136, -12.736, 111.954), 884246, 1671)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(263.136, -12.736, 111.954))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb15_restr.ltx"
     rewrite_restrictor(obj, custom, 9.0)
 
-    obj = alife():create("space_restrictor", vector():set(215.685, 5.549, 5.187), 814027, 1654)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(215.685, 5.549, 5.187))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb16_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(271.884, -7.148, 11.002), 898216, 1675)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(271.884, -7.148, 11.002))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb17_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(253.515, 1.954, -185.749), 868832, 1660)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(253.515, 1.954, -185.749))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb18_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(204.719, -2.782, -273.299), 794694, 1644)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(204.719, -2.782, -273.299))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb19_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(129.224, 4.045, -113.897), 678695, 1636)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(129.224, 4.045, -113.897))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb20_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(-174.632, 10.964, -245.971), 189847, 1535)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-174.632, 10.964, -245.971))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb21_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(-199.687, 15.349, -203.478), 151503, 1523)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-199.687, 15.349, -203.478))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb22_restr.ltx"
     rewrite_restrictor(obj, custom, 32.0)
 
-    obj = alife():create("space_restrictor", vector():set(-338.091, 8.106, -165.794), 22064, 1511)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-338.091, 8.106, -165.794))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb23_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-288.056, 4.616, -38.572), 52652, 1514)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-288.056, 4.616, -38.572))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb24_restr.ltx"
     rewrite_restrictor(obj, custom, 20.0)
 
-    obj = alife():create("space_restrictor", vector():set(-317.622, 11.546, -80.694), 33254, 1512)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-317.622, 11.546, -80.694))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb25_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-101.991, 5.046, 172.820), 303462, 1557)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-101.991, 5.046, 172.820))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb27_restr.ltx"
     rewrite_restrictor(obj, custom, 38.0)
 
-    obj = alife():create("space_restrictor", vector():set(-148.837, 3.967, 381.725), 229917, 1541)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-148.837, 3.967, 381.725))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb28_restr.ltx"
     rewrite_restrictor(obj, custom, 36.0)
 
-    obj = alife():create("space_restrictor", vector():set(-293.560, 11.256, -208.586), 48795, 1517)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-293.560, 11.256, -208.586))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb29_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-148.945, -0.973, 179.247), 229628, 1537)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-148.945, -0.973, 179.247))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb30_restr.ltx"
     rewrite_restrictor(obj, custom, 36.0)
 
-    obj = alife():create("space_restrictor", vector():set(240.788, 3.855, 227.470), 850822, 1663)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(240.788, 3.855, 227.470))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb31_restr.ltx"
     rewrite_restrictor(obj, custom, 36.0)
 
-    obj = alife():create("space_restrictor", vector():set(77.447, 5.890, 216.704), 593439, 1621)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(77.447, 5.890, 216.704))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb32_restr.ltx"
     rewrite_restrictor(obj, custom, 36.0)
 
-    obj = alife():create("space_restrictor", vector():set(-231.963, 6.868, -109.664), 106615, 1522)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-231.963, 6.868, -109.664))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb33_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(73.642, 4.929, 426.405), 586677, 1608)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(73.642, 4.929, 426.405))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb34_restr.ltx"
     rewrite_restrictor(obj, custom, 36.0)
 
-    obj = alife():create("space_restrictor", vector():set(230.759, 2.005, 166.401), 836776, 1656)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(230.759, 2.005, 166.401))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb35_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(284.144, 5.412, 136.411), 918387, 1677)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(284.144, 5.412, 136.411))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb36_restr.ltx"
     rewrite_restrictor(obj, custom, 20.0)
 
-    obj = alife():create("space_restrictor", vector():set(202.202, -0.697, -294.726), 791717, 1644)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(202.202, -0.697, -294.726))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb37_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(97.816, 0.002, -277.070), 626738, 1624)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(97.816, 0.002, -277.070))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb38_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(-71.973, -3.020, -128.344), 349756, 1564)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-71.973, -3.020, -128.344))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb39_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(24.886, -1.500, -305.462), 504105, 1598)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(24.886, -1.500, -305.462))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb40_restr.ltx"
     rewrite_restrictor(obj, custom, 48.0)
 
-    obj = alife():create("space_restrictor", vector():set(231.126, 6.257, -317.436), 836110, 1641)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(231.126, 6.257, -317.436))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb41_restr.ltx"
     rewrite_restrictor(obj, custom, 28.0)
 
-    obj = alife():create("space_restrictor", vector():set(317.428, 11.321, -188.199), 961736, 1682)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(317.428, 11.321, -188.199))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb42_restr.ltx"
     rewrite_restrictor(obj, custom, 30.0)
 
-    obj = alife():create("space_restrictor", vector():set(370.317, 1.783, -90.061), 1014575, 1694)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(370.317, 1.783, -90.061))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb43_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(413.589, 13.955, 96.830), 1047148, 1698)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(413.589, 13.955, 96.830))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb44_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(290.049, 0.078, 180.096), 926082, 1680)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(290.049, 0.078, 180.096))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb45_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(202.105, 3.138, 358.705), 7926610, 1646)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(202.105, 3.138, 358.705))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb46_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(41.314, 3.001, 257.483), 531916, 1596)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(41.314, 3.001, 257.483))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb48_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(1.493, 2.998, 223.797), 465146, 1576)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(1.493, 2.998, 223.797))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb49_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-47.758, 3.001, 222.001), 387652, 1579)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-47.758, 3.001, 222.001))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb50_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-88.397, 3.001, 248.170), 325130, 1569)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-88.397, 3.001, 248.170))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb51_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-101.123, 3.002, 305.121), 305838, 1565)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-101.123, 3.002, 305.121))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb52_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-88.878, 3.001, 360.024), 324220, 1565)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-88.878, 3.001, 360.024))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb53_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-49.260, 3.022, 386.597), 385708, 1584)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-49.260, 3.022, 386.597))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb54_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(1.200, 2.997, 386.712), 465340, 1584)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(1.200, 2.997, 386.712))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb55_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(41.555, 3.001, 353.790), 532053, 1597)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(41.555, 3.001, 353.790))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb56_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-91.181, -2.770, -98.261), 320492, 1567)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-91.181, -2.770, -98.261))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb57_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-87.814, -3.021, -85.004), 325737, 1567)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-87.814, -3.021, -85.004))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb58_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-99.671, -3.020, -86.059), 307476, 1549)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-99.671, -3.020, -86.059))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb59_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-89.764, -2.520, -72.608), 322642, 1549)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-89.764, -2.520, -72.608))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb60_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-91.447, -2.646, -51.054), 319460, 1566)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-91.447, -2.646, -51.054))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb61_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-89.471, -2.296, -32.227), 322675, 1563)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-89.471, -2.296, -32.227))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb62_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-87.920, -2.270, -21.869), 324761, 1563)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-87.920, -2.270, -21.869))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb63_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-75.298, -3.021, -0.628), 344415, 1563)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-75.298, -3.021, -0.628))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb64_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-68.887, -2.794, 15.362), 353283, 1572)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-68.887, -2.794, 15.362))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb65_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-90.365, -2.649, 6.361), 321661, 1563)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-90.365, -2.649, 6.361))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb66_restr.ltx"
     rewrite_restrictor(obj, custom, 7.0)
 
-    obj = alife():create("space_restrictor", vector():set(-18.725, -2.242, 40.001), 432136, 1581)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-18.725, -2.242, 40.001))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb67_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(88.994, -0.000, -64.496), 611672, 1619)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(88.994, -0.000, -64.496))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb68_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-62.484, -2.771, -100.678), 365022, 1567)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-62.484, -2.771, -100.678))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb69_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-57.870, -2.770, -100.854), 371209, 1567)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-57.870, -2.770, -100.854))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb70_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-150.953, -2.770, 4.358), 226125, 1545)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-150.953, -2.770, 4.358))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb71_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(249.034, 2.949, -120.440), 862654, 1659)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(249.034, 2.949, -120.440))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb72_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(253.170, 0.006, -21.362), 869062, 1666)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(253.170, 0.006, -21.362))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb73_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(182.986, -0.002, -7.818), 763160, 1649)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(182.986, -0.002, -7.818))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb74_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(177.954, -0.000, 21.427), 756020, 1649)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(177.954, -0.000, 21.427))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb75_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(244.463, 0.286, 20.202), 855611, 1661)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(244.463, 0.286, 20.202))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb76_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(242.238, 0.148, -26.651), 852514, 1666)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(242.238, 0.148, -26.651))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb77_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(206.061, 1.099, -24.406), 797181, 1654)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(206.061, 1.099, -24.406))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb78_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(213.754, 1.099, 11.795), 810472, 1702)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(213.754, 1.099, 11.795))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb79_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(205.916, 5.550, -24.884), 810472, 1654)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(205.916, 5.550, -24.884))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb80_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(211.803, 1.096, 25.907), 808133, 1654)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(211.803, 1.096, 25.907))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb81_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(206.115, 12.098, -24.145), 797187, 1654)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(206.115, 12.098, -24.145))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb82_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(216.474, 19.698, -20.079), 815087, 1654)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(216.474, 19.698, -20.079))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb83_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(213.929, 12.098, 20.873), 811685, 1654)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(213.929, 12.098, 20.873))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb89_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(212.869, 12.099, 14.585), 809274, 1654)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(212.869, 12.099, 14.585))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb90_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(351.220, 1.421, 21.273), 997962, 1686)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(351.220, 1.421, 21.273))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb91_restr.ltx"
     rewrite_restrictor(obj, custom, 20.0)
 
-    obj = alife():create("space_restrictor", vector():set(194.738, 3.992, 181.026), 780992, 1651)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(194.738, 3.992, 181.026))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb92_restr.ltx"
     rewrite_restrictor(obj, custom, 20.0)
 
-    obj = alife():create("space_restrictor", vector():set(-58.558, -2.771, -73.437), 370183, 1567)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-58.558, -2.771, -73.437))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb93_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(-56.460, -2.879, -50.094), 373332, 1566)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-56.460, -2.879, -50.094))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb94_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(-327.773, 3.084, -40.914), 27766, 1514)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-327.773, 3.084, -40.914))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb95_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-44.747, -5.281, -100.167), 390475, 1578)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-44.747, -5.281, -100.167))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb96_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-57.913, -2.871, -82.667), 371231, 1567)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-57.913, -2.871, -82.667))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb97_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-101.830, -3.023, -156.756), 304123, 1548)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(-101.830, -3.023, -156.756))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb98_restr.ltx"
     rewrite_restrictor(obj, custom, 20.0)
 
-    obj = alife():create("space_restrictor", vector():set(128.334, 0.101, -271.725), 675025, 1631)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(128.334, 0.101, -271.725))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb99_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(101.035, -0.006, -234.386), 631520, 1640)
+    obj = alife_create("space_restrictor", "hiding_road", vector():set(101.035, -0.006, -234.386))
     custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb100_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 end
@@ -447,1120 +452,1127 @@ function brown_dishlo()
 end
 
 function create_brounploym_restr()
-    local obj = alife():create("space_restrictor", vector():set(212.587952, 5.549408, -2.744918), 809206, 1654)
+    local obj = alife_create("space_restrictor", "hiding_road", vector():set(212.587952, 5.549408, -2.744918))
     local custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb104_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 end
 
 function create_actorprom_restr()
-    local obj = alife():create("space_restrictor", vector():set(-33.620152, 4.124066, 317.944031), 409426, 1585)
+    local obj = alife_create("space_restrictor", "hiding_road", vector():set(-33.620152, 4.124066, 317.944031))
     local custom = "[logic]\ncfg = scripts\\ambient\\hiding_road\\amb105_restr.ltx"
     rewrite_restrictor(obj, custom, 1.8)
 end
 
 -- amb_prip_restr
 function create_ambprip_restr()
-    local obj = alife():create("space_restrictor", vector():set(-45.973, -2.148, -92.681), 52459, 587)
-    local custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb1_restr.ltx"
+    local obj, custom
+
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-45.973, -2.148, -92.681))
+    custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb1_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-44.105, -2.222, -81.144), 54478, 597)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-44.105, -2.222, -81.144))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb2_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(100.044, -0.968, -26.807), 210763, 483)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(100.044, -0.968, -26.807))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb3_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(105.628, 3.998, 128.624), 216688, 521)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(105.628, 3.998, 128.624))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb4_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(105.975, 3.998, 118.753), 216646, 521)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(105.975, 3.998, 118.753))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb5_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(186.387, -2.008, 154.639), 258651, 559)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(186.387, -2.008, 154.639))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb6_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(201.849, -3.475, 205.433), 261118, 558)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(201.849, -3.475, 205.433))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb7_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(125.431, -2.233, -60.002), 231000, 580)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(125.431, -2.233, -60.002))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb8_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-4.606, -2.224, -153.916), 95791, 458)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-4.606, -2.224, -153.916))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb9_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(124.058, -2.404, -47.282), 230218, 580)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(124.058, -2.404, -47.282))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb10_restr.ltx"
     rewrite_restrictor(obj, custom, 9.0)
 
-    obj = alife():create("space_restrictor", vector():set(108.003, 3.932, -21.478), 218702, 571)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(108.003, 3.932, -21.478))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb11_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(64.238, -7.392, 20.254), 176119, 566)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(64.238, -7.392, 20.254))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb12_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(108.772, -7.392, 19.938), 219463, 565)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(108.772, -7.392, 19.938))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb13_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(189.264, 2.805, 200.197), 259399, 558)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(189.264, 2.805, 200.197))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb14_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(193.029, 2.805, 200.432), 260750, 558)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(193.029, 2.805, 200.432))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb15_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(190.703, 2.804, 208.309), 260023, 558)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(190.703, 2.804, 208.309))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb16_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(107.392, -0.576, 222.349), 218315, 502)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(107.392, -0.576, 222.349))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb17_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(157.343, 0.405, 185.105), 248141, 485)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(157.343, 0.405, 185.105))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb18_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(125.411, -0.357, 203.498), 231229, 502)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(125.411, -0.357, 203.498))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb19_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(105.823, 3.997, 148.651), 216772, 524)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(105.823, 3.997, 148.651))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb20_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(1.607, -0.648, 128.757), 103944, 486)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(1.607, -0.648, 128.757))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb21_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(-8.520, 2.690, 204.689), 91572, 537)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-8.520, 2.690, 204.689))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb22_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-108.590, -2.391, 45.039), 12166, 587)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-108.590, -2.391, 45.039))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb23_restr.ltx"
     rewrite_restrictor(obj, custom, 15.0)
 
-    obj = alife():create("space_restrictor", vector():set(-88.236, -2.221, -35.904), 23554, 596)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-88.236, -2.221, -35.904))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb24_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-124.400, -0.399, 101.457), 5944, 555)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-124.400, -0.399, 101.457))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb25_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-113.398, 2.817, 109.786), 9271, 555)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-113.398, 2.817, 109.786))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb26_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-116.396, 2.804, 101.577), 7817, 555)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-116.396, 2.804, 101.577))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb27_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-113.039, -2.001, 147.352), 9751, 556)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-113.039, -2.001, 147.352))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb28_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(89.206, -1.733, 46.116), 200152, 561)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(89.206, -1.733, 46.116))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb29_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(74.413, -1.557, 47.552), 185633, 562)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(74.413, -1.557, 47.552))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb30_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-20.143, -1.732, 47.404), 78595, 504)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-20.143, -1.732, 47.404))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb31_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(22.430, -2.394, -264.038), 129090, 500)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(22.430, -2.394, -264.038))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb32_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-17.497, -0.607, -181.795), 85874, 468)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-17.497, -0.607, -181.795))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb33_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(50.748, -2.395, -177.547), 162213, 474)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(50.748, -2.395, -177.547))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb34_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(86.665, -2.370, -95.337), 198023, 598)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(86.665, -2.370, -95.337))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb35_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(105.199, -2.198, 5.624), 215666, 574)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(105.199, -2.198, 5.624))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb36_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(103.976, 0.0776, -5.918), 214995, 568)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(103.976, 0.0776, -5.918))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb37_restr.ltx"
     rewrite_restrictor(obj, custom, 3.2)
 
-    obj = alife():create("space_restrictor", vector():set(75.734, -1.664, 37.733), 187027, 562)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(75.734, -1.664, 37.733))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb38_restr.ltx"
     rewrite_restrictor(obj, custom, 1.2)
 
-    obj = alife():create("space_restrictor", vector():set(56.576, -1.732, 31.810), 168641, 563)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(56.576, -1.732, 31.810))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb39_restr.ltx"
     rewrite_restrictor(obj, custom, 1.2)
 
-    obj = alife():create("space_restrictor", vector():set(9.338, -2.225, 11.754), 112859, 586)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(9.338, -2.225, 11.754))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb40_restr.ltx"
     rewrite_restrictor(obj, custom, 4.2)
 
-    obj = alife():create("space_restrictor", vector():set(170.586, -5.538, 67.696), 253266, 484)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(170.586, -5.538, 67.696))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb41_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(74.971, -3.620, 123.891), 186423, 507)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(74.971, -3.620, 123.891))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb42_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(92.105, -0.001, 122.574), 203530, 509)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(92.105, -0.001, 122.574))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb43_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(103.198, 3.997, 153.066), 213877, 524)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(103.198, 3.997, 153.066))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb44_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(189.774, -1.437, 179.585), 213877, 559)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(189.774, -1.437, 179.585))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb45_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(48.210, 8.456, 280.335), 160384, 602)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(48.210, 8.456, 280.335))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb46_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(104.376, -0.577, 270.098), 215267, 502)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(104.376, -0.577, 270.098))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb47_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-5.725, 0.628, 215.595), 96204, 503)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-5.725, 0.628, 215.595))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb48_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(30.034, 5.103, 163.638), 139804, 538)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(30.034, 5.103, 163.638))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb49_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-113.892, 2.233, 13.904), 8839, 587)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-113.892, 2.233, 13.904))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb50_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(-79.996, -2.391, 62.843), 28349, 479)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-79.996, -2.391, 62.843))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb51_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(-75.433, -0.715, 7.462), 30954, 478)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-75.433, -0.715, 7.462))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb52_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(-88.118, -2.225, -73.295), 23525, 477)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-88.118, -2.225, -73.295))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb53_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(-14.302, -3.695, 119.917), 85427, 486)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-14.302, -3.695, 119.917))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb54_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(29.325, -3.717, 120.835), 138843, 505)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(29.325, -3.717, 120.835))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb55_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-75.652, 1.637, 202.770), 31161, 492)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-75.652, 1.637, 202.770))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb56_restr.ltx"
     rewrite_restrictor(obj, custom, 24.0)
 
-    obj = alife():create("space_restrictor", vector():set(-83.889, -2.482, 34.956), 25721, 478)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-83.889, -2.482, 34.956))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb57_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(2.481, -2.403, -280.623), 105202, 467)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(2.481, -2.403, -280.623))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb58_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(12.042, -2.796, -223.404), 115986, 500)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(12.042, -2.796, -223.404))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb59_restr.ltx"
     rewrite_restrictor(obj, custom, 20.0)
 
-    obj = alife():create("space_restrictor", vector():set(10.022, -1.216, -91.664), 113614, 470)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(10.022, -1.216, -91.664))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb60_restr.ltx"
     rewrite_restrictor(obj, custom, 20.0)
 
-    obj = alife():create("space_restrictor", vector():set(16.833, -2.219, -36.679), 122142, 470)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(16.833, -2.219, -36.679))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb61_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(44.685, -2.222, -57.512), 156313, 476)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(44.685, -2.222, -57.512))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb62_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-57.204, -0.716, 10.296), 43675, 593)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-57.204, -0.716, 10.296))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb63_restr.ltx"
     rewrite_restrictor(obj, custom, 13.0)
 
-    obj = alife():create("space_restrictor", vector():set(-43.711, -0.033, 49.998), 57271, 504)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-43.711, -0.033, 49.998))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb64_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(181.279, -0.248, 73.172), 256188, 484)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(181.279, -0.248, 73.172))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb65_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(192.187, 1.947, 81.460), 256188, 484)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(192.187, 1.947, 81.460))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb66_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(90.868, -0.554, 239.556), 202317, 502)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(90.868, -0.554, 239.556))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb67_restr.ltx"
     rewrite_restrictor(obj, custom, 15.0)
 
-    obj = alife():create("space_restrictor", vector():set(-52.240, -0.555, 240.113), 47628, 503)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-52.240, -0.555, 240.113))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb68_restr.ltx"
     rewrite_restrictor(obj, custom, 25.0)
 
-    obj = alife():create("space_restrictor", vector():set(2.481, -2.403, -280.623), 105202, 467)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(2.481, -2.403, -280.623))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb69_restr.ltx"
     rewrite_restrictor(obj, custom, 25.0)
 
-    obj = alife():create("space_restrictor", vector():set(-77.776, -2.190, -87.803), 29505, 597)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-77.776, -2.190, -87.803))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb70_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-116.079, -2.205, -35.519), 8474, 595)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-116.079, -2.205, -35.519))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb71_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(124.137, -0.000, 112.884), 231983, 512)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(124.137, -0.000, 112.884))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb72_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(107.897, -0.684, 102.164), 218851, 519)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(107.897, -0.684, 102.164))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb73_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(87.818, -0.675, 470.977), 199320, 497)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(87.818, -0.675, 470.977))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb74_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(-33.558, -0.625, 476.845), 65980, 497)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-33.558, -0.625, 476.845))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb75_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(31.041, -0.681, 450.449), 141167, 497)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(31.041, -0.681, 450.449))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb76_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(149.217, 1.899, 200.951), 244355, 485)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(149.217, 1.899, 200.951))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb77_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-31.451, -2.401, -150.647), 67639, 473)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-31.451, -2.401, -150.647))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb78_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-160.828, -2.393, 34.271), 598, 480)
+    obj = alife_create("space_restrictor", "l11_pripyat", vector():set(-160.828, -2.393, 34.271))
     custom = "[logic]\ncfg = scripts\\ambient\\pripyat\\amb791_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 end
 
 -- amb_peshera_restr
 function create_ambpesh_restr()
-    local obj = alife():create("space_restrictor", vector():set(-379.691, 87.622, 172.722), 5409, 1430)
-    local custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb1_restr.ltx"
+    local obj, custom
+
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-379.691, 87.622, 172.722))
+    custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb1_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-362.630, 96.841, 295.533), 12009, 1432)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-362.630, 96.841, 295.533))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb2_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-227.613, 92.647, 309.301), 100661, 1465)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-227.613, 92.647, 309.301))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb3_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-239.869, 64.866, 28.753), 89821, 1471)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-239.869, 64.866, 28.753))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb4_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-302.566, 60.439, 202.324), 46505, 1458)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-302.566, 60.439, 202.324))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb5_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-268.941, 61.392, 198.198), 71360, 1458)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-268.941, 61.392, 198.198))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb6_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-359.436, 36.900, 295.124), 13852, 1429)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-359.436, 36.900, 295.124))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb7_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-304.648, 42.475, 195.227), 45013, 1453)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-304.648, 42.475, 195.227))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb8_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-216.147, 39.122, 183.612), 106838, 1479)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-216.147, 39.122, 183.612))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb9_restr.ltx"
     rewrite_restrictor(obj, custom, 9.0)
 
-    obj = alife():create("space_restrictor", vector():set(-261.536, 20.297, 86.328), 76354, 1477)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-261.536, 20.297, 86.328))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb10_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-302.497, 16.451, 248.581), 46638, 1439)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-302.497, 16.451, 248.581))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb11_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-169.985, 19.493, 247.401), 136847, 1475)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-169.985, 19.493, 247.401))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb12_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-262.880, 16.440, 238.348), 75722, 1475)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-262.880, 16.440, 238.348))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb13_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-182.740, 39.170, 167.706), 131025, 1489)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-182.740, 39.170, 167.706))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb14_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-200.843, 19.663, 409.140), 116761, 1481)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-200.843, 19.663, 409.140))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb15_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-116.771, 20.924, 415.326), 150081, 1494)
+    obj = alife_create("space_restrictor", "av_peshera", vector():set(-116.771, 20.924, 415.326))
     custom = "[logic]\ncfg = scripts\\ambient\\peshera\\amb16_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 end
 
-------------------------------------amb_swamp_restr----------------------------------------------------
-
+-- amb_swamp_restr
 function create_ambswamp_restr()
-    local obj = alife():create("space_restrictor", vector():set(-135.540, 21.576, 53.825), 852955, 799)
-    local custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb1_restr.ltx"
+    local obj, custom
+
+    obj = alife_create("space_restrictor", "swamp", vector():set(-135.540, 21.576, 53.825))
+    custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb1_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-181.288, 2.668, 66.314), 759268, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-181.288, 2.668, 66.314))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb2_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-230.683, -3.324, 117.362), 651064, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-230.683, -3.324, 117.362))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb3_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(-224.304, -5.797, 17.213), 666255, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-224.304, -5.797, 17.213))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb4_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(-6.996, 5.018, 67.734), 1129729, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-6.996, 5.018, 67.734))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb5_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(-99.958, 1.965, 121.384), 927678, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-99.958, 1.965, 121.384))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb6_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(-72.617, 2.013, 155.659), 986561, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-72.617, 2.013, 155.659))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb7_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(-2.308, 1.487, 268.179), 1140876, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-2.308, 1.487, 268.179))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb8_restr.ltx"
     rewrite_restrictor(obj, custom, 32.0)
 
-    obj = alife():create("space_restrictor", vector():set(33.506, 1.487, 268.839), 1219272, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(33.506, 1.487, 268.839))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb9_restr.ltx"
     rewrite_restrictor(obj, custom, 32.0)
 
-    obj = alife():create("space_restrictor", vector():set(43.121, 1.512, 236.319), 1240888, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(43.121, 1.512, 236.319))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb10_restr.ltx"
     rewrite_restrictor(obj, custom, 32.0)
 
-    obj = alife():create("space_restrictor", vector():set(128.166, 2.795, 288.871), 1427575, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(128.166, 2.795, 288.871))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb11_restr.ltx"
     rewrite_restrictor(obj, custom, 36.0)
 
-    obj = alife():create("space_restrictor", vector():set(147.359, 2.356, 244.084), 1470276, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(147.359, 2.356, 244.084))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb12_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(169.233, 1.487, 211.342), 1517104, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(169.233, 1.487, 211.342))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb13_restr.ltx"
     rewrite_restrictor(obj, custom, 46.0)
 
-    obj = alife():create("space_restrictor", vector():set(169.605, 1.487, 279.464), 1517196, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(169.605, 1.487, 279.464))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb14_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(203.856, 1.651, 283.664), 1591944, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(203.856, 1.651, 283.664))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb15_restr.ltx"
     rewrite_restrictor(obj, custom, 28.0)
 
-    obj = alife():create("space_restrictor", vector():set(224.587, 2.528, 262.838), 1637158, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(224.587, 2.528, 262.838))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb16_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(231.151, 1.487, 243.163), 1650806, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(231.151, 1.487, 243.163))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb17_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(244.186, 2.112, 206.166), 1679641, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(244.186, 2.112, 206.166))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb18_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(228.123, 2.530, 175.455), 1644613, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(228.123, 2.530, 175.455))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb19_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(193.673, 1.487, 145.649), 1570662, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(193.673, 1.487, 145.649))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb20_restr.ltx"
     rewrite_restrictor(obj, custom, 30.0)
 
-    obj = alife():create("space_restrictor", vector():set(209.519, 3.511, 102.181), 1603816, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(209.519, 3.511, 102.181))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb21_restr.ltx"
     rewrite_restrictor(obj, custom, 38.0)
 
-    obj = alife():create("space_restrictor", vector():set(177.252, 1.488, 80.511), 1533999, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(177.252, 1.488, 80.511))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb22_restr.ltx"
     rewrite_restrictor(obj, custom, 28.0)
 
-    obj = alife():create("space_restrictor", vector():set(186.884, 4.885, 70.291), 1555401, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(186.884, 4.885, 70.291))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb23_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-60.180, 2.360, 241.868), 1014110, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-60.180, 2.360, 241.868))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb24_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-71.982, 2.485, 268.421), 988286, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-71.982, 2.485, 268.421))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb25_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-61.778, 2.279, 270.897), 1011148, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-61.778, 2.279, 270.897))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb26_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(220.264, 2.250, 280.201), 1628057, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(220.264, 2.250, 280.201))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb27_restr.ltx"
     rewrite_restrictor(obj, custom, 28.0)
 
-    obj = alife():create("space_restrictor", vector():set(166.065, 2.349, -2.479), 1509273, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(166.065, 2.349, -2.479))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb28_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(238.429, 2.497, -0.115), 1667202, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(238.429, 2.497, -0.115))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb29_restr.ltx"
     rewrite_restrictor(obj, custom, 32.0)
 
-    obj = alife():create("space_restrictor", vector():set(259.618, 1.485, 15.611), 1712757, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(259.618, 1.485, 15.611))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb30_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(213.260, 1.483, -117.881), 1612459, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(213.260, 1.483, -117.881))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb32_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(196.608, 3.374, -263.969), 1576160, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(196.608, 3.374, -263.969))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb34_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(123.156, 1.482, -205.146), 1416101, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(123.156, 1.482, -205.146))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb35_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(79.994, 1.944, -245.704), 1320493, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(79.994, 1.944, -245.704))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb36_restr.ltx"
     rewrite_restrictor(obj, custom, 36.0)
 
-    obj = alife():create("space_restrictor", vector():set(64.001, 4.845, -249.005), 1285240, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(64.001, 4.845, -249.005))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb37_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(9.249, 1.487, -177.789), 1165001, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(9.249, 1.487, -177.789))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb38_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(75.653, 1.487, -66.948), 1311552, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(75.653, 1.487, -66.948))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb40_restr.ltx"
     rewrite_restrictor(obj, custom, 42.0)
 
-    obj = alife():create("space_restrictor", vector():set(117.459, 2.558, -56.950), 1403964, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(117.459, 2.558, -56.950))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb41_restr.ltx"
     rewrite_restrictor(obj, custom, 14.0)
 
-    obj = alife():create("space_restrictor", vector():set(47.503, 1.995, 31.663), 1249928, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(47.503, 1.995, 31.663))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb42_restr.ltx"
     rewrite_restrictor(obj, custom, 44.0)
 
-    obj = alife():create("space_restrictor", vector():set(-38.640, 2.528, 45.924), 1060836, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-38.640, 2.528, 45.924))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb43_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(-94.784, 1.488, 15.923), 939761, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-94.784, 1.488, 15.923))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb44_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(-80.342, 1.486, -30.082), 969681, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-80.342, 1.486, -30.082))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb45_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(-117.812, 5.296, -51.296), 890313, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-117.812, 5.296, -51.296))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb46_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(116.242, 2.554, 110.240), 1401162, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(116.242, 2.554, 110.240))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb48_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(-229.979, -4.429, -15.482), 652417, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-229.979, -4.429, -15.482))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb49_restr.ltx"
     rewrite_restrictor(obj, custom, 52.0)
 
-    obj = alife():create("space_restrictor", vector():set(-286.281, 1.115, 0.481), 529923, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-286.281, 1.115, 0.481))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb50_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(257.741, 1.597, 24.401), 1708240, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(257.741, 1.597, 24.401))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb51_restr.ltx"
     rewrite_restrictor(obj, custom, 36.0)
 
-    obj = alife():create("space_restrictor", vector():set(-88.037, 2.217, -48.855), 953115, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-88.037, 2.217, -48.855))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb52_restr.ltx"
     rewrite_restrictor(obj, custom, 38.0)
 
-    obj = alife():create("space_restrictor", vector():set(-67.555, 1.486, -87.544), 997049, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-67.555, 1.486, -87.544))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb53_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(-53.770, 1.487, -110.225), 1027065, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-53.770, 1.487, -110.225))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb54_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(-18.746, 1.488, -149.307), 1103067, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-18.746, 1.488, -149.307))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb55_restr.ltx"
     rewrite_restrictor(obj, custom, 28.0)
 
-    obj = alife():create("space_restrictor", vector():set(7.927, 1.487, -235.587), 1161829, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(7.927, 1.487, -235.587))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb56_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(34.058, 1.488, -236.943), 1220109, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(34.058, 1.488, -236.943))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb57_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(139.768, 1.487, -208.103), 1452982, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(139.768, 1.487, -208.103))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb58_restr.ltx"
     rewrite_restrictor(obj, custom, 9.0)
 
-    obj = alife():create("space_restrictor", vector():set(161.952, 1.487, -203.936), 1499946, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(161.952, 1.487, -203.936))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb59_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(144.997, 1.487, -159.399), 1463810, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(144.997, 1.487, -159.399))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb60_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(106.743, 1.487, -131.330), 1379340, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(106.743, 1.487, -131.330))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb61_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(65.223, 1.488, -85.917), 1288550, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(65.223, 1.488, -85.917))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb62_restr.ltx"
     rewrite_restrictor(obj, custom, 36.0)
 
-    obj = alife():create("space_restrictor", vector():set(47.659, 1.892, -24.199), 1249852, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(47.659, 1.892, -24.199))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb63_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(114.146, 4.634, 55.121), 1396528, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(114.146, 4.634, 55.121))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb64_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(117.884, 1.487, 5.721), 1404037, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(117.884, 1.487, 5.721))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb65_restr.ltx"
     rewrite_restrictor(obj, custom, 24.0)
 
-    obj = alife():create("space_restrictor", vector():set(155.602, 1.624, -7.958), 1486489, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(155.602, 1.624, -7.958))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb66_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(235.919, 1.486, -65.291), 1661041, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(235.919, 1.486, -65.291))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb67_restr.ltx"
     rewrite_restrictor(obj, custom, 28.0)
 
-    obj = alife():create("space_restrictor", vector():set(93.527, 2.093, 33.253), 1351841, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(93.527, 2.093, 33.253))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb68_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(165.054, 1.487, 117.751), 1507927, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(165.054, 1.487, 117.751))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb69_restr.ltx"
     rewrite_restrictor(obj, custom, 28.0)
 
-    obj = alife():create("space_restrictor", vector():set(154.051, 1.486, 153.514), 1483659, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(154.051, 1.486, 153.514))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb70_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(153.171, 1.486, 290.553), 1482323, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(153.171, 1.486, 290.553))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb71_restr.ltx"
     rewrite_restrictor(obj, custom, 28.0)
 
-    obj = alife():create("space_restrictor", vector():set(69.365, 1.488, 272.633), 1298254, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(69.365, 1.488, 272.633))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb72_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(29.323, 1.488, 236.311), 1209978, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(29.323, 1.488, 236.311))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb73_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(10.026, 1.486, 216.849), 1167113, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(10.026, 1.486, 216.849))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb74_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(-13.687, 1.487, 218.875), 1114434, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-13.687, 1.487, 218.875))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb75_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(-33.202, 1.486, 188.591), 1073127, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-33.202, 1.486, 188.591))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb76_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(-57.459, 1.487, 138.393), 1019956, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-57.459, 1.487, 138.393))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb77_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(-53.193, 1.487, 104.396), 1028840, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-53.193, 1.487, 104.396))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb78_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(192.684, 2.701, -30.554), 1567374, 799)
+    obj = alife_create("space_restrictor", "swamp", vector():set(192.684, 2.701, -30.554))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb79_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(57.623, 1.698, -243.694), 1271307, 798)
+    obj = alife_create("space_restrictor", "swamp", vector():set(57.623, 1.698, -243.694))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb80_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-259.979, 2.534, 66.417), 587812, 797)
+    obj = alife_create("space_restrictor", "swamp", vector():set(-259.979, 2.534, 66.417))
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb81_restr.ltx"
     rewrite_restrictor(obj, custom, 30.0)
 end
-
+-- bstr: why otdelnuy restr?
 function create_bucharik_restr()
-    local obj = alife():create("space_restrictor", vector():set(-310.025757, 11.176561, 71.691475), 478181, 797)
+    local obj = alife_create("space_restrictor", "swamp", vector():set(-310.025757, 11.176561, 71.691475))
     local custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb83_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 end
 
 -- amb_prom_restr
 function create_ambprom_restr()
-    local obj = alife():create("space_restrictor", vector():set(198.964, -1.269, 32.394), 504456, 1142)
-    local custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb1_restr.ltx"
+    local obj, custom
+
+    obj = alife_create("space_restrictor", "promzone", vector():set(198.964, -1.269, 32.394))
+    custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb1_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(194.797, -1.095, 24.913), 502093, 1142)
+    obj = alife_create("space_restrictor", "promzone", vector():set(194.797, -1.095, 24.913))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb2_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(182.194, -1.174, 18.036), 493273, 1142)
+    obj = alife_create("space_restrictor", "promzone", vector():set(182.194, -1.174, 18.036))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb3_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(171.099, -0.758, 20.131), 483831, 1124)
+    obj = alife_create("space_restrictor", "promzone", vector():set(171.099, -0.758, 20.131))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb4_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(35.188, 17.571, -288.837), 265911, 1010)
+    obj = alife_create("space_restrictor", "promzone", vector():set(35.188, 17.571, -288.837))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb5_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(4.664, 22.043, -272.042), 201449, 948)
+    obj = alife_create("space_restrictor", "promzone", vector():set(4.664, 22.043, -272.042))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb6_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(-36.227, 15.244, -261.556), 129043, 907)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-36.227, 15.244, -261.556))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb7_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-1.414, 22.038, -292.452), 187794, 948)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-1.414, 22.038, -292.452))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb8_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(7.549, 15.630, -357.477), 207367, 955)
+    obj = alife_create("space_restrictor", "promzone", vector():set(7.549, 15.630, -357.477))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb9_restr.ltx"
     rewrite_restrictor(obj, custom, 7.0)
 
-    obj = alife():create("space_restrictor", vector():set(14.344, 16.931, -381.699), 220740, 946)
+    obj = alife_create("space_restrictor", "promzone", vector():set(14.344, 16.931, -381.699))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb10_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(33.279, 7.075, -618.009), 262423, 984)
+    obj = alife_create("space_restrictor", "promzone", vector():set(33.279, 7.075, -618.009))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb11_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(-10.825, 15.990, -482.665), 169769, 936)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-10.825, 15.990, -482.665))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb12_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(117.006, 20.890, -359.685), 420224, 1092)
+    obj = alife_create("space_restrictor", "promzone", vector():set(117.006, 20.890, -359.685))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb13_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-105.400, 21.696, -82.462), 27505, 832)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-105.400, 21.696, -82.462))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb14_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(212.975, 11.649, -94.544), 510023, 1156)
+    obj = alife_create("space_restrictor", "promzone", vector():set(212.975, 11.649, -94.544))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb15_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(85.112, 19.221, -137.826), 366636, 1044)
+    obj = alife_create("space_restrictor", "promzone", vector():set(85.112, 19.221, -137.826))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb16_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(48.520, 21.982, -142.045), 294587, 1011)
+    obj = alife_create("space_restrictor", "promzone", vector():set(48.520, 21.982, -142.045))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb17_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(9.235, 25.095, -141.272), 210622, 974)
+    obj = alife_create("space_restrictor", "promzone", vector():set(9.235, 25.095, -141.272))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb18_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-69.826, 22.570, 7.421), 77852, 885)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-69.826, 22.570, 7.421))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb19_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(49.480, -1.005, 109.621), 297933, 1007)
+    obj = alife_create("space_restrictor", "promzone", vector():set(49.480, -1.005, 109.621))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb21_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(19.992, 24.647, -140.825), 234077, 974)
+    obj = alife_create("space_restrictor", "promzone", vector():set(19.992, 24.647, -140.825))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb22_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(29.024, 17.482, -497.301), 251869, 981)
+    obj = alife_create("space_restrictor", "promzone", vector():set(29.024, 17.482, -497.301))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb23_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(-27.034, 20.766, -267.271), 142840, 924)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-27.034, 20.766, -267.271))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb24_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-45.275, 21.055, -283.869), 115188, 888)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-45.275, 21.055, -283.869))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb25_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-13.918, 21.526, -263.311), 163842, 924)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-13.918, 21.526, -263.311))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb26_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-26.891, 29.638, -298.938), 143903, 989)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-26.891, 29.638, -298.938))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb27_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(20.079, 17.114, -366.675), 233852, 952)
+    obj = alife_create("space_restrictor", "promzone", vector():set(20.079, 17.114, -366.675))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb28_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(-3.829, 16.037, -379.532), 183330, 946)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-3.829, 16.037, -379.532))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb29_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(87.243, 19.632, -387.892), 370475, 1052)
+    obj = alife_create("space_restrictor", "promzone", vector():set(87.243, 19.632, -387.892))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb30_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(47.899, 20.099, -341.182), 292807, 1004)
+    obj = alife_create("space_restrictor", "promzone", vector():set(47.899, 20.099, -341.182))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb31_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(31.266, 13.827, -225.746), 258411, 999)
+    obj = alife_create("space_restrictor", "promzone", vector():set(31.266, 13.827, -225.746))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb32_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(1.039, 15.444, -1.398), 192731, 975)
+    obj = alife_create("space_restrictor", "promzone", vector():set(1.039, 15.444, -1.398))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb33_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(51.609, 12.669, 33.854), 302358, 1037)
+    obj = alife_create("space_restrictor", "promzone", vector():set(51.609, 12.669, 33.854))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb34_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(41.978, -1.134, 141.359), 281625, 1031)
+    obj = alife_create("space_restrictor", "promzone", vector():set(41.978, -1.134, 141.359))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb35_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(33.942, 3.275, 155.098), 263440, 1031)
+    obj = alife_create("space_restrictor", "promzone", vector():set(33.942, 3.275, 155.098))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb36_restr.ltx"
     rewrite_restrictor(obj, custom, 9.0)
 
-    obj = alife():create("space_restrictor", vector():set(20.499, 4.713, 127.064), 234404, 1007)
+    obj = alife_create("space_restrictor", "promzone", vector():set(20.499, 4.713, 127.064))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb37_restr.ltx"
     rewrite_restrictor(obj, custom, 9.0)
 
-    obj = alife():create("space_restrictor", vector():set(-12.245, 6.627, 124.229), 167948, 909)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-12.245, 6.627, 124.229))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb38_restr.ltx"
     rewrite_restrictor(obj, custom, 9.0)
 
-    obj = alife():create("space_restrictor", vector():set(-128.263, 21.068, -3.038), 6115, 815)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-128.263, 21.068, -3.038))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb39_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-39.364, 17.666, 21.387), 125236, 901)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-39.364, 17.666, 21.387))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb40_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(19.150, 3.036, 228.885), 231636, 968)
+    obj = alife_create("space_restrictor", "promzone", vector():set(19.150, 3.036, 228.885))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb41_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(27.735, 1.122, 234.546), 251246, 986)
+    obj = alife_create("space_restrictor", "promzone", vector():set(27.735, 1.122, 234.546))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb42_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(27.977, 1.703, 228.961), 251238, 985)
+    obj = alife_create("space_restrictor", "promzone", vector():set(27.977, 1.703, 228.961))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb43_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(39.726, -0.381, 181.069), 277228, 985)
+    obj = alife_create("space_restrictor", "promzone", vector():set(39.726, -0.381, 181.069))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb44_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(41.528, 0.857, 282.193), 280319, 995)
+    obj = alife_create("space_restrictor", "promzone", vector():set(41.528, 0.857, 282.193))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb45_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(30.601, 1.069, 279.159), 257548, 995)
+    obj = alife_create("space_restrictor", "promzone", vector():set(30.601, 1.069, 279.159))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb46_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(35.693, 0.287, 267.297), 268199, 1003)
+    obj = alife_create("space_restrictor", "promzone", vector():set(35.693, 0.287, 267.297))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb47_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(10.719, -0.307, 276.613), 214110, 963)
+    obj = alife_create("space_restrictor", "promzone", vector():set(10.719, -0.307, 276.613))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb48_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(10.012, -0.763, 266.141), 212610, 963)
+    obj = alife_create("space_restrictor", "promzone", vector():set(10.012, -0.763, 266.141))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb49_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-4.164, -0.979, 266.465), 182668, 943)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-4.164, -0.979, 266.465))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb50_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-5.054, -0.962, 247.004), 181121, 941)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-5.054, -0.962, 247.004))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb51_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-16.793, -0.966, 239.024), 159901, 941)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-16.793, -0.966, 239.024))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb52_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-75.683, -1.070, 238.902), 69608, 863)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-75.683, -1.070, 238.902))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb53_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-20.175, 19.384, 47.253), 154191, 901)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-20.175, 19.384, 47.253))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb54_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(-3.423, 16.588, -4.390), 183783, 934)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-3.423, 16.588, -4.390))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb55_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-131.751, 3.038, 271.354), 4669, 837)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-131.751, 3.038, 271.354))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb57_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-106.501, 1.239, 259.038), 27090, 864)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-106.501, 1.239, 259.038))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb58_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-68.061, 3.039, 291.268), 81402, 871)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-68.061, 3.039, 291.268))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb59_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(25.164, 0.081, 355.057), 245283, 977)
+    obj = alife_create("space_restrictor", "promzone", vector():set(25.164, 0.081, 355.057))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb60_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-15.659, 0.341, 361.051), 162311, 930)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-15.659, 0.341, 361.051))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb62_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-26.358, 0.009, 393.292), 144793, 930)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-26.358, 0.009, 393.292))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb63_restr.ltx"
     rewrite_restrictor(obj, custom, 9.0)
 
-    obj = alife():create("space_restrictor", vector():set(-31.871, 2.011, 408.605), 136161, 921)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-31.871, 2.011, 408.605))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb64_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(-90.459, 0.389, 430.936), 47572, 844)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-90.459, 0.389, 430.936))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb65_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-101.723, 1.354, 441.261), 32919, 829)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-101.723, 1.354, 441.261))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb66_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(-91.457, 4.988, 499.583), 45734, 869)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-91.457, 4.988, 499.583))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb67_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(87.286, 6.043, 498.066), 371555, 1060)
+    obj = alife_create("space_restrictor", "promzone", vector():set(87.286, 6.043, 498.066))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb68_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-118.583, 6.038, 263.806), 14457, 837)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-118.583, 6.038, 263.806))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb69_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-55.906, 3.536, 264.715), 99242, 883)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-55.906, 3.536, 264.715))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb70_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-76.420, 3.036, 244.78), 68520, 867)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-76.420, 3.036, 244.78))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb71_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-80.564, 0.211, 414.299), 62095, 861)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-80.564, 0.211, 414.299))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb72_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-98.815, 5.656, 279.023), 36262, 841)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-98.815, 5.656, 279.023))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb73_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(51.918, 2.868, 139.087), 302492, 1031)
+    obj = alife_create("space_restrictor", "promzone", vector():set(51.918, 2.868, 139.087))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb74_restr.ltx"
     rewrite_restrictor(obj, custom, 13.0)
 
-    obj = alife():create("space_restrictor", vector():set(63.284, 0.915, 252.076), 325885, 1029)
+    obj = alife_create("space_restrictor", "promzone", vector():set(63.284, 0.915, 252.076))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb75_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-6.180, 3.058, 230.504), 178220, 968)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-6.180, 3.058, 230.504))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb76_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(90.407, 2.607, 396.517), 376948, 1046)
+    obj = alife_create("space_restrictor", "promzone", vector():set(90.407, 2.607, 396.517))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb77_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(41.387, -0.574, 432.323), 380520, 1013)
+    obj = alife_create("space_restrictor", "promzone", vector():set(41.387, -0.574, 432.323))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb78_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(10.081, 1.136, 464.045), 212885, 972)
+    obj = alife_create("space_restrictor", "promzone", vector():set(10.081, 1.136, 464.045))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb79_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-44.415, 0.544, 137.323), 117957, 895)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-44.415, 0.544, 137.323))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb80_restr.ltx"
     rewrite_restrictor(obj, custom, 20.0)
 
-    obj = alife():create("space_restrictor", vector():set(-15.703, 10.109, 174.077), 162078, 881)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-15.703, 10.109, 174.077))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb81_restr.ltx"
     rewrite_restrictor(obj, custom, 20.0)
 
-    obj = alife():create("space_restrictor", vector():set(-22.979, 4.039, 300.850), 150148, 933)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-22.979, 4.039, 300.850))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb82_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(117.121, 2.638, 136.435), 420731, 1087)
+    obj = alife_create("space_restrictor", "promzone", vector():set(117.121, 2.638, 136.435))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb83_restr.ltx"
     rewrite_restrictor(obj, custom, 30.0)
 
-    obj = alife():create("space_restrictor", vector():set(-8.640, 7.374, 206.668), 174259, 959)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-8.640, 7.374, 206.668))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb84_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-107.911, 19.963, 153.509), 25362, 828)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-107.911, 19.963, 153.509))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb85_restr.ltx"
     rewrite_restrictor(obj, custom, 45.0)
 
-    obj = alife():create("space_restrictor", vector():set(-23.181, -0.508, 278.552), 152293, 944)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-23.181, -0.508, 278.552))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb86_restr.ltx"
     rewrite_restrictor(obj, custom, 1.3)
 
-    obj = alife():create("space_restrictor", vector():set(-49.571, -0.960, 281.983), 109244, 864)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-49.571, -0.960, 281.983))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb87_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(63.551, 1.588, 326.037), 327340, 1045)
+    obj = alife_create("space_restrictor", "promzone", vector():set(63.551, 1.588, 326.037))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb88_restr.ltx"
     rewrite_restrictor(obj, custom, 29.0)
 
-    obj = alife():create("space_restrictor", vector():set(159.704, 5.397, 354.438), 473233, 1116)
+    obj = alife_create("space_restrictor", "promzone", vector():set(159.704, 5.397, 354.438))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb89_restr.ltx"
     rewrite_restrictor(obj, custom, 32.0)
 
-    obj = alife():create("space_restrictor", vector():set(99.658, 4.338, 479.634), 392803, 1059)
+    obj = alife_create("space_restrictor", "promzone", vector():set(99.658, 4.338, 479.634))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb90_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(43.960, 16.915, -16.331), 290226, 997)
+    obj = alife_create("space_restrictor", "promzone", vector():set(43.960, 16.915, -16.331))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb91_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(-20.383, 22.656, -118.658), 153969, 929)
+    obj = alife_create("space_restrictor", "promzone", vector():set(-20.383, 22.656, -118.658))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb92_restr.ltx"
     rewrite_restrictor(obj, custom, 32.0)
 
-    obj = alife():create("space_restrictor", vector():set(7.837, 13.638, -228.371), 207531, 966)
+    obj = alife_create("space_restrictor", "promzone", vector():set(7.837, 13.638, -228.371))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb93_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(83.994, 30.751, -358.010), 363767, 1053)
+    obj = alife_create("space_restrictor", "promzone", vector():set(83.994, 30.751, -358.010))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb94_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(23.023, 14.923, -570.802), 239499, 965)
+    obj = alife_create("space_restrictor", "promzone", vector():set(23.023, 14.923, -570.802))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb95_restr.ltx"
     rewrite_restrictor(obj, custom, 26.0)
 
-    obj = alife():create("space_restrictor", vector():set(111.318, 8.369, -97.255), 411384, 1075)
+    obj = alife_create("space_restrictor", "promzone", vector():set(111.318, 8.369, -97.255))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb96_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(135.835, 1.489, -90.953), 446588, 1112)
+    obj = alife_create("space_restrictor", "promzone", vector():set(135.835, 1.489, -90.953))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb100_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(7.703, 13.618, -200.342), 207552, 966)
+    obj = alife_create("space_restrictor", "promzone", vector():set(7.703, 13.618, -200.342))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb102_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(13.192, 16.612, -388.798), 219216, 973)
+    obj = alife_create("space_restrictor", "promzone", vector():set(13.192, 16.612, -388.798))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb103_restr.ltx"
     rewrite_restrictor(obj, custom, 1.2)
 
-    obj = alife():create("space_restrictor", vector():set(126.295, 15.298, -390.096), 433703, 1082)
+    obj = alife_create("space_restrictor", "promzone", vector():set(126.295, 15.298, -390.096))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb104_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(209.799, -1.413, 32.465), 509129, 1154)
+    obj = alife_create("space_restrictor", "promzone", vector():set(209.799, -1.413, 32.465))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb105_restr.ltx"
     rewrite_restrictor(obj, custom, 55.0)
 
-    obj = alife():create("space_restrictor", vector():set(64.029, 23.827, -331.593), 326462, 1053)
+    obj = alife_create("space_restrictor", "promzone", vector():set(64.029, 23.827, -331.593))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb106_restr.ltx"
     rewrite_restrictor(obj, custom, 25.0)
 
-    obj = alife():create("space_restrictor", vector():set(83.636, 23.031, -338.782), 362443, 1053)
+    obj = alife_create("space_restrictor", "promzone", vector():set(83.636, 23.031, -338.782))
     custom = "[logic]\ncfg = scripts\\ambient\\promzone\\amb107_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 end
@@ -1572,43 +1584,45 @@ end
 
 -- amb_agro_restr
 function create_ambagro_restr()
-    local obj = alife():create("space_restrictor", vector():set(-39.220, -3.956, 23.822), 4702, 24)
-    local custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb1_restr.ltx"
+    local obj, custom
+
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-39.220, -3.956, 23.822))
+    custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb1_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-38.682, -4.644, -3.035), 4779, 30)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-38.682, -4.644, -3.035))
     custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb2_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-65.647, -6.491, 12.732), 3714, 11)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-65.647, -6.491, 12.732))
     custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb3_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-110.025, -16.462, -20.563), 568, 9)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-110.025, -16.462, -20.563))
     custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb4_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-87.864, -16.466, -39.956), 2309, 47)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-87.864, -16.466, -39.956))
     custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb5_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-46.278, -16.473, -39.246), 4368, 39)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-46.278, -16.473, -39.246))
     custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb6_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-102.713, -4.473, -143.516), 1288, 107)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-102.713, -4.473, -143.516))
     custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb7_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-79.109, -12.654, 14.410), 2889, 67)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-79.109, -12.654, 14.410))
     custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb8_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-75.075, -6.874, -71.733), 3117, 16)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-75.075, -6.874, -71.733))
     custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb9_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-38.267, -3.270, 47.168), 4904, 23)
+    obj = alife_create("space_restrictor", "l03u_agr_underground", vector():set(-38.267, -3.270, 47.168))
     custom = "[logic]\ncfg = scripts\\ambient\\agro\\amb10_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 end
@@ -1620,99 +1634,101 @@ end
 
 -- amb_bar_restr
 function create_ambbar_restr()
-    local obj = alife():create("space_restrictor", vector():set(275.296, 3.841, -127.015), 68452, 280)
-    local custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb1_restr.ltx"
+    local obj, custom
+
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(275.296, 3.841, -127.015))
+    custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb1_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(210.529, 1.680, -112.661), 51311, 278)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(210.529, 1.680, -112.661))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb2_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(127.954, -1.701, 106.338), 35820, 250)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(127.954, -1.701, 106.338))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb3_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(125.655, -1.698, 83.106), 35524, 217)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(125.655, -1.698, 83.106))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb4_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(145.338, -0.000, 81.054), 39183, 230)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(145.338, -0.000, 81.054))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb5_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(23.217, -0.521, 140.254), 19184, 307)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(23.217, -0.521, 140.254))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb6_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(72.057, -0.000, 162.171), 29766, 242)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(72.057, -0.000, 162.171))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb7_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(374.131, 14.843, -208.948), 82204, 287)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(374.131, 14.843, -208.948))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb8_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(207.937, 0.254, -56.165), 50379, 269)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(207.937, 0.254, -56.165))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb9_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(265.036, 1.764, -88.743), 66651, 279)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(265.036, 1.764, -88.743))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb10_restr.ltx"
     rewrite_restrictor(obj, custom, 15.0)
 
-    obj = alife():create("space_restrictor", vector():set(185.803, 0.095, 43.255), 45581, 179)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(185.803, 0.095, 43.255))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb11_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(108.317, 0.004, 125.395), 32911, 214)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(108.317, 0.004, 125.395))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb12_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(410.955, 14.351, -414.254), 96992, 290)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(410.955, 14.351, -414.254))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb13_restr.ltx"
     rewrite_restrictor(obj, custom, 25.0)
 
-    obj = alife():create("space_restrictor", vector():set(360.602, 10.400, -448.079), 82619, 290)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(360.602, 10.400, -448.079))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb14_restr.ltx"
     rewrite_restrictor(obj, custom, 15.0)
 
-    obj = alife():create("space_restrictor", vector():set(404.016, 16.551, -310.474), 94354, 289)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(404.016, 16.551, -310.474))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb15_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(362.076, 11.552, -190.629), 78520, 171)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(362.076, 11.552, -190.629))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb16_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(324.558, 3.972, -81.538), 69208, 275)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(324.558, 3.972, -81.538))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb17_restr.ltx"
     rewrite_restrictor(obj, custom, 32.0)
 
-    obj = alife():create("space_restrictor", vector():set(148.361, 4.865, -104.024), 45867, 174)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(148.361, 4.865, -104.024))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb18_restr.ltx"
     rewrite_restrictor(obj, custom, 42.0)
 
-    obj = alife():create("space_restrictor", vector():set(52.740, -10.457, -193.783), 45850, 282)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(52.740, -10.457, -193.783))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb19_restr.ltx"
     rewrite_restrictor(obj, custom, 42.0)
 
-    obj = alife():create("space_restrictor", vector():set(-48.271, 2.740, -89.045), 45867, 174)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(-48.271, 2.740, -89.045))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb20_restr.ltx"
     rewrite_restrictor(obj, custom, 42.0)
 
-    obj = alife():create("space_restrictor", vector():set(-187.748, -5.707, -452.715), 10780, 297)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(-187.748, -5.707, -452.715))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb21_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(221.420, -5.448, 126.123), 55200, 199)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(221.420, -5.448, 126.123))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb22_restr.ltx"
     rewrite_restrictor(obj, custom, 3.2)
 
-    obj = alife():create("space_restrictor", vector():set(199.510, -0.002, 117.316), 47611, 191)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(199.510, -0.002, 117.316))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb23_restr.ltx"
     rewrite_restrictor(obj, custom, 4.5)
 
-    obj = alife():create("space_restrictor", vector():set(156.917, -21.061, 85.049), 41297, 212)
+    obj = alife_create("space_restrictor", "l05_bar", vector():set(156.917, -21.061, 85.049))
     custom = "[logic]\ncfg = scripts\\ambient\\bar\\amb24_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 end
@@ -1729,307 +1745,309 @@ end
 
 -- amb_predbannik_restr
 function create_ambpred_restr()
-    local obj = alife():create("space_restrictor", vector():set(-569.873, 18.842, 413.073), 75987, 619)
-    local custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb1_restr.ltx"
+    local obj, custom
+
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-569.873, 18.842, 413.073))
+    custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb1_restr.ltx"
     rewrite_restrictor(obj, custom, 11.0)
 
-    obj = alife():create("space_restrictor", vector():set(-536.577, 26.406, 431.275), 124178, 619)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-536.577, 26.406, 431.275))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb2_restr.ltx"
     rewrite_restrictor(obj, custom, 17.0)
 
-    obj = alife():create("space_restrictor", vector():set(-612.401, 33.786, 403.421), 18609, 615)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-612.401, 33.786, 403.421))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb3_restr.ltx"
     rewrite_restrictor(obj, custom, 37.0)
 
-    obj = alife():create("space_restrictor", vector():set(-527.796, 16.895, 88.920), 136460, 630)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-527.796, 16.895, 88.920))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb4_restr.ltx"
     rewrite_restrictor(obj, custom, 28.0)
 
-    obj = alife():create("space_restrictor", vector():set(-478.538, 14.303, -0.196), 211203, 639)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-478.538, 14.303, -0.196))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb5_restr.ltx"
     rewrite_restrictor(obj, custom, 40.0)
 
-    obj = alife():create("space_restrictor", vector():set(-447.911, 1.836, -114.215), 256387, 643)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-447.911, 1.836, -114.215))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb6_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(-526.214, 5.774, -151.491), 138241, 627)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-526.214, 5.774, -151.491))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb7_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(-534.379, 9.743, -130.396), 127332, 626)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-534.379, 9.743, -130.396))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb8_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-502.772, 3.872, -148.771), 174010, 628)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-502.772, 3.872, -148.771))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb9_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-497.442, 6.114, -145.224), 181530, 634)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-497.442, 6.114, -145.224))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb10_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-502.292, 8.609, -146.994), 174027, 634)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-502.292, 8.609, -146.994))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb11_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-503.619, 14.865, -149.063), 172923, 631)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-503.619, 14.865, -149.063))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb12_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-504.552, 22.878, -146.625), 170740, 631)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-504.552, 22.878, -146.625))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb13_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-571.716, 2.451, -135.519), 72274, 616)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-571.716, 2.451, -135.519))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb14_restr.ltx"
     rewrite_restrictor(obj, custom, 23.0)
 
-    obj = alife():create("space_restrictor", vector():set(-564.031, -14.313, -298.094), 83458, 614)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-564.031, -14.313, -298.094))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb15_restr.ltx"
     rewrite_restrictor(obj, custom, 70.0)
 
-    obj = alife():create("space_restrictor", vector():set(-424.291, -5.592, -296.869), 291917, 642)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-424.291, -5.592, -296.869))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb16_restr.ltx"
     rewrite_restrictor(obj, custom, 60.0)
 
-    obj = alife():create("space_restrictor", vector():set(-493.786, 0.931, -182.275), 188095, 629)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-493.786, 0.931, -182.275))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb17_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-491.782, -0.425, -155.282), 190335, 628)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-491.782, -0.425, -155.282))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb18_restr.ltx"
     rewrite_restrictor(obj, custom, 7.0)
 
-    obj = alife():create("space_restrictor", vector():set(-224.063, 27.905, -174.982), 595320, 695)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-224.063, 27.905, -174.982))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb19_restr.ltx"
     rewrite_restrictor(obj, custom, 7.0)
 
-    obj = alife():create("space_restrictor", vector():set(-278.485, 32.693, -158.852), 510114, 676)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-278.485, 32.693, -158.852))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb20_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-316.692, 4.379, 52.391), 454247, 664)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-316.692, 4.379, 52.391))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb21_restr.ltx"
     rewrite_restrictor(obj, custom, 62.0)
 
-    obj = alife():create("space_restrictor", vector():set(-204.515, 3.849, 131.706), 624432, 697)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-204.515, 3.849, 131.706))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb22_restr.ltx"
     rewrite_restrictor(obj, custom, 42.0)
 
-    obj = alife():create("space_restrictor", vector():set(-293.847, -0.806, 105.884), 487417, 683)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-293.847, -0.806, 105.884))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb25_restr.ltx"
     rewrite_restrictor(obj, custom, 17.0)
 
-    obj = alife():create("space_restrictor", vector():set(-261.187, -0.591, 112.434), 537571, 683)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-261.187, -0.591, 112.434))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb26_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(-13.573, 8.545, -84.294), 922490, 740)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-13.573, 8.545, -84.294))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb27_restr.ltx"
     rewrite_restrictor(obj, custom, 21.0)
 
-    obj = alife():create("space_restrictor", vector():set(37.310, 8.721, -67.105), 1001563, 749)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(37.310, 8.721, -67.105))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb28_restr.ltx"
     rewrite_restrictor(obj, custom, 7.0)
 
-    obj = alife():create("space_restrictor", vector():set(28.888, 10.131, -32.261), 988037, 745)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(28.888, 10.131, -32.261))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb29_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-360.391, 13.435, 142.038), 387444, 659)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-360.391, 13.435, 142.038))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb30_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(-269.519, 17.798, 163.435), 524377, 668)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-269.519, 17.798, 163.435))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb31_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(-45.087, 13.497, 128.046), 872956, 724)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-45.087, 13.497, 128.046))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb32_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(-3.066, 8.465, -45.042), 938593, 745)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-3.066, 8.465, -45.042))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb36_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-321.620, -6.016, 328.848), 447254, 666)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-321.620, -6.016, 328.848))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb37_restr.ltx"
     rewrite_restrictor(obj, custom, 55.0)
 
-    obj = alife():create("space_restrictor", vector():set(-279.964, 21.114, 270.576), 508525, 669)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-279.964, 21.114, 270.576))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb38_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-21.107, 14.136, 43.710), 910684, 732)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-21.107, 14.136, 43.710))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb39_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(39.999, 10.585, 26.757), 1005812, 741)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(39.999, 10.585, 26.757))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb40_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(58.123, 10.622, 26.650), 1034557, 757)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(58.123, 10.622, 26.650))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb41_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(160.669, 8.560, -23.087), 1195579, 770)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(160.669, 8.560, -23.087))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb42_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(109.496, 4.773, -85.515), 1114908, 756)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(109.496, 4.773, -85.515))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb43_restr.ltx"
     rewrite_restrictor(obj, custom, 24.0)
 
-    obj = alife():create("space_restrictor", vector():set(-106.527, -1.295, -321.283), 778647, 719)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-106.527, -1.295, -321.283))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb45_restr.ltx"
     rewrite_restrictor(obj, custom, 44.0)
 
-    obj = alife():create("space_restrictor", vector():set(-67.278, -3.082, -260.350), 838925, 726)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-67.278, -3.082, -260.350))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb46_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-59.640, -3.064, -254.689), 850323, 726)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-59.640, -3.064, -254.689))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb47_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-53.298, -3.248, -241.181), 859824, 726)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-53.298, -3.248, -241.181))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb48_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(-48.705, -3.205, -280.033), 866010, 726)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-48.705, -3.205, -280.033))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb49_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-28.207, -3.150, -238.027), 899100, 729)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-28.207, -3.150, -238.027))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb50_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(99.338, -22.124, -276.238), 1099237, 758)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(99.338, -22.124, -276.238))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb51_restr.ltx"
     rewrite_restrictor(obj, custom, 25.0)
 
-    obj = alife():create("space_restrictor", vector():set(-23.675, -2.797, -259.045), 905822, 733)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-23.675, -2.797, -259.045))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb52_restr.ltx"
     rewrite_restrictor(obj, custom, 3.2)
 
-    obj = alife():create("space_restrictor", vector():set(-15.686, -2.797, -256.829), 919055, 733)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-15.686, -2.797, -256.829))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb53_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-22.398, -3.195, -250.951), 908067, 733)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-22.398, -3.195, -250.951))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb54_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-33.270, 8.949, -235.586), 889981, 728)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-33.270, 8.949, -235.586))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb55_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-216.054, 27.779, 313.835), 607127, 693)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-216.054, 27.779, 313.835))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb56_restr.ltx"
     rewrite_restrictor(obj, custom, 30.0)
 
-    obj = alife():create("space_restrictor", vector():set(-191.190, 0.775, 397.762), 645452, 704)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-191.190, 0.775, 397.762))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb57_restr.ltx"
     rewrite_restrictor(obj, custom, 30.0)
 
-    obj = alife():create("space_restrictor", vector():set(-119.090, -0.988, 371.560), 759750, 714)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-119.090, -0.988, 371.560))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb58_restr.ltx"
     rewrite_restrictor(obj, custom, 40.0)
 
-    obj = alife():create("space_restrictor", vector():set(-65.834, 0.944, 361.388), 841749, 718)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-65.834, 0.944, 361.388))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb59_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-63.828, 4.856, 365.832), 844760, 718)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-63.828, 4.856, 365.832))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb60_restr.ltx"
     rewrite_restrictor(obj, custom, 2.5)
 
-    obj = alife():create("space_restrictor", vector():set(-80.151, 1.751, 328.509), 819709, 718)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-80.151, 1.751, 328.509))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb61_restr.ltx"
     rewrite_restrictor(obj, custom, 6.5)
 
-    obj = alife():create("space_restrictor", vector():set(-55.784, -2.542, 336.830), 856318, 727)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-55.784, -2.542, 336.830))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb62_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-12.106, 1.735, 340.528), 925183, 730)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-12.106, 1.735, 340.528))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb63_restr.ltx"
     rewrite_restrictor(obj, custom, 5.0)
 
-    obj = alife():create("space_restrictor", vector():set(0.915, 0.744, 360.497), 944528, 739)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(0.915, 0.744, 360.497))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb64_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-6.387, 0.745, 366.082), 933765, 730)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-6.387, 0.745, 366.082))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb65_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(129.741, -8.483, 422.193), 1147676, 766)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(129.741, -8.483, 422.193))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb66_restr.ltx"
     rewrite_restrictor(obj, custom, 30.0)
 
-    obj = alife():create("space_restrictor", vector():set(166.284, -19.255, 494.204), 1147676, 771)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(166.284, -19.255, 494.204))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb67_restr.ltx"
     rewrite_restrictor(obj, custom, 35.0)
 
-    obj = alife():create("space_restrictor", vector():set(-181.788, 21.880, 260.696), 659457, 706)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-181.788, 21.880, 260.696))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb68_restr.ltx"
     rewrite_restrictor(obj, custom, 7.0)
 
-    obj = alife():create("space_restrictor", vector():set(82.881, 4.476, -44.937), 1073120, 749)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(82.881, 4.476, -44.937))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb69_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(19.329, 8.827, -74.253), 973533, 740)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(19.329, 8.827, -74.253))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb70_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-242.529, 24.782, -193.458), 567114, 687)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-242.529, 24.782, -193.458))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb71_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(-369.490, 19.996, 146.067), 373747, 659)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-369.490, 19.996, 146.067))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb73_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-274.613, 19.527, -16.562), 516628, 664)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-274.613, 19.527, -16.562))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb74_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(-80.899, 1.456, 346.439), 816433, 718)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-80.899, 1.456, 346.439))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb75_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-328.105, -6.157, 352.815), 436591, 663)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-328.105, -6.157, 352.815))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb76_restr.ltx"
     rewrite_restrictor(obj, custom, 15.0)
 
-    obj = alife():create("space_restrictor", vector():set(-449.935, -5.742, -143.398), 253051, 644)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-449.935, -5.742, -143.398))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb77_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-260.573, 27.958, -165.690), 538317, 686)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-260.573, 27.958, -165.690))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb78_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(92.493126, 37.005554, 241.788849), 1088940, 766)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(92.493126, 37.005554, 241.788849))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb79_restr.ltx"
     rewrite_restrictor(obj, custom, 45.0)
 
-    obj = alife():create("space_restrictor", vector():set(48.412, 2.491, 45.915), 1018954, 746)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(48.412, 2.491, 45.915))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb80_restr.ltx"
     rewrite_restrictor(obj, custom, 15.0)
 
-    obj = alife():create("space_restrictor", vector():set(-96.357, 17.099, -161.983), 794023, 713)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-96.357, 17.099, -161.983))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb82_restr.ltx"
     rewrite_restrictor(obj, custom, 60.0)
 
-    obj = alife():create("space_restrictor", vector():set(-79.804, 18.318, 183.084), 820590, 724)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-79.804, 18.318, 183.084))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb84_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(68.585, -0.514, 82.585), 1050924, 747)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(68.585, -0.514, 82.585))
     custom = "[logic]\ncfg = scripts\\ambient\\pred\\amb85_restr.ltx"
     rewrite_restrictor(obj, custom, 1.4)
 end
@@ -2061,159 +2079,161 @@ end
 
 -- amb_aver_restr
 function create_ambaver_restr()
-    local obj = alife():create("space_restrictor", vector():set(318.253, -15.284, -270.920), 1434910, 791)
-    local custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb1_restr.ltx"
+    local obj, custom
+
+    obj = alife_create("space_restrictor", "aver", vector():set(318.253, -15.284, -270.920))
+    custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb1_restr.ltx"
     rewrite_restrictor(obj, custom, 19.0)
 
-    obj = alife():create("space_restrictor", vector():set(119.384, -8.413, -253.257), 1078391, 788)
+    obj = alife_create("space_restrictor", "aver", vector():set(119.384, -8.413, -253.257))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb2_restr.ltx"
     rewrite_restrictor(obj, custom, 35.0)
 
-    obj = alife():create("space_restrictor", vector():set(64.347, -9.537, -184.113), 980463, 785)
+    obj = alife_create("space_restrictor", "aver", vector():set(64.347, -9.537, -184.113))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb3_restr.ltx"
     rewrite_restrictor(obj, custom, 58.0)
 
-    obj = alife():create("space_restrictor", vector():set(22.696, -10.271, -180.826), 905432, 785)
+    obj = alife_create("space_restrictor", "aver", vector():set(22.696, -10.271, -180.826))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb4_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(26.202, -10.426, -151.871), 911956, 785)
+    obj = alife_create("space_restrictor", "aver", vector():set(26.202, -10.426, -151.871))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb5_restr.ltx"
     rewrite_restrictor(obj, custom, 9.0)
 
-    obj = alife():create("space_restrictor", vector():set(101.076, -7.731, -161.342), 1045550, 785)
+    obj = alife_create("space_restrictor", "aver", vector():set(101.076, -7.731, -161.342))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb6_restr.ltx"
     rewrite_restrictor(obj, custom, 10.0)
 
-    obj = alife():create("space_restrictor", vector():set(93.545, -7.791, -206.925), 1033256, 785)
+    obj = alife_create("space_restrictor", "aver", vector():set(93.545, -7.791, -206.925))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb7_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(-133.757, -5.187, -256.547), 640131, 785)
+    obj = alife_create("space_restrictor", "aver", vector():set(-133.757, -5.187, -256.547))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb8_restr.ltx"
     rewrite_restrictor(obj, custom, 30.0)
 
-    obj = alife():create("space_restrictor", vector():set(-132.152, -54.244, -177.920), 642642, 785)
+    obj = alife_create("space_restrictor", "aver", vector():set(-132.152, -54.244, -177.920))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb9_restr.ltx"
     rewrite_restrictor(obj, custom, 30.0)
 
-    obj = alife():create("space_restrictor", vector():set(-150.722, -54.264, -173.909), 610993, 785)
+    obj = alife_create("space_restrictor", "aver", vector():set(-150.722, -54.264, -173.909))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb10_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-156.132, -54.402, -184.804), 601346, 785)
+    obj = alife_create("space_restrictor", "aver", vector():set(-156.132, -54.402, -184.804))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb11_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(-179.228, -54.245, -176.287), 561260, 785)
+    obj = alife_create("space_restrictor", "aver", vector():set(-179.228, -54.245, -176.287))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb12_restr.ltx"
     rewrite_restrictor(obj, custom, 12.0)
 
-    obj = alife():create("space_restrictor", vector():set(-134.221, 24.305, 68.853), 639280, 781)
+    obj = alife_create("space_restrictor", "aver", vector():set(-134.221, 24.305, 68.853))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb13_restr.ltx"
     rewrite_restrictor(obj, custom, 30.0)
 
-    obj = alife():create("space_restrictor", vector():set(333.615, 0.668, 252.143), 1463444, 794)
+    obj = alife_create("space_restrictor", "aver", vector():set(333.615, 0.668, 252.143))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb14_restr.ltx"
     rewrite_restrictor(obj, custom, 35.0)
 
-    obj = alife():create("space_restrictor", vector():set(306.589, -37.209, 397.398), 1413779, 792)
+    obj = alife_create("space_restrictor", "aver", vector():set(306.589, -37.209, 397.398))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb15_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(213.748, -40.614, 272.536), 1243908, 789)
+    obj = alife_create("space_restrictor", "aver", vector():set(213.748, -40.614, 272.536))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb16_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(-226.458, -28.237, 282.155), 481627, 779)
+    obj = alife_create("space_restrictor", "aver", vector():set(-226.458, -28.237, 282.155))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb17_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(-337.839, 49.807, 408.506), 288997, 775)
+    obj = alife_create("space_restrictor", "aver", vector():set(-337.839, 49.807, 408.506))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb18_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-414.853, 42.781, 275.031), 154123, 775)
+    obj = alife_create("space_restrictor", "aver", vector():set(-414.853, 42.781, 275.031))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb19_restr.ltx"
     rewrite_restrictor(obj, custom, 16.0)
 
-    obj = alife():create("space_restrictor", vector():set(-322.057, -17.988, 151.014), 316762, 779)
+    obj = alife_create("space_restrictor", "aver", vector():set(-322.057, -17.988, 151.014))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb20_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(-380.419, -2.482, 183.541), 215213, 779)
+    obj = alife_create("space_restrictor", "aver", vector():set(-380.419, -2.482, 183.541))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb21_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(-427.137, 57.178, -121.051), 133158, 774)
+    obj = alife_create("space_restrictor", "aver", vector():set(-427.137, 57.178, -121.051))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb22_restr.ltx"
     rewrite_restrictor(obj, custom, 22.0)
 
-    obj = alife():create("space_restrictor", vector():set(-267.361, -3.673, -315.771), 411630, 780)
+    obj = alife_create("space_restrictor", "aver", vector():set(-267.361, -3.673, -315.771))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb23_restr.ltx"
     rewrite_restrictor(obj, custom, 18.0)
 
-    obj = alife():create("space_restrictor", vector():set(64.919, -44.229, 247.165), 982266, 787)
+    obj = alife_create("space_restrictor", "aver", vector():set(64.919, -44.229, 247.165))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb24_restr.ltx"
     rewrite_restrictor(obj, custom, 28.0)
 
-    obj = alife():create("space_restrictor", vector():set(57.308, -43.857, 233.659), 968432, 787)
+    obj = alife_create("space_restrictor", "aver", vector():set(57.308, -43.857, 233.659))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb25_restr.ltx"
     rewrite_restrictor(obj, custom, 8.0)
 
-    obj = alife():create("space_restrictor", vector():set(75.212, -44.316, 254.366), 1000197, 787)
+    obj = alife_create("space_restrictor", "aver", vector():set(75.212, -44.316, 254.366))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb26_restr.ltx"
     rewrite_restrictor(obj, custom, 7.0)
 
-    obj = alife():create("space_restrictor", vector():set(170.281, 26.131, 42.206), 1166574, 790)
+    obj = alife_create("space_restrictor", "aver", vector():set(170.281, 26.131, 42.206))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb27_restr.ltx"
     rewrite_restrictor(obj, custom, 27.0)
 
-    obj = alife():create("space_restrictor", vector():set(402.326, 19.629, -93.796), 1594814, 795)
+    obj = alife_create("space_restrictor", "aver", vector():set(402.326, 19.629, -93.796))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb28_restr.ltx"
     rewrite_restrictor(obj, custom, 29.0)
 
-    obj = alife():create("space_restrictor", vector():set(342.021, -5.683, -42.304), 1478833, 790)
+    obj = alife_create("space_restrictor", "aver", vector():set(342.021, -5.683, -42.304))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb29_restr.ltx"
     rewrite_restrictor(obj, custom, 69.0)
 
-    obj = alife():create("space_restrictor", vector():set(-340.409, -26.656, 174.393), 284982, 779)
+    obj = alife_create("space_restrictor", "aver", vector():set(-340.409, -26.656, 174.393))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb30_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-246.986, -24.309, 97.039), 446792, 781)
+    obj = alife_create("space_restrictor", "aver", vector():set(-246.986, -24.309, 97.039))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb31_restr.ltx"
     rewrite_restrictor(obj, custom, 20.0)
 
-    obj = alife():create("space_restrictor", vector():set(293.826, -37.764, 378.324), 1393223, 792)
+    obj = alife_create("space_restrictor", "aver", vector():set(293.826, -37.764, 378.324))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb32_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-118.100, 22.580, 178.866), 667182, 783)
+    obj = alife_create("space_restrictor", "aver", vector():set(-118.100, 22.580, 178.866))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb33_restr.ltx"
     rewrite_restrictor(obj, custom, 7.0)
 
-    obj = alife():create("space_restrictor", vector():set(-88.830, 15.216, 218.645), 718054, 783)
+    obj = alife_create("space_restrictor", "aver", vector():set(-88.830, 15.216, 218.645))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb34_restr.ltx"
     rewrite_restrictor(obj, custom, 6.0)
 
-    obj = alife():create("space_restrictor", vector():set(-109.156, 20.091, 101.327), 682478, 783)
+    obj = alife_create("space_restrictor", "aver", vector():set(-109.156, 20.091, 101.327))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb35_restr.ltx"
     rewrite_restrictor(obj, custom, 48.0)
 
-    obj = alife():create("space_restrictor", vector():set(152.903, -0.649, 174.407), 1135449, 789)
+    obj = alife_create("space_restrictor", "aver", vector():set(152.903, -0.649, 174.407))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb36_restr.ltx"
     rewrite_restrictor(obj, custom, 48.0)
 
-    obj = alife():create("space_restrictor", vector():set(90.406, -0.620, -77.021), 1027383, 790)
+    obj = alife_create("space_restrictor", "aver", vector():set(90.406, -0.620, -77.021))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb37_restr.ltx"
     rewrite_restrictor(obj, custom, 52.0)
 
-    obj = alife():create("space_restrictor", vector():set(-319.841, 0.814, -344.512), 319874, 778)
+    obj = alife_create("space_restrictor", "aver", vector():set(-319.841, 0.814, -344.512))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb38_restr.ltx"
     rewrite_restrictor(obj, custom, 55.0)
 
-    obj = alife():create("space_restrictor", vector():set(-40.198, -11.222, -203.712), 799871, 785)
+    obj = alife_create("space_restrictor", "aver", vector():set(-40.198, -11.222, -203.712))
     custom = "[logic]\ncfg = scripts\\ambient\\aver\\amb39_restr.ltx"
     rewrite_restrictor(obj, custom, 45.0)
 end
@@ -2245,266 +2265,270 @@ end
 
 -- amb_brainlab_restr
 function create_ambbrain_restr()
-    local obj = alife():create("space_restrictor", vector():set(133.569, 30.709, -17.322), 7321, 322)
-    local custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb1_restr.ltx"
+    local obj, custom
+
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(133.569, 30.709, -17.322))
+    custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb1_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(112.933, 4.748, -18.112), 7039, 324)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(112.933, 4.748, -18.112))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb2_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(91.536, 5.571, -17.186), 6345, 319)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(91.536, 5.571, -17.186))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb3_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(82.648, 10.175, -10.207), 6047, 324)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(82.648, 10.175, -10.207))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb4_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(34.769, 5.585, -11.030), 4820, 318)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(34.769, 5.585, -11.030))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb5_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(51.209, 5.583, 10.193), 5534, 317)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(51.209, 5.583, 10.193))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb6_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-8.546, 3.349, 8.829), 4074, 317)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-8.546, 3.349, 8.829))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb7_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-11.856, 1.119, -11.192), 4074, 317)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-11.856, 1.119, -11.192))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb8_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-13.841, 0.677, -11.549), 3814, 316)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-13.841, 0.677, -11.549))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb9_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-53.209, -4.120, -18.559), 1919, 311)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-53.209, -4.120, -18.559))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb10_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-59.143, -4.120, -24.713), 1687, 311)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-59.143, -4.120, -24.713))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb11_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-46.474, 3.466, -4.985), 2287, 312)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-46.474, 3.466, -4.985))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb12_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-43.292, 11.563, 6.399), 2511, 312)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-43.292, 11.563, 6.399))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb13_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-53.309, 11.562, -12.574), 1942, 310)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-53.309, 11.562, -12.574))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb14_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-63.137, 11.562, -19.076), 1347, 310)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-63.137, 11.562, -19.076))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb15_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-59.354, 19.178, -16.662), 1657, 310)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-59.354, 19.178, -16.662))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb16_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-91.323, 21.576, -26.708), 737, 309)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-91.323, 21.576, -26.708))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb17_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-98.622, 21.561, -25.149), 521, 309)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-98.622, 21.561, -25.149))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb18_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-110.934, 21.560, -34.775), 276, 309)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-110.934, 21.560, -34.775))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb19_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-129.325, 21.564, -30.521), 11, 309)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-129.325, 21.564, -30.521))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb20_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-128.373, 21.562, -25.209), 40, 309)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-128.373, 21.562, -25.209))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb21_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-55.587, 19.178, -1.917), 1842, 310)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-55.587, 19.178, -1.917))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb22_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-52.970, 19.179, 0.569), 1957, 310)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(-52.970, 19.179, 0.569))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb23_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(147.005, 30.586, -17.314), 7737, 321)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(147.005, 30.586, -17.314))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb24_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(125.462, 30.719, -11.881), 7187, 323)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(125.462, 30.719, -11.881))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb25_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(112.676, 30.010, -15.856), 7087, 323)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(112.676, 30.010, -15.856))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb26_restr.ltx"
     rewrite_restrictor(obj, custom, 2.4)
 
-    obj = alife():create("space_restrictor", vector():set(44.818, 5.583, -0.237), 5273, 318)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(44.818, 5.583, -0.237))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb27_restr.ltx"
     rewrite_restrictor(obj, custom, 5.4)
 
-    obj = alife():create("space_restrictor", vector():set(151.845, 33.248, -16.370), 7982, 321)
+    obj = alife_create("space_restrictor", "l08u_brainlab", vector():set(151.845, 33.248, -16.370))
     custom = "[logic]\ncfg = scripts\\ambient\\brainlab\\amb28_restr.ltx"
     rewrite_restrictor(obj, custom, 1.4)
 end
 
 -- х10
 function create_ambbunk_restr()
-    local obj = alife():create("space_restrictor", vector():set(-18.564, -9.551, 1.536), 3741, 442)
-    local custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb1_restr.ltx"
+    local obj, custom
+
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-18.564, -9.551, 1.536))
+    custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb1_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-4.806, -7.377, -55.781), 4775, 327)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-4.806, -7.377, -55.781))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb2_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-29.047, -8.990, 4.091), 4775, 442)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-29.047, -8.990, 4.091))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb3_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-30.740, -9.549, -4.212), 2206, 442)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-30.740, -9.549, -4.212))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb4_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-41.276, -9.416, 14.530), 1273, 334)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-41.276, -9.416, 14.530))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb5_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-21.175, -8.990, 7.024), 3317, 338)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-21.175, -8.990, 7.024))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb6_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-19.051, -8.928, 21.595), 3637, 336)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-19.051, -8.928, 21.595))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb7_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-19.089, -8.250, 35.996), 3757, 342)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-19.089, -8.250, 35.996))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb8_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(1.897, -9.942, 35.803), 6659, 345)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(1.897, -9.942, 35.803))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb9_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(20.261, -8.885, 21.707), 8663, 351)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(20.261, -8.885, 21.707))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb10_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(6.752, -8.992, 3.440), 7418, 353)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(6.752, -8.992, 3.440))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb11_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(8.369, -9.017, -19.108), 7739, 357)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(8.369, -9.017, -19.108))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb12_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(0.119, -9.287, -28.991), 5886, 357)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(0.119, -9.287, -28.991))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb13_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-54.667, -23.501, 50.461), 699, 396)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-54.667, -23.501, 50.461))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb14_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-24.368, -21.838, 57.359), 2810, 413)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-24.368, -21.838, 57.359))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb15_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(7.047, -21.907, 56.802), 7627, 422)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(7.047, -21.907, 56.802))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb16_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(6.870, -19.518, 41.942), 7598, 426)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(6.870, -19.518, 41.942))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb17_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(8.664, -8.164, 25.241), 7821, 347)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(8.664, -8.164, 25.241))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb18_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(2.466, -9.289, -49.679), 6701, 358)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(2.466, -9.289, -49.679))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb19_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-10.395, -8.925, -7.559), 4232, 447)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-10.395, -8.925, -7.559))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb20_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-35.160, -9.417, 14.206), 1872, 443)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-35.160, -9.417, 14.206))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb21_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-17.344, -8.961, 19.252), 3838, 336)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-17.344, -8.961, 19.252))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb22_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-9.056, -9.974, 19.184), 4401, 346)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-9.056, -9.974, 19.184))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb23_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-8.763, -9.013, -18.964), 4279, 357)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-8.763, -9.013, -18.964))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb24_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-18.803, -23.136, -26.146), 2821, 448)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-18.803, -23.136, -26.146))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb25_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-38.857, -23.520, -16.784), 1393, 373)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-38.857, -23.520, -16.784))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb26_restr.ltx"
     rewrite_restrictor(obj, custom, 4.0)
 
-    obj = alife():create("space_restrictor", vector():set(-59.206, -21.468, 27.869), 326, 389)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-59.206, -21.468, 27.869))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb27_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-55.510, -21.803, 23.190), 616, 387)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-55.510, -21.803, 23.190))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb28_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-55.570, -21.894, 32.374), 628, 392)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-55.570, -21.894, 32.374))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb29_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-38.808, -21.769, 47.760), 1544, 403)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-38.808, -21.769, 47.760))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb30_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 
-    obj = alife():create("space_restrictor", vector():set(-24.234, -21.837, 56.402), 2820, 413)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-24.234, -21.837, 56.402))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb31_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-15.065, -21.905, 44.652), 3917, 414)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-15.065, -21.905, 44.652))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb32_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(12.015, -21.905, 40.928), 8167, 422)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(12.015, -21.905, 40.928))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb33_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-60.324, -23.377, 47.461), 291, 397)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-60.324, -23.377, 47.461))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb34_restr.ltx"
     rewrite_restrictor(obj, custom, 1.0)
 
-    obj = alife():create("space_restrictor", vector():set(-20.079, -23.519, -16.836), 3428, 448)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-20.079, -23.519, -16.836))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb35_restr.ltx"
     rewrite_restrictor(obj, custom, 3.0)
 
-    obj = alife():create("space_restrictor", vector():set(-54.681, -23.432, -1.848), 661, 379)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(-54.681, -23.432, -1.848))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb36_restr.ltx"
     rewrite_restrictor(obj, custom, 1.5)
 
-    obj = alife():create("space_restrictor", vector():set(13.867, -16.305, -7.921), 8241, 359)
+    obj = alife_create("space_restrictor", "l10u_bunker", vector():set(13.867, -16.305, -7.921))
     custom = "[logic]\ncfg = scripts\\ambient\\bunker\\amb37_restr.ltx"
     rewrite_restrictor(obj, custom, 2.0)
 end
