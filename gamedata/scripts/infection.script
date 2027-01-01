@@ -22,7 +22,6 @@ local last_time = nil
 local acc = 0
 local pp_active = false
 local hud_marker = nil
-local follow_snd = {}
 
 local underground = {l08u_brainlab=true, l04u_labx18=true, l10u_bunker=true, l03u_agr_underground=true}
 local protective_outfits = {ecolog_outfit=true, protection_outfit=true, white_outfit=true, super_outfit=true}
@@ -85,19 +84,7 @@ local function play_snd(path)
     if not actor then return end
     local snd = xr_sound.get_safe_sound_object(path)
     if not snd then return end
-    snd:play_at_pos(actor, actor:bone_position("bip01_head"))
-    follow_snd[snd] = true
-end
-
-local function update_snd(actor)
-    local pos = actor:bone_position("bip01_head")
-    for snd in pairs(follow_snd) do
-        if snd:playing() then
-            snd:set_position(pos)
-        else
-            follow_snd[snd] = nil
-        end
-    end
+    snd:play_at_pos(actor, vector():set(0, 0, 0), 0, sound_object.s2d)
 end
 
 local function play_rand(tbl)
@@ -371,7 +358,6 @@ function on_first_update()
     acc = 0
     pp_active = false
     hud_marker = nil
-    follow_snd = {}
     local hud = get_hud()
     for _, name in ipairs(hud_markers) do
         if hud:GetCustomStatic(name) then hud:RemoveCustomStatic(name, true) end
@@ -385,7 +371,6 @@ function on_update()
         last_time = nil
         return
     end
-    update_snd(actor)
     local now = game.get_game_time()
     if ogse_sleep_mgr and ogse_sleep_mgr.is_sleep_active and ogse_sleep_mgr.is_sleep_active() then
         last_time = now
@@ -424,7 +409,6 @@ function on_load()
     acc = 0
     pp_active = false
     hud_marker = nil
-    follow_snd = {}
 end
 
 function attach(sm)

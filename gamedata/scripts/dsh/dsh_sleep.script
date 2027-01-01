@@ -36,7 +36,7 @@ function on_item_use(obj)
         test_for_need_sleep_matras()
         return true -- матрас больше никому не надо использовать
     end
-    -- bstr: пока что тут будет
+
     if section == "treasure_item" then
         return dsh_rukzak.on_use(obj)
     end

@@ -1,115 +1,15 @@
--- Считывание данных с вертолетов
--- Таблица координат аппаратуры упавших вертушек - 10 штук
-local tbl_heli = { -- deadcity
-{
-    position = {
-        x = -41.699,
-        y = -9.315,
-        z = 245.221
-    },
-    lv = 337289,
-    gv = 1331,
-    custom = "[logic]\ncfg = scripts\\foto\\restr\\heli_restr.ltx"
-}, -- aver
-{
-    position = {
-        x = -294.606,
-        y = 42.698,
-        z = 412.434
-    },
-    lv = 365361,
-    gv = 775,
-    custom = "[logic]\ncfg = scripts\\foto\\restr\\heli_restr.ltx"
-}, -- bar
-{
-    position = {
-        x = 58.555252,
-        y = -0.001548,
-        z = 66.956802
-    },
-    lv = 27218,
-    gv = 241,
-    custom = "[logic]\ncfg = scripts\\foto\\restr\\heli_bar_restr.ltx"
-}, ---prom
-{
-    position = {
-        x = -61.177277,
-        y = 20.577452,
-        z = -260.383148
-    },
-    lv = 91048,
-    gv = 886,
-    custom = "[logic]\ncfg = scripts\\foto\\restr\\heli_prom_restr.ltx"
-}, -- swamp
-{
-    position = {
-        x = 46.750762939453,
-        y = 1.4823042154312,
-        z = -137.31983947754
-    },
-    lv = 1248141,
-    gv = 798,
-    custom = "[logic]\ncfg = scripts\\foto\\restr\\heli_restr.ltx"
-}, -- dyshlo
-{
-    position = {
-        x = -192.67472839355,
-        y = 10.288857460022,
-        z = -233.53411865234
-    },
-    lv = 82424,
-    gv = 0,
-    custom = "[logic]\ncfg = scripts\\foto\\restr\\heli_restr.ltx"
-}, -- l11_pripyat
-{
-    position = {
-        x = -88.917289733887,
-        y = -2.3909533023834,
-        z = 37.817939758301
-    },
-    lv = 23247,
-    gv = 478,
-    custom = "[logic]\ncfg = scripts\\foto\\restr\\heli_restr.ltx"
-}, -- l11_pripyat
-{
-    position = {
-        x = -13.423360824585,
-        y = 0.6906555891037,
-        z = 347.95849609375
-    },
-    lv = 86398,
-    gv = 495,
-    custom = "[logic]\ncfg = scripts\\foto\\restr\\heli_restr.ltx"
-}, -- predbannik
-{
-    position = {
-        x = -327.65985107422,
-        y = -6.3009042739868,
-        z = 349.45538330078
-    },
-    lv = 437639,
-    gv = 663,
-    custom = "[logic]\ncfg = scripts\\foto\\restr\\heli_restr.ltx"
-}, -- predbannik
-{
-    position = {
-        x = -561.49383544922,
-        y = 20.233194351196,
-        z = 418.1731262207
-    },
-    lv = 88538,
-    gv = 619,
-    custom = "[logic]\ncfg = scripts\\foto\\restr\\heli_restr.ltx"
-}}
-
-function set_heli_restr()
-    local sobj, a
-    for x = 1, table.getn(tbl_heli) do
-        a = tbl_heli[x]
-        sobj = alife():create("space_restrictor", vector():set(a.position.x, a.position.y, a.position.z), a.lv, a.gv)
-        val_test.rewrite_restrictor(sobj, a.custom, 3.2)
-    end
-end
+local tbl_heli = {
+    {level = "deadcity",    x = -41.699,  y = -9.315,  z = 245.221,   cfg = "scripts\\foto\\restr\\heli_restr.ltx"},
+    {level = "aver",        x = -294.606, y = 42.698,  z = 412.434,   cfg = "scripts\\foto\\restr\\heli_restr.ltx"},
+    {level = "l05_bar",     x = 58.555,   y = -0.0015, z = 66.956,    cfg = "scripts\\foto\\restr\\heli_bar_restr.ltx"},
+    {level = "promzone",    x = -61.177,  y = 20.577,  z = -260.383,  cfg = "scripts\\foto\\restr\\heli_prom_restr.ltx"},
+    {level = "swamp",       x = 46.75,    y = 1.482,   z = -137.319,  cfg = "scripts\\foto\\restr\\heli_restr.ltx"},
+    {level = "dyshlo",      x = -192.674, y = 10.288,  z = -233.534,  cfg = "scripts\\foto\\restr\\heli_restr.ltx"},
+    {level = "l11_pripyat", x = -88.917,  y = -2.39,   z = 37.817,    cfg = "scripts\\foto\\restr\\heli_restr.ltx"},
+    {level = "l11_pripyat", x = -13.423,  y = 0.69,    z = 347.958,   cfg = "scripts\\foto\\restr\\heli_restr.ltx"},
+    {level = "predbannik",  x = -327.659, y = -6.3,    z = 349.455,   cfg = "scripts\\foto\\restr\\heli_restr.ltx"},
+    {level = "predbannik",  x = -561.493, y = 20.233,  z = 418.173,   cfg = "scripts\\foto\\restr\\heli_restr.ltx"}
+}
 
 local tbl_heli_loc = {
     "deadcity",
@@ -123,52 +23,64 @@ local tbl_heli_loc = {
     "predbannik",
     "predbannik"
 }
+
+function set_heli_restr()
+    for i = 1, table.getn(tbl_heli) do
+        local a = tbl_heli[i]
+        local obj = alife_create("space_restrictor", a.level, vector():set(a.x, a.y, a.z))
+        val_test.rewrite_restrictor(obj, "[logic]\ncfg = " .. a.cfg, 3.2)
+    end
+end
+
 -- счетчик исследованных вертушек
 function count(actor, npc)
-    local i, loc, idx
+    local idx
     if npc ~= nil then
         local pos = npc:position()
         for i = 1, table.getn(tbl_heli) do
             local a = tbl_heli[i]
-            if math.abs(a.position.x - pos.x) < 1.5 and math.abs(a.position.y - pos.y) < 1.5 and
-                math.abs(a.position.z - pos.z) < 1.5 then
-                loc = tbl_heli_loc[i]
+            if math.abs(a.x - pos.x) < 1.5 and math.abs(a.y - pos.y) < 1.5 and
+                math.abs(a.z - pos.z) < 1.5 then
                 idx = i
                 break
             end
         end
     end
+    if idx == nil then
+        return
+    end
 
-    if loc ~= nil and ogse.load_variable("heli_done_" .. idx) == nil then
-        ogse.save_variable("heli_done_" .. idx, 1)
-        local total, done = 0, 0
-        for k = 1, table.getn(tbl_heli) do
-            if tbl_heli_loc[k] == loc then
-                total = total + 1
-                if ogse.load_variable("heli_done_" .. k) ~= nil then
-                    done = done + 1
-                end
+    if ogse.load_variable("heli_done_" .. idx) ~= nil then
+        return
+    end
+    ogse.save_variable("heli_done_" .. idx, 1)
+
+    local total, done = table.getn(tbl_heli), 0
+    local loc = tbl_heli_loc[idx]
+    local loc_total, loc_done = 0, 0
+    for k = 1, total do
+        local k_done = ogse.load_variable("heli_done_" .. k) ~= nil
+        if k_done then
+            done = done + 1
+        end
+        if tbl_heli_loc[k] == loc then
+            loc_total = loc_total + 1
+            if k_done then
+                loc_done = loc_done + 1
             end
         end
-        if done >= total then
-            db.actor:give_info_portion("heli_" .. loc)
-        end
+    end
+    if loc_done >= loc_total then
+        db.actor:give_info_portion("heli_" .. loc)
     end
 
-    local cnt = ogse.load_variable("heli_count")
-    if not cnt then
-        cnt = 1
-    else
-        cnt = cnt + 1
-    end
-    if cnt < table.getn(tbl_heli) then
-        ogse.save_variable("heli_count", cnt)
-        news_manager.send_tip(db.actor, "Копирование данных завершено успешно.", nil,
-            nil, 5000) -- выдаем сообщение
+    if done < total then
+        ogse.save_variable("heli_count", done)
+        news_manager.send_tip(db.actor, "Копирование данных завершено успешно.", nil, nil, 5000)
     else
         ogse.del_variable("heli_count")
         db.actor:give_info_portion("heli_all")
-        news_manager.send_tip(db.actor, "Карта памяти заполнена.", nil, nil, 5000) -- выдаем сообщение
+        news_manager.send_tip(db.actor, "Карта памяти заполнена.", nil, nil, 5000)
     end
 end
 
@@ -234,16 +146,17 @@ end
 
 -- создание мышиного кубла
 function mouse_create()
-    local pos, lv, gv = vector():set(25.892, -3.172, -3.292), 983575, 744
-    local custom = "[logic]\ncfg = scripts\\foto\\restr\\mouse_restr.ltx"
-    an_spawn("zone_mouse", 3, pos, lv, gv, 0.1) -- создаем зону
+    local obj, custom
 
-    local sobj = alife():create("space_restrictor", pos, lv, gv) -- создаем рестриктор
-    val_test.rewrite_restrictor(sobj, custom, 4.5)
+    obj = alife_create("space_restrictor", "predbannik", vector():set(25.892, -3.172, -3.292))
+    custom = "[logic]\ncfg = scripts\\foto\\restr\\mouse_restr.ltx"
+    val_test.rewrite_restrictor(obj, custom, 4.5)
+
+    obj = alife_create("space_restrictor", "predbannik", vector():set(25.892, -3.172, -3.292))
     custom = "[logic]\ncfg = scripts\\foto\\restr\\mouse_restr1.ltx"
+    val_test.rewrite_restrictor(obj, custom, 2.9)
 
-    sobj = alife():create("space_restrictor", pos, lv, gv) -- создаем рестриктор
-    val_test.rewrite_restrictor(sobj, custom, 2.9)
+    val_test.spawn_anomaly("zone_mouse", vector():set(25.892, -3.172, -3.292), "predbannik", 3)
 end
 
 function krisalov_dudka(first_speaker, second_speaker)
@@ -352,7 +265,7 @@ local tbl_exchange = {
     ['af_evergy15_false'] = 'evergy4_true',
     ['af_evergy16_false'] = 'young_d'
 }
-
+-- bstr: peredelat
 -- получение предмета
 function take_item(obj)
     local sect = obj:section()
@@ -520,190 +433,145 @@ function parallel_spawn(first_speaker, second_speaker)
     -- включаем эффекторы активации
     level.add_pp_effector("deadcity_wake.ppe", 4000, false)
 
-    -- спавним аномалии
-    local pos, lv, gv, sobj
+    local sobj, custom
+
     -- спавним рестр на проводах
-    sobj = alife():create("space_restrictor", vector():set(-0.323374, 13.812342, 47.444431), 297217, 1324)
-    local custom = "[logic]\ncfg = scripts\\ambient\\deadcity\\amb77_restr.ltx"
+    sobj = alife_create("space_restrictor", "deadcity", vector():set(-0.323374, 13.812342, 47.444431))
+    custom = "[logic]\ncfg = scripts\\ambient\\deadcity\\amb77_restr.ltx"
     val_test.rewrite_restrictor(sobj, custom, 2.0)
     store_id(sobj)
+
+    -- спавним аномалии
     -- аномалия 1
-    pos, lv, gv = vector():set(-106.669, 3.760, -48.480), 204288, 1254 -- координаты точки 
-    sobj = an_spawn("text_dead01", 0.0, pos, lv, gv, 0.0001) -- создаем зону td_1
+    sobj = val_test.spawn_anomaly("text_dead01", vector():set(-106.669, 3.760, -48.480), "deadcity", 0.0) -- создаем зону td_1
     store_id(sobj)
     -- аномалия 2
-    pos, lv, gv = vector():set(30.257, 1.867, 51.515), 319445, 1324 -- координаты точки
-    sobj = an_spawn("text_dead02", 0.0, pos, lv, gv, 0.0001) -- создаем зону td_2
+    sobj = val_test.spawn_anomaly("text_dead02", vector():set(30.257, 1.867, 51.515), "deadcity", 0.0) -- создаем зону td_2
     store_id(sobj)
     -- аномалия 3
-    pos, lv, gv = vector():set(-143.000, 3.542, -66.867), 174902, 1232 -- координаты точки
-    sobj = an_spawn("text_dead03", 0.0, pos, lv, gv, 0.0001) -- создаем зону td_3
+    sobj = val_test.spawn_anomaly("text_dead03", vector():set(-143.000, 3.542, -66.867), "deadcity", 0.0) -- создаем зону td_3
     store_id(sobj)
     -- аномалия 4
-    pos, lv, gv = vector():set(-80.822, 1.633, -9.444), 229471, 1268 -- координаты точки
-    sobj = an_spawn("text_dead04", 0.0, pos, lv, gv, 0.0001) -- создаем зону td_4
+    sobj = val_test.spawn_anomaly("text_dead04", vector():set(-80.822, 1.633, -9.444), "deadcity", 0.0) -- создаем зону td_4
     store_id(sobj)
     -- аномалия 5
-    pos, lv, gv = vector():set(-4.129, 1.079, 64.641), 294249, 1324 -- координаты точки
-    sobj = an_spawn("text_dead05", 0.0, pos, lv, gv, 0.0001) -- создаем зону td_5
+    sobj = val_test.spawn_anomaly("text_dead05", vector():set(-4.129, 1.079, 64.641), "deadcity", 0.0) -- создаем зону td_5
     store_id(sobj)
     -- аномалия 6
-    pos, lv, gv = vector():set(-196.313, 1.347, -22.934), 133879, 1215 -- координаты точки
-    sobj = an_spawn("text_dead06", 0.0, pos, lv, gv, 0.0001) -- создаем зону td_6
+    sobj = val_test.spawn_anomaly("text_dead06", vector():set(-196.313, 1.347, -22.934), "deadcity", 0.0) -- создаем зону td_6
     store_id(sobj)
     -- аномалия 7
-    pos, lv, gv = vector():set(-130.409, 1.080, 21.771), 184732, 1236 -- координаты точки
-    sobj = an_spawn("text_dead07", 0.0, pos, lv, gv, 0.0001) -- создаем зону td_7
+    sobj = val_test.spawn_anomaly("text_dead07", vector():set(-130.409, 1.080, 21.771), "deadcity", 0.0) -- создаем зону td_7
     store_id(sobj)
     -- аномалия 8
-    pos, lv, gv = vector():set(-43.110, 5.934, -17.615), 261402, 1293 -- координаты точки
-    sobj = an_spawn("text_dead08", 0.0, pos, lv, gv, 0.0001) -- создаем зону td_8
+    sobj = val_test.spawn_anomaly("text_dead08", vector():set(-43.110, 5.934, -17.615), "deadcity", 0.0) -- создаем зону td_8
     store_id(sobj)
     -- аномалия 9
-    pos, lv, gv = vector():set(-61.416, 1.079, -119.778), 245959, 1277 -- координаты точки
-    sobj = an_spawn("arr_s", 0.0, pos, lv, gv, 0.0001) -- создаем зону arrow_south
+    sobj = val_test.spawn_anomaly("arr_s", vector():set(-61.416, 1.079, -119.778), "deadcity", 0.0) -- создаем зону arrow_south
     store_id(sobj)
     -- аномалия 10
-    pos, lv, gv = vector():set(74.346, 1.069, 19.439), 351086, 1347 -- координаты точки
-    sobj = an_spawn("arr_e", 0.0, pos, lv, gv, 0.0001) -- создаем зону arrow_east
+    sobj = val_test.spawn_anomaly("arr_e", vector():set(74.346, 1.069, 19.439), "deadcity", 0.0) -- создаем зону arrow_east
     store_id(sobj)
     -- аномалия 11
-    pos, lv, gv = vector():set(-255.596, 1.669, 12.412), 82706, 1196 -- координаты точки
-    sobj = an_spawn("arr_w", 0.0, pos, lv, gv, 0.0001) -- создаем зону arrow_west
+    sobj = val_test.spawn_anomaly("arr_w", vector():set(-255.596, 1.669, 12.412), "deadcity", 0.0) -- создаем зону arrow_west
     store_id(sobj)
     -- аномалия 9a
-    pos, lv, gv = vector():set(-62.818, 3.584, -139.652), 244518, 1275 -- координаты точки
-    sobj = an_spawn("guard_mg", 5.0, pos, lv, gv, 0.5) -- создаем зону guard_south
+    sobj = val_test.spawn_anomaly("guard_mg", vector():set(-62.818, 3.584, -139.652), "deadcity", 5.0) -- создаем зону guard_south
     store_id(sobj)
     -- аномалия 10a
-    pos, lv, gv = vector():set(95.601, 3.273, 20.796), 364742, 1347 -- координаты точки
-    sobj = an_spawn("guard_mg", 5.0, pos, lv, gv, 0.5) -- создаем зону guard_east
+    sobj = val_test.spawn_anomaly("guard_mg", vector():set(95.601, 3.273, 20.796), "deadcity", 5.0) -- создаем зону guard_east
     store_id(sobj)
     -- аномалия 11a
-    pos, lv, gv = vector():set(-267.633, 2.587, 12.279), 72179, 1196 -- координаты точки
-    sobj = an_spawn("guard_mg", 5.0, pos, lv, gv, 0.5) -- создаем зону guard_west
+    sobj = val_test.spawn_anomaly("guard_mg", vector():set(-267.633, 2.587, 12.279), "deadcity", 5.0) -- создаем зону guard_west
     store_id(sobj)
     -- аномалия 12
-    pos, lv, gv = vector():set(33.547, 1.200, -82.213), 322605, 1327 -- координаты точки
-    sobj = an_spawn("klassik", 1.5, pos, lv, gv, 0.0001) -- создаем зону klassik
+    sobj = val_test.spawn_anomaly("klassik", vector():set(33.547, 1.200, -82.213), "deadcity", 1.5) -- создаем зону klassik
     store_id(sobj)
     -- аномалия 12a
-    pos, lv, gv = vector():set(33.547, 1.450, -82.213), 322605, 1327 -- координаты точки
-    sobj = an_spawn("mg_gravy_low", 4.5, pos, lv, gv, 0.0001) -- создаем зону mg_gravy_low
+    sobj = val_test.spawn_anomaly("mg_gravy_low", vector():set(33.547, 1.450, -82.213), "deadcity", 4.5) -- создаем зону mg_gravy_low
     store_id(sobj)
     -- аномалия 13-1
-    pos, lv, gv = vector():set(-45.362, 1.449, -82.473), 260109, 1284 -- координаты точки
-    sobj = an_spawn("mg_gravy", 25.5, pos, lv, gv, 0.0001) -- создаем зону mg_gravy (школа)
+    sobj = val_test.spawn_anomaly("mg_gravy", vector():set(-45.362, 1.449, -82.473), "deadcity", 25.5) -- создаем зону mg_gravy (школа)
     store_id(sobj)
     -- аномалия 13-2
-    pos, lv, gv = vector():set(-176.274, 2.520, -35.001), 148175, 1215 -- координаты точки
-    sobj = an_spawn("mg_gravy", 25.5, pos, lv, gv, 0.0001) -- создаем зону mg_gravy (двор, где мебель)
+    sobj = val_test.spawn_anomaly("mg_gravy", vector():set(-176.274, 2.520, -35.001), "deadcity", 25.5) -- создаем зону mg_gravy (двор, где мебель)
     store_id(sobj)
     -- аномалия 13-3
-    pos, lv, gv = vector():set(-38.599, 1.281, 56.425), 266531, 1285 -- координаты точки
-    sobj = an_spawn("mg_gravy", 25.5, pos, lv, gv, 0.0001) -- создаем зону mg_gravy (выход из дворов, где САМ)
+    sobj = val_test.spawn_anomaly("mg_gravy", vector():set(-38.599, 1.281, 56.425), "deadcity", 25.5) -- создаем зону mg_gravy (выход из дворов, где САМ)
     store_id(sobj)
     -- аномалия 13-4
-    pos, lv, gv = vector():set(-126.656, 1.280, -74.319), 187526, 1240 -- координаты точки
-    sobj = an_spawn("mg_gravy", 25.5, pos, lv, gv, 0.0001) -- создаем зону mg_gravy (у горкома, возле ларька)
+    sobj = val_test.spawn_anomaly("mg_gravy", vector():set(-126.656, 1.280, -74.319), "deadcity", 25.5) -- создаем зону mg_gravy (у горкома, возле ларька)
     store_id(sobj)
     -- аномалия 13-5
-    pos, lv, gv = vector():set(-129.928, 1.281, 18.957), 184732, 1236 -- координаты точки
-    sobj = an_spawn("mg_gravy", 25.5, pos, lv, gv, 0.0001) -- создаем зону mg_gravy (убирайся)
+    sobj = val_test.spawn_anomaly("mg_gravy", vector():set(-129.928, 1.281, 18.957), "deadcity", 25.5) -- создаем зону mg_gravy (убирайся)
     store_id(sobj)
     -- аномалия 13-1а
-    pos, lv, gv = vector():set(-45.362, 1.549, -82.473), 260109, 1284 -- координаты точки
-    sobj = an_spawn("elm", 6.0, pos, lv, gv, 0.0001) -- создаем зону mg_gravy (школа)
+    sobj = val_test.spawn_anomaly("elm", vector():set(-45.362, 1.549, -82.473), "deadcity", 6.0) -- создаем зону mg_gravy (школа)
     store_id(sobj)
     -- аномалия 13-2а
-    pos, lv, gv = vector():set(-176.274, 2.620, -35.001), 148175, 1215 -- координаты точки
-    sobj = an_spawn("elm", 3.0, pos, lv, gv, 0.0001) -- создаем зону mg_gravy (двор, где мебель)
+    sobj = val_test.spawn_anomaly("elm", vector():set(-176.274, 2.620, -35.001), "deadcity", 3.0) -- создаем зону mg_gravy (двор, где мебель)
     store_id(sobj)
     -- аномалия 13-3а
-    pos, lv, gv = vector():set(-38.599, 1.381, 56.425), 266531, 1285 -- координаты точки
-    sobj = an_spawn("elm", 3.0, pos, lv, gv, 0.0001) -- создаем зону mg_gravy (выход из дворов, где САМ)
+    sobj = val_test.spawn_anomaly("elm", vector():set(-38.599, 1.381, 56.425), "deadcity", 3.0) -- создаем зону mg_gravy (выход из дворов, где САМ)
     store_id(sobj)
     -- аномалия 13-4а
-    pos, lv, gv = vector():set(-126.656, 1.380, -74.319), 187526, 1240 -- координаты точки
-    sobj = an_spawn("elm", 3.0, pos, lv, gv, 0.0001) -- создаем зону mg_gravy (у горкома, возле ларька)
+    sobj = val_test.spawn_anomaly("elm", vector():set(-126.656, 1.380, -74.319), "deadcity", 3.0) -- создаем зону mg_gravy (у горкома, возле ларька)
     store_id(sobj)
     -- аномалия 13-5а
-    pos, lv, gv = vector():set(-129.928, 1.381, 18.957), 184732, 1236 -- координаты точки
-    sobj = an_spawn("elm", 3.0, pos, lv, gv, 0.0001) -- создаем зону mg_gravy (убирайся)
+    sobj = val_test.spawn_anomaly("elm", vector():set(-129.928, 1.381, 18.957), "deadcity", 3.0) -- создаем зону mg_gravy (убирайся)
     store_id(sobj)
     -- Аномалия Солнце
-    pos, lv, gv = vector():set(-97.602, 2.790, -11.600), 213375, 1268 -- координаты точки 
-    sobj = an_spawn("sun_mg", 0.0, pos, lv, gv, 0.0001) -- создаем зону  sun_mg
+    sobj = val_test.spawn_anomaly("sun_mg", vector():set(-97.602, 2.790, -11.600), "deadcity", 0.0) -- создаем зону  sun_mg
     store_id(sobj)
     -- Аномалия прятки
-    pos, lv, gv = vector():set(-5.647, 2.015, -75.146), 293162, 1310 -- координаты точки 
-    sobj = an_spawn("darkness_00", 5.0, pos, lv, gv, 0.0001) -- создаем зону pryatky
+    sobj = val_test.spawn_anomaly("darkness_00", vector():set(-5.647, 2.015, -75.146), "deadcity", 5.0) -- создаем зону pryatky
     store_id(sobj)
     -- "Источник"
-    pos, lv, gv = vector():set(-303.673, 9.999, -209.073), 313788, 1330 -- координаты точки 
-    sobj = an_spawn("mg_gravy_art", 4.0, pos, lv, gv, 0.0001) -- создаем зону источник
+    sobj = val_test.spawn_anomaly("mg_gravy_art", vector():set(-303.673, 9.999, -209.073), "deadcity", 4.0) -- создаем зону источник
     store_id(sobj)
     -- "Туман на болоте"
-    pos, lv, gv = vector():set(-266.515, -8.019, 181.690), 73050, 1187 -- координаты точки 
-    sobj = an_spawn("fog_elm_00", 0.0, pos, lv, gv, 0.02) -- создаем зону FOG_00
+    sobj = val_test.spawn_anomaly("fog_elm_00", vector():set(-266.515, -8.019, 181.690), "deadcity", 0.0) -- создаем зону FOG_00
     store_id(sobj)
     -- "Низины_1" (рядом со школой)
-    pos, lv, gv = vector():set(94.717, -7.756, -151.779), 363759, 1354 -- координаты точки 
-    sobj = an_spawn("gravy_elm_00", 0.0, pos, lv, gv, 0.02) -- создаем зону gravy_elm_00
+    sobj = val_test.spawn_anomaly("gravy_elm_00", vector():set(94.717, -7.756, -151.779), "deadcity", 0.0) -- создаем зону gravy_elm_00
     store_id(sobj)
-    pos, lv, gv = vector():set(94.717, -7.656, -151.779), 363759, 1354 -- координаты точки 
-    sobj = an_spawn("mg_gravy", 20.0, pos, lv, gv, 0.0001) -- создаем зону mg_gravy
+    sobj = val_test.spawn_anomaly("mg_gravy", vector():set(94.717, -7.656, -151.779), "deadcity", 20.0) -- создаем зону mg_gravy
     store_id(sobj)
-    pos, lv, gv = vector():set(94.717, -7.556, -151.779), 363759, 1354 -- координаты точки 
-    sobj = an_spawn("gravy_elm_01", 1.5, pos, lv, gv, 0.0001) -- создаем зону gravy_elm_01
+    sobj = val_test.spawn_anomaly("gravy_elm_01", vector():set(94.717, -7.556, -151.779), "deadcity", 1.5) -- создаем зону gravy_elm_01
     store_id(sobj)
     -- "Низины_2" (где искомый арт)
-    pos, lv, gv = vector():set(-367.713, -7.244, -212.699), 47837, 1184 -- координаты точки 
-    sobj = an_spawn("gravy_elm_00", 0.0, pos, lv, gv, 0.02) -- создаем зону gravy_elm_00
+    sobj = val_test.spawn_anomaly("gravy_elm_00", vector():set(-367.713, -7.244, -212.699), "deadcity", 0.0) -- создаем зону gravy_elm_00
     store_id(sobj)
-    pos, lv, gv = vector():set(-367.713, -7.144, -212.699), 47837, 1184 -- координаты точки 
-    sobj = an_spawn("mg_gravy", 20.0, pos, lv, gv, 0.0001) -- создаем зону mg_gravy
+    sobj = val_test.spawn_anomaly("mg_gravy", vector():set(-367.713, -7.144, -212.699), "deadcity", 20.0) -- создаем зону mg_gravy
     store_id(sobj)
-    pos, lv, gv = vector():set(-367.713, -7.044, -212.699), 47837, 1184 -- координаты точки 
-    sobj = an_spawn("gravy_elm_01", 1.5, pos, lv, gv, 0.0001) -- создаем зону gravy_elm_01
+    sobj = val_test.spawn_anomaly("gravy_elm_01", vector():set(-367.713, -7.044, -212.699), "deadcity", 1.5) -- создаем зону gravy_elm_01
     store_id(sobj)
     -- "Низины_3" (между туманом и холодильником)
-    pos, lv, gv = vector():set(-80.956, -10.002, 208.696), 229128, 1283 -- координаты точки 
-    sobj = an_spawn("gravy_elm_00", 0.0, pos, lv, gv, 0.02) -- создаем зону gravy_elm_00
+    sobj = val_test.spawn_anomaly("gravy_elm_00", vector():set(-80.956, -10.002, 208.696), "deadcity", 0.0) -- создаем зону gravy_elm_00
     store_id(sobj)
-    pos, lv, gv = vector():set(-80.956, -9.902, 208.696), 229128, 1283 -- координаты точки 
-    sobj = an_spawn("mg_gravy", 20.0, pos, lv, gv, 0.0001) -- создаем зону mg_gravy
+    sobj = val_test.spawn_anomaly("mg_gravy", vector():set(-80.956, -9.902, 208.696), "deadcity", 20.0) -- создаем зону mg_gravy
     store_id(sobj)
-    pos, lv, gv = vector():set(-80.956, -9.802, 208.696), 229128, 1283 -- координаты точки 
-    sobj = an_spawn("gravy_elm_01", 1.5, pos, lv, gv, 0.0001) -- создаем зону gravy_elm_01
+    sobj = val_test.spawn_anomaly("gravy_elm_01", vector():set(-80.956, -9.802, 208.696), "deadcity", 1.5) -- создаем зону gravy_elm_01
     store_id(sobj)
     -- "Низины_4" (за колючкой)
-    pos, lv, gv = vector():set(104.859, -10.017, 166.462), 350767, 1343 -- координаты точки 
-    sobj = an_spawn("gravy_elm_00", 0.0, pos, lv, gv, 0.02) -- создаем зону gravy_elm_00
+    sobj = val_test.spawn_anomaly("gravy_elm_00", vector():set(104.859, -10.017, 166.462), "deadcity", 0.0) -- создаем зону gravy_elm_00
     store_id(sobj)
-    pos, lv, gv = vector():set(104.859, -9.917, 166.462), 350767, 1343 -- координаты точки 
-    sobj = an_spawn("mg_gravy", 20.0, pos, lv, gv, 0.0001) -- создаем зону mg_gravy
+    sobj = val_test.spawn_anomaly("mg_gravy", vector():set(104.859, -9.917, 166.462), "deadcity", 20.0) -- создаем зону mg_gravy
     store_id(sobj)
-    pos, lv, gv = vector():set(104.859, -9.817, 166.462), 350767, 1343 -- координаты точки 
-    sobj = an_spawn("gravy_elm_01", 1.5, pos, lv, gv, 0.0001) -- создаем зону gravy_elm_01
+    sobj = val_test.spawn_anomaly("gravy_elm_01", vector():set(104.859, -9.817, 166.462), "deadcity", 1.5) -- создаем зону gravy_elm_01
     store_id(sobj)
     -- "Низины_5" (за туманом за колючкой)
-    pos, lv, gv = vector():set(-364.182, -11.296, 239.094), 56142, 1191 -- координаты точки 
-    sobj = an_spawn("gravy_elm_00", 0.0, pos, lv, gv, 0.02) -- создаем зону gravy_elm_00
+    sobj = val_test.spawn_anomaly("gravy_elm_00", vector():set(-364.182, -11.296, 239.094), "deadcity", 0.0) -- создаем зону gravy_elm_00
     store_id(sobj)
-    pos, lv, gv = vector():set(-364.182, -11.196, 239.094), 56142, 1191 -- координаты точки 
-    sobj = an_spawn("mg_gravy", 20.0, pos, lv, gv, 0.0001) -- создаем зону mg_gravy
+    sobj = val_test.spawn_anomaly("mg_gravy", vector():set(-364.182, -11.196, 239.094), "deadcity", 20.0) -- создаем зону mg_gravy
     store_id(sobj)
-    pos, lv, gv = vector():set(-364.182, -11.096, 239.094), 56142, 1191 -- координаты точки 
-    sobj = an_spawn("gravy_elm_01", 1.5, pos, lv, gv, 0.0001) -- создаем зону gravy_elm_01
+    sobj = val_test.spawn_anomaly("gravy_elm_01", vector():set(-364.182, -11.096, 239.094), "deadcity", 1.5) -- создаем зону gravy_elm_01
     store_id(sobj)
     -- Летающие шары
-    pos, lv, gv = vector():set(-97.602, 2.790, -11.600), 213375, 1268 -- координаты точки 
-    sobj = an_spawn("fly_balls", 0.0, pos, lv, gv, 0.0001) -- создаем зону fly_balls
+    sobj = val_test.spawn_anomaly("fly_balls", vector():set(-97.602, 2.790, -11.600), "deadcity", 0.0) -- создаем зону fly_balls
     store_id(sobj)
     -- "Приборчик"
-    pos, lv, gv = vector():set(7.770, 15.624, 36.174), 297216, 1324 -- координаты точки 
-    sobj = an_spawn("pr_activ", 0.0, pos, lv, gv, 0.0001) -- создаем зону прибора
+    sobj = val_test.spawn_anomaly("pr_activ", vector():set(7.770, 15.624, 36.174), "deadcity", 0.0) -- создаем зону прибора
     store_id(sobj)
 
     -- спавн артефактов
@@ -801,78 +669,42 @@ end
 -- ПЕЩЕРА
 -- спавним аномалии в Пещере
 function spawn_peschera()
-    pos, lv, gv = vector():set(-324.914, 70.517, 149.640), 31534, 1444 -- координаты точки 
-    an_spawn("trap_02c", 0.0, pos, lv, gv, 0.0001) -- создаем зону hair-eye3
-    pos, lv, gv = vector():set(-324.588, 67.517, 235.384), 31673, 1446 -- координаты точки 
-    an_spawn("trap_02", 0.0, pos, lv, gv, 0.0001) -- создаем зону hair-eye2
-    pos, lv, gv = vector():set(-247.646, 69.517, 234.266), 85387, 1463 -- координаты точки 
-    an_spawn("trap_02a", 0.0, pos, lv, gv, 0.0001) -- создаем зону hair-eye1
-    pos, lv, gv = vector():set(-248.211, 68.517, 150.245), 84797, 1462 -- координаты точки 
-    an_spawn("trap_02b", 0.0, pos, lv, gv, 0.0001) -- создаем зону hair-eye0
-    pos, lv, gv = vector():set(-291.821, 60.444, 219.572), 55743, 1458 -- координаты точки
-    an_spawn("trap_03", 0.0, pos, lv, gv, 0.0001) -- создаем зону stars
-    pos, lv, gv = vector():set(-308.987, 61.772, 200.646), 42016, 1458 -- координаты точки
-    an_spawn("trap_04", 0.0, pos, lv, gv, 0.0001) -- создаем зону moln (справа
-    pos, lv, gv = vector():set(-317.614, 42.473, 209.604), 35956, 1446 -- координаты точки
-    an_spawn("trap_05", 0.0, pos, lv, gv, 0.0001) -- создаем зону moln_n (справа
-    pos, lv, gv = vector():set(-263.626, 61.659, 200.132), 75149, 1458 -- координаты точки
-    an_spawn("trap_04", 0.0, pos, lv, gv, 0.0001) -- создаем зону moln (слева
-    pos, lv, gv = vector():set(-256.875, 42.580, 209.604), 79694, 1463 -- координаты точки
-    an_spawn("trap_05", 0.0, pos, lv, gv, 0.0001) -- создаем зону moln_n (слева
-    pos, lv, gv = vector():set(-254.849, 42.600, 190.825), 80932, 1459 -- координаты точки
-    an_spawn("trap_05", 0.0, pos, lv, gv, 0.0001) -- создаем зону moln_n (сзади слева
-    pos, lv, gv = vector():set(-317.103, 42.059, 190.290), 37213, 1453 -- координаты точки
-    an_spawn("trap_05", 0.0, pos, lv, gv, 0.0001) -- создаем зону moln_n (сздади справа
-    pos, lv, gv = vector():set(-246.742, 42.059, 200.508), 86202, 1463 -- координаты точки
-    an_spawn("trap_07", 0.0, pos, lv, gv, 0.0001) -- создаем зону moln_n (сбоку слева
-    pos, lv, gv = vector():set(-326.515, 42.059, 200.508), 31234, 1446 -- координаты точки
-    an_spawn("trap_07", 0.0, pos, lv, gv, 0.0001) -- создаем зону moln_n (сбоку справа
-    pos, lv, gv = vector():set(-264.536, 42.059, 200.508), 74625, 1459 -- координаты точки
-    an_spawn("trap_08", 0.0, pos, lv, gv, 0.0001) -- создаем зону moln_n (inside слева
-    pos, lv, gv = vector():set(-309.245, 42.059, 200.508), 42012, 1454 -- координаты точки
-    an_spawn("trap_08", 0.0, pos, lv, gv, 0.0001) -- создаем зону moln_n (inside справа
-    pos, lv, gv = vector():set(-374.588, 53.517, 270.249), 6827, 1433 -- координаты точки 
-    an_spawn("trap_11", 1.0, pos, lv, gv, 0.0001) -- создаем зону plenka_ice
-    pos, lv, gv = vector():set(-192.375, 77.553, 107.148), 123357, 1484 -- координаты точки 
-    an_spawn("trap_11", 1.0, pos, lv, gv, 0.0001) -- создаем зону plenka_ice
-    pos, lv, gv = vector():set(-225.016, 95.721, 309.687), 102025, 1465 -- координаты точки 
-    an_spawn("trap_11a", 1.0, pos, lv, gv, 0.0001) -- создаем зону plenka_ice
-    pos, lv, gv = vector():set(-398.966, 40.020, 223.409), 1357, 1429 -- координаты точки 
-    an_spawn("trap_01a", 1.5, pos, lv, gv, 0.0001) -- создаем зону plenka_trap01a
-    pos, lv, gv = vector():set(-336.221, 39.486, 296.687), 26143, 1429 -- координаты точки 
-    an_spawn("trap_01b", 1.5, pos, lv, gv, 0.0001) -- создаем зону plenka_trap01b
-    pos, lv, gv = vector():set(-257.191, 41.779, 296.564), 79850, 1472 -- координаты точки 
-    an_spawn("trap_01b", 1.5, pos, lv, gv, 0.0001) -- создаем зону plenka_trap01b
-    pos, lv, gv = vector():set(-248.019, 24.323, 84.898), 85169, 1477 -- координаты точки 
-    an_spawn("trap_01b", 1.5, pos, lv, gv, 0.0001) -- создаем зону plenka_trap01b
-    pos, lv, gv = vector():set(-140.237, 26.708, 449.645), 145501, 1492 -- координаты точки 
-    an_spawn("trap_10", 11.5, pos, lv, gv, 0.3) -- создаем зону sphere
-    pos, lv, gv = vector():set(126.905, 40.492, 389.960), 171471, 1506 -- координаты точки 
-    an_spawn("trap_09", 1.0, pos, lv, gv, 0.0001) -- создаем зону капли-юг
-    pos, lv, gv = vector():set(128.434, 40.647, 404.173), 171733, 1506 -- координаты точки 
-    an_spawn("trap_09", 1.0, pos, lv, gv, 0.0001) -- создаем зону капли-север
-    pos, lv, gv = vector():set(153.334, 44.895, 388.280), 172532, 1506 -- координаты точки 
-    an_spawn("trap_09a", 1.0, pos, lv, gv, 0.0001) -- создаем зону капли-выход
-    pos, lv, gv = vector():set(146.263, 42.973, 389.894), 172477, 1506 -- координаты точки 
-    an_spawn("trap_09b", 1.0, pos, lv, gv, 0.0001) -- создаем зону капли-выход-звук
-    pos, lv, gv = vector():set(137.967, 40.195, 395.639), 172340, 1506 -- координаты точки 
-    an_spawn("trap_09a", 1.0, pos, lv, gv, 0.0001) -- создаем зону капли-выход
-    pos, lv, gv = vector():set(121.941, 40.949, 397.892), 170736, 1506 -- координаты точки 
-    an_spawn("trap_09a", 1.0, pos, lv, gv, 0.0001) -- создаем зону капли-выход
-    pos, lv, gv = vector():set(114.875, 41.511, 399.484), 170263, 1506 -- координаты точки 
-    an_spawn("trap_09c", 1.0, pos, lv, gv, 0.0001) -- создаем зону капли-выход-звук
-    pos, lv, gv = vector():set(107.754, 41.839, 403.362), 169416, 1506 -- координаты точки 
-    an_spawn("trap_09a", 1.0, pos, lv, gv, 0.0001) -- создаем зону капли-выход
-    pos, lv, gv = vector():set(71.506, 39.529, 473.772), 163188, 1502 -- координаты точки 
-    an_spawn("trap_06a", 1.0, pos, lv, gv, 0.0001) -- создаем зону "wall" трещина 1
-    pos, lv, gv = vector():set(60.701, 41.575, 475.116), 131192, 1498 -- координаты точки 
-    an_spawn("trap_06a", 1.0, pos, lv, gv, 0.0001) -- создаем зону "wall" трещина 2
-    pos, lv, gv = vector():set(-78.488, 38.932, 445.683), 153686, 1495 -- координаты точки 
-    an_spawn("trap_06", 1.5, pos, lv, gv, 0, 0001) -- создаем зону "wall" (рядом с золотой сферой)
-    pos, lv, gv = vector():set(-151.781, 17.729, 281.129), 143426, 1491 -- координаты точки 
-    an_spawn("trap_06b", 1.5, pos, lv, gv, 0, 0001) -- создаем зону "wall" (начало внизу)
-    pos, lv, gv = vector():set(130.095, 41.134, 428.663), 171869, 1506 -- координаты точки 
-    an_spawn("trap_06c", 1.5, pos, lv, gv, 0, 0001) -- создаем зону "wall" (teleport)
+    val_test.spawn_anomaly("trap_02c", vector():set(-324.914, 70.517, 149.640), "av_peshera", 0.0) -- создаем зону hair-eye3
+    val_test.spawn_anomaly("trap_02", vector():set(-324.588, 67.517, 235.384), "av_peshera", 0.0) -- создаем зону hair-eye2
+    val_test.spawn_anomaly("trap_02a", vector():set(-247.646, 69.517, 234.266), "av_peshera", 0.0) -- создаем зону hair-eye1
+    val_test.spawn_anomaly("trap_02b", vector():set(-248.211, 68.517, 150.245), "av_peshera", 0.0) -- создаем зону hair-eye0
+    val_test.spawn_anomaly("trap_03", vector():set(-291.821, 60.444, 219.572), "av_peshera", 0.0) -- создаем зону stars
+    val_test.spawn_anomaly("trap_04", vector():set(-308.987, 61.772, 200.646), "av_peshera", 0.0) -- создаем зону moln (справа
+    val_test.spawn_anomaly("trap_05", vector():set(-317.614, 42.473, 209.604), "av_peshera", 0.0) -- создаем зону moln_n (справа
+    val_test.spawn_anomaly("trap_04", vector():set(-263.626, 61.659, 200.132), "av_peshera", 0.0) -- создаем зону moln (слева
+    val_test.spawn_anomaly("trap_05", vector():set(-256.875, 42.580, 209.604), "av_peshera", 0.0) -- создаем зону moln_n (слева
+    val_test.spawn_anomaly("trap_05", vector():set(-254.849, 42.600, 190.825), "av_peshera", 0.0) -- создаем зону moln_n (сзади слева
+    val_test.spawn_anomaly("trap_05", vector():set(-317.103, 42.059, 190.290), "av_peshera", 0.0) -- создаем зону moln_n (сздади справа
+    val_test.spawn_anomaly("trap_07", vector():set(-246.742, 42.059, 200.508), "av_peshera", 0.0) -- создаем зону moln_n (сбоку слева
+    val_test.spawn_anomaly("trap_07", vector():set(-326.515, 42.059, 200.508), "av_peshera", 0.0) -- создаем зону moln_n (сбоку справа
+    val_test.spawn_anomaly("trap_08", vector():set(-264.536, 42.059, 200.508), "av_peshera", 0.0) -- создаем зону moln_n (inside слева
+    val_test.spawn_anomaly("trap_08", vector():set(-309.245, 42.059, 200.508), "av_peshera", 0.0) -- создаем зону moln_n (inside справа
+    val_test.spawn_anomaly("trap_11", vector():set(-374.588, 53.517, 270.249), "av_peshera", 1.0) -- создаем зону plenka_ice
+    val_test.spawn_anomaly("trap_11", vector():set(-192.375, 77.553, 107.148), "av_peshera", 1.0) -- создаем зону plenka_ice
+    val_test.spawn_anomaly("trap_11a", vector():set(-225.016, 95.721, 309.687), "av_peshera", 1.0) -- создаем зону plenka_ice
+    val_test.spawn_anomaly("trap_01a", vector():set(-398.966, 40.020, 223.409), "av_peshera", 1.5) -- создаем зону plenka_trap01a
+    val_test.spawn_anomaly("trap_01b", vector():set(-336.221, 39.486, 296.687), "av_peshera", 1.5) -- создаем зону plenka_trap01b
+    val_test.spawn_anomaly("trap_01b", vector():set(-257.191, 41.779, 296.564), "av_peshera", 1.5) -- создаем зону plenka_trap01b
+    val_test.spawn_anomaly("trap_01b", vector():set(-248.019, 24.323, 84.898), "av_peshera", 1.5) -- создаем зону plenka_trap01b
+    val_test.spawn_anomaly("trap_10", vector():set(-140.237, 26.708, 449.645), "av_peshera", 11.5) -- создаем зону sphere
+    val_test.spawn_anomaly("trap_09", vector():set(126.905, 40.492, 389.960), "av_peshera", 1.0) -- создаем зону капли-юг
+    val_test.spawn_anomaly("trap_09", vector():set(128.434, 40.647, 404.173), "av_peshera", 1.0) -- создаем зону капли-север
+    val_test.spawn_anomaly("trap_09a", vector():set(153.334, 44.895, 388.280), "av_peshera", 1.0) -- создаем зону капли-выход
+    val_test.spawn_anomaly("trap_09b", vector():set(146.263, 42.973, 389.894), "av_peshera", 1.0) -- создаем зону капли-выход-звук
+    val_test.spawn_anomaly("trap_09a", vector():set(137.967, 40.195, 395.639), "av_peshera", 1.0) -- создаем зону капли-выход
+    val_test.spawn_anomaly("trap_09a", vector():set(121.941, 40.949, 397.892), "av_peshera", 1.0) -- создаем зону капли-выход
+    val_test.spawn_anomaly("trap_09c", vector():set(114.875, 41.511, 399.484), "av_peshera", 1.0) -- создаем зону капли-выход-звук
+    val_test.spawn_anomaly("trap_09a", vector():set(107.754, 41.839, 403.362), "av_peshera", 1.0) -- создаем зону капли-выход
+    val_test.spawn_anomaly("trap_06a", vector():set(71.506, 39.529, 473.772), "av_peshera", 1.0) -- создаем зону "wall" трещина 1
+    val_test.spawn_anomaly("trap_06a", vector():set(60.701, 41.575, 475.116), "av_peshera", 1.0) -- создаем зону "wall" трещина 2
+    val_test.spawn_anomaly("trap_06", vector():set(-78.488, 38.932, 445.683), "av_peshera", 1.5) -- создаем зону "wall" (рядом с золотой сферой)
+    val_test.spawn_anomaly("trap_06b", vector():set(-151.781, 17.729, 281.129), "av_peshera", 1.5) -- создаем зону "wall" (начало внизу)
+    val_test.spawn_anomaly("trap_06c", vector():set(130.095, 41.134, 428.663), "av_peshera", 1.5) -- создаем зону "wall" (teleport)
 end
 
 function nastoyka_have(first_speaker, second_speaker)
@@ -989,12 +821,11 @@ function max_teleport(actor, obj, params)
         local tbl_zone_id = ogse.load_table("MaxZoneID")
         -- правильный выход
         if p == tbl_exit[switch][step] then
-            local pos, lv, gv = tbl_fuse[p][1], tbl_fuse[p][2], tbl_fuse[p][3]
             local zone = "zone_check_2"
             if p < 4 then
                 zone = "zone_check_1"
             end
-            local sobj = an_spawn(zone, 1.5, pos, lv, gv, 0, 0001) -- создаем зону-индикатор 
+            local sobj = val_test.spawn_anomaly(zone, tbl_fuse[p][1], "promzone", 1.5) -- создаем зону-индикатор 
             if sobj then
                 table.insert(tbl_zone_id, sobj.id) -- сохраняем ИД в таблице
                 ogse.save_table("MaxZoneID", tbl_zone_id)
@@ -1058,93 +889,3 @@ function max_transfer(first_speaker, second_speaker)
     dialogs.relocate_item_section(second_speaker, "treasure_item", "in", 1)
     dialogs.relocate_item_section(second_speaker, "wpn_usp", "in", 1)
 end
--- ----------------------------------- TOOLS ------------------------------------- 
--- ----------------------------------- Спавн аномалии ----------------------------
-function an_spawn(anom_name, plosh, position, level_vertex_id, game_vertex_id, powers_a, time_dangeros)
-    local con = get_console()
-    local obj = alife():create(anom_name, position, level_vertex_id, game_vertex_id)
-    local pac = net_packet()
-    obj:STATE_Write(pac)
-    local game_vertex_id = pac:r_u16()
-    local distance = pac:r_float()
-    local direction = pac:r_u32()
-    local level_vertex_id = pac:r_u32()
-    local object_flags = pac:r_s32()
-    local custom_data = pac:r_stringZ()
-    local story_id = pac:r_s32()
-    local spawn_story_id = pac:r_s32()
-    local shape_count = pac:r_u8()
-    for i = 1, shape_count do
-        local shape_type = pac:r_u8()
-        if shape_type == 0 then
-            local center = pac:r_vec3()
-            local plosh = pac:r_float()
-        else
-            local box = pac:r_matrix()
-        end
-    end
-    local restrikror_type = pac:r_u8()
-    local powers = pac:r_float()
-    local owner_id = pac:r_s32()
-    local on_off_mode_enabled_time = pac:r_u32()
-    local on_off_mode_disabled_time = pac:r_u32()
-    local on_off_mode_shift_time = pac:r_u32()
-    local offline_interactive_radius = pac:r_float()
-    local artefact_spawn_places_count = pac:r_u16()
-    local artefact_position_offset = pac:r_s32()
-    local last_spawn_time_present = pac:r_u8()
-    if pac:r_elapsed() ~= 0 then
-        --   abort("left=%d",pac:r_elapsed())
-    end
-    pac:w_begin(game_vertex_id)
-    pac:w_float(distance)
-    pac:w_u32(direction)
-    pac:w_u32(level_vertex_id)
-    pac:w_u32(object_flags)
-    pac:w_stringZ(custom_data)
-    pac:w_s32(story_id)
-    pac:w_s32(spawn_story_id)
-    pac:w_u8(1)
-    pac:w_u8(0)
-    local sphere_center = vector()
-    sphere_center:set(0, 0, 0)
-    pac:w_vec3(sphere_center)
-    pac:w_float(plosh)
-    pac:w_u8(restrikror_type)
-    if powers_a ~= nil then
-        powers = powers_a
-    end
-    pac:w_float(powers)
-    if time_dangeros == nil then
-        owner_id = bit_not(0)
-    else
-        owner_id = time_dangeros
-    end
-    pac:w_u32(owner_id)
-    pac:w_u32(on_off_mode_enabled_time)
-    pac:w_u32(on_off_mode_disabled_time)
-    pac:w_u32(on_off_mode_shift_time)
-    pac:w_float(offline_interactive_radius)
-    pac:w_u16(artefact_spawn_places_count)
-    pac:w_u32(artefact_position_offset)
-    pac:w_u8(last_spawn_time_present)
-    pac:r_seek(0)
-    obj:STATE_Read(pac, pac:w_tell())
-    return obj
-end
-
-function spawn_zharks()
-    -- bstr: нет сетки для аномалий и вылетает из-за blue_tree
-
-    -- pos, lv, gv = vector():set(-183.106, 1.047, 399.852), 12377, 247 -- координаты точки 
-    -- an_spawn("blue_tree", 0.0, pos, lv, gv, 0.0001) -- создаем зону bluetree
-    -- pos, lv, gv = vector():set(-191.694, 0.611, 399.632), 12377, 247 -- координаты точки 
-    -- an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
-    -- pos, lv, gv = vector():set(-174.468, 1.506, 399.645), 12377, 247 -- координаты точки 
-    -- an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
-    -- pos, lv, gv = vector():set(-183.369, 1.434, 391.089), 12377, 247 -- координаты точки 
-    -- an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
-    -- pos, lv, gv = vector():set(-183.465, 0.641, 408.311), 12377, 247 -- координаты точки 
-    -- an_spawn("zone_zharka_bt", 0.0, pos, lv, gv, 0.0001) -- создаем зону zharka_blue
-end
-

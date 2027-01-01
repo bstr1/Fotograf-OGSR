@@ -20,6 +20,25 @@ function del_restr(actor, obj, p)
     end
 end
 
+function spawn_anomaly(section, position, level_name, radius, motion)
+    if type(position) == "table" then
+        position = vector():set(unpack(position))
+    end
+    local lv, gv = get_lv_gv(level_name, position)
+    local sobj = ogse_anomaly.spawn_anomaly(section, position, lv, gv, {
+        shtype = 0,
+        radius = radius and radius or 2.5,
+        center = {0, 0, 0}
+    })
+    if not motion then return sobj end
+    local pk = get_netpk(sobj, 1)
+    ASSERT((pk and pk:isOk()), "can't read netpacket of %s", sobj:name())
+    local data = pk:get()
+    data.motion_name = motion
+    pk:set(data)
+    return sobj
+end
+
 -- ambient
 function create_ambroad_restr()
     local obj, custom
@@ -1165,7 +1184,7 @@ function create_ambswamp_restr()
     custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb81_restr.ltx"
     rewrite_restrictor(obj, custom, 30.0)
 end
--- bstr: why otdelnuy restr?
+
 function create_bucharik_restr()
     local obj = alife_create("space_restrictor", "swamp", vector():set(-310.025757, 11.176561, 71.691475))
     local custom = "[logic]\ncfg = scripts\\ambient\\swamp\\amb83_restr.ltx"

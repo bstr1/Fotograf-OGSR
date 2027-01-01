@@ -1,175 +1,52 @@
-
--- Anoms
-function get_story_id_not_replay()
-    local ST
-    ST = xr_logic.pstor_retrieve(db.actor, "ScriptAnomId", 0)
-    if type(ST) ~= "number" or ST == nil then
-        ST = 9000
-        xr_logic.pstor_store(db.actor, "ScriptAnomId", ST)
-    end
-    if type(ST) == "number" or ST ~= nil then
-        ST = ST + 1
-        xr_logic.pstor_store(db.actor, "ScriptAnomId", ST)
-    end
-    return tonumber(ST)
-end
-
-function create_anom(name_anom, posit_anom, lvid_anom, gvid_anom, radius_anom, power_anom)
-    local sobj = alife():create(name_anom, posit_anom, lvid_anom, gvid_anom)
-
-    -----------------------write---------------------- 
-    local packet = net_packet()
-    sobj:STATE_Write(packet)
-
-    -----------------------load----------------------- 
-    -- cse_alife_object 
-    local game_vertex_id = packet:r_u16()
-    local distance = packet:r_float()
-    local direct_control = packet:r_u32()
-    local level_vertex_id = packet:r_u32()
-    local object_flags = packet:r_u32()
-    local custom_data = packet:r_stringZ()
-    local story_id = packet:r_u32()
-    local spawn_story_id = packet:r_u32()
-
-    -- cse_shape 
-    local shape_count = packet:r_u8()
-    for i = 1, shape_count do
-        local shape_type = packet:r_u8()
-        if shape_type == 0 then
-            -- sphere 
-            local center = packet:r_vec3()
-            local radius = packet:r_float()
-        else
-            -- box 
-            local box = packet:r_matrix()
-        end
-    end
-
-    -- cse_alife_space_restrictor 
-    local restrictor_type = packet:r_u8()
-
-    -- cse_alife_custom_zone 
-    local max_power = packet:r_float()
-    local owner_id = packet:r_u32()
-    local enabled_time = packet:r_u32()
-    local disabled_time = packet:r_u32()
-    local start_time_shift = packet:r_u32()
-
-    -- cse_alife_anomalous_zone 
-    local offline_interactive_radius = packet:r_float()
-    local artefact_spawn_count = packet:r_u16()
-    local artefact_position_offset = packet:r_u32()
-
-    -- se_zone_anom 
-    local last_spawn_time_present = packet:r_u8()
-
-    if (string.find(name_anom, 'zone_zharka_static') ~= nil or string.find(name_anom, 'zone_witches_galantine') ~= nil or
-        string.find(name_anom, 'zone_mosquito_bald') ~= nil or string.find(name_anom, 'zone_mincer') ~= nil or
-        string.find(name_anom, 'zone_gravi_zone') ~= nil or string.find(name_anom, 'zone_buzz') ~= nil) and
-        packet:r_elapsed() ~= 0 then
-        abort("left=%d", left)
-    end
-
-    ---------------------------save-------------------- 
-    -- cse_alife_object 
-    packet:w_begin(game_vertex_id)
-    packet:w_float(distance)
-    packet:w_u32(direct_control)
-    packet:w_u32(level_vertex_id)
-    object_flags = bit_not(193)
-    packet:w_u32(object_flags)
-    packet:w_stringZ(custom_data)
-    packet:w_u32(get_story_id_not_replay())
-    packet:w_u32(get_story_id_not_replay())
-
-    -- cse_shape 
-    packet:w_u8(1) -- количество фигур 
-    packet:w_u8(0) -- тип фигуры: сфера 
-    packet:w_vec3(vector():set(0, 0, 0))
-    if radius_anom ~= nil then
-        packet:w_float(radius_anom)
-    else
-        packet:w_float(1.0)
-    end
-
-    -- cse_alife_space_restrictor 
-    packet:w_u8(restrictor_type)
-
-    -- cse_alife_custom_zone 
-    if power_anom ~= nil then
-        packet:w_float(power_anom)
-    else
-        packet:w_float(max_power)
-    end
-    packet:w_u32(owner_id)
-    packet:w_u32(enabled_time)
-    packet:w_u32(disabled_time)
-    packet:w_u32(start_time_shift)
-
-    -- cse_alife_anomalous_zone 
-    packet:w_float(offline_interactive_radius)
-    packet:w_u16(artefact_spawn_count)
-    packet:w_u32(artefact_position_offset)
-
-    -- se_zone_anom 
-    packet:w_u8(last_spawn_time_present)
-
-    ------------------------read------------------------ 
-    packet:r_seek(0)
-    sobj:STATE_Read(packet, packet:w_tell())
-end
-------------------
-
 function dark_anom_spawn()
-    create_anom('zone_mosquito_bald', vector():set(296.285, -4.289, -43.254), 1393925, 790, 4, 1)
-    create_anom('zone_mincer', vector():set(297.633, -2.397, -60.215), 1396416, 790, 4, 1)
-    create_anom('zone_gravi_zone', vector():set(327.936, -1.656, -66.437), 1451384, 790, 4, 1)
-    create_anom('zone_mosquito_bald', vector():set(333.689, -4.391, -53.296), 1463041, 790, 5, 1)
-    create_anom('zone_mincer', vector():set(343.273, -5.071, -45.638), 1480143, 790, 6, 1)
-    create_anom('zone_gravi_zone', vector():set(323.130, -6.794, -39.466), 1443924, 790, 4, 1)
-    create_anom('zone_mosquito_bald', vector():set(315.788, -6.642, -37.316), 1430051, 790, 3, 1)
-    create_anom('zone_mincer', vector():set(282.466, 3.872, -77.676), 1370027, 790, 4, 1)
-    create_anom('zone_gravi_zone', vector():set(290.226, 2.488, -78.296), 1383733, 790, 4, 1)
-    create_anom('zone_mosquito_bald', vector():set(296.091, 1.546, -77.203), 1393881, 790, 4, 1)
-    create_anom('zone_mincer', vector():set(302.022, 1.737, -78.815), 1404101, 790, 4, 1)
-    create_anom('zone_gravi_zone', vector():set(306.096, 2.858, -82.496), 1411877, 790, 4, 1)
-    create_anom('zone_mosquito_bald', vector():set(311.080, 4.809, -87.841), 1420881, 790, 4, 1)
-    create_anom('zone_mincer', vector():set(324.115, 5.673, -89.932), 1445070, 790, 4, 1)
-    create_anom('zone_gravi_zone', vector():set(334.084, 4.310, -86.412), 1462994, 790, 5, 1)
-    create_anom('zone_mosquito_bald', vector():set(342.089, 3.322, -82.753), 1478775, 790, 5, 1)
-    create_anom('zone_mincer', vector():set(348.424, 1.969, -76.294), 1490759, 790, 5, 1)
-    create_anom('zone_gravi_zone', vector():set(355.851, 1.147, -67.457), 1504180, 790, 5, 1)
-    create_anom('zone_mosquito_bald', vector():set(346.156, -3.114, -54.009), 1486797, 790, 5, 1)
-    create_anom('zone_mincer', vector():set(343.983, -6.358, -34.876), 1481482, 790, 5, 1)
-    create_anom('zone_gravi_zone', vector():set(342.984, -6.448, -17.503), 1480183, 790, 5, 1)
-    create_anom('zone_mosquito_bald', vector():set(350.527, -6.063, -21.751), 1494813, 790, 5, 1)
-    create_anom('zone_mincer', vector():set(336.549, -6.043, -11.428), 1468401, 790, 5, 1)
-    create_anom('zone_mosquito_bald', vector():set(305.057, -3.314, -11.282), 1410686, 790, 5, 1)
-    create_anom('zone_mincer', vector():set(299.584, -2.998, -15.014), 1400310, 790, 5, 1)
-    create_anom('zone_gravi_zone', vector():set(302.022, 1.737, -78.815), 1404101, 790, 5, 1)
-    create_anom('zone_mosquito_bald', vector():set(295.893, -3.923, -26.275), 1393948, 790, 5, 1)
-    create_anom('zone_mincer', vector():set(280.301, 1.520, -64.966), 1364929, 790, 5, 1)
-    create_anom('zone_gravi_zone', vector():set(287.198, -0.878, -60.661), 1377513, 790, 5, 1)
-    create_anom('zone_mosquito_bald', vector():set(302.022, 1.737, -78.815), 1404101, 790, 4, 1)
-    create_anom('zone_witches_galantine', vector():set(323.924, -3.572, -0.261), 1445197, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(324.164, -5.271, -8.276), 1445185, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(303.728, -5.463, -28.432), 1408058, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(313.214, -5.934, -43.270), 1424808, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(299.555, -4.213, -48.608), 1400262, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(324.164, -5.271, -8.276), 1445185, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(303.450, -2.960, -59.068), 1408016, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(300.787, -0.622, -69.845), 1402818, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(314.330, -1.621, -66.625), 142374, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(311.603, 2.218, -80.594), 1422170, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(328.533, 3.023, -82.859), 1452658, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(332.115, -0.617, -70.215), 1459152, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(341.933, 1.149, -75.071), 1477479, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(341.349, -2.775, -58.212), 1477503, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(350.521, 0.367, -67.960), 1494748, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(352.557, -2.514, -51.899), 1498760, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(360.977, 1.560, -64.379), 1514926, 790, 3, 1)
-    create_anom('zone_witches_galantine', vector():set(369.312, 0.996, -49.366), 1530876, 790, 3, 1)
+    val_test.spawn_anomaly("zone_mosquito_bald",     vector():set(296.285, -4.289, -43.254), "aver", 4)
+    val_test.spawn_anomaly("zone_mincer",            vector():set(297.633, -2.397, -60.215), "aver", 4)
+    val_test.spawn_anomaly("zone_gravi_zone",        vector():set(327.936, -1.656, -66.437), "aver", 4)
+    val_test.spawn_anomaly("zone_mosquito_bald",     vector():set(333.689, -4.391, -53.296), "aver", 5)
+    val_test.spawn_anomaly("zone_mincer",            vector():set(343.273, -5.071, -45.638), "aver", 6)
+    val_test.spawn_anomaly("zone_gravi_zone",        vector():set(323.130, -6.794, -39.466), "aver", 4)
+    val_test.spawn_anomaly("zone_mosquito_bald",     vector():set(315.788, -6.642, -37.316), "aver", 3)
+    val_test.spawn_anomaly("zone_mincer",            vector():set(282.466, 3.872, -77.676), "aver", 4)
+    val_test.spawn_anomaly("zone_gravi_zone",        vector():set(290.226, 2.488, -78.296), "aver", 4)
+    val_test.spawn_anomaly("zone_mosquito_bald",     vector():set(296.091, 1.546, -77.203), "aver", 4)
+    val_test.spawn_anomaly("zone_mincer",            vector():set(302.022, 1.737, -78.815), "aver", 4)
+    val_test.spawn_anomaly("zone_gravi_zone",        vector():set(306.096, 2.858, -82.496), "aver", 4)
+    val_test.spawn_anomaly("zone_mosquito_bald",     vector():set(311.080, 4.809, -87.841), "aver", 4)
+    val_test.spawn_anomaly("zone_mincer",            vector():set(324.115, 5.673, -89.932), "aver", 4)
+    val_test.spawn_anomaly("zone_gravi_zone",        vector():set(334.084, 4.310, -86.412), "aver", 5)
+    val_test.spawn_anomaly("zone_mosquito_bald",     vector():set(342.089, 3.322, -82.753), "aver", 5)
+    val_test.spawn_anomaly("zone_mincer",            vector():set(348.424, 1.969, -76.294), "aver", 5)
+    val_test.spawn_anomaly("zone_gravi_zone",        vector():set(355.851, 1.147, -67.457), "aver", 5)
+    val_test.spawn_anomaly("zone_mosquito_bald",     vector():set(346.156, -3.114, -54.009), "aver", 5)
+    val_test.spawn_anomaly("zone_mincer",            vector():set(343.983, -6.358, -34.876), "aver", 5)
+    val_test.spawn_anomaly("zone_gravi_zone",        vector():set(342.984, -6.448, -17.503), "aver", 5)
+    val_test.spawn_anomaly("zone_mosquito_bald",     vector():set(350.527, -6.063, -21.751), "aver", 5)
+    val_test.spawn_anomaly("zone_mincer",            vector():set(336.549, -6.043, -11.428), "aver", 5)
+    val_test.spawn_anomaly("zone_mosquito_bald",     vector():set(305.057, -3.314, -11.282), "aver", 5)
+    val_test.spawn_anomaly("zone_mincer",            vector():set(299.584, -2.998, -15.014), "aver", 5)
+    val_test.spawn_anomaly("zone_gravi_zone",        vector():set(302.022, 1.737, -78.815), "aver", 5)
+    val_test.spawn_anomaly("zone_mosquito_bald",     vector():set(295.893, -3.923, -26.275), "aver", 5)
+    val_test.spawn_anomaly("zone_mincer",            vector():set(280.301, 1.520, -64.966), "aver", 5)
+    val_test.spawn_anomaly("zone_gravi_zone",        vector():set(287.198, -0.878, -60.661), "aver", 5)
+    val_test.spawn_anomaly("zone_mosquito_bald",     vector():set(302.022, 1.737, -78.815), "aver", 4)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(323.924, -3.572, -0.261), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(324.164, -5.271, -8.276), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(303.728, -5.463, -28.432), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(313.214, -5.934, -43.270), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(299.555, -4.213, -48.608), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(324.164, -5.271, -8.276), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(303.450, -2.960, -59.068), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(300.787, -0.622, -69.845), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(314.330, -1.621, -66.625), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(311.603, 2.218, -80.594), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(328.533, 3.023, -82.859), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(332.115, -0.617, -70.215), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(341.933, 1.149, -75.071), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(341.349, -2.775, -58.212), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(350.521, 0.367, -67.960), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(352.557, -2.514, -51.899), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(360.977, 1.560, -64.379), "aver", 3)
+    val_test.spawn_anomaly("zone_witches_galantine", vector():set(369.312, 0.996, -49.366), "aver", 3)
 end
 
 function pro_info()
@@ -1658,6 +1535,29 @@ function spawn_bluetree()
     alife_create("bluetree", "l05_bar", vector():set(-183.106, 1.047, 399.852))
 end
 
+function spawn_zarskelet()
+    alife():create("skelet_3", vector():set(-191.694, 0.611, 399.632), 12377, 247)
+    alife():create("skelet_3", vector():set(-174.468, 1.506, 399.645), 12377, 247)
+    alife():create("skelet_3", vector():set(-183.369, 1.434, 391.089), 12377, 247)
+    alife():create("skelet_3", vector():set(-183.465, 0.641, 408.311), 12377, 247)
+    alife():create("skelet_foot", vector():set(-191.694, 0.611, 399.632), 12377, 247)
+    alife():create("skelet_foot", vector():set(-174.468, 1.506, 399.645), 12377, 247)
+    alife():create("skelet_foot", vector():set(-183.369, 1.434, 391.089), 12377, 247)
+    alife():create("skelet_foot", vector():set(-183.465, 0.641, 408.311), 12377, 247)
+    alife():create("dushelov2", vector():set(-191.694, 5.611, 399.632), 12377, 247)
+    alife():create("dushelov2", vector():set(-174.468, 6.506, 399.645), 12377, 247)
+    alife():create("dushelov2", vector():set(-183.369, 6.434, 391.089), 12377, 247)
+    alife():create("dushelov2", vector():set(-183.465, 5.641, 408.311), 12377, 247)
+end
+
+function spawn_zharks()
+    val_test.spawn_anomaly("blue_tree", vector():set(-183.106, 1.047, 399.852), "l05_bar", 0.0) -- создаем зону bluetree
+    val_test.spawn_anomaly("zone_zharka_bt", vector():set(-191.694, 0.611, 399.632), "l05_bar", 1) -- создаем зону zharka_blue
+    val_test.spawn_anomaly("zone_zharka_bt", vector():set(-174.468, 1.506, 399.645), "l05_bar", 1) -- создаем зону zharka_blue
+    val_test.spawn_anomaly("zone_zharka_bt", vector():set(-183.369, 1.434, 391.089), "l05_bar", 1) -- создаем зону zharka_blue
+    val_test.spawn_anomaly("zone_zharka_bt", vector():set(-183.465, 0.641, 408.311), "l05_bar", 1) -- создаем зону zharka_blue
+end
+
 function palatka_spawn()
     alife_create("palatka_red", "deadcity", vector():set(155.772, -9.367, -197.107))
 end
@@ -1725,35 +1625,36 @@ function kont_vhod_spawn()
 end
 
 function prokol_restr_spawn()
-    local obj = alife_create("space_restrictor", "predbannik", vector():set(-227.671, 16.879, 239.396))
-    local custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_restr.ltx"
+    local obj, custom
+
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-227.671, 16.879, 239.396))
+    custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_restr.ltx"
     val_test.rewrite_restrictor(obj, custom, 10)
 
-    local obj = alife_create("space_restrictor", "predbannik", vector():set(-227.671, 16.879, 239.396))
-    local custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_restr1.ltx"
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-227.671, 16.879, 239.396))
+    custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_restr1.ltx"
     val_test.rewrite_restrictor(obj, custom, 9)
 
-    local obj = alife_create("space_restrictor", "predbannik", vector():set(-266.249, 10.406, 240.908))
-    local custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_middle_restr.ltx"
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-266.249, 10.406, 240.908))
+    custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_middle_restr.ltx"
     val_test.rewrite_restrictor(obj, custom, 16)
 
-    local obj = alife_create("space_restrictor", "predbannik", vector():set(-266.249, 10.406, 240.908))
-    local custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_middle_restr1.ltx"
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-266.249, 10.406, 240.908))
+    custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_middle_restr1.ltx"
     val_test.rewrite_restrictor(obj, custom, 16)
 
-    local obj = alife_create("space_restrictor", "predbannik", vector():set(-272.273, 10.641, 221.939))
-    local custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_prison_restr.ltx"
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-272.273, 10.641, 221.939))
+    custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_prison_restr.ltx"
     val_test.rewrite_restrictor(obj, custom, 6)
 
-    local obj = alife_create("space_restrictor", "predbannik", vector():set(-272.273, 10.641, 221.939))
-    local custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_prison_restr1.ltx"
+    obj = alife_create("space_restrictor", "predbannik", vector():set(-272.273, 10.641, 221.939))
+    custom = "[logic]\ncfg = scripts\\new\\restr\\prokol_prison_restr1.ltx"
     val_test.rewrite_restrictor(obj, custom, 6)
 
-    -- bstr: эти аномалии вызывают вылет
-    -- create_anom('zone_shkura_1', vector():set(-272.408, 10.627, 221.602), 520114, 672, 0.2, 0.0001)
-    -- create_anom('zone_shkura', vector():set(-263.923, 16.045, 236.134), 533304, 679, 0.0, 0.0001)
-    -- create_anom('zone_shkura', vector():set(-279.612, 13.201, 237.544), 509537, 672, 0.0, 0.0001)
-    -- create_anom('zone_shkura', vector():set(-250.341, 16.233, 236.939), 554401, 679, 0.0, 0.0001)
+    val_test.spawn_anomaly("zone_shkura_1", vector():set(-272.408, 10.627, 221.602), "predbannik", 0.2)
+    val_test.spawn_anomaly("zone_shkura", vector():set(-263.923, 16.045, 236.134), "predbannik", 0.0)
+    val_test.spawn_anomaly("zone_shkura", vector():set(-279.612, 13.201, 237.544), "predbannik", 0.0)
+    val_test.spawn_anomaly("zone_shkura", vector():set(-250.341, 16.233, 236.939), "predbannik", 0.0)
 end
 
 function vkarmane_20()
