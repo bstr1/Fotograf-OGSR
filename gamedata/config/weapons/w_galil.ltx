@@ -44,13 +44,14 @@ inv_grid_y                            = 10
 
 fire_dispersion_base                  = 0.19
 control_inertion_factor               = 1.0f
-cam_relax_speed                       = 5
+cam_relax_speed                       = 4.0
 cam_relax_speed_ai                    = 360
-cam_dispersion                        = 0.6
-cam_dispersion_inc                    = 0.4
-cam_max_angle                         = 50.0
-cam_max_angle_horz                    = 50.0
-cam_step_angle_horz                   = 1.5
+cam_dispersion                        = 0.2
+cam_dispersion_inc                    = 0.25
+cam_dispertion_frac                    = 0.75
+cam_max_angle                         = 20
+cam_max_angle_horz                    = 10
+cam_step_angle_horz                   = 0.25
 fire_dispersion_condition_factor      = 10
 misfire_probability                   = 0.005
 condition_shot_dec                    = 0.0003
@@ -210,9 +211,9 @@ scope_x                               = 76
 scope_y                               = -19
 
 [wpn_galil_acog_hud]:wpn_galil_hud
-aim_hud_offset_pos                    = -0.066300,-0.018400,-0.038700
+aim_hud_offset_pos                    = -0.0683,-0.000400002,-0.0387
 aim_hud_offset_rot                    = 0,0,0
-aim_hud_offset_pos_16x9               = -0.066300,-0.018400,-0.038700
+aim_hud_offset_pos_16x9               = -0.0683,-0.000400002,-0.0387
 aim_hud_offset_rot_16x9               = 0,0,0
 
 anm_shots_when_aim_last               = galil_shoot_scope, idle_empty
@@ -270,9 +271,9 @@ scope_x                               = 76
 scope_y                               = -19
 
 [wpn_galil_specter_hud]:wpn_galil_hud
-aim_hud_offset_pos                    = -0.066300,-0.021500,-0.008800
+aim_hud_offset_pos                    = -0.0683,-0.00350001,-0.0088
 aim_hud_offset_rot                    = 0,0,0
-aim_hud_offset_pos_16x9               = -0.066300,-0.021500,-0.008800
+aim_hud_offset_pos_16x9               = -0.0683,-0.00350001,-0.0088
 aim_hud_offset_rot_16x9               = 0,0,0
 
 anm_shots_when_aim_last               = galil_shoot_scope, idle_empty
@@ -303,13 +304,14 @@ inv_grid_y                            = 18
 
 fire_dispersion_base                  = 0.25
 control_inertion_factor               = 1.0f
-cam_relax_speed                       = 10
+cam_relax_speed                       = 4.5
 cam_relax_speed_ai                    = 360
-cam_dispersion                        = 0.9
+cam_dispersion                        = 0.5
 cam_dispersion_inc                    = 0.6
-cam_max_angle                         = 50.0
-cam_max_angle_horz                    = 50.0
-cam_step_angle_horz                   = 2.4
+cam_dispertion_frac                    = 0.65
+cam_max_angle                         = 20
+cam_max_angle_horz                    = 10
+cam_step_angle_horz                   = 1.75
 
 PDM_disp_base                         = 1.25
 PDM_disp_vel_factor                   = 2.0
@@ -378,9 +380,9 @@ scope_x                               = 76
 scope_y                               = -19
 
 [wpn_galil31_acog_hud]:wpn_galil31_hud
-aim_hud_offset_pos                    = -0.066300,-0.018400,-0.038700
+aim_hud_offset_pos                    = -0.0683,-0.000400002,-0.0387
 aim_hud_offset_rot                    = 0,0,0
-aim_hud_offset_pos_16x9               = -0.066300,-0.018400,-0.038700
+aim_hud_offset_pos_16x9               = -0.0683,-0.000400002,-0.0387
 aim_hud_offset_rot_16x9               = 0,0,0
 
 item_visual                           = dynamics\weapons\wpn_galil\wpn_galil31_acog_hud.ogf
@@ -435,9 +437,9 @@ scope_x                               = 76
 scope_y                               = -19
 
 [wpn_galil31_specter_hud]:wpn_galil31_hud
-aim_hud_offset_pos                    = -0.066300,-0.021500,-0.008800
+aim_hud_offset_pos                    = -0.0683,-0.00350001,-0.0088
 aim_hud_offset_rot                    = 0,0,0
-aim_hud_offset_pos_16x9               = -0.066300,-0.021500,-0.008800
+aim_hud_offset_pos_16x9               = -0.0683,-0.00350001,-0.0088
 aim_hud_offset_rot_16x9               = 0,0,0
 
 item_visual                           = dynamics\weapons\wpn_galil\wpn_galil31_specter_hud.ogf

@@ -47,6 +47,7 @@ cam_relax_speed                       = 4
 cam_relax_speed_ai                    = 360
 cam_dispersion                        = 0.38
 cam_dispersion_inc                    = 0.45
+cam_dispertion_frac                    = 0.50
 cam_max_angle                         = 30
 cam_max_angle_horz                    = 10
 cam_step_angle_horz                   = 0.6
@@ -187,15 +188,16 @@ visual                                = dynamics\weapons\wpn_vpo101\wpn_vpo101.o
 
 scope_name                            = pso
 scope_respawn                         = wpn_vpo101
+3d_reticle_size                        = 5.6
 
 scope_x                               = 55
 scope_y                               = 11
 
 [wpn_vpo101_pso_hud]:wpn_vpo101_hud
-aim_hud_offset_pos                    = -0.078000,0.034000,-0.09
-aim_hud_offset_rot                    = 0.000000,0.000000,0.000000
-aim_hud_offset_pos_16x9               = -0.078000,0.034000,-0.09
-aim_hud_offset_rot_16x9               = 0.000000,0.000000,0.000000
+aim_hud_offset_pos = -0.0565,0.0045,-0.0315
+aim_hud_offset_rot = 0.000500001,-0.0035,0
+aim_hud_offset_pos_16x9 = -0.0565,0.0045,-0.0315
+aim_hud_offset_rot_16x9 = 0.000500001,-0.0035,0
 
 anm_shoot_aim                         = vpo_shoot_scope, shoot
 
@@ -264,15 +266,16 @@ visual                                = dynamics\weapons\wpn_vpo101\wpn_vpo101_1
 
 scope_name                            = 1p78
 scope_respawn                         = wpn_vpo101
+3d_reticle_size                        = 5
 
 scope_x                               = 74
 scope_y                               = 6
 
 [wpn_vpo101_1p78_hud]:wpn_vpo101_hud
-aim_hud_offset_pos                    = -0.0705001,-0.0055,-0.0720001
-aim_hud_offset_rot                    = 0.0015,-0.0025,0
-aim_hud_offset_pos_16x9               = -0.0705001,-0.0055,-0.0720001
-aim_hud_offset_rot_16x9               = 0.0015,-0.0025,0
+aim_hud_offset_pos = -0.0705001,-0.0055,-0.0720001
+aim_hud_offset_rot = 0.0015,-0.0025,0
+aim_hud_offset_pos_16x9 = -0.0705001,-0.0055,-0.0720001
+aim_hud_offset_rot_16x9 = 0.0015,-0.0025,0
 
 anm_shoot_aim                         = vpo_shoot_scope, shoot
 

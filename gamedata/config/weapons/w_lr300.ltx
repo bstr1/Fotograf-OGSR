@@ -51,6 +51,7 @@ cam_relax_speed                       = 4.0
 cam_relax_speed_ai                    = 360
 cam_dispersion                        = 0.2
 cam_dispersion_inc                    = 0.25
+cam_dispertion_frac                    = 0.75
 cam_max_angle                         = 20
 cam_max_angle_horz                    = 10
 cam_step_angle_horz                   = 0.25
@@ -315,10 +316,10 @@ scope_x                               = 64
 scope_y                               = -6
 
 [wpn_lr300_acog_hud]:wpn_lr300_hud
-aim_hud_offset_pos                    = -0.070500,-0.001300,-0.032500
-aim_hud_offset_rot                    = 0,0,0
-aim_hud_offset_pos_16x9               = -0.070500,-0.001300,-0.032500
-aim_hud_offset_rot_16x9               = 0,0,0
+aim_hud_offset_pos                    = -0.0708,0.0135,-0.0676
+aim_hud_offset_rot                    = 0.003,-0.0025,0
+aim_hud_offset_pos_16x9               = -0.0708,0.0135,-0.0676
+aim_hud_offset_rot_16x9               = 0.003,-0.0025,0
 
 anm_shots_w_gl_when_aim               = m4_gloff_aim_shoot_scope, shoot
 anm_shots_when_aim_last               = m4_aim_shoot_scope, idle_empty
@@ -372,6 +373,7 @@ visual                                = dynamics\weapons\wpn_lr300\wpn_lr300_spe
 
 scope_name                            = specter
 scope_respawn                         = wpn_lr300
+3d_reticle_size                        = 5.3
 
 scope_x                               = 64
 scope_y                               = -6

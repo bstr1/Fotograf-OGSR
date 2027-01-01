@@ -27,13 +27,14 @@ inv_grid_x                            = 26
 inv_grid_y                            = 17
 
 fire_dispersion_base                  = 0.26
-cam_relax_speed                       = 5
+cam_relax_speed                       = 4.5
 cam_relax_speed_ai                    = 120.75
-cam_dispersion                        = 1.1
-cam_dispersion_inc                    = 0.45
-cam_max_angle                         = 70.0
-cam_max_angle_horz                    = 50.0
-cam_step_angle_horz                   = 1.7
+cam_dispersion                        = 0.3
+cam_dispersion_inc                    = 0.12
+cam_dispertion_frac                    = 0.4
+cam_max_angle                         = 30
+cam_max_angle_horz                    = 10
+cam_step_angle_horz                   = 0.5
 
 PDM_disp_base                         = 1.1
 PDM_disp_vel_factor                   = 1.9
@@ -152,8 +153,10 @@ scope_x                               = 76
 scope_y                               = -18
 
 [wpn_ump45_acog_hud]:wpn_ump45_hud
-aim_hud_offset_pos                    = -0.0748,0.009,-0.153
-aim_hud_offset_pos_16x9               = -0.0748,0.009,-0.153
+aim_hud_offset_pos                    = -0.0747,0.0098,-0.1052
+aim_hud_offset_pos_16x9               = -0.0747,0.0098,-0.1052
+aim_hud_offset_rot                     = 0.0065,-0.0015,0
+aim_hud_offset_rot_16x9                = 0.0065,-0.0015,0
 
 anm_shots_when_aim_last               = ump45_shoot_scope, idle_empty
 anm_shoot_aim                         = ump45_shoot_scope, shoot
@@ -201,13 +204,16 @@ visual                                = dynamics\weapons\wpn_mp5\wpn_mp5_nimble_
 
 scope_name                            = specter
 scope_respawn                         = wpn_ump45
+3d_reticle_size                        = 4.3
 
 scope_x                               = 76
 scope_y                               = -18
 
 [wpn_ump45_specter_hud]:wpn_ump45_hud
-aim_hud_offset_pos                    = -0.0746,0.0056,-0.132
-aim_hud_offset_pos_16x9               = -0.0746,0.0056,-0.132
+aim_hud_offset_pos                    = -0.0745001,0.0065,-0.103
+aim_hud_offset_pos_16x9               = -0.0745001,0.0065,-0.103
+aim_hud_offset_rot                     = 0.0065,-0.0015,0
+aim_hud_offset_rot_16x9                = 0.0065,-0.0015,0
 
 anm_shots_when_aim_last               = ump45_shoot_scope, idle_empty
 anm_shoot_aim                         = ump45_shoot_scope, shoot

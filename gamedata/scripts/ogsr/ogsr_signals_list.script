@@ -28,4 +28,5 @@ addons = {
 	"tunnel",
 	"ui_inv_descr",
 	"infection",
+	"ogsr_3dss",
 }

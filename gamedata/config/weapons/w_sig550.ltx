@@ -48,6 +48,7 @@ cam_relax_speed                       = 5.5
 cam_relax_speed_ai                    = 360
 cam_dispersion                        = 0.15
 cam_dispersion_inc                    = 0.15
+cam_dispertion_frac                    = 0.7
 cam_max_angle                         = 8.2
 cam_max_angle_horz                    = 6.0
 cam_step_angle_horz                   = 0.5
@@ -226,10 +227,10 @@ scope_x                               = 94
 scope_y                               = -8
 
 [wpn_sig550_acog_hud]:wpn_sig550_hud
-aim_hud_offset_pos                    = -0.070500,0.007600,-0.072201
-aim_hud_offset_rot                    = -0.005,0,0
-aim_hud_offset_pos_16x9               = -0.070500,0.007600,-0.072201
-aim_hud_offset_rot_16x9               = -0.005,0,0
+aim_hud_offset_pos                    = -0.0705,0.0173,-0.1186
+aim_hud_offset_rot                    = 0.0055,-0.004,0
+aim_hud_offset_pos_16x9               = -0.0705,0.0173,-0.1186
+aim_hud_offset_rot_16x9               = 0.0055,-0.004,0
 
 anm_shots_when_aim_last               = sig550_shoot_scope, idle_empty
 anm_shoot_aim                         = sig550_shoot_scope, shoot
@@ -317,8 +318,9 @@ inv_grid_y                            = 20
 
 fire_dispersion_base                  = 0.08
 control_inertion_factor               = 1.0f
-cam_dispersion                        = 0.4
-cam_dispersion_inc                    = 0.2
+cam_dispersion                        = 0.15
+cam_dispersion_inc                    = 0.15
+cam_dispertion_frac                    = 0.7
 fire_dispersion_condition_factor      = 2.5
 condition_shot_dec                    = 0.0004
 
@@ -343,14 +345,17 @@ silencer_status                       = 0
 scope_zoom_factor                     = 10
 scope_inertion_factor                 = 3
 scope_texture                         = wpn\wpn_crosshair_pso1
+3dss_enabled                          = true
+3dss_gen_zoom_enable                  = true
+3d_reticle_size                       = 6.3
 
 snd_shoot                             = weapons\sig550\sig550_shot_sil
 snd_shoot1                            = weapons\sig550\sig550_shot_sil
 
 [wpn_sig550_sniper_hud]:wpn_sig550_hud
-aim_hud_offset_pos                    = -0.0698,0.0132,0.0159
+aim_hud_offset_pos                    = -0.0728,0.0017,0.0159
 aim_hud_offset_rot                    = 0.0,0.0,0.0
-aim_hud_offset_pos_16x9               = -0.0698,0.0132,0.0159
+aim_hud_offset_pos_16x9               = -0.0728,0.0017,0.0159
 aim_hud_offset_rot_16x9               = 0.0,0.0,0.0
 
 anm_shots_when_aim_last               = sig550_shoot_scope, idle_empty
@@ -383,8 +388,9 @@ inv_grid_y                            = 31
 
 fire_dispersion_base                  = 0.21
 control_inertion_factor               = 1.0f
-cam_dispersion                        = 0.5
-cam_dispersion_inc                    = 0.3
+cam_dispersion                        = 0.15
+cam_dispersion_inc                    = 0.15
+cam_dispertion_frac                    = 0.7
 condition_shot_dec                    = 0.00008
 
 PDM_disp_base                         = 0.9

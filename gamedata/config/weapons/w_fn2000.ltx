@@ -47,13 +47,14 @@ inv_grid_y                            = 12
 
 fire_dispersion_base                  = 0.165
 control_inertion_factor               = 1.0f
-cam_relax_speed                       = 5
+cam_relax_speed                       = 4.0
 cam_relax_speed_ai                    = 360
-cam_dispersion                        = 0.65
-cam_dispersion_inc                    = 0.3
-cam_max_angle                         = 50.0
-cam_max_angle_horz                    = 50.0
-cam_step_angle_horz                   = 1.5
+cam_dispersion                        = 0.15
+cam_dispersion_inc                    = 0.15
+cam_dispertion_frac                   = 0.4
+cam_max_angle                         = 30
+cam_max_angle_horz                    = 10
+cam_step_angle_horz                   = 0.3
 fire_dispersion_condition_factor      = 10
 misfire_probability                   = 0.0035
 condition_shot_dec                    = 0.0002
@@ -94,6 +95,9 @@ grenade_launcher_status               = 2
 scope_zoom_factor                     = 37.5
 scope_inertion_factor                 = 1.4
 scope_texture                         = wpn\wpn_crosshair_fn2000
+3dss_enabled                          = true
+3dss_gen_zoom_enable                  = true
+3d_reticle_size                       = 4.9
 silencer_name                         = sil_nato
 grenade_launcher_name                 = wpn_addon_grenade_launcher_gl1
 
@@ -134,8 +138,8 @@ silencer_light_var_color              = 0.05
 silencer_light_var_range              = 0.5
 
 [wpn_fn2000_hud]:hud_base
-aim_hud_offset_pos                    = -0.067000,0.024500,-0.09
-aim_hud_offset_pos_16x9               = -0.067000,0.024500,-0.09
+aim_hud_offset_pos                    = -0.068,0.0155,-0.09
+aim_hud_offset_pos_16x9               = -0.068,0.0155,-0.09
 
 anm_show                              = fn2000_draw, draw
 anm_show_g                            = fn2000_g_draw, draw_g
@@ -303,13 +307,16 @@ visual                                = dynamics\weapons\wpn_fn2000\wpn_fn2000_n
 
 scope_name                            = acog
 scope_respawn                         = wpn_fn2000_nimble
+3d_reticle_size                       = 5.1
 
 scope_x                               = 102
 scope_y                               = -28
 
 [wpn_fn2000_nimble_acog_hud]:wpn_fn2000_nimble_hud
-aim_hud_offset_pos                    = -0.06715,0.009,-0.142299
-aim_hud_offset_pos_16x9               = -0.06715,0.009,-0.142299
+aim_hud_offset_pos                    = -0.0669,0.0101,-0.1346
+aim_hud_offset_pos_16x9               = -0.0669,0.0101,-0.1346
+aim_hud_offset_rot                     = 0.003,-0.0015,0
+aim_hud_offset_rot_16x9                = 0.003,-0.0015,0
 
 anm_shots_w_gl_when_aim               = fn2000_wgl_shoot_scope, shoot
 anm_shoot_aim                         = fn2000_shoot_scope, shoot
@@ -357,13 +364,16 @@ visual                                = dynamics\weapons\wpn_fn2000\wpn_fn2000_n
 
 scope_name                            = specter
 scope_respawn                         = wpn_fn2000_nimble
+3d_reticle_size                       = 4.9
 
 scope_x                               = 102
 scope_y                               = -28
 
 [wpn_fn2000_nimble_specter_hud]:wpn_fn2000_nimble_hud
-aim_hud_offset_pos                    = -0.06715,0.0059,-0.117099
-aim_hud_offset_pos_16x9               = -0.06715,0.0059,-0.117099
+aim_hud_offset_pos                    = -0.0668,0.007,-0.139
+aim_hud_offset_pos_16x9               = -0.0668,0.007,-0.139
+aim_hud_offset_rot                     = 0.003,-0.0015,0
+aim_hud_offset_rot_16x9                = 0.003,-0.0015,0
 
 anm_shots_w_gl_when_aim               = fn2000_wgl_shoot_scope, shoot
 anm_shoot_aim                         = fn2000_shoot_scope, shoot

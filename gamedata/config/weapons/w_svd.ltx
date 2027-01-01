@@ -48,6 +48,7 @@ cam_relax_speed                       = 5
 cam_relax_speed_ai                    = 360
 cam_dispersion                        = 0.95
 cam_dispersion_inc                    = 0.95
+cam_dispertion_frac                    = 1.0
 cam_max_angle                         = 30
 cam_max_angle_horz                    = 10
 cam_step_angle_horz                   = 0.3
@@ -255,15 +256,16 @@ visual                                = dynamics\weapons\wpn_svd\wpn_svd_1p78.og
 
 scope_name                            = 1p78
 scope_respawn                         = wpn_svd
+3d_reticle_size                        = 5
 
 scope_x                               = 64
 scope_y                               = 2
 
 [wpn_svd_1p78_hud]:wpn_svd_hud
-aim_hud_offset_pos                    = -0.0725001,0.0035,-0.0860001
-aim_hud_offset_rot                    = 0.002,-0.0015,0
-aim_hud_offset_pos_16x9               = -0.0725001,0.0035,-0.0860001
-aim_hud_offset_rot_16x9               = 0.002,-0.0015,0
+aim_hud_offset_pos = -0.0725001,0.0035,-0.0860001
+aim_hud_offset_rot = 0.002,-0.0015,0
+aim_hud_offset_pos_16x9 = -0.0725001,0.0035,-0.0860001
+aim_hud_offset_rot_16x9 = 0.002,-0.0015,0
 
 anm_shots_when_aim_last               = svd_shoot_scope, last_shoot
 anm_shoot_aim                         = svd_shoot_scope, shoot
@@ -278,15 +280,16 @@ hud                                   = wpn_svd_pso_hud
 
 scope_name                            = pso
 scope_respawn                         = wpn_svd
+3d_reticle_size                        = 6
 
 scope_x                               = 47
 scope_y                               = 7
 
 [wpn_svd_pso_hud]:wpn_svd_hud
-aim_hud_offset_pos                    = -0.074000,0.032000,-0.09
-aim_hud_offset_rot                    = 0.000000,0.000000,0.000000
-aim_hud_offset_pos_16x9               = -0.074000,0.032000,-0.09
-aim_hud_offset_rot_16x9               = 0.000000,0.000000,0.000000
+aim_hud_offset_pos = -0.0605,0.0125,-0.053
+aim_hud_offset_rot = 0,-0.003,0
+aim_hud_offset_pos_16x9 = -0.0605,0.0125,-0.053
+aim_hud_offset_rot_16x9 = 0,-0.003,0
 
 anm_shots_when_aim_last               = svd_shoot_scope, last_shoot
 anm_shoot_aim                         = svd_shoot_scope, shoot
@@ -309,13 +312,14 @@ inv_grid_y                            = 0
 
 fire_dispersion_base                  = 0.07
 control_inertion_factor               = 1.0f
-cam_relax_speed                       = 21
+cam_relax_speed                       = 5
 cam_relax_speed_ai                    = 360
-cam_dispersion                        = 2.1
-cam_dispersion_inc                    = 1.7
-cam_max_angle                         = 50.0
-cam_max_angle_horz                    = 50.0
-cam_step_angle_horz                   = 2.4
+cam_dispersion                        = 0.95
+cam_dispersion_inc                    = 0.95
+cam_dispertion_frac                    = 1.0
+cam_max_angle                         = 30
+cam_max_angle_horz                    = 10
+cam_step_angle_horz                   = 0.3
 
 PDM_disp_base                         = 0.8
 PDM_disp_vel_factor                   = 5.0
@@ -424,8 +428,10 @@ scope_x                               = 79
 scope_y                               = -7
 
 [wpn_svd_nimble_acog_hud]:wpn_svd_nimble_hud
-aim_hud_offset_pos                    = -0.07605,0.0252,-0.069
-aim_hud_offset_pos_16x9               = -0.07605,0.0252,-0.069
+aim_hud_offset_pos                    = -0.07655,-0.000799986,-0.069
+aim_hud_offset_pos_16x9               = -0.07655,-0.000799986,-0.069
+aim_hud_offset_rot                    = -0.0005,0.00125,0
+aim_hud_offset_rot_16x9               = -0.0005,0.00125,0
 
 anm_shots_when_aim_last               = svds_shoot_scope, last_shoot
 anm_shoot_aim                         = svds_shoot_scope, shoot
@@ -482,9 +488,9 @@ scope_x                               = 79
 scope_y                               = -7
 
 [wpn_svd_nimble_specter_hud]:wpn_svd_nimble_hud
-aim_hud_offset_pos                    = -0.0757,0.0222,-0.0485
+aim_hud_offset_pos                    = -0.0757,-0.00429999,-0.0485
 aim_hud_offset_rot                    = 0,0,0
-aim_hud_offset_pos_16x9               = -0.0757,0.0222,-0.0485
+aim_hud_offset_pos_16x9               = -0.0757,-0.00429999,-0.0485
 aim_hud_offset_rot_16x9               = 0,0,0
 
 anm_shots_when_aim_last               = svds_shoot_scope, last_shoot

@@ -53,6 +53,7 @@ cam_relax_speed                         = 4
 cam_relax_speed_ai                      = 360
 cam_dispersion                          = 0.22
 cam_dispersion_inc                      = 0.22
+cam_dispertion_frac                      = 0.9
 cam_max_angle                           = 30
 cam_max_angle_horz                      = 10
 cam_step_angle_horz                     = 0.8
@@ -239,9 +240,9 @@ snd_reload                              = weapons\groza\groza762_reload
 snd_reload_empty                        = weapons\groza\groza762_reload_empty
 
 [wpn_groza_po4x34_hud]:wpn_groza_hud
-aim_hud_offset_pos                      = -0.0610001,0.0435,0
+aim_hud_offset_pos                      = -0.0715001,-0.013,0
 aim_hud_offset_rot                      = 0.000000,0.000000,0.000000
-aim_hud_offset_pos_16x9                 = -0.0610001,0.0435,0
+aim_hud_offset_pos_16x9                 = -0.0715001,-0.013,0
 aim_hud_offset_rot_16x9                 = 0.000000,0.000000,0.000000
 gl_hud_offset_pos_16x9 					= -0.0605001,0.044,0
 gl_hud_offset_rot_16x9	 				= 0,0,0
@@ -291,6 +292,7 @@ cam_relax_speed                         = 5
 cam_relax_speed_ai                      = 360
 cam_dispersion                          = 0.5
 cam_dispersion_inc                      = 0.3
+cam_dispertion_frac                      = 0.9
 cam_max_angle                           = 50.0
 cam_max_angle_horz                      = 50.0
 cam_step_angle_horz                     = 1.5
@@ -341,9 +343,9 @@ scope_x                                 = 82
 scope_y                                 = -17
 
 [wpn_groza_nimble_po4x34_hud]:wpn_groza_nimble_hud
-aim_hud_offset_pos                      = -0.061,0.044,0
+aim_hud_offset_pos                      = -0.0715,-0.0125,0
 aim_hud_offset_rot                      = 0.000000,0.000000,0.000000
-aim_hud_offset_pos_16x9                 = -0.061,0.044,0
+aim_hud_offset_pos_16x9                 = -0.0715,-0.0125,0
 aim_hud_offset_rot_16x9                 = 0.000000,0.000000,0.000000
 
 anm_show_g                              = groza_gl_draw, gl_idle_scope
@@ -398,8 +400,10 @@ scope_x                               = 83
 scope_y                               = -13
 
 [wpn_groza_nimble_acog_hud]:wpn_groza_nimble_hud
-aim_hud_offset_pos                    = -0.0703,0.0119,-0.183701
-aim_hud_offset_pos_16x9               = -0.0703,0.0119,-0.183701
+aim_hud_offset_pos                    = -0.0700,0.0127,-0.1091
+aim_hud_offset_pos_16x9               = -0.0700,0.0127,-0.1091
+aim_hud_offset_rot                     = 0.0035,-0.0045,0
+aim_hud_offset_rot_16x9                = 0.0035,-0.0045,0
 
 anm_shots_w_gl_when_aim               = groza_shoot_scope_w_gl, shoot
 anm_shoot_aim                         = groza_unik_shoot_scope, shoot
@@ -447,13 +451,16 @@ visual                                = dynamics\weapons\wpn_groza\wpn_groza_nim
 
 scope_name                            = specter
 scope_respawn                         = wpn_groza_nimble
+3d_reticle_size                        = 4.8
 
 scope_x                               = 83
 scope_y                               = -13
 
 [wpn_groza_nimble_specter_hud]:wpn_groza_nimble_hud
-aim_hud_offset_pos                    = -0.0701,0.0089,-0.163101
-aim_hud_offset_pos_16x9               = -0.0701,0.0089,-0.163101
+aim_hud_offset_pos                    = -0.0698,0.0097,-0.1115
+aim_hud_offset_pos_16x9               = -0.0698,0.0097,-0.1115
+aim_hud_offset_rot                     = 0.0035,-0.0045,0
+aim_hud_offset_rot_16x9                = 0.0035,-0.0045,0
 
 anm_shots_w_gl_when_aim               = groza_shoot_scope_w_gl, shoot
 anm_shoot_aim                         = groza_unik_shoot_scope, shoot

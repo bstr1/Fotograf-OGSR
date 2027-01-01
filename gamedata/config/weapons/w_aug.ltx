@@ -44,13 +44,14 @@ inv_grid_y                            = 2
 
 fire_dispersion_base                  = 0.165
 control_inertion_factor               = 1.0f
-cam_relax_speed                       = 5
+cam_relax_speed                       = 4.0
 cam_relax_speed_ai                    = 360
-cam_dispersion                        = 0.6
-cam_dispersion_inc                    = 0.4
-cam_max_angle                         = 50.0
-cam_max_angle_horz                    = 50.0
-cam_step_angle_horz                   = 1.6
+cam_dispersion                        = 0.15
+cam_dispersion_inc                    = 0.15
+cam_dispertion_frac                    = 0.4
+cam_max_angle                         = 30
+cam_max_angle_horz                    = 10
+cam_step_angle_horz                   = 0.3
 fire_dispersion_condition_factor      = 10
 misfire_probability                   = 0.003
 condition_shot_dec                    = 0.00025
@@ -91,6 +92,9 @@ grenade_launcher_status               = 0
 scope_zoom_factor                     = 40
 scope_inertion_factor                 = 1.3
 scope_texture                         = wpn\wpn_crosshair_aug
+3dss_enabled                          = true
+3dss_gen_zoom_enable                  = true
+3d_reticle_size                       = 4
 silencer_name                         = sil_nato
 
 scope_x                               = -15
@@ -123,8 +127,8 @@ silencer_light_var_color              = 0.05
 silencer_light_var_range              = 0.5
 
 [wpn_aug_hud]:hud_base
-aim_hud_offset_pos                    = -0.0700,0.0253,-0.0969
-aim_hud_offset_pos_16x9               = -0.0700,0.0253,-0.0969
+aim_hud_offset_pos                    = -0.071,0.0148,-0.0969
+aim_hud_offset_pos_16x9               = -0.071,0.0148,-0.0969
 
 anm_show                              = aug_draw, draw
 anm_hide                              = aug_holster
@@ -267,13 +271,14 @@ visual                                = dynamics\weapons\wpn_aug\wpn_aug_a3_acog
 
 scope_name                            = acog
 scope_respawn                         = wpn_aug_a3
+3d_reticle_size                       = 5.1
 
 scope_x                               = 116
 scope_y                               = -20
 
 [wpn_aug_a3_acog_hud]:wpn_aug_a3_hud
-aim_hud_offset_pos                    = -0.07055,0.015,-0.1696
-aim_hud_offset_pos_16x9               = -0.07055,0.015,-0.1696
+aim_hud_offset_pos                    = -0.07055,0.015,-0.135
+aim_hud_offset_pos_16x9               = -0.07055,0.015,-0.135
 
 anm_shots_when_aim_last               = aug_shoot_scope, idle_empty
 anm_shoot_aim                         = aug_shoot_scope
@@ -318,6 +323,7 @@ visual                                = dynamics\weapons\wpn_aug\wpn_aug_a3_spec
 
 scope_name                            = specter
 scope_respawn                         = wpn_aug_a3
+3d_reticle_size                       = 5.1
 
 scope_x                               = 116
 scope_y                               = -19

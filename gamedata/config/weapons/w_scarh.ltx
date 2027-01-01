@@ -51,6 +51,7 @@ cam_relax_speed                       = 5.0
 cam_relax_speed_ai                    = 120.75
 cam_dispersion                        = 0.5
 cam_dispersion_inc                    = 0.3
+cam_dispertion_frac                    = 1.0
 cam_max_angle                         = 20.0
 cam_max_angle_horz                    = 15.0
 cam_step_angle_horz                   = 1.5
@@ -313,8 +314,10 @@ scope_x                               = 58
 scope_y                               = -10
 
 [wpn_scarh_acog_hud]:wpn_scarh_hud
-aim_hud_offset_pos                    = -0.068500,-0.004900,-0.043300
-aim_hud_offset_pos_16x9               = -0.068500,-0.004900,-0.043300
+aim_hud_offset_pos                    = -0.0684,0.0103,-0.0746
+aim_hud_offset_pos_16x9               = -0.0684,0.0103,-0.0746
+aim_hud_offset_rot                     = 0.00275,-0.0025,0
+aim_hud_offset_rot_16x9                = 0.00275,-0.0025,0
 
 anm_shots_w_gl_when_aim               = scar_w_gl_shoot_scope, shoot
 anm_shots_w_gl_when_aim_last          = scar_w_gl_shoot_scope, idle_empty
@@ -364,6 +367,7 @@ visual                                = dynamics\weapons\wpn_scarh\wpn_scarh_spe
 
 scope_name                            = specter
 scope_respawn                         = wpn_scarh
+3d_reticle_size                        = 5.2
 
 scope_x                               = 58
 scope_y                               = -10
@@ -371,6 +375,8 @@ scope_y                               = -10
 [wpn_scarh_specter_hud]:wpn_scarh_hud
 aim_hud_offset_pos                    = -0.0683,0.0085,-0.0935
 aim_hud_offset_pos_16x9               = -0.0683,0.0085,-0.0935
+aim_hud_offset_rot                     = 0.00275,-0.0025,0
+aim_hud_offset_rot_16x9                = 0.00275,-0.0025,0
 
 anm_shots_w_gl_when_aim               = scar_w_gl_shoot_scope, shoot
 anm_shots_w_gl_when_aim_last          = scar_w_gl_shoot_scope, idle_empty

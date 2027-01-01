@@ -1,0 +1,253 @@
+function attach(sm)
+	sm:subscribe({ signal = "on_update", fun = this.weapon_update })
+	sm:subscribe({ signal = "on_wheel", fun = this.on_wheel })
+	sm:subscribe({ signal = "on_key_down", fun = this.on_key_down })
+end
+
+local IT_NONE, IT_NV, IT_THERMAL, IT_THERMAL_COLOR = 0, 1, 2, 3
+local scope_min_zoom = 1.5
+local scope_zoom_step = 0.20
+local snd_zoom = xr_sound.get_safe_sound_object([[weapons\zoom_change]])
+local snd_press = xr_sound.get_safe_sound_object([[device\pda\pda_btn_press]])
+
+local tune_reticle = false
+local last_weapon_id = false
+local last_weapon_zoom = scope_min_zoom
+local last_weapon_zoom_max = scope_min_zoom
+local last_scope_name = ""
+local last_gen_zoom = false
+
+local function reset_shader_zoom_params()
+	shader_set_custom_param("s3ds_param_2", 0, 0, 0, 0)
+	last_weapon_id = false
+end
+
+local function read(getter, sections, param, def_val)
+	for i = 1, #sections do
+		local section = sections[i]
+		if get_line_exist(section, param) then
+			return getter(section, param, def_val)
+		end
+	end
+	return def_val
+end
+
+local function pack_binary_settings(sections)
+	local NVG_BLUR = read(get_bool, sections, "3d_nvg_blur", false)
+	local PARALLAX_SHADOW = read(get_bool, sections, "3d_parallax_shadow", false)
+	local SEE_THROUGH = read(get_bool, sections, "3d_see_through", false)
+	local THERMAL_PIXELATION = read(get_bool, sections, "3d_thermal_pixelation", false)
+	local CHROMATISM = read(get_bool, sections, "3d_chromatism", false)
+
+	return (NVG_BLUR and 1 or 0)
+		+ (PARALLAX_SHADOW and 1 or 0) * 2
+		+ (SEE_THROUGH and 1 or 0) * 4
+		+ (THERMAL_PIXELATION and 1 or 0) * 8
+		+ (CHROMATISM and 1 or 0) * 16
+end
+
+local function scope_control(wpn, sections, scope_status)
+	last_scope_name = sections[#sections]
+
+	if last_weapon_id and last_weapon_id == wpn:id() then return end
+	last_weapon_id = wpn:id()
+
+	local section = wpn:section()
+	local scope_name = sections[#sections]
+
+	local reticle_size = read(get_float, sections, "3d_reticle_size", 4)
+	local eye_relief = read(get_float, sections, "3d_eye_relief", 4)
+	local exit_pupil = read(get_float, sections, "3d_exit_pupil", 0.3)
+	local ffp = read(get_float, sections, "3d_ffp", 0)
+
+	local min_zoom = read(get_float, sections, "3d_min_zoom", 0)
+
+	local reflection_hue = read(get_float, sections, "3d_reflection_hue", 0)
+	local image_type = read(get_float, sections, "3d_image_type", 0)
+	local reticle_type = read(get_float, sections, "3d_reticle_type", 0)
+	local dirt_intensity = read(get_float, sections, "3d_dirt_intensity", 0)
+	local chroma_power = read(get_float, sections, "3d_chroma_power", 0.02)
+
+	local lens_color = read(get_vector, sections, "3d_lens_color", vector():set(1, 1, 1))
+	local mark_number = read(get_float, sections, "mark_number", 0)
+	local mark_color = read(get_vector, sections, "mark_color", vector():set(0, 0, 0))
+
+	--у съёмного прицела кратность движок берёт из секции прицела, у встроенного - из секции оружия
+	local scope_zoom_factor = get_float(scope_status > 1 and scope_name or section, "scope_zoom_factor", 0)
+
+	local gen_zoom = get_bool(scope_name, "3dss_gen_zoom_enable", false) or get_bool(section, "3dss_gen_zoom_enable", false)
+	last_gen_zoom = gen_zoom
+
+	local zoom_factor = read(get_float, sections, "3d_zoom_factor", 0)
+	if zoom_factor == 0 then
+		if gen_zoom then
+			zoom_factor = 1
+		else
+			zoom_factor = scope_zoom_factor / (scope_zoom_factor < 10 and 3 or (scope_zoom_factor < 16 and 4.5 or 5.5))
+		end
+	end
+
+	if gen_zoom then
+		last_weapon_zoom_max = zoom_factor
+		last_weapon_zoom = zoom_factor
+	else
+		last_weapon_zoom_max = zoom_factor
+		last_weapon_zoom = math.clamp(last_weapon_zoom, scope_min_zoom, zoom_factor)
+	end
+
+	shader_set_custom_param("s3ds_param_1", reticle_size, eye_relief, exit_pupil, ffp)
+	shader_set_custom_param("s3ds_param_2", reflection_hue, last_weapon_zoom_max, min_zoom, last_weapon_zoom)
+	shader_set_custom_param("s3ds_param_3", image_type, reticle_type, dirt_intensity, chroma_power)
+	shader_set_custom_param("s3ds_param_4", lens_color.x, lens_color.y, lens_color.z, pack_binary_settings(sections))
+
+	shader_set_custom_param("mark_number", mark_number, 0, 0, 0)
+	shader_set_custom_param("mark_color", mark_color.x, mark_color.y, mark_color.z, 0)
+
+	log3("--[%s] called scope_control for [%s], zoom: [%s], gen_zoom: [%s]", script_name(), scope_name, zoom_factor, tostring(gen_zoom))
+end
+
+function weapon_update()
+	if
+		not get_console():get_bool("g_3d_scopes")
+		or not db.actor:alive()
+	then
+		reset_shader_zoom_params()
+		return
+	end
+
+	local wpn = db.actor:active_item()
+	if not wpn then
+		reset_shader_zoom_params()
+		return
+	end
+
+	if wpn:get_gl_mode() then
+		reset_shader_zoom_params()
+		return
+	end
+
+	local section = wpn:section()
+
+	--можно отключить 3д прицел в конфиге конкретного оружия
+	local enabled = get_bool(section, "3dss_enabled", true)
+	if not enabled then
+		reset_shader_zoom_params()
+		return
+	end
+
+	local scope_status = get_u32(section, "scope_status", 0)
+	local scope_name = get_string(section, "scope_name", nil)
+	local sections
+
+	if scope_status > 1 then
+		if
+			not scope_name
+			or not (wpn:is_weapon() and ogse_wpn_utils.get_scope_flag(wpn))
+			or not get_line_exist(scope_name, "scope_texture")
+			or not get_bool(scope_name, "3dss_enabled", false)
+		then
+			reset_shader_zoom_params()
+			return
+		end
+
+		sections = { section, scope_name }
+	elseif scope_status == 1 then
+		sections = (scope_name and scope_name ~= section) and { section, scope_name } or { section }
+
+		if
+			not read(get_string, sections, "scope_texture", nil)
+			or not read(get_bool, sections, "3dss_enabled", false)
+		then
+			reset_shader_zoom_params()
+			return
+		end
+	else
+		reset_shader_zoom_params()
+		return
+	end
+
+	scope_control(wpn, sections, scope_status)
+end
+
+function on_wheel(vol)
+	if
+		vol == 0
+		or not get_console():get_bool("g_3d_scopes")
+		or level.main_input_receiver()
+		or not db.actor:alive()
+	then
+		return
+	end
+
+	if last_gen_zoom then return end
+
+	local act_it = db.actor:active_item()
+	if
+		act_it
+		and db.actor:zoom_mode()
+		and last_weapon_id == act_it:id()
+		and not act_it:get_gl_mode()
+		and ogse_wpn_utils.is_aiming_complete(act_it)
+	then
+		local new_zoom = last_weapon_zoom + ((vol > 0 and 1 or -1) * scope_zoom_step)
+		if new_zoom >= scope_min_zoom and new_zoom <= last_weapon_zoom_max then
+			last_weapon_zoom = new_zoom
+
+			local s3ds_param_2 = shader_get_custom_param_vector("s3ds_param_2")
+			s3ds_param_2.w = last_weapon_zoom
+			shader_set_custom_param_vector("s3ds_param_2", s3ds_param_2)
+
+			snd_zoom:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 0.025)
+			--log3("~~[%s] new zoom for last weapon: [%s]", script_name(), new_zoom)
+		end
+	end
+end
+
+function on_key_down(key, bind) --Действие при нажатии клавиши ПНВ
+	if
+		tune_reticle
+		and (key == DIK_keys.DIK_LBRACKET or key == DIK_keys.DIK_RBRACKET)
+		and last_weapon_id
+		and db.actor:zoom_mode()
+	then
+		local s3ds_param_1 = shader_get_custom_param_vector("s3ds_param_1")
+		s3ds_param_1.x = s3ds_param_1.x + (key == DIK_keys.DIK_RBRACKET and 0.1 or -0.1)
+		shader_set_custom_param_vector("s3ds_param_1", s3ds_param_1)
+
+		log3("--[%s] 3d_reticle_size = [%s]", script_name(), s3ds_param_1.x)
+		return true
+	end
+
+	if
+		bind ~= key_bindings.kNIGHT_VISION
+		or not get_console():get_bool("g_3d_scopes")
+		or level.main_input_receiver()
+		or not db.actor:alive()
+		--or (ogse_night_vision.is_nv_working() and db.actor:item_in_slot(11) and db.actor:item_in_slot(11):section() ~= "device_termovizor")
+	then
+		return
+	end
+
+	local act_it = db.actor:active_item()
+	if
+		act_it
+		and db.actor:zoom_mode()
+		and last_weapon_id == act_it:id()
+		and not act_it:get_gl_mode()
+		and ogse_wpn_utils.is_aiming_complete(act_it)
+		and (last_scope_name:find("night") or last_scope_name:find("detector") or last_scope_name:find("gauss"))
+	then
+		local s3ds_param_3 = shader_get_custom_param_vector("s3ds_param_3")
+		if s3ds_param_3.x == IT_NONE then
+			s3ds_param_3.x = last_scope_name:find("susat") and IT_THERMAL or (last_scope_name:find("gauss") and IT_THERMAL_COLOR or IT_NV)
+		else
+			s3ds_param_3.x = IT_NONE
+		end
+		shader_set_custom_param_vector("s3ds_param_3", s3ds_param_3)
+
+		snd_press:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 0.2)
+
+		log3("--[%s] set s3ds_param_3: [%s,%s,%s,%s]", script_name(), s3ds_param_3.x, s3ds_param_3.y, s3ds_param_3.z, s3ds_param_3.w)
+		return true --это важно, далее не идем обрабатывать это нажатие в скрипт пнв.
+	end
+end

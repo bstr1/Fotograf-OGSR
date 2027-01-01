@@ -42,13 +42,14 @@ inv_grid_y                            = 26
 
 fire_dispersion_base                  = 0.05
 control_inertion_factor               = 1.0f
-cam_relax_speed                       = 22
+cam_relax_speed                       = 5.0
 cam_relax_speed_ai                    = 360
-cam_dispersion                        = 3.0
-cam_dispersion_inc                    = 2.5
-cam_max_angle                         = 50.0
-cam_max_angle_horz                    = 50.0
-cam_step_angle_horz                   = 2.25
+cam_dispersion                        = 0.5
+cam_dispersion_inc                    = 0.3
+cam_dispertion_frac                    = 1.0
+cam_max_angle                         = 20.0
+cam_max_angle_horz                    = 15.0
+cam_step_angle_horz                   = 1.5
 fire_dispersion_condition_factor      = 2.5
 misfire_probability                   = 0.008
 condition_shot_dec                    = 0.0004
@@ -90,6 +91,9 @@ grenade_launcher_status               = 0
 scope_zoom_factor                     = 6
 scope_inertion_factor                 = 3
 scope_texture                         = wpn\wpn_crosshair_wa2000
+3dss_enabled                          = true
+3dss_gen_zoom_enable                  = true
+3d_reticle_size                       = 5.5
 
 scope_x                               = 60
 scope_y                               = -2
@@ -110,9 +114,9 @@ snd_draw                              = weapons\assault_draw
 snd_holster                           = weapons\sniper_holster
 snd_close                             = weapons\draw_silent
 [wpn_wa2000_hud]:hud_base
-aim_hud_offset_pos                    = -0.0706,0.0116,-0.0031
+aim_hud_offset_pos                    = -0.0731,0.000599998,-0.0031
 aim_hud_offset_rot                    = 0,0,0
-aim_hud_offset_pos_16x9               = -0.0706,0.0116,-0.0031
+aim_hud_offset_pos_16x9               = -0.0731,0.000599998,-0.0031
 aim_hud_offset_rot_16x9               = 0,0,0
 
 anm_show                              = wa2000_draw, draw

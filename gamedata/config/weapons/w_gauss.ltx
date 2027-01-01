@@ -45,11 +45,11 @@ fire_dispersion_base                  = 0.020
 control_inertion_factor               = 1.0f
 cam_relax_speed                       = 3
 cam_relax_speed_ai                    = 360
-cam_dispersion                        = 0.7
+cam_dispersion                        = 0.05
 cam_dispersion_inc                    = 0.01
-cam_max_angle                         = 0.01
-cam_max_angle_horz                    = 0.01
-cam_step_angle_horz                   = 0.01
+cam_max_angle                         = 4.0
+cam_max_angle_horz                    = 5.0
+cam_step_angle_horz                   = 0.5
 fire_dispersion_condition_factor      = 4
 misfire_probability                   = 0.0001
 condition_shot_dec                    = 0.00001
@@ -88,12 +88,21 @@ scope_dynamic_zoom                    = on
 scope_status                          = 1
 silencer_status                       = 0
 grenade_launcher_status               = 0
-scope_zoom_factor                     = 7.5
+scope_zoom_factor                     = 8
 scope_inertion_factor                 = 3
 scope_texture                         = wpn_crosshair_gauss
 
 scope_x                               = 60
 scope_y                               = -2
+
+3dss_enabled                          = true
+3dss_gen_zoom_enable                  = true
+3d_reticle_size                       = 4
+3d_eye_relief                         = 2.5
+3d_reticle_type                       = 6
+3d_image_type                         = 0
+3d_reflection_hue                     = 0.65
+3d_zoom_factor                        = 1
 
 position                              = -0.026, -0.070, 0.0
 orientation                           = 0, 0, 0
@@ -114,10 +123,10 @@ snd_holster                           = weapons\sniper_holster
 snd_close                             = weapons\draw_silent
 
 [wpn_gauss_hud]:hud_base
-aim_hud_offset_pos                    = -0.0825001,0.0446,-0.0178
-aim_hud_offset_rot                    = 0,0,0
-aim_hud_offset_pos_16x9               = -0.0825001,0.0446,-0.0178
-aim_hud_offset_rot_16x9               = 0,0,0
+aim_hud_offset_pos = -0.0820001,0.0105,-0.0810001
+aim_hud_offset_rot = 0.0025,-0.004,0
+aim_hud_offset_pos_16x9 = -0.0820001,0.0105,-0.0810001
+aim_hud_offset_rot_16x9 = 0.0025,-0.004,0
 
 anm_show                              = gauss_draw, gauss_draw
 anm_show_empty                        = gauss_draw, draw

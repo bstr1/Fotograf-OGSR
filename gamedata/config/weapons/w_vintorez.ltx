@@ -46,6 +46,7 @@ cam_relax_speed                       = 4.5
 cam_relax_speed_ai                    = 360
 cam_dispersion                        = 0.2
 cam_dispersion_inc                    = 0.2
+cam_dispertion_frac                    = 0.9
 cam_max_angle                         = 30
 cam_max_angle_horz                    = 10
 cam_step_angle_horz                   = 1.4
@@ -233,15 +234,16 @@ visual                                = dynamics\weapons\wpn_vintorez\wpn_vintor
 
 scope_name                            = 1p78
 scope_respawn                         = wpn_vintorez
+3d_reticle_size                        = 5.1
 
 scope_x                               = 60
 scope_y                               = -1
 
 [wpn_vintorez_1p78_hud]:wpn_vintorez_hud
-aim_hud_offset_pos                    = -0.0685,0.0025,-0.037
-aim_hud_offset_rot                    = 0.003,-0.003,0
-aim_hud_offset_pos_16x9               = -0.0685,0.0025,-0.037
-aim_hud_offset_rot_16x9               = 0.003,-0.003,0
+aim_hud_offset_pos = -0.0685,0.0025,-0.037
+aim_hud_offset_rot = 0.003,-0.003,0
+aim_hud_offset_pos_16x9 = -0.0685,0.0025,-0.037
+aim_hud_offset_rot_16x9 = 0.003,-0.003,0
 
 anm_shoot_aim                         = vss_aim_shoot_scope, shoot
 
@@ -252,14 +254,15 @@ hud                                   = wpn_vintorez_9x39scope_hud
 
 scope_name                            = 9x39scope
 scope_respawn                         = wpn_vintorez
+3d_reticle_size                        = 6.1
 
 scope_x                               = 55
 scope_y                               = 7
 
 [wpn_vintorez_9x39scope_hud]:wpn_vintorez_hud
-aim_hud_offset_pos                    = -0.067500,0.035500,-0.09
+aim_hud_offset_pos                    = -0.06,0.00650002,-0.089
 aim_hud_offset_rot                    = 0.000000,0.000000,0.000000
-aim_hud_offset_pos_16x9               = -0.067500,0.035500,-0.09
+aim_hud_offset_pos_16x9               = -0.06,0.00650002,-0.089
 aim_hud_offset_rot_16x9               = 0.000000,0.000000,0.000000
 
 anm_shoot_aim                         = vss_aim_shoot_scope, shoot
@@ -283,13 +286,14 @@ inv_grid_y                            = 6
 
 fire_dispersion_base                  = 0.11
 control_inertion_factor               = 1.0f
-cam_relax_speed                       = 3.5
+cam_relax_speed                       = 4
 cam_relax_speed_ai                    = 360
-cam_dispersion                        = 0.4
-cam_dispersion_inc                    = 0.2
-cam_max_angle                         = 50.0
-cam_max_angle_horz                    = 50.0
-cam_step_angle_horz                   = 1.1
+cam_dispersion                        = 0.16
+cam_dispersion_inc                    = 0.17
+cam_dispertion_frac                    = 0.9
+cam_max_angle                         = 30
+cam_max_angle_horz                    = 10
+cam_step_angle_horz                   = 1.4
 misfire_probability                   = 0.004
 condition_shot_dec                    = 0.00025
 
@@ -345,8 +349,8 @@ scope_x                               = 81
 scope_y                               = -3
 
 [wpn_vintorez_nimble_acog_hud]:wpn_vintorez_nimble_hud
-aim_hud_offset_pos                    = -0.0642,0.0312,-0.107
-aim_hud_offset_pos_16x9               = -0.0642,0.0312,-0.107
+aim_hud_offset_pos                    = -0.0692,0.00370002,-0.107
+aim_hud_offset_pos_16x9               = -0.0692,0.00370002,-0.107
 
 anm_shoot_aim                         = vss_aim_shoot_scope, shoot
 
@@ -388,13 +392,14 @@ visual                                = dynamics\weapons\wpn_vintorez\wpn_vintor
 
 scope_name                            = specter
 scope_respawn                         = wpn_vintorez_nimble
+3d_reticle_size                        = 5
 
 scope_x                               = 81
 scope_y                               = -1
 
 [wpn_vintorez_nimble_specter_hud]:wpn_vintorez_nimble_hud
-aim_hud_offset_pos                    = -0.064,0.0279,-0.0947
-aim_hud_offset_pos_16x9               = -0.064,0.0279,-0.0947
+aim_hud_offset_pos                    = -0.069,0.000400017,-0.0947
+aim_hud_offset_pos_16x9               = -0.069,0.000400017,-0.0947
 
 anm_shoot_aim                         = vss_aim_shoot_scope, shoot
 

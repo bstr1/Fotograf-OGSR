@@ -46,11 +46,12 @@ fire_dispersion_base                  = 0.19
 control_inertion_factor               = 1.0f
 cam_relax_speed                       = 5
 cam_relax_speed_ai                    = 120.75
-cam_dispersion                        = 0.3
-cam_dispersion_inc                    = 0.25
-cam_max_angle                         = 50.0
-cam_max_angle_horz                    = 40.0
-cam_step_angle_horz                   = 1.0
+cam_dispersion                        = 0.4
+cam_dispersion_inc                    = 0.0
+cam_dispertion_frac                    = 1.0
+cam_max_angle                         = 30
+cam_max_angle_horz                    = 10
+cam_step_angle_horz                   = 0.3
 fire_dispersion_condition_factor      = 7
 misfire_probability                   = 0.003
 condition_shot_dec                    = 0.0001
@@ -262,10 +263,10 @@ scope_x                               = 70
 scope_y                               = -21
 
 [wpn_vector_acog_hud]:wpn_vector_hud
-aim_hud_offset_pos                    = -0.064500,0.002800,-0.064301
-aim_hud_offset_rot                    = -0.025,0,0
-aim_hud_offset_pos_16x9               = -0.064500,0.002800,-0.064301
-aim_hud_offset_rot_16x9               = -0.025,0,0
+aim_hud_offset_pos                    = -0.0646,0.0128,-0.0646
+aim_hud_offset_rot                    = 0.004,-0.0025,0
+aim_hud_offset_pos_16x9               = -0.0646,0.0128,-0.0646
+aim_hud_offset_rot_16x9               = 0.004,-0.0025,0
 
 anm_shots_when_aim_last               = vector_shoot_scope, shoot
 anm_shoot_aim                         = vector_shoot_scope, shoot
@@ -281,6 +282,7 @@ visual                                = dynamics\weapons\wpn_vector\wpn_vector_s
 
 scope_name                            = specter
 scope_respawn                         = wpn_vector
+3d_reticle_size                        = 4
 
 scope_x                               = 73
 scope_y                               = -21
